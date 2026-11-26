@@ -1,6 +1,10 @@
 from pathlib import Path
 
 s = Path('index.html').read_text()
+h = s[:s.index('<main>')]
+if 'ENV_SUPABASE_ANON_KEY' not in h:
+    key_marker = '<meta charset="UTF-8" />'
+    s = s.replace(key_marker, key_marker + '\n' + "<script>window.ENV_SUPABASE_URL = 'https://yxylsiihvdcujdlsoufc.supabase.co'; window.ENV_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl4eWxzaWlodmRjdWpkbHNvdWZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTU5OTEsImV4cCI6MjExMTI5MTk5MX0.GjsIX0aVq1Qmfv7uTe_RXchBxcQfoEkPgXaEjuflAmc';</script>\n", 1)
 h = s[:s.index('</head>') + 7]
 header = s[s.index('<header class="site-header">'):s.index('<main>')]
 footer = s[s.index('<footer class="site-footer">'):s.index('<script>')]
@@ -79,6 +83,7 @@ extra = """
   .form-note { font-size: .74rem; color: #999; text-align: center; margin-top: .9rem; }
   .form-success { display: none; background: #F1F8F2; border: 1px solid #CDE6D1; border-radius: 14px; padding: 1.2rem; margin-top: 1rem; font-size: .9rem; color: #256b32; }
   .form-success.show { display: block; }
+  button:disabled { opacity: .65; cursor: wait; }
   .form-card form[style*="none"] + .form-success { border-radius: 14px; }
   .field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #C0392B; box-shadow: 0 0 0 3px rgba(192,57,43,.08); }
   .field-error { display: none; color: #C0392B; font-size: .76rem; margin-top: .35rem; }
@@ -101,8 +106,12 @@ h = h.replace('</style>', extra + '\n</style>')
 ORIG_TITLE = "<title>Blanc'IE | Mobiliário, Inclusão e Soluções Educacionais no Paraná</title>"
 ORIG_DESC = '<meta name="description" content="Blanc Inovações Educacionais: mobiliário escolar e inclusivo, salas sensoriais, tecnologia assistiva, playgrounds, materiais pedagógicos, pisos esportivos, robótica e Real Touch. Do projeto à entrega, em todo o Paraná." />'
 
+CONFIG = "<script>window.ENV_SUPABASE_URL = 'https://yxylsiihvdcujdlsoufc.supabase.co'; window.ENV_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl4eWxzaWlodmRjdWpkbHNvdWZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTU5OTEsImV4cCI6MjExMTI5MTk5MX0.GjsIX0aVq1Qmfv7uTe_RXchBxcQfoEkPgXaEjuflAmc';</script>"
+
 def page(title, desc, active, body):
     hh = h.replace(ORIG_TITLE, '<title>' + title + '</title>').replace(ORIG_DESC, '<meta name="description" content="' + desc + '" />')
+    if 'ENV_SUPABASE_ANON_KEY' not in hh:
+        hh = hh.replace('<meta charset="UTF-8" />', '<meta charset="UTF-8" />\n' + CONFIG, 1)
     hh_header = header
     labels = {'sobre.html': 'Sobre', 'produtos.html': 'Produtos', 'solucoes.html': 'Soluções', 'contato.html': 'Contato'}
     if active != 'index.html':
@@ -241,12 +250,55 @@ extra_script = '''
     field.addEventListener('blur', function() { validateField(field); });
     field.addEventListener('input', function() { if (field.getAttribute('aria-invalid') === 'true') validateField(field); });
   });
-  quoteForm.addEventListener('submit', function(e) {
+  const submitButton = quoteForm.querySelector('button[type="submit"]');
+  const submitLabel = submitButton.innerHTML;
+  quoteForm.addEventListener('submit', async function(e) {
     e.preventDefault();
     const valid = requiredFields.map(function(id) { return validateField(document.getElementById(id)); }).every(Boolean);
     if (!valid) return;
-    quoteForm.style.display = 'none';
-    document.getElementById('formSuccess').classList.add('show');
+
+    submitButton.disabled = true;
+    submitButton.innerHTML = 'Enviando...';
+    document.getElementById('formSuccess').classList.remove('show');
+
+    const payload = {
+      nome: document.getElementById('nome').value.trim(),
+      instituicao: document.getElementById('instituicao').value.trim() || null,
+      email: document.getElementById('email').value.trim(),
+      telefone: document.getElementById('telefone').value.trim() || null,
+      interesse: document.getElementById('interesse').value,
+      mensagem: document.getElementById('mensagem').value.trim()
+    };
+
+    try {
+      const response = await fetch('https://yxylsiihvdcujdlsoufc.supabase.co/rest/v1/orcamentos', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': window.ENV_SUPABASE_ANON_KEY,
+          'Authorization': 'Bearer ' + window.ENV_SUPABASE_ANON_KEY,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) throw new Error('Falha no envio');
+      quoteForm.style.display = 'none';
+      document.getElementById('formSuccess').classList.add('show');
+    } catch (error) {
+      let notice = document.getElementById('formError');
+      if (!notice) {
+        notice = document.createElement('div');
+        notice.id = 'formError';
+        notice.className = 'form-success show';
+        notice.style.background = '#FFF3EA';
+        notice.style.borderColor = '#F3D4BC';
+        notice.style.color = '#954A10';
+        quoteForm.appendChild(notice);
+      }
+      notice.textContent = 'Não foi possível enviar agora. Tente novamente em instantes.';
+      submitButton.disabled = false;
+      submitButton.innerHTML = submitLabel;
+    }
   });
 </script>
 '''
