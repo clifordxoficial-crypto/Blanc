@@ -7,11 +7,13 @@ if 'ENV_SUPABASE_ANON_KEY' not in h:
     s = s.replace(key_marker, key_marker + '\n' + "<script>window.ENV_SUPABASE_URL = 'https://yxylsiihvdcujdlsoufc.supabase.co'; window.ENV_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl4eWxzaWlodmRjdWpkbHNvdWZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTU5OTEsImV4cCI6MjExMTI5MTk5MX0.GjsIX0aVq1Qmfv7uTe_RXchBxcQfoEkPgXaEjuflAmc';</script>\n", 1)
 h = s[:s.index('</head>') + 7]
 header = s[s.index('<header class="site-header">'):s.index('<main>')]
+header = header.replace('<a href="index.html" class="active" aria-current="page">Início</a>', '<a href="index.html" class="active">Início</a>')
+header = header.replace('<a href="index.html" class="active" aria-current="page">Início</a>', '<a href="index.html" class="active">Início</a>')
 footer = s[s.index('<footer class="site-footer">'):s.index('<script>')]
-script = s[s.index('<script>'):s.index('</body>')]
+script = s[s.rindex('<script>'):s.index('</body>')]
 
 extra = """
-  .field input::placeholder, .field textarea::placeholder { color: #AAA; }
+  .field input::placeholder, .field textarea::placeholder { color: #6C6C6C; }
   .catalog-aside nav a::after { content: '↗'; font-size: .8rem; color: var(--laranja); opacity: .5; }
   .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .catalog-aside a:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(232,96,12,.5); outline-offset: 3px; }
   @media (max-width: 420px) { .brand-mark { width: 37px; height: 37px; } .brand-name { font-size: 1.1rem; } .hero-cta .btn { width: 100%; } }
@@ -22,7 +24,7 @@ extra = """
   .page-hero-inner { padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); position: relative; }
   .page-hero h1 { margin-top: 1.1rem; max-width: 900px; }
   .page-hero .lead { max-width: 690px; margin-top: 1.3rem; }
-  .crumbs { font-size: .8rem; color: #888; margin-top: 1.5rem; font-family: 'Geist', sans-serif; }
+  .crumbs { font-size: .8rem; color: #5F5F5F; margin-top: 1.5rem; font-family: 'Geist', sans-serif; }
   .crumbs a:hover { color: var(--laranja); }
   .page-hero .eyebrow { max-width: 100%; }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5.5rem); align-items: center; }
@@ -39,9 +41,9 @@ extra = """
   .stat-box span { font-size: .86rem; color: #666; }
   .catalog-layout { display: grid; grid-template-columns: 250px 1fr; gap: 3rem; align-items: start; }
   .catalog-aside { position: sticky; top: 100px; }
-  .catalog-aside h4 { font-family: 'Geist', sans-serif; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: #999; margin-bottom: 1rem; }
-  .catalog-aside a { display: flex; align-items: center; justify-content: space-between; padding: .68rem .85rem; border-radius: 9px; font-size: .83rem; font-weight: 600; color: #555; transition: background .2s, color .2s; }
-  .catalog-aside a:hover { background: #FFF3EA; color: var(--laranja); }
+  .catalog-aside h2 { font-family: 'Geist', sans-serif; font-size: .86rem; letter-spacing: .14em; text-transform: uppercase; color: #5F5F5F; margin-bottom: 1rem; }
+  .catalog-aside nav a { display: flex; align-items: center; justify-content: space-between; padding: .68rem .85rem; border-radius: 9px; font-size: .83rem; font-weight: 600; color: #4A4A4A; transition: background .2s, color .2s; }
+  .catalog-aside nav a:hover, .catalog-aside nav a:focus-visible { background: #EADFD5; color: #7A3202; }
   .catalog-aside .btn { margin-top: 1.4rem; width: 100%; }
   .catalog-item { display: grid; grid-template-columns: 320px 1fr; gap: 2rem; padding: 2.5rem 0; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
   .catalog-item:first-child { border-top: 0; padding-top: 0; }
@@ -69,10 +71,10 @@ extra = """
   .contact-point { display: flex; gap: 1rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 15px; padding: 1.15rem; background: #fff; }
   .contact-point .audience-icon { flex: none; }
   .contact-point strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: .92rem; }
-  .contact-point span { display: block; font-size: .84rem; color: #777; margin-top: .25rem; line-height: 1.5; }
+  .contact-point span { display: block; font-size: .84rem; color: #666; margin-top: .25rem; line-height: 1.5; }
   .form-card { border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: 0 20px 55px rgba(0,0,0,.07); background: #fff; }
   .form-card h3 { font-size: 1.35rem; margin-bottom: .5rem; }
-  .form-card > p { font-size: .88rem; color: #777; margin: 0 0 1.6rem; }
+  .form-card > p { font-size: .88rem; color: #666; margin: 0 0 1.6rem; }
   .field { margin-bottom: 1.1rem; }
   .field label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: .45rem; }
   .field input, .field select, .field textarea { width: 100%; border: 1px solid #DDD7D0; border-radius: 10px; padding: .82rem .95rem; font-size: .9rem; font-family: inherit; color: var(--ink); background: #fff; transition: border-color .2s, box-shadow .2s; outline: none; }
@@ -80,7 +82,7 @@ extra = """
   .field textarea { resize: vertical; min-height: 115px; }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   .form-card .btn { width: 100%; margin-top: .6rem; }
-  .form-note { font-size: .74rem; color: #999; text-align: center; margin-top: .9rem; }
+  .form-note { font-size: .8rem; color: #5F5F5F; text-align: center; margin-top: .9rem; }
   .form-success { display: none; background: #F1F8F2; border: 1px solid #CDE6D1; border-radius: 14px; padding: 1.2rem; margin-top: 1rem; font-size: .9rem; color: #256b32; }
   .form-success.show { display: block; }
   button:disabled { opacity: .65; cursor: wait; }
@@ -113,10 +115,16 @@ def page(title, desc, active, body):
     if 'ENV_SUPABASE_ANON_KEY' not in hh:
         hh = hh.replace('<meta charset="UTF-8" />', '<meta charset="UTF-8" />\n' + CONFIG, 1)
     hh_header = header
+    if active == 'index.html':
+        hh_header = hh_header.replace('<a href="index.html" class="active">Início</a>', '<a href="index.html" class="active" aria-current="page">Início</a>')
     labels = {'sobre.html': 'Sobre', 'produtos.html': 'Produtos', 'solucoes.html': 'Soluções', 'contato.html': 'Contato'}
     if active != 'index.html':
         hh_header = hh_header.replace('<a href="index.html" class="active">Início</a>', '<a href="index.html">Início</a>')
+        hh_header = hh_header.replace('<a href="index.html" class="active" aria-current="page">Início</a>', '<a href="index.html">Início</a>')
+        hh_header = hh_header.replace('<a href="index.html" class="active" aria-current="page">Início</a>', '<a href="index.html">Início</a>')
+        hh_header = hh_header.replace('<a href="index.html" aria-current="page">Início</a>', '<a href="index.html">Início</a>')
         hh_header = hh_header.replace('<a href="' + active + '">' + labels[active] + '</a>', '<a href="' + active + '" class="active">' + labels[active] + '</a>')
+        hh_header = hh_header.replace('<a href="' + active + '" class="active">' + labels[active] + '</a>', '<a href="' + active + '" class="active" aria-current="page">' + labels[active] + '</a>')
     return hh + hh_header + body + '\n</main>\n\n' + footer + script + '</body>\n</html>\n'
 
 arrow = '<svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -175,7 +183,7 @@ produtos_body = '''
 <main>
 <section class="page-hero"><div class="wrap page-hero-inner"><span class="eyebrow">Catálogo Blanc'IE</span><h1>Oito linhas. Um mesmo compromisso com a aprendizagem.</h1><p class="lead">Explore as soluções disponíveis para mobiliar, adaptar, estimular e equipar ambientes educacionais. Cada linha pode ser especificada de forma isolada ou integrada a um projeto completo.</p><div class="crumbs"><a href="index.html">Início</a> / Produtos</div></div></section>
 <section class="section"><div class="wrap catalog-layout">
-<aside class="catalog-aside"><h4>Navegue pelo catálogo</h4><nav>''' + nav + '''</nav><a class="btn btn-primary" href="contato.html">Solicitar orçamento ''' + arrow + '''</a></aside>
+<aside class="catalog-aside"><h2>Navegue pelo catálogo</h2><nav>''' + nav + '''</nav><a class="btn btn-primary" href="contato.html">Solicitar orçamento ''' + arrow + '''</a></aside>
 <div>''' + cat + '''</div>
 </div></section>
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Precisa de uma especificação personalizada?</h2><p>Nossa equipe técnica ajuda a combinar linhas e definir a configuração ideal para o seu espaço.</p></div><a class="btn btn-light" href="contato.html">Falar com um especialista ''' + arrow + '''</a></div></section>
@@ -223,14 +231,14 @@ contato_body = '''
 </div>
 <div class="form-card reveal"><h3>Solicite uma proposta</h3><p>Preencha os campos abaixo. Quanto mais detalhes, melhor poderemos ajudar.</p>
 <form id="quoteForm" novalidate>
-<div class="field-row"><div class="field"><label for="nome">Nome completo *</label><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required /><span class="field-error" id="erro-nome">Informe seu nome.</span></div><div class="field"><label for="instituicao">Instituição</label><input id="instituicao" name="instituicao" type="text" autocomplete="organization" placeholder="Escola, prefeitura, APAE..." /></div></div>
-<div class="field-row"><div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@instituicao.com.br" required /><span class="field-error" id="erro-email">Informe um e-mail válido.</span></div><div class="field"><label for="telefone">Telefone / WhatsApp</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" /></div></div>
-<div class="field"><label for="interesse">O que você precisa? *</label><select id="interesse" name="interesse" required><option value="">Selecione uma opção</option><option>Mobiliário escolar, corporativo e inclusivo</option><option>Sala sensorial Snoezelen</option><option>Tecnologia assistiva e comunicação alternativa</option><option>Playgrounds e áreas externas</option><option>Materiais e recursos pedagógicos</option><option>Pisos esportivos e emborrachados</option><option>Brinquedos pedagógicos e robótica</option><option>Real Touch</option><option>Projeto completo / múltiplas linhas</option></select><span class="field-error" id="erro-interesse">Selecione uma opção.</span></div>
-<div class="field"><label for="mensagem">Conte mais sobre o projeto *</label><textarea id="mensagem" name="mensagem" placeholder="Quantidade de alunos, tamanho do espaço, prazo e demais informações..." required></textarea><span class="field-error" id="erro-mensagem">Descreva um pouco sobre o projeto.</span></div>
+<div class="field-row"><div class="field"><label for="nome">Nome completo *</label><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required /><span class="field-error" id="erro-nome" role="alert">Informe seu nome.</span></div><div class="field"><label for="instituicao">Instituição</label><input id="instituicao" name="instituicao" type="text" autocomplete="organization" placeholder="Escola, prefeitura, APAE..." /></div></div>
+<div class="field-row"><div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@instituicao.com.br" required /><span class="field-error" id="erro-email" role="alert">Informe um e-mail válido.</span></div><div class="field"><label for="telefone">Telefone / WhatsApp</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" /></div></div>
+<div class="field"><label for="interesse">O que você precisa? *</label><select id="interesse" name="interesse" required><option value="">Selecione uma opção</option><option>Mobiliário escolar, corporativo e inclusivo</option><option>Sala sensorial Snoezelen</option><option>Tecnologia assistiva e comunicação alternativa</option><option>Playgrounds e áreas externas</option><option>Materiais e recursos pedagógicos</option><option>Pisos esportivos e emborrachados</option><option>Brinquedos pedagógicos e robótica</option><option>Real Touch</option><option>Projeto completo / múltiplas linhas</option></select><span class="field-error" id="erro-interesse" role="alert">Selecione uma opção.</span></div>
+<div class="field"><label for="mensagem">Conte mais sobre o projeto *</label><textarea id="mensagem" name="mensagem" placeholder="Quantidade de alunos, tamanho do espaço, prazo e demais informações..." required></textarea><span class="field-error" id="erro-mensagem" role="alert">Descreva um pouco sobre o projeto.</span></div>
 <button class="btn btn-primary" type="submit">Enviar solicitação ''' + arrow + '''</button>
 <p class="form-note">Ao enviar, você concorda em receber contato da Blanc'IE sobre esta solicitação.</p>
 </form>
-<div class="form-success" id="formSuccess"><strong>Solicitação registrada!</strong><br />Obrigado pelo contato. Nossa equipe retornará em breve para conversar sobre o seu projeto.</div>
+<div class="form-success" id="formSuccess" role="status" aria-live="polite"><strong>Solicitação registrada!</strong><br />Obrigado pelo contato. Nossa equipe retornará em breve para conversar sobre o seu projeto.</div>
 </div>
 </div></section>
 '''
@@ -290,6 +298,8 @@ extra_script = '''
         notice = document.createElement('div');
         notice.id = 'formError';
         notice.className = 'form-success show';
+        notice.setAttribute('role', 'status');
+        notice.setAttribute('aria-live', 'polite');
         notice.style.background = '#FFF3EA';
         notice.style.borderColor = '#F3D4BC';
         notice.style.color = '#954A10';
