@@ -175,8 +175,9 @@
   .footer-col p { font-size: .87rem; margin: .35rem 0 1rem; }
   .footer-bottom { border-top: 1px solid #272727; padding: 1.4rem 0; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .78rem; }
   /* reveal */
-  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.visible { opacity: 1; transform: none; }
+  .reveal { opacity: 1; transform: none; }
+  .reveal.visible { animation: revealIn .65s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes revealIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
   @media (max-width: 1100px) {
     .product-grid { grid-template-columns: repeat(2, 1fr); }
     .desktop-nav { display: none; }
@@ -206,7 +207,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .trust-track { animation: none !important; }
-    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .reveal.visible { animation: none !important; }
     .btn, .product-card, .solution-card, .audience-item, .why-card { transition: none !important; }
   }
 </style>
@@ -263,7 +264,7 @@
       </div>
       <div class="hero-visual">
         <div class="hero-frame">
-          <img src="/images/hero-sala-inclusiva.webp" alt="Sala de aula inclusiva com mobiliário escolar Blanc'IE" fetchpriority="high" />
+          <img src="images/hero-sala-inclusiva.webp" alt="Sala de aula inclusiva com mobiliário escolar Blanc'IE" fetchpriority="high" />
         </div>
         <div class="floating-card"><span>Nosso diferencial</span>Direto da indústria para a sua escola.</div>
         <div class="hero-tag"><span class="dot"></span><div><strong>Projeto, especificação e entrega</strong><span>Um único parceiro para cada etapa</span></div></div>
@@ -286,35 +287,35 @@
       </div>
       <div class="product-grid">
         <a class="product-card reveal" href="produtos.html#mobiliario">
-          <div class="product-img"><img src="/images/mobiliario-inclusivo.webp" alt="Conjunto escolar com tampo tátil em Braille" loading="lazy" /></div>
+          <div class="product-img"><img src="images/mobiliario-inclusivo.webp" alt="Conjunto escolar com tampo tátil em Braille" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">01 — MOBILIÁRIO</span><h3>Escolar, corporativo e inclusivo</h3><p>Mesas, cadeiras, refeitórios, bibliotecas armários e conjuntos sensoriais com Braille.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
         <a class="product-card reveal" href="produtos.html#sensorial">
-          <div class="product-img"><img src="/images/sala-sensorial-snoezelen.webp" alt="Sala sensorial com método Snoezelen" loading="lazy" /></div>
+          <div class="product-img"><img src="images/sala-sensorial-snoezelen.webp" alt="Sala sensorial com método Snoezelen" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">02 — INCLUSÃO</span><h3>Salas sensoriais Snoezelen</h3><p>Projetos completos para regulação sensorial, neurodivergência e acolhimento.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
         <a class="product-card reveal" href="produtos.html#assistiva">
-          <div class="product-img"><img src="/images/tecnologia-assistiva.webp" alt="Dispositivo de comunicação alternativa por olhar" loading="lazy" /></div>
+          <div class="product-img"><img src="images/tecnologia-assistiva.webp" alt="Dispositivo de comunicação alternativa por olhar" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">03 — ACESSIBILIDADE</span><h3>Tecnologia assistiva</h3><p>Comunicação por olhar, gestos e movimento da cabeça, apps e atividades adaptadas.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
         <a class="product-card reveal" href="produtos.html#playgrounds">
-          <div class="product-img"><img src="/images/playground-modular.webp" alt="Playground modular em área externa de escola" loading="lazy" /></div>
+          <div class="product-img"><img src="images/playground-modular.webp" alt="Playground modular em área externa de escola" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">04 — RECREAÇÃO</span><h3>Playgrounds modulares</h3><p>Comece por um módulo e expanda a estrutura ao longo do tempo. A partir de 2 anos.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
         <a class="product-card reveal" href="produtos.html#pedagogicos">
-          <div class="product-img"><img src="/images/materiais-escolares.webp" alt="Agendas, cadernos e recursos pedagógicos" loading="lazy" /></div>
+          <div class="product-img"><img src="images/materiais-escolares.webp" alt="Agendas, cadernos e recursos pedagógicos" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">05 — PEDAGÓGICO</span><h3>Materiais escolares personalizados</h3><p>Agendas, diários, fichários, cadernos ecológicos e recursos para contação de histórias.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
         <a class="product-card reveal" href="produtos.html#pisos">
-          <div class="product-img"><img src="/images/pisos-esportivos.webp" alt="Piso esportivo modular em quadra" loading="lazy" /></div>
+          <div class="product-img"><img src="images/pisos-esportivos.webp" alt="Piso esportivo modular em quadra" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">06 — ESPORTE</span><h3>Pisos esportivos e emborrachados</h3><p>Modulares para quadras e absorção de impacto para áreas de brincar.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
         <a class="product-card reveal" href="produtos.html#robotica">
-          <div class="product-img"><img src="/images/robotica-brinquedos.webp" alt="Brinquedos pedagógicos de madeira e robótica" loading="lazy" /></div>
+          <div class="product-img"><img src="images/robotica-brinquedos.webp" alt="Brinquedos pedagógicos de madeira e robótica" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">07 — TECH & BRINCAR</span><h3>Brinquedos pedagógicos e robótica</h3><p>Brinquedos em madeira, kits de robótica e equipamentos complementares.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
         <a class="product-card reveal" href="produtos.html#real-touch">
-          <div class="product-img"><img src="/images/tecnologia-assistiva.webp" alt="Tecnologia interática Real Touch projetada na parede" loading="lazy" /></div>
+          <div class="product-img"><img src="images/tecnologia-assistiva.webp" alt="Tecnologia interática Real Touch projetada na parede" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">08 — INTERATIVIDADE</span><h3>Real Touch</h3><p>Parede, chão ou TV: transforme qualquer superfície em um ambiente interativo.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
       </div>
