@@ -21,6 +21,11 @@
     --ink: #141414;
     --soft: #FAF8F5;
     --line: #E9E4DE;
+    --muted: #6C6C6C;
+    --muted-strong: #4A4A4A;
+    --surface-tint: #FFF1E7;
+    --border-soft: #DDD6CE;
+    --orange-deep: #9A3D06;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -39,15 +44,15 @@
   h2 { font-size: clamp(2rem, 4vw, 3.45rem); font-weight: 800; }
   h3 { font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 750; }
   p { line-height: 1.65; }
-  .muted { color: #6C6C6C; }
+  .muted { color: var(--muted); }
   .lead { font-size: clamp(1.02rem, 1.35vw, 1.16rem); line-height: 1.7; color: #545454; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; padding: .92rem 1.55rem; border-radius: 999px; font-weight: 700; font-size: .92rem; transition: transform .25s, box-shadow .25s, background .25s, border-color .25s; border: 1px solid transparent; white-space: nowrap; }
   .btn:hover { transform: translateY(-2px); }
   .btn-primary { background: var(--laranja-texto); color: #fff; box-shadow: 0 8px 24px rgba(232,96,12,.22); }
-  .btn-primary:hover { background: #9A3D06; box-shadow: 0 12px 30px rgba(232,96,12,.32); }
+  .btn-primary:hover { background: var(--orange-deep); box-shadow: 0 12px 30px rgba(232,96,12,.32); }
   .btn-dark { background: var(--black); color: #fff; }
   .btn-dark:hover { background: #2c2c2c; }
-  .btn-outline { border-color: #D7D1CA; color: var(--ink); background: #fff; }
+  .btn-outline { border-color: var(--border-soft); color: var(--ink); background: #fff; }
   .btn-outline:hover { border-color: var(--laranja-texto); color: var(--laranja-texto); }
   .btn-light { background: #fff; color: var(--laranja-texto); }
   .btn-ghost-light { border-color: rgba(255,255,255,.5); color: #fff; }
@@ -61,9 +66,9 @@
   .brand-mark { width: 43px; height: 43px; border-radius: 12px; background: var(--laranja); color: #fff; display: grid; place-items: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: -.06em; box-shadow: 0 6px 16px rgba(232,96,12,.25); }
   .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.24rem; letter-spacing: -.06em; line-height: 1; }
   .brand-name span { color: var(--laranja); }
-  .brand-sub { display: block; font-family: 'Geist', Inter, sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .1em; color: #666; text-transform: uppercase; margin-top: .28rem; }
+  .brand-sub { display: block; font-family: 'Geist', Inter, sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; margin-top: .28rem; }
   .desktop-nav { display: flex; align-items: center; gap: 1.7rem; font-size: .85rem; font-weight: 650; }
-  .desktop-nav a { position: relative; padding: .4rem 0; color: #4a4a4a; transition: color .2s; }
+  .desktop-nav a { position: relative; padding: .4rem 0; color: var(--muted-strong); transition: color .2s; }
   .desktop-nav a::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: var(--laranja); transition: width .25s; }
   .desktop-nav a:hover, .desktop-nav a.active { color: var(--laranja); }
   .desktop-nav a:hover::after, .desktop-nav a.active::after { width: 100%; }
@@ -84,14 +89,14 @@
   .hero-cta { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
   .hero-proof { display: flex; flex-wrap: wrap; gap: 1.6rem 2.4rem; margin-top: 3.2rem; padding-top: 1.7rem; border-top: 1px solid #E5DED6; }
   .proof-num { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.7rem; letter-spacing: -.05em; line-height: 1; }
-  .proof-label { font-size: .76rem; color: #666; margin-top: .35rem; font-weight: 550; }
+  .proof-label { font-size: .76rem; color: var(--muted); margin-top: .35rem; font-weight: 550; }
   .hero-visual { position: relative; }
   .hero-frame { position: relative; border-radius: 28px; overflow: hidden; box-shadow: 0 28px 70px rgba(20,20,20,.16); aspect-ratio: 4/4.15; }
   .hero-frame img { width: 100%; height: 100%; object-fit: cover; }
   .hero-tag { position: absolute; bottom: 22px; left: 22px; right: 22px; background: rgba(255,255,255,.93); backdrop-filter: blur(8px); border-radius: 16px; padding: 1rem 1.15rem; display: flex; align-items: center; gap: .85rem; box-shadow: 0 12px 32px rgba(0,0,0,.12); }
   .hero-tag .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--laranja); box-shadow: 0 0 0 5px rgba(232,96,12,.13); flex: none; }
   .hero-tag strong { display: block; font-size: .85rem; font-family: 'Plus Jakarta Sans', sans-serif; }
-  .hero-tag span { display: block; font-size: .73rem; color: #666; margin-top: .12rem; }
+  .hero-tag span { display: block; font-size: .73rem; color: var(--muted); margin-top: .12rem; }
   .floating-card { position: absolute; top: -22px; right: -18px; background: var(--black); color: #fff; padding: 1rem 1.15rem; border-radius: 16px; box-shadow: 0 16px 36px rgba(0,0,0,.24); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 750; font-size: .84rem; max-width: 190px; }
   .floating-card span { display: block; color: #FFC483; font-size: .7rem; margin-bottom: .25rem; font-family: 'Geist', sans-serif; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
   /* marquee */
@@ -100,6 +105,7 @@
   .trust-track span { display: inline-flex; align-items: center; gap: 3.5rem; }
   .trust-track b { color: var(--amber); font-size: 1.3rem; font-weight: 400; }
   @keyframes marquee { to { transform: translateX(-50%); } }
+  .trust-strip:hover .trust-track, .trust-strip:focus-within .trust-track, .trust-strip:focus-visible .trust-track { animation-play-state: paused; }
   /* section heads */
   .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 2.8rem; }
   .head-row .lead { max-width: 470px; margin: 1rem 0 0; }
@@ -115,7 +121,7 @@
   .product-body { padding: 1.35rem 1.3rem 1.45rem; display: flex; flex-direction: column; flex: 1; }
   .product-index { font-family: 'Geist', sans-serif; font-size: .74rem; font-weight: 700; letter-spacing: .14em; color: var(--laranja); }
   .product-body h3 { margin-top: .6rem; font-size: 1.1rem; }
-  .product-body p { font-size: .85rem; color: #6d6d6d; margin: .6rem 0 1.2rem; line-height: 1.55; flex: 1; }
+  .product-body p { font-size: .85rem; color: var(--muted); margin: .6rem 0 1.2rem; line-height: 1.55; flex: 1; }
   .product-link { display: inline-flex; align-items: center; gap: .45rem; color: var(--laranja-texto); font-weight: 750; font-size: .83rem; }
   .product-link svg { transition: transform .25s; }
   .product-card:hover .product-link svg { transform: translateX(4px); }
@@ -148,7 +154,7 @@
   .audience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
   .audience-item { padding: 1.6rem; border: 1px solid var(--line); border-radius: 16px; display: flex; align-items: center; gap: 1rem; background: #fff; transition: box-shadow .25s, border-color .25s; }
   .audience-item:hover { box-shadow: 0 10px 30px rgba(0,0,0,.06); border-color: #DDD0C2; }
-  .audience-icon { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 11px; background: #FFF1E7; color: var(--laranja); }
+  .audience-icon { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 11px; background: var(--surface-tint); color: var(--laranja); }
   .audience-item strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: .95rem; }
   /* cta band */
   .cta-band { background: linear-gradient(115deg, #A63E04, #B84304); color: #fff; position: relative; overflow: hidden; }
@@ -257,7 +263,7 @@
       </div>
       <div class="hero-visual">
         <div class="hero-frame">
-          <img src="/images/hero-sala-inclusiva.jpg" alt="Sala de aula inclusiva com mobiliário escolar Blanc'IE" fetchpriority="high" />
+          <img src="/images/hero-sala-inclusiva.webp" alt="Sala de aula inclusiva com mobiliário escolar Blanc'IE" fetchpriority="high" />
         </div>
         <div class="floating-card"><span>Nosso diferencial</span>Direto da indústria para a sua escola.</div>
         <div class="hero-tag"><span class="dot"></span><div><strong>Projeto, especificação e entrega</strong><span>Um único parceiro para cada etapa</span></div></div>
@@ -280,35 +286,35 @@
       </div>
       <div class="product-grid">
         <a class="product-card reveal" href="produtos.html#mobiliario">
-          <div class="product-img"><img src="/images/mobiliario-inclusivo.jpg" alt="Conjunto escolar com tampo tátil em Braille" loading="lazy" /></div>
+          <div class="product-img"><img src="/images/mobiliario-inclusivo.webp" alt="Conjunto escolar com tampo tátil em Braille" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">01 — MOBILIÁRIO</span><h3>Escolar, corporativo e inclusivo</h3><p>Mesas, cadeiras, refeitórios, bibliotecas armários e conjuntos sensoriais com Braille.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
         <a class="product-card reveal" href="produtos.html#sensorial">
-          <div class="product-img"><img src="/images/sala-sensorial-snoezelen.jpg" alt="Sala sensorial com método Snoezelen" loading="lazy" /></div>
+          <div class="product-img"><img src="/images/sala-sensorial-snoezelen.webp" alt="Sala sensorial com método Snoezelen" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">02 — INCLUSÃO</span><h3>Salas sensoriais Snoezelen</h3><p>Projetos completos para regulação sensorial, neurodivergência e acolhimento.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
         <a class="product-card reveal" href="produtos.html#assistiva">
-          <div class="product-img"><img src="/images/tecnologia-assistiva.jpg" alt="Dispositivo de comunicação alternativa por olhar" loading="lazy" /></div>
+          <div class="product-img"><img src="/images/tecnologia-assistiva.webp" alt="Dispositivo de comunicação alternativa por olhar" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">03 — ACESSIBILIDADE</span><h3>Tecnologia assistiva</h3><p>Comunicação por olhar, gestos e movimento da cabeça, apps e atividades adaptadas.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
         <a class="product-card reveal" href="produtos.html#playgrounds">
-          <div class="product-img"><img src="/images/playground-modular.jpg" alt="Playground modular em área externa de escola" loading="lazy" /></div>
+          <div class="product-img"><img src="/images/playground-modular.webp" alt="Playground modular em área externa de escola" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">04 — RECREAÇÃO</span><h3>Playgrounds modulares</h3><p>Comece por um módulo e expanda a estrutura ao longo do tempo. A partir de 2 anos.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
         <a class="product-card reveal" href="produtos.html#pedagogicos">
-          <div class="product-img"><img src="/images/materiais-escolares.jpg" alt="Agendas, cadernos e recursos pedagógicos" loading="lazy" /></div>
+          <div class="product-img"><img src="/images/materiais-escolares.webp" alt="Agendas, cadernos e recursos pedagógicos" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">05 — PEDAGÓGICO</span><h3>Materiais escolares personalizados</h3><p>Agendas, diários, fichários, cadernos ecológicos e recursos para contação de histórias.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
         <a class="product-card reveal" href="produtos.html#pisos">
-          <div class="product-img"><img src="/images/pisos-esportivos.jpg" alt="Piso esportivo modular em quadra" loading="lazy" /></div>
+          <div class="product-img"><img src="/images/pisos-esportivos.webp" alt="Piso esportivo modular em quadra" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">06 — ESPORTE</span><h3>Pisos esportivos e emborrachados</h3><p>Modulares para quadras e absorção de impacto para áreas de brincar.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
         <a class="product-card reveal" href="produtos.html#robotica">
-          <div class="product-img"><img src="/images/robotica-brinquedos.jpg" alt="Brinquedos pedagógicos de madeira e robótica" loading="lazy" /></div>
+          <div class="product-img"><img src="/images/robotica-brinquedos.webp" alt="Brinquedos pedagógicos de madeira e robótica" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">07 — TECH & BRINCAR</span><h3>Brinquedos pedagógicos e robótica</h3><p>Brinquedos em madeira, kits de robótica e equipamentos complementares.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
         <a class="product-card reveal" href="produtos.html#real-touch">
-          <div class="product-img"><img src="/images/tecnologia-assistiva.jpg" alt="Tecnologia interática Real Touch projetada na parede" loading="lazy" /></div>
+          <div class="product-img"><img src="/images/tecnologia-assistiva.webp" alt="Tecnologia interática Real Touch projetada na parede" loading="lazy" /></div>
           <div class="product-body"><span class="product-index">08 — INTERATIVIDADE</span><h3>Real Touch</h3><p>Parede, chão ou TV: transforme qualquer superfície em um ambiente interativo.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
       </div>

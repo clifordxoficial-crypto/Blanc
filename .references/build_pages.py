@@ -13,7 +13,7 @@ footer = s[s.index('<footer class="site-footer">'):s.index('<script>')]
 script = s[s.rindex('<script>'):s.index('</body>')]
 
 extra = """
-  .field input::placeholder, .field textarea::placeholder { color: #6C6C6C; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--muted); }
   .catalog-aside nav a::after { content: '↗'; font-size: .8rem; color: var(--laranja); opacity: .5; }
   .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .catalog-aside a:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(232,96,12,.5); outline-offset: 3px; }
   @media (max-width: 420px) { .brand-mark { width: 37px; height: 37px; } .brand-name { font-size: 1.1rem; } .hero-cta .btn { width: 100%; } }
@@ -24,7 +24,7 @@ extra = """
   .page-hero-inner { padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); position: relative; }
   .page-hero h1 { margin-top: 1.1rem; max-width: 900px; }
   .page-hero .lead { max-width: 690px; margin-top: 1.3rem; }
-  .crumbs { font-size: .8rem; color: #5F5F5F; margin-top: 1.5rem; font-family: 'Geist', sans-serif; }
+  .crumbs { font-size: .8rem; color: var(--muted-strong); margin-top: 1.5rem; font-family: 'Geist', sans-serif; }
   .crumbs a:hover { color: var(--laranja); }
   .page-hero .eyebrow { max-width: 100%; }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5.5rem); align-items: center; }
@@ -38,11 +38,11 @@ extra = """
   .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3.5rem; }
   .stat-box { border: 1px solid var(--line); border-radius: 18px; padding: 1.8rem; background: #fff; }
   .stat-box strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 800; letter-spacing: -.06em; color: var(--laranja); }
-  .stat-box span { font-size: .86rem; color: #666; }
+  .stat-box span { font-size: .86rem; color: var(--muted); }
   .catalog-layout { display: grid; grid-template-columns: 250px 1fr; gap: 3rem; align-items: start; }
   .catalog-aside { position: sticky; top: 100px; }
-  .catalog-aside h2 { font-family: 'Geist', sans-serif; font-size: .86rem; letter-spacing: .14em; text-transform: uppercase; color: #5F5F5F; margin-bottom: 1rem; }
-  .catalog-aside nav a { display: flex; align-items: center; justify-content: space-between; padding: .68rem .85rem; border-radius: 9px; font-size: .83rem; font-weight: 600; color: #4A4A4A; transition: background .2s, color .2s; }
+  .catalog-aside h2 { font-family: 'Geist', sans-serif; font-size: .86rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-strong); margin-bottom: 1rem; }
+  .catalog-aside nav a { display: flex; align-items: center; justify-content: space-between; padding: .68rem .85rem; border-radius: 9px; font-size: .83rem; font-weight: 600; color: var(--muted-strong); transition: background .2s, color .2s; }
   .catalog-aside nav a:hover, .catalog-aside nav a:focus-visible { background: #EADFD5; color: #7A3202; }
   .catalog-aside .btn { margin-top: 1.4rem; width: 100%; }
   .catalog-item { display: grid; grid-template-columns: 320px 1fr; gap: 2rem; padding: 2.5rem 0; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
@@ -51,16 +51,16 @@ extra = """
   .catalog-thumb img { width: 100%; height: 100%; object-fit: cover; }
   .catalog-copy .product-index { display: block; margin-bottom: .7rem; }
   .catalog-copy h2 { font-size: clamp(1.6rem, 2.5vw, 2.1rem); margin-bottom: .9rem; }
-  .catalog-copy p { font-size: .93rem; color: #666; margin: 0 0 1.2rem; }
+  .catalog-copy p { font-size: .93rem; color: var(--muted); margin: 0 0 1.2rem; }
   .chip-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.4rem; }
-  .chip { font-size: .74rem; font-weight: 650; background: #F5F1ED; border-radius: 999px; padding: .45rem .8rem; color: #555; }
+  .chip { font-size: .74rem; font-weight: 650; background: var(--surface-tint); border-radius: 999px; padding: .45rem .8rem; color: var(--muted-strong); }
   .solutions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
   .solution-card { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: #fff; display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; }
   .solution-card:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(0,0,0,.08); }
   .solution-card > img { width: 100%; height: 230px; object-fit: cover; }
   .solution-body { padding: 1.7rem; flex: 1; display: flex; flex-direction: column; }
   .solution-body h3 { font-size: 1.3rem; }
-  .solution-body p { font-size: .9rem; color: #666; margin: .75rem 0 1.2rem; flex: 1; }
+  .solution-body p { font-size: .9rem; color: var(--muted); margin: .75rem 0 1.2rem; flex: 1; }
   .solution-body ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
   .solution-body li { font-size: .85rem; display: flex; gap: .6rem; align-items: flex-start; }
   .solution-body li::before { content: ''; width: 6px; height: 6px; background: var(--laranja); border-radius: 50%; margin-top: .5rem; flex: none; }
@@ -71,10 +71,10 @@ extra = """
   .contact-point { display: flex; gap: 1rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 15px; padding: 1.15rem; background: #fff; }
   .contact-point .audience-icon { flex: none; }
   .contact-point strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: .92rem; }
-  .contact-point span { display: block; font-size: .84rem; color: #666; margin-top: .25rem; line-height: 1.5; }
+  .contact-point span { display: block; font-size: .84rem; color: var(--muted); margin-top: .25rem; line-height: 1.5; }
   .form-card { border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: 0 20px 55px rgba(0,0,0,.07); background: #fff; }
   .form-card h3 { font-size: 1.35rem; margin-bottom: .5rem; }
-  .form-card > p { font-size: .88rem; color: #666; margin: 0 0 1.6rem; }
+  .form-card > p { font-size: .88rem; color: var(--muted); margin: 0 0 1.6rem; }
   .field { margin-bottom: 1.1rem; }
   .field label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: .45rem; }
   .field input, .field select, .field textarea { width: 100%; border: 1px solid #DDD7D0; border-radius: 10px; padding: .82rem .95rem; font-size: .9rem; font-family: inherit; color: var(--ink); background: #fff; transition: border-color .2s, box-shadow .2s; outline: none; }
@@ -82,7 +82,7 @@ extra = """
   .field textarea { resize: vertical; min-height: 115px; }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   .form-card .btn { width: 100%; margin-top: .6rem; }
-  .form-note { font-size: .8rem; color: #5F5F5F; text-align: center; margin-top: .9rem; }
+  .form-note { font-size: .8rem; color: var(--muted-strong); text-align: center; margin-top: .9rem; }
   .form-success { display: none; background: #F1F8F2; border: 1px solid #CDE6D1; border-radius: 14px; padding: 1.2rem; margin-top: 1rem; font-size: .9rem; color: #256b32; }
   .form-success.show { display: block; }
   button:disabled { opacity: .65; cursor: wait; }
@@ -135,7 +135,7 @@ sobre_body = '''
 <section class="page-hero"><div class="wrap page-hero-inner"><span class="eyebrow">Quem somos</span><h1>Inovação educacional com presença, escuta e propósito.</h1><p class="lead">A Blanc Inovações Educacionais — Blanc'IE — transforma espaços de aprendizagem, inclusão e convivência. Somos parceiros de escolas e instituições em todo o Paraná, do primeiro desenho à entrega final.</p><div class="crumbs"><a href="index.html">Início</a> / Sobre</div></div></section>
 <section class="section"><div class="wrap split">
   <div class="reveal"><span class="eyebrow">Nossa história</span><h2>Um braço da indústria dentro da escola</h2><p class="lead">Atuamos como extensão da própria indústria na grande maioria das nossas linhas. Essa proximidade nos permite unir duas coisas que raramente caminham juntas: preço direto de fábrica e atendimento verdadeiramente consultivo.</p><p class="lead">Cada projeto começa pela escuta. Entendemos o espaço, o público e a proposta pedagógica antes de indicar qualquer produto. O resultado é um ambiente que funciona no dia a dia — seguro, acessível e durável.</p><ul class="feature-list"><li>''' + check + '''<span><strong>Escola pública e privada:</strong> soluções para diferentes realidades orçamentárias e pedagógicas.</span></li><li>''' + check + '''<span><strong>Poder público:</strong> atendimento a prefeituras e secretarias de educação com especificação técnica.</span></li><li>''' + check + '''<span><strong>Inclusão:</strong> produtos e projetos para APAEs, neurodivergência e acessibilidade.</span></li></ul></div>
-  <div class="image-card reveal"><img src="/images/hero-sala-inclusiva.jpg" alt="Ambiente escolar inclusivo projetado pela Blanc'IE" loading="lazy" /></div>
+  <div class="image-card reveal"><img src="/images/hero-sala-inclusiva.webp" alt="Ambiente escolar inclusivo projetado pela Blanc'IE" loading="lazy" /></div>
 </div>
 <div class="wrap stats-grid">
   <div class="stat-box reveal"><strong>8</strong><span>linhas de produtos e soluções integradas</span></div>
@@ -155,14 +155,14 @@ sobre_body = '''
 Path('sobre.html').write_text(page("Sobre a Blanc'IE | Inovações Educacionais no Paraná", 'Conheça a Blanc Inovações Educacionais, que transforma espaços de aprendizagem e inclusão em escolas, prefeituras e APAEs no Paraná.', 'sobre.html', sobre_body))
 
 items = [
- ('mobiliario', '01 — MOBILIÁRIO', 'Mobiliário Escolar, Corporativo e Inclusivo', '/images/mobiliario-inclusivo.jpg', 'Mesas e cadeiras para salas de aula, refeitórios e bibliotecas, conjuntos do professor, armários, estantes e soluções completas de organização. Também desenvolvemos o conjunto sensorial com tampo tátil que traz o alfabeto completo e os números de 0 a 9 em alto relevo e em Braille, permitindo o aprendizado pelo toque.', ['Conjuntos escolares', 'Refeitórios e bibliotecas', 'Armários e estantes', 'Tampo tátil e Braille']),
- ('sensorial', '02 — INCLUSÃO', 'Salas Sensoriais — Método Snoezelen', '/images/sala-sensorial-snoezelen.jpg', 'Projetos completos voltados para inclusão, neurodivergência e regulação sensorial. Planejamos cada elemento do ambiente para acolher, estimular e acalmar, respeitando o ritmo e as necessidades de cada estudante.', ['Projeto completo', 'Estimulação multisensorial', 'Regulação sensorial', 'Acessibilidade e segurança']),
- ('assistiva', '03 — ACESSIBILIDADE', 'Tecnologia Assistiva e Comunicação Alternativa', '/images/tecnologia-assistiva.jpg', 'Soluções de acessibilidade e comunicação por movimentos da cabeça, gestos faciais e olhar. Contamos ainda com aplicativos de comunicação alternativa e atividades adaptadas para inclusão e aprendizagem.', ['Comunicação por olhar', 'Gestos faciais e cabeça', 'Apps de comunicação alternativa', 'Atividades adaptadas']),
- ('playgrounds', '04 — RECREAÇÃO', 'Playgrounds, Recreação e Áreas Externas', '/images/playground-modular.jpg', 'Linha completa para crianças a partir de 2 anos, com playgrounds modulares que permitem ao cliente comprar um modelo inicial e expandir a estrutura ao longo do tempo. Também oferecemos casinhas, bancos de jardim e diversos itens recreativos.', ['Playgrounds modulares', 'Expansão por etapas', 'Casinhas e bancos', 'Áreas externas']),
- ('pedagogicos', '05 — PEDAGÓGICO', 'Materiais Escolares e Recursos Pedagógicos', '/images/materiais-escolares.jpg', 'Agendas, diários e fichários docentes, kits e cadernos ecológicos para alunos, bolsas, estojos e recursos lúdicos para contação de histórias. Personalização para a identidade de cada instituição.', ['Agendas e diários', 'Fichários docentes', 'Cadernos ecológicos', 'Recursos de contação de histórias']),
- ('pisos', '06 — ESPORTE', 'Pisos Esportivos e Emborrachados', '/images/pisos-esportivos.jpg', 'Pisos modulares para quadras e pisos de absorção de impacto para playgrounds. Uma base segura para o esporte, a recreação e o brincar com tranquilidade.', ['Pisos modulares para quadras', 'Absorção de impacto', 'Áreas de playground', 'Instalação acompanhada']),
- ('robotica', '07 — TECH & BRINCAR', 'Brinquedos Pedagógicos e Robótica', '/images/robotica-brinquedos.jpg', 'Brinquedos educativos em madeira, kits de robótica e equipamentos complementares que unem brincar, experimentar e aprender — da educação infantil ao ensino fundamental.', ['Brinquedos em madeira', 'Kits de robótica', 'Equipamentos complementares', 'Aprendizagem pela prática']),
- ('real-touch', '08 — INTERATIVIDADE', 'Real Touch', '/images/tecnologia-assistiva.jpg', 'Dispositivo que transforma a projeção em qualquer superfície, como parede ou chão, e também a própria TV em um ambiente interativo sensível ao toque — sem depender da compra de uma tela interativa pronta.', ['Projeção interativa', 'Parede e chão', 'TV sensível ao toque', 'Sem tela interativa dedicada']),
+ ('mobiliario', '01 — MOBILIÁRIO', 'Mobiliário Escolar, Corporativo e Inclusivo', '/images/mobiliario-inclusivo.webp', 'Mesas e cadeiras para salas de aula, refeitórios e bibliotecas, conjuntos do professor, armários, estantes e soluções completas de organização. Também desenvolvemos o conjunto sensorial com tampo tátil que traz o alfabeto completo e os números de 0 a 9 em alto relevo e em Braille, permitindo o aprendizado pelo toque.', ['Conjuntos escolares', 'Refeitórios e bibliotecas', 'Armários e estantes', 'Tampo tátil e Braille']),
+ ('sensorial', '02 — INCLUSÃO', 'Salas Sensoriais — Método Snoezelen', '/images/sala-sensorial-snoezelen.webp', 'Projetos completos voltados para inclusão, neurodivergência e regulação sensorial. Planejamos cada elemento do ambiente para acolher, estimular e acalmar, respeitando o ritmo e as necessidades de cada estudante.', ['Projeto completo', 'Estimulação multisensorial', 'Regulação sensorial', 'Acessibilidade e segurança']),
+ ('assistiva', '03 — ACESSIBILIDADE', 'Tecnologia Assistiva e Comunicação Alternativa', '/images/tecnologia-assistiva.webp', 'Soluções de acessibilidade e comunicação por movimentos da cabeça, gestos faciais e olhar. Contamos ainda com aplicativos de comunicação alternativa e atividades adaptadas para inclusão e aprendizagem.', ['Comunicação por olhar', 'Gestos faciais e cabeça', 'Apps de comunicação alternativa', 'Atividades adaptadas']),
+ ('playgrounds', '04 — RECREAÇÃO', 'Playgrounds, Recreação e Áreas Externas', '/images/playground-modular.webp', 'Linha completa para crianças a partir de 2 anos, com playgrounds modulares que permitem ao cliente comprar um modelo inicial e expandir a estrutura ao longo do tempo. Também oferecemos casinhas, bancos de jardim e diversos itens recreativos.', ['Playgrounds modulares', 'Expansão por etapas', 'Casinhas e bancos', 'Áreas externas']),
+ ('pedagogicos', '05 — PEDAGÓGICO', 'Materiais Escolares e Recursos Pedagógicos', '/images/materiais-escolares.webp', 'Agendas, diários e fichários docentes, kits e cadernos ecológicos para alunos, bolsas, estojos e recursos lúdicos para contação de histórias. Personalização para a identidade de cada instituição.', ['Agendas e diários', 'Fichários docentes', 'Cadernos ecológicos', 'Recursos de contação de histórias']),
+ ('pisos', '06 — ESPORTE', 'Pisos Esportivos e Emborrachados', '/images/pisos-esportivos.webp', 'Pisos modulares para quadras e pisos de absorção de impacto para playgrounds. Uma base segura para o esporte, a recreação e o brincar com tranquilidade.', ['Pisos modulares para quadras', 'Absorção de impacto', 'Áreas de playground', 'Instalação acompanhada']),
+ ('robotica', '07 — TECH & BRINCAR', 'Brinquedos Pedagógicos e Robótica', '/images/robotica-brinquedos.webp', 'Brinquedos educativos em madeira, kits de robótica e equipamentos complementares que unem brincar, experimentar e aprender — da educação infantil ao ensino fundamental.', ['Brinquedos em madeira', 'Kits de robótica', 'Equipamentos complementares', 'Aprendizagem pela prática']),
+ ('real-touch', '08 — INTERATIVIDADE', 'Real Touch', '/images/tecnologia-assistiva.webp', 'Dispositivo que transforma a projeção em qualquer superfície, como parede ou chão, e também a própria TV em um ambiente interativo sensível ao toque — sem depender da compra de uma tela interativa pronta.', ['Projeção interativa', 'Parede e chão', 'TV sensível ao toque', 'Sem tela interativa dedicada']),
 ]
 
 nav = ''.join('<a href="#' + i[0] + '">' + i[2].split(' — ')[0][:32] + '</a>' for i in items)
@@ -191,12 +191,12 @@ produtos_body = '''
 Path('produtos.html').write_text(page("Catálogo de Produtos | Blanc'IE", "Catálogo completo Blanc'IE: mobiliário escolar e inclusivo, salas sensoriais, tecnologia assistiva, playgrounds, materiais pedagógicos, pisos, robótica e Real Touch.", 'produtos.html', produtos_body))
 
 sols = [
- ('Sala de aula inclusiva', '/images/mobiliario-inclusivo.jpg', 'Mobiliário ergonômico, conjuntos sensoriais com Braille e recursos de comunicação alternativa para garantir participação de todos.', ['Mesas e cadeiras adaptáveis', 'Tampo tátil em alto relevo e Braille', 'Tecnologia assistiva', 'Organização e estantes']),
- ('Sala sensorial e acolhimento', '/images/sala-sensorial-snoezelen.jpg', 'Ambientes Snoezelen completos para regulação sensorial, com projeto, elementos e instalação acompanhada.', ['Método Snoezelen', 'Estimulação visual, tátil e auditiva', 'Segurança e acolhimento', 'Projeto sob medida']),
- ('Áreas externas e recreação', '/images/playground-modular.jpg', 'Playgrounds modulares que crescem com o tempo, pisos de absorção de impacto e mobiliário de jardim.', ['Playgrounds a partir de 2 anos', 'Expansão modular', 'Bancos e casinhas', 'Pisos emborrachados']),
- ('Quadras e esporte', '/images/pisos-esportivos.jpg', 'Pisos modulares e emborrachados para quadras seguras, com durabilidade para uso escolar intensivo.', ['Pisos modulares', 'Alta absorção de impacto', 'Demarcações esportivas', 'Suporte na especificação']),
- ('Laboratório de tecnologia e robótica', '/images/robotica-brinquedos.jpg', 'Kits de robótica, brinquedos pedagógicos em madeira e equipamentos que transformam a teoria em experiência.', ['Robótica educativa', 'Brinquedos em madeira', 'Atividades adaptadas', 'Real Touch interativo']),
- ('Gestão pedagógica e rotina docente', '/images/materiais-escolares.jpg', 'Materiais personalizados que organizam a rotina de professores e estudantes com identidade da escola.', ['Agendas e diários', 'Fichários docentes', 'Cadernos ecológicos', 'Recursos lúdicos']),
+ ('Sala de aula inclusiva', '/images/mobiliario-inclusivo.webp', 'Mobiliário ergonômico, conjuntos sensoriais com Braille e recursos de comunicação alternativa para garantir participação de todos.', ['Mesas e cadeiras adaptáveis', 'Tampo tátil em alto relevo e Braille', 'Tecnologia assistiva', 'Organização e estantes']),
+ ('Sala sensorial e acolhimento', '/images/sala-sensorial-snoezelen.webp', 'Ambientes Snoezelen completos para regulação sensorial, com projeto, elementos e instalação acompanhada.', ['Método Snoezelen', 'Estimulação visual, tátil e auditiva', 'Segurança e acolhimento', 'Projeto sob medida']),
+ ('Áreas externas e recreação', '/images/playground-modular.webp', 'Playgrounds modulares que crescem com o tempo, pisos de absorção de impacto e mobiliário de jardim.', ['Playgrounds a partir de 2 anos', 'Expansão modular', 'Bancos e casinhas', 'Pisos emborrachados']),
+ ('Quadras e esporte', '/images/pisos-esportivos.webp', 'Pisos modulares e emborrachados para quadras seguras, com durabilidade para uso escolar intensivo.', ['Pisos modulares', 'Alta absorção de impacto', 'Demarcações esportivas', 'Suporte na especificação']),
+ ('Laboratório de tecnologia e robótica', '/images/robotica-brinquedos.webp', 'Kits de robótica, brinquedos pedagógicos em madeira e equipamentos que transformam a teoria em experiência.', ['Robótica educativa', 'Brinquedos em madeira', 'Atividades adaptadas', 'Real Touch interativo']),
+ ('Gestão pedagógica e rotina docente', '/images/materiais-escolares.webp', 'Materiais personalizados que organizam a rotina de professores e estudantes com identidade da escola.', ['Agendas e diários', 'Fichários docentes', 'Cadernos ecológicos', 'Recursos lúdicos']),
 ]
 solparts = []
 for so in sols:
@@ -212,7 +212,7 @@ solucoes_body = '''
 <main>
 <section class="page-hero"><div class="wrap page-hero-inner"><span class="eyebrow">Soluções por ambiente</span><h1>Do projeto à entrega: o espaço inteiro pensado como uma experiência.</h1><p class="lead">Mais do que fornecer produtos, combinamos linhas, atendimento técnico e especificação para que cada ambiente cumpra seu papel pedagógico.</p><div class="crumbs"><a href="index.html">Início</a> / Soluções</div></div></section>
 <section class="section"><div class="wrap"><div class="head-row reveal"><div><span class="eyebrow">Ambientes que transformam</span><h2 style="margin-top:1rem">Escolha o desafio. Nós ajudamos a desenhar a resposta.</h2></div><p class="lead">Cada solução pode ser adaptada à realidade da instituição, ao público atendido e ao investimento disponível.</p></div><div class="solutions-grid">''' + solcards + '''</div></div></section>
-<section class="section process"><div class="wrap split"><div class="reveal"><span class="eyebrow">Metodologia</span><h2>Um projeto integrado, com um único interlocutor</h2><p class="lead">Você não precisa coordenar diversos fornecedores. A Blanc'IE acompanha diagnóstico, especificação, fabricação, entrega e implantação em cada uma das soluções.</p><ul class="feature-list"><li>''' + check + '''<span>Diagnóstico do espaço e das necessidades reais da equipe pedagógica.</span></li><li>''' + check + '''<span>Combinação de produtos das nossas oito linhas conforme o objetivo do ambiente.</span></li><li>''' + check + '''<span>Preço direto de fábrica na maior parte das linhas, com transparência desde o início.</span></li><li>''' + check + '''<span>Acompanhamento técnico na entrega e nas etapas seguintes.</span></li></ul></div><div class="image-card reveal"><img src="/images/sala-sensorial-snoezelen.jpg" alt="Sala sensorial Snoezelen implantada pela Blanc'IE" loading="lazy" /></div></div></section>
+<section class="section process"><div class="wrap split"><div class="reveal"><span class="eyebrow">Metodologia</span><h2>Um projeto integrado, com um único interlocutor</h2><p class="lead">Você não precisa coordenar diversos fornecedores. A Blanc'IE acompanha diagnóstico, especificação, fabricação, entrega e implantação em cada uma das soluções.</p><ul class="feature-list"><li>''' + check + '''<span>Diagnóstico do espaço e das necessidades reais da equipe pedagógica.</span></li><li>''' + check + '''<span>Combinação de produtos das nossas oito linhas conforme o objetivo do ambiente.</span></li><li>''' + check + '''<span>Preço direto de fábrica na maior parte das linhas, com transparência desde o início.</span></li><li>''' + check + '''<span>Acompanhamento técnico na entrega e nas etapas seguintes.</span></li></ul></div><div class="image-card reveal"><img src="/images/sala-sensorial-snoezelen.webp" alt="Sala sensorial Snoezelen implantada pela Blanc'IE" loading="lazy" /></div></div></section>
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Tem um espaço para transformar?</h2><p>Conte sua ideia. Devolvemos uma proposta consultiva com as melhores opções para a sua instituição.</p></div><a class="btn btn-light" href="contato.html">Iniciar um projeto ''' + arrow + '''</a></div></section>
 '''
 Path('solucoes.html').write_text(page("Soluções por Ambiente | Blanc'IE", "Soluções Blanc'IE para salas de aula inclusivas, salas sensoriais, áreas externas, quadras, robótica e rotina pedagógica, do projeto à entrega.", 'solucoes.html', solucoes_body))
