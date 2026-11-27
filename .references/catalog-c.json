@@ -1,0 +1,294 @@
+{
+  "colibri": {
+    "headline": "Catálogo de tecnologia assistiva Colibri: dispositivos e aplicativos que transformam cabeça, olhar e gestos em comunicação, autonomia e aprendizagem na sua escola.",
+    "sections": [
+      {
+        "name": "A linha completa",
+        "page": "2",
+        "items": [
+          "Colibri",
+          "Conversia",
+          "Expressia",
+          "Conversia Link"
+        ]
+      },
+      {
+        "name": "Colibri — acesso digital",
+        "page": "3",
+        "items": [
+          "Colibri",
+          "My Colibri",
+          "30h de bateria recarregável",
+          "5 sistemas: Windows, iOS, Android, Linux e Chrome OS"
+        ]
+      },
+      {
+        "name": "Conversia — comunicação alternativa",
+        "page": "4",
+        "items": [
+          "Conversia",
+          "Olhar",
+          "Piscadas",
+          "Sobrancelhas",
+          "Cabeça",
+          "Símbolos (CAA)"
+        ]
+      },
+      {
+        "name": "Expressia — fala e aprendizagem",
+        "page": "5",
+        "items": [
+          "Expressia",
+          "Cartões com pictogramas, fotos e sons",
+          "Pranchoteca com dezenas de pranchas prontas",
+          "Central de Atividades",
+          "Samsung Galaxy Tab"
+        ]
+      },
+      {
+        "name": "Conversia Link — escrita com os olhos",
+        "page": "6",
+        "items": [
+          "Conversia Link",
+          "Gratuito",
+          "Privado",
+          "Acessível",
+          "Windows 10+, macOS 10.14+, Linux"
+        ]
+      },
+      {
+        "name": "Guia rápido de escolha",
+        "page": "7",
+        "items": []
+      }
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "label": "Capa: representante autorizado e linha Colibri, Conversia, Expressia e Conversia Link"
+      },
+      {
+        "page": 2,
+        "label": "Quem é a Colibri e a linha completa"
+      },
+      {
+        "page": 3,
+        "label": "Colibri: mouse de cabeça sem fios, como funciona e indicações"
+      },
+      {
+        "page": 4,
+        "label": "Conversia: formas de acesso e o que o conversia faz"
+      },
+      {
+        "page": 5,
+        "label": "Expressia: comunicação alternativa, atividades adaptadas e Samsung Galaxy Tab"
+      },
+      {
+        "page": 7,
+        "label": "Guia rápido de escolha e contatos da Blanc"
+      }
+    ]
+  },
+  "mozzer": {
+    "headline": "Catálogo de apoio pedagógico Grupo Mozzer com brinquedos de madeira que unem aprendizado, cuidado com o meio ambiente e desenvolvimento infantil.",
+    "sections": [
+      {
+        "name": "Mapas e painéis",
+        "page": "4",
+        "items": [
+          "PAINEL MEU 1º MAPA DO MUNDO",
+          "Q.C. MAPA-MUNDI GIGANTE",
+          "Q.C. BIOMAS DO BRASIL"
+        ]
+      },
+      {
+        "name": "Alfabetização e matemática",
+        "page": "5",
+        "items": [
+          "ALFABETO CENTOPEIA",
+          "TABULEIRO MATEMÁTICO - TABUADA DE 1 A 10"
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "label": "Capa do catálogo de apoio pedagógico Grupo Mozzer"
+      },
+      {
+        "page": 2,
+        "label": "Compromisso: sustentabilidade, educação e conexão com a natureza"
+      },
+      {
+        "page": 4,
+        "label": "Painéis e jogos de mapas: MEU 1º MAPA DO MUNDO, MAPA-MUNDI GIGANTE e BIOMAS DO BRASIL"
+      },
+      {
+        "page": 5,
+        "label": "Alfabeto Centopeia e Tabuleiro Matemático - Tabuada de 1 a 10"
+      }
+    ]
+  },
+  "pisos": {
+    "headline": "Pisos modulares indoor, outdoor e para playground, com 10 anos de garantia para áreas internas e externas.",
+    "sections": [
+      {
+        "name": "Todos os pisos possuem",
+        "page": "1",
+        "items": [
+          "10 X 10 TRAVAS",
+          "5 TRAVAS ANTIFURTO",
+          "ANTIDERRAPANTE",
+          "ANTI UV",
+          "ANTI-OXIDANTE",
+          "ANTI-ESTÁTICO",
+          "MAIS RIGIDEZ",
+          "ABSORÇÃO DE IMPACTO"
+        ]
+      },
+      {
+        "name": "Indoor ou Outdoor — veja como diferenciar",
+        "page": "2",
+        "items": [
+          "INDOOR PREMIUM",
+          "OUTDOOR PREMIUM",
+          "SUPERFÍCIE ANTIDERRAPANTE COM A MACIEZ IDEAL PARA CRIANÇAS",
+          "SUPERFÍCIE ANTIDERRAPANTE COM TEXTURA ANTIVANDÁLICA"
+        ]
+      },
+      {
+        "name": "Piso para playground",
+        "page": "3",
+        "items": [
+          "PISO PARA PLAYGROUND",
+          "CORES DISPONÍVEIS",
+          "COMPATÍVEL COM ÁREAS DE PLAYGROUND E BRINQUEDOS"
+        ]
+      },
+      {
+        "name": "Quadras com piso modular",
+        "page": "4",
+        "items": [
+          "Quadra de Futsal",
+          "Quadra de Vôlei",
+          "Quadra de Basquete",
+          "Quadra de Tênis"
+        ]
+      },
+      {
+        "name": "Solicite um orçamento",
+        "page": "5-6",
+        "items": [
+          "aline.blancie@gmail.com",
+          "blanc@mercos.com",
+          "Blanc Inovações Educacionais"
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "label": "Capa: pisos modulares indoor, outdoor e playground"
+      },
+      {
+        "page": 2,
+        "label": "Indoor Premium x Outdoor Premium"
+      },
+      {
+        "page": 3,
+        "label": "Piso para playground e cores disponíveis"
+      },
+      {
+        "page": 4,
+        "label": "Quadras com piso modular: futsal, vôlei, basquete e tênis"
+      }
+    ]
+  },
+  "robotica": {
+    "headline": "Kits, aulas, software e formação de professores — do Infantil ao Ensino Médio.",
+    "sections": [
+      {
+        "name": "Trilha de robótica",
+        "page": "2",
+        "items": [
+          "Infantil",
+          "Fundamental 1A",
+          "Fundamental 1B",
+          "Fundamental 2",
+          "Ensino Médio"
+        ]
+      },
+      {
+        "name": "Kits de robótica",
+        "page": "3-7",
+        "items": [
+          "KIT DE ROBÓTICA Infantil",
+          "KIT DE ROBÓTICA Fundamental 1A",
+          "KIT DE ROBÓTICA Fundamental 1B",
+          "KIT DE ROBÓTICA Fundamental 2",
+          "KIT DE ROBÓTICA Ensino Médio"
+        ]
+      },
+      {
+        "name": "O que vem nos kits",
+        "page": "3-7",
+        "items": [
+          "Mais de 200 peças plásticas de encaixe",
+          "Maleta organizadora com bandeja",
+          "Manuais de montagem passo a passo",
+          "Componentes eletrônicos plug and play",
+          "Software Modelix System — cenários interativos",
+          "Microcontrolador kids e componentes plug and play",
+          "Microcontrolador 3.6 e componentes eletrônicos avançados",
+          "Parafusos e ferramentas de montagem",
+          "Protoboard e componentes eletrônicos puros",
+          "Recursos de Bluetooth, LCD e controle remoto"
+        ]
+      },
+      {
+        "name": "Software de programação",
+        "page": "8",
+        "items": [
+          "Modelix System",
+          "Programação por blocos",
+          "Cenários interativos",
+          "Criação de variáveis",
+          "Leitura de dados em gráfico",
+          "Recursos de som e fala",
+          "Criação de sub-rotinas"
+        ]
+      },
+      {
+        "name": "Formação e suporte",
+        "page": "10",
+        "items": [
+          "AVA Modelix",
+          "Programação por fluxograma",
+          "Comunicação Bluetooth"
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "label": "Capa: Robótica Educacional Modelix"
+      },
+      {
+        "page": 3,
+        "label": "KIT DE ROBÓTICA Infantil"
+      },
+      {
+        "page": 5,
+        "label": "KIT DE ROBÓTICA Fundamental 1B"
+      },
+      {
+        "page": 8,
+        "label": "Software de programação Modelix System"
+      },
+      {
+        "page": 10,
+        "label": "Formação e suporte com AVA Modelix"
+      }
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from urllib.parse import quote
 
@@ -17,21 +18,34 @@ extra = """
   .field input::placeholder, .field textarea::placeholder { color: var(--muted); }
   .library-layout { display: grid; grid-template-columns: 1fr; gap: 1.4rem; }
   .library-toolbar { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; justify-content: space-between; margin-bottom: .4rem; }
+  .library-search-label { font-size: .78rem; font-weight: 700; color: var(--muted-strong); }
   .library-search { flex: 1 1 320px; min-width: 240px; padding: .95rem 1.1rem; border: 1px solid var(--border-soft); border-radius: 12px; font: inherit; font-size: .92rem; color: var(--ink); background: #fff; }
   .library-search:focus { outline: none; border-color: var(--laranja-texto); box-shadow: 0 0 0 3px rgba(232,96,12,.12); }
   .library-count { font-size: .86rem; color: var(--muted-strong); }
   .library-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
   .library-card { border: 1px solid var(--line); border-radius: 18px; padding: 1.45rem; background: #fff; display: flex; flex-direction: column; gap: .85rem; }
-  .library-card h2 { font-size: 1.12rem; margin: 0; }
+  .library-card h2 { font-size: 1.4rem; margin: 0; }
   .library-card p { font-size: .87rem; color: var(--muted-strong); line-height: 1.6; margin: 0; flex: 1; }
   .library-card .chip-row { margin: 0; }
   .library-card .chip { font-size: .71rem; }
+  .library-card { padding: 0; overflow: hidden; }
   .library-card a { align-self: flex-start; }
   .library-card .btn { margin-top: .2rem; font-size: .78rem; padding: .55rem .85rem; }
+  .library-cover { display: block; width: 100%; aspect-ratio: 1.414/2; overflow: hidden; background: var(--soft); border-bottom: 1px solid var(--border-soft); }
+  .library-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s; }
+  .library-card:hover .library-cover img { transform: scale(1.035); }
+  .library-card-body { padding: 1.45rem; display: flex; flex-direction: column; gap: .85rem; flex: 1; }
+  .library-card-body > p { flex: 1; }
+  .library-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .74rem; color: var(--muted-strong); }
+  .library-card-actions { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+  .library-card-actions .product-link { border: 0; background: none; padding: 0; }
   .library-toolbar, .library-search, .library-section-title { scroll-margin-top: 100px; }
   .library-card[data-hidden='true'] { display: none; }
   .library-empty { display: none; border: 1px dashed var(--border-soft); border-radius: 18px; padding: 2.2rem; text-align: center; background: #fff; }
   .library-empty.show { display: block; }
+  .catalog-results { margin: 1.5rem 0 .6rem; display: none; }
+  .catalog-results.show { display: block; }
+  .catalog-results h3 { font-size: 1.1rem; margin-bottom: .8rem; }
   .library-empty p { color: var(--muted-strong); margin: 0; }
   .library-section-title { margin: 2.5rem 0 1rem; font-size: clamp(1.5rem, 3vw, 2rem); }
   .library-intro { margin: -.4rem 0 1.4rem; max-width: 780px; font-size: .9rem; color: var(--muted-strong); line-height: 1.6; }
@@ -41,6 +55,54 @@ extra = """
   .library-index article { border-top: 1px solid var(--line); padding-top: 1.2rem; }
   .library-index h3 { font-size: 1rem; margin: 0 0 .6rem; }
   .library-index p { font-size: .88rem; color: var(--muted-strong); line-height: 1.6; margin: 0; }
+  .catalog-hero { background: var(--black); color: #fff; border-bottom: 1px solid #2F2F2F; }
+  .catalog-hero-inner { padding: clamp(3.5rem, 7vw, 6rem) 1.25rem clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem,5vw,5rem); align-items: center; }
+  .catalog-hero .eyebrow { color: #FFC483; }
+  .catalog-hero .eyebrow::before { background: var(--amber); }
+  .catalog-hero h1 { margin-top: 1.1rem; font-size: clamp(2.4rem, 4.8vw, 4.1rem); }
+  .catalog-hero .lead { color: #C8C8C8; margin-top: 1.3rem; max-width: 620px; }
+  .catalog-hero .crumbs { color: #AFAFAF; }
+  .catalog-hero .crumbs a:hover { color: #FFC483; }
+  .catalog-hero-cover { display: block; width: 100%; border: 0; padding: 0; cursor: pointer; position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 1.414/2; max-width: 330px; margin-inline: auto; box-shadow: 0 24px 60px rgba(0,0,0,.45); background: #1a1a1a; }
+  .catalog-hero-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .catalog-hero-cover span { position: absolute; left: 1rem; bottom: 1rem; background: rgba(0,0,0,.82); border: 1px solid rgba(255,255,255,.2); color: #fff; border-radius: 999px; padding: .45rem .8rem; font-size: .72rem; font-weight: 700; letter-spacing: .06em; }
+  .catalog-detail { display: none; }
+  .catalog-detail.open, .catalog-detail:target { display: block; }
+  .catalog-detail .crumbs { margin-bottom: 1.1rem; }
+  .detail-grid { display: grid; grid-template-columns: 300px 1fr; gap: clamp(2rem,5vw,4rem); align-items: start; }
+  .detail-cover { border-radius: 18px; overflow: hidden; aspect-ratio: 1.414/2; box-shadow: 0 16px 40px rgba(0,0,0,.12); background: var(--soft); }
+  .detail-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .detail-grid > div:first-child > p { font-size: .76rem; color: var(--muted-strong); text-align: center; margin: .7rem 0 0; }
+  .detail-body > p { font-size: .93rem; color: var(--muted); max-width: 720px; line-height: 1.65; margin: .9rem 0 1.2rem; }
+  .detail-head { display: flex; flex-wrap: wrap; gap: .9rem 1.5rem; align-items: center; justify-content: space-between; }
+  .detail-head h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
+  .detail-head p { color: var(--muted); font-size: .93rem; margin: .9rem 0 1.2rem; max-width: 720px; }
+  .detail-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+  .detail-actions .btn { font-size: .84rem; padding: .75rem 1.2rem; }
+  .detail-actions .product-link { padding: .75rem .2rem; }
+  .detail-sections { margin-top: 2.2rem; display: grid; gap: 1.2rem; }
+  .detail-section { border-top: 1px solid var(--line); padding-top: 1.4rem; }
+  .detail-section h3 { font-size: 1.28rem; margin-bottom: .9rem; }
+  .detail-section .page-ref { font-family: 'Geist', sans-serif; font-size: .72rem; color: var(--laranja-texto); letter-spacing: .08em; margin-left: .6rem; }
+  .item-tags { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .item-tags span { font-size: .78rem; padding: .5rem .75rem; border: 1px solid var(--border-soft); background: var(--soft); border-radius: 8px; line-height: 1.35; }
+  .item-tags a { font-size: .78rem; padding: .5rem .75rem; border: 1px solid var(--border-soft); background: var(--soft); border-radius: 8px; line-height: 1.35; text-align: left; color: var(--ink); }
+  .item-tags a:hover { border-color: var(--laranja-texto); color: var(--laranja-texto); }
+  .detail-sections:empty::after { content: 'Consulte o PDF desta publicação para a lista completa de itens.'; display: block; font-size: .86rem; color: var(--muted-strong); border-top: 1px solid var(--line); padding-top: 1.4rem; }
+  .detail-gallery { margin-top: 2.5rem; }
+  .detail-gallery h3 { margin-bottom: 1rem; }
+  .gallery-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+  .gallery-strip a { display: block; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--soft); transition: transform .25s, box-shadow .25s; }
+  .gallery-strip a:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(0,0,0,.1); }
+  .gallery-strip img { width: 100%; aspect-ratio: 1/1.414; object-fit: contain; object-position: top center; background: #fff; }
+  .gallery-strip span { display: block; padding: .6rem .7rem; font-size: .72rem; color: var(--muted-strong); line-height: 1.4; }
+  .library-cover { border: 0; padding: 0; cursor: pointer; background: var(--soft); }
+  .library-nav { margin-bottom: 1.8rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .library-nav button { border: 1px solid var(--border-soft); background: #fff; color: var(--muted-strong); border-radius: 999px; padding: .5rem .95rem; font-size: .78rem; font-weight: 650; }
+  .library-nav button:hover, .library-nav button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .library-card .library-card-title { display: block; }
+  @media (max-width: 960px) { .catalog-hero-inner, .detail-grid { grid-template-columns: 1fr; } .catalog-hero-cover { max-width: 260px; } }
+  @media (max-width: 600px) { .gallery-strip { grid-template-columns: repeat(2, 1fr); } }
 
   .catalog-aside nav a::after { content: '↗'; font-size: .8rem; color: var(--laranja); opacity: .5; }
   .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .catalog-aside a:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(232,96,12,.5); outline-offset: 3px; }
@@ -263,7 +325,7 @@ contato_body = '''
 <div class="contact-point"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div><div><strong>Atendimento em todo o Paraná</strong><span>Planejamento, entrega e acompanhamento para instituições de todas as regiões do estado.</span></div></div>
 <div class="contact-point"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.4 7.6-8 9-4.6-1.4-8-4-8-9V7zM9 12l2 2 4-4"/></svg></div><div><strong>Preço direto de fábrica</strong><span>Na maior parte das linhas, você compra sem intermediários e conta com suporte técnico da nossa equipe.</span></div></div>
 </div>
-<p style="margin-top:2rem"><a class="btn btn-outline" href="produtos.html">Ver catálogo antes de solicitar ''' + arrow + '''</a></p>
+<p style="margin-top:2rem"><a class="btn btn-outline" href="catalogos.html">Ver catálogo antes de solicitar ''' + arrow + '''</a></p>
 </div>
 <div class="form-card reveal"><h3>Solicite uma proposta</h3><p>Preencha os campos abaixo. Quanto mais detalhes, melhor poderemos ajudar.</p>
 <form id="quoteForm" novalidate>
@@ -286,30 +348,20 @@ contato_body = '''
 '''
 # --- Biblioteca de catálogos (PDFs canônicos) ---
 lib_catalogs = [
-('Catálogo Interativo 2026', 'Visão navegável por segmento e ambiente: CEI, escola, colégio, faculdade, prefeituras, APAEs, igrejas e condomínios, com nomes de produtos de todas as linhas.', 'Blanc_Catalogo_Interativo_2026.pdf.pdf', ['Catálogo-mestre', '12 ambientes', 'Produtos por segmento', 'Referência canônica']),
-('Catálogo Completo 2026', 'Índice das dez linhas Blanc com as publicações técnicas de cada família.', 'Cat_logo_Blanc_-_Completo_-_2026.pdf', ['10 linhas', 'Índice de publicações', 'Visão geral']),
-('Catálogo Resumido 2026', 'Seleção compacta das linhas e orientação para receber o catálogo completo.', 'Cat_logo_Blanc_-_Resumido_-_2026.pdf', ['Visão compacta', 'Solicitação do completo']),
-('Mobiliário Escolar — DMX', 'Conjuntos reguláveis, híbridos, pentágono, refeitórios, estantes, armários e poltronas para diferentes faixas etárias.', 'Catalogo_Blanc_01_Mobiliario_Escolar.pdf', ['DMX Móveis Escolares', 'Conjuntos escolares', 'Armários e estantes']),
-('Eco Mobili / EcoClean', 'Linha de limpeza e conservação de mobiliário: spray, refil e galão, com embalagens recicláveis.', 'Catalogo_Eco_Mobili_Blanc_sem_valores.pdf', ['Biodegradável', 'Sem enxágue', 'Marca própria Blanc']),
-('Colibri Interfaces', 'Mouse de cabeça, comunicador por olhar, aplicativo de CAA e escrita por webcam para inclusão e comunicação alternativa.', 'Catalogo-Colibri-Blanc.pdf', ['Colibri', 'Conversia', 'Expressia', 'Conversia Link']),
-('Playgrounds e Brinquedos — Freso', 'Playgrounds modulares, casinhas, túneis, balanços e brinquedos recreativos para áreas externas.', 'Catalogo_Blanc_02_Playgrounds_e_Brinquedos.pdf', ['Freso', 'Mini Mundo', 'Dinoplay', 'Gira-Gira']),
-('Sala Multissensorial 2026', 'Sala branca, sala negra, coluna de bolhas, fibras ópticas, piso interativo e formação da equipe.', 'Catalogo_Blanc_-_Sala_Multissensorial_2026..pdf', ['Mundo dos Sentidos', 'Snoezelen', 'Formação com certificado']),
-('Tecnologia Interativa — Real Touch', 'RT-10 e kits com projetor e notebook: a projeção vira touch sem trocar a infraestrutura.', 'Catalogo_Blanc_06_Tecnologia_Interativa.pdf', ['RT-10', 'Projeção touch', 'Canetas e acessórios']),
-('ClifordX', 'Recursos interativos e de tecnologia educacional para complementar ambientes de aprendizagem.', 'Catalogo_Blanc_ClifordX.pdf', ['ClifordX', 'Tecnologia educacional']),
-('Eco Store 2027', 'Materiais personalizados: diários, agendas, bolsas, mochilas, necessaires e fantoches.', 'Catalogo_2027_-_EcoStore.pdf', ['Diário do professor', 'Agendas', 'Bolsas e mochilas', 'Fantoches']),
-('Apoio Pedagógico — Grupo Mozzer', 'Brinquedos educativos em madeira e MDF para brinquedoteca, com linha inclusiva, jogos de tabuleiro, construção, quebra-cabeças e esportes recreativos.', 'Catalogo_Apoio_Pedagogico_Grupo_Mozzer__2_.pdf', ['Grupo Mozzer', 'Linha inclusiva', 'MDF 15 mm', 'Produto certificado INMETRO']),
-('Pisos Modulares — Sport Bras', 'Indoor, Outdoor e piso para playground com absorção de impacto, travas antifurto e montagem ágil em 48 horas.', 'Catalogo_Blanc_Pisos_Modulares_2026.pdf', ['Sport Bras', 'Indoor Premium', 'Outdoor Premium', 'Antiderrapante']),
-('Robótica Educacional — Modelix', 'Kits, aulas, software e formação de professores do Infantil ao Ensino Médio, com Modelix System e AVA Modelix.', 'Catalogo_Robotica_Modelix_-_Blanc.pdf', ['MODELIX ROBOTICS', 'Modelix System', 'AVA Modelix', 'Fabricante 100% nacional']),
-]
-lib_families = [
-('Mobiliário escolar e corporativo', 'Conjunto DMX Regulável, Híbrido, Pentágono e Estudantil; Poltrona Monobloco; Refeitório Slim; Babyfood; Estantes Chest, Smart e Library; Armários Elgo e One; Cadeira Higuia; Identificação do Aluno e porta-livros em resina ou metal.'),
-('Inclusão e acessibilidade', 'Conjunto Sensorial com Braille; Colibri, Conversia, Expressia, Conversia Link, My Colibri e Tablet Expressia; salas Snoezelen com Coluna de Bolhas, Fibras Ópticas, Painel de Cores, Piso Interativo e formação Snoezelen Expert V2.0.'),
-('Recreação e áreas externas', 'Soft Play, Mini Mundo, Mini Play Fly, Premium Prata e Ouro, Blue Spring, Playground Infinito, Multiplay com Escalada, Dinoplay, Gira-Gira, Trenzinho, Piscina de Bolinhas Compet e balanços Freso.'),
-('Pisos e esporte', 'Indoor, Outdoor, Indoor Premium, Outdoor Premium e piso para playground, com 10 e 10 travas, 2 travas antifurto, antiderrapante, anti-UV, antioxidante, antiestático e absorção de impacto.'),
-('Pedagogia e brinquedoteca', 'LAIKALÂNDIA B, CAVALINHO GANGORRA MONTESSORI, QC. CORES & ASSOCIAÇÕES, QC. CONTA & MONTA NÚMEROS, MEU 1° QUEBRA-CABEÇA, QC. ANIMAIS & SONS DA FAZENDA, CONSTRUTOR, RUMMI GAME, XILOFONE LITTLE CAT, XILOFONE LITTLE LION e CAR SERVICE - POSTINHO E GARAGEM.'),
-('Robótica e tecnologia', 'MODELIX ROBOTICS do Infantil ao Ensino Médio: 32 aulas, Monta, Programa, Testa e cria, Modelix System com programação por blocos e AVA Modelix; Real Touch RT-10 e soluções ClifordX.'),
-('Materiais personalizados', 'Eco Store: planejamento pedagógico, diários e agendas, necessaires, estojos, bolsas, mochilas, ecobags, fantoches e kits do aluno personalizados.'),
-('Conservação', 'Eco Mobili Spray 500 ml, Smart e Pro — biodegradável, sem enxágue, remove riscos de caneta e usa embalagens recicláveis.'),
+('Catálogo Interativo 2026', 'Visão navegável por segmento e ambiente: CEI, escola, colégio, faculdade, prefeituras, APAEs, igrejas e condomínios, com nomes de produtos de todas as linhas.', 'Blanc_Catalogo_Interativo_2026.pdf.pdf', ['Catálogo-mestre', '12 ambientes', 'Produtos por segmento', 'Referência canônica'], 'images/catalogos/catalogo-interativo.webp'),
+('Catálogo Completo 2026', 'Índice das dez linhas Blanc com as publicações técnicas de cada família.', 'Cat_logo_Blanc_-_Completo_-_2026.pdf', ['10 linhas', 'Índice de publicações', 'Visão geral'], 'images/catalogos/catalogo-completo.webp'),
+('Catálogo Resumido 2026', 'Seleção compacta das linhas e orientação para receber o catálogo completo.', 'Cat_logo_Blanc_-_Resumido_-_2026.pdf', ['Visão compacta', 'Solicitação do completo'], 'images/catalogos/catalogo-resumido.webp'),
+('Mobiliário Escolar — DMX', 'Conjuntos reguláveis, híbridos, pentágono, refeitórios, estantes, armários e poltronas para diferentes faixas etárias.', 'Catalogo_Blanc_01_Mobiliario_Escolar.pdf', ['DMX Móveis Escolares', 'Conjuntos escolares', 'Armários e estantes'], 'images/catalogos/mobiliario.webp'),
+('Eco Mobili / EcoClean', 'Linha de limpeza e conservação de mobiliário: spray, refil e galão, com embalagens recicláveis.', 'Catalogo_Eco_Mobili_Blanc_sem_valores.pdf', ['Biodegradável', 'Sem enxágue', 'Marca própria Blanc'], 'images/catalogos/ecoclean.webp'),
+('Colibri Interfaces', 'Mouse de cabeça, comunicador por olhar, aplicativo de CAA e escrita por webcam para inclusão e comunicação alternativa.', 'Catalogo-Colibri-Blanc.pdf', ['Colibri', 'Conversia', 'Expressia', 'Conversia Link'], 'images/catalogos/colibri.webp'),
+('Playgrounds e Brinquedos — Freso', 'Playgrounds modulares, casinhas, túneis, balanços e brinquedos recreativos para áreas externas.', 'Catalogo_Blanc_02_Playgrounds_e_Brinquedos.pdf', ['Freso', 'Mini Mundo', 'Dinoplay', 'Gira-Gira'], 'images/catalogos/playgrounds.webp'),
+('Sala Multissensorial 2026', 'Sala branca, sala negra, coluna de bolhas, fibras ópticas, piso interativo e formação da equipe.', 'Catalogo_Blanc_-_Sala_Multissensorial_2026..pdf', ['Mundo dos Sentidos', 'Snoezelen', 'Formação com certificado'], 'images/catalogos/sala-sensorial.webp'),
+('Tecnologia Interativa — Real Touch', 'RT-10 e kits com projetor e notebook: a projeção vira touch sem trocar a infraestrutura.', 'Catalogo_Blanc_06_Tecnologia_Interativa.pdf', ['RT-10', 'Projeção touch', 'Canetas e acessórios'], 'images/catalogos/real-touch.webp'),
+('ClifordX', 'Recursos interativos e de tecnologia educacional para complementar ambientes de aprendizagem.', 'Catalogo_Blanc_ClifordX.pdf', ['ClifordX', 'Tecnologia educacional'], 'images/catalogos/clifordx.webp'),
+('Eco Store 2027', 'Materiais personalizados: diários, agendas, bolsas, mochilas, necessaires e fantoches.', 'Catalogo_2027_-_EcoStore.pdf', ['Diário do professor', 'Agendas', 'Bolsas e mochilas', 'Fantoches'], 'images/catalogos/ecostore.webp'),
+('Apoio Pedagógico — Grupo Mozzer', 'Brinquedos educativos em madeira e MDF para brinquedoteca, com linha inclusiva, jogos de tabuleiro, construção, quebra-cabeças e esportes recreativos.', 'Catalogo_Apoio_Pedagogico_Grupo_Mozzer__2_.pdf', ['Grupo Mozzer', 'Linha inclusiva', 'MDF 15 mm', 'Produto certificado INMETRO'], 'images/catalogos/mozzer.webp'),
+('Pisos Modulares — Sport Bras', 'Indoor, Outdoor e piso para playground com absorção de impacto, travas antifurto e montagem ágil em 48 horas.', 'Catalogo_Blanc_Pisos_Modulares_2026.pdf', ['Sport Bras', 'Indoor Premium', 'Outdoor Premium', 'Antiderrapante'], 'images/catalogos/pisos.webp'),
+('Robótica Educacional — Modelix', 'Kits, aulas, software e formação de professores do Infantil ao Ensino Médio, com Modelix System e AVA Modelix.', 'Catalogo_Robotica_Modelix_-_Blanc.pdf', ['MODELIX ROBOTICS', 'Modelix System', 'AVA Modelix', 'Fabricante 100% nacional'], 'images/catalogos/robotica.webp'),
 ]
 
 extra_script = '''
@@ -387,21 +439,68 @@ contato_html = page("Contato e Orçamento | Blanc'IE", "Solicite um orçamento �
 contato_html = contato_html.replace('<script>\n  const menuBtn', extra_script + '<script>\n  const menuBtn')
 Path('contato.html').write_text(contato_html)
 
+catalog_keys = ['interativo', 'completo', 'resumido', 'mobiliario', 'ecoclean', 'colibri', 'playgrounds', 'sala-sensorial', 'real-touch', 'clifordx', 'ecostore', 'mozzer', 'pisos', 'robotica']
+catalog_families = ['Visão geral', 'Visão geral', 'Visão geral', 'Mobiliário', 'Conservação', 'Inclusão', 'Recreação', 'Inclusão', 'Tecnologia', 'Tecnologia', 'Papelaria', 'Pedagogia', 'Esporte', 'Robótica']
+catalog_data = {}
+for part in ('a', 'b', 'c'):
+    source = Path('.references/catalog-' + part + '.json')
+    if source.exists():
+        catalog_data.update(json.loads(source.read_text()))
+
+def esc(value):
+    return str(value).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
 lib_cards = []
-for title, desc, pdf, tags in lib_catalogs:
-    lib_cards.append('<article class="library-card reveal" data-hidden="false" data-search="' + (title + ' ' + desc + ' ' + pdf + ' ' + ' '.join(tags)).lower() + '"><h2>' + title + '</h2><p>' + desc + '</p><div class="chip-row">' + ''.join('<span class="chip">' + t + '</span>' for t in tags) + '</div><a class="product-link" href="' + pdf + '" target="_blank" rel="noopener">Abrir PDF ' + arrow + '</a><a class="btn btn-outline" href="contato.html?catalogo=' + quote(pdf, safe='') + '">Solicitar este catálogo</a></article>')
-lib_family_parts = ''.join('<article class="reveal"><h3>' + t + '</h3><p>' + d + '</p></article>' for t, d in lib_families)
+for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
+    key = catalog_keys[index]
+    data = catalog_data.get(key, {})
+    terms = [title, desc, pdf, catalog_families[index]] + tags
+    for sec in data.get('sections', []):
+        terms.append(sec.get('name', ''))
+        terms.extend(item for item in sec.get('items', []) if '@' not in item)
+    searchable = esc(' '.join(terms).lower())
+    lib_cards.append('<article class="library-card reveal" data-hidden="false" data-catalog="' + key + '" data-family="' + esc(catalog_families[index]) + '" data-search="' + searchable + '"><a class="library-cover" href="#catalogo-' + key + '" data-open="' + key + '" aria-label="Abrir ficha de ' + esc(title) + '"><img src="' + cover + '" alt="Capa do catálogo ' + esc(title) + '" loading="lazy" /></a><div class="library-card-body"><span class="product-index">CATÁLOGO EM PDF</span><h2 class="library-card-title">' + esc(title) + '</h2><p>' + esc(desc) + '</p><div class="chip-row">' + ''.join('<span class="chip">' + esc(t) + '</span>' for t in tags) + '</div><div class="library-card-actions"><a class="product-link" href="#catalogo-' + key + '" data-open="' + key + '">Ver itens e páginas ' + arrow + '</a><a class="btn btn-outline" href="contato.html?catalogo=' + quote(pdf, safe='') + '">Solicitar</a></div></div></article>')
+
+detail_parts = []
+for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
+    key = catalog_keys[index]
+    data = catalog_data.get(key, {})
+    section_parts = []
+    for sec in data.get('sections', []):
+        if 'orçamento' in sec.get('name', '').lower():
+            continue
+        items = [item for item in sec.get('items', []) if '@' not in item]
+        if not items:
+            continue
+        page_ref = ' <span class="page-ref">' + esc(sec.get('page', '')) + '</span>' if sec.get('page') else ''
+        section_parts.append('<div class="detail-section"><h3>' + esc(sec.get('name', '')) + page_ref + '</h3><div class="item-tags">' + ''.join('<span>' + esc(item) + '</span>' for item in items) + '</div></div>')
+    gallery_parts = []
+    for item in data.get('pages', [])[:6]:
+        page_num = item.get('page')
+        image = 'images/catalogos/paginas/' + key + '-' + str(page_num) + '.webp'
+        if not Path(image).exists():
+            continue
+        gallery_parts.append('<a href="' + pdf + '#page=' + str(page_num) + '" target="_blank" rel="noopener" aria-label="Abrir PDF na página ' + str(page_num) + '"><img src="' + image + '" alt="' + esc(item.get('label', 'Página do catálogo')) + '" loading="lazy" /><span>Página ' + str(page_num) + ' — ' + esc(item.get('label', '')) + '</span></a>')
+    gallery_html = ''
+    if gallery_parts:
+        gallery_html = '<div class="detail-gallery"><h3>Páginas do catálogo</h3><div class="gallery-strip">' + ''.join(gallery_parts) + '</div></div>'
+    detail_parts.append('<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"><div class="wrap"><div class="crumbs"><a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div><div class="detail-grid"><div><div class="detail-cover"><img src="' + cover + '" alt="Capa do catálogo ' + esc(title) + '" loading="lazy" /></div><p>Publicação original Blanc\'IE</p></div><div class="detail-body"><h2>' + esc(title) + '</h2><p>' + esc(data.get('headline') or desc) + '</p><div class="chip-row">' + ''.join('<span class="chip">' + esc(t) + '</span>' for t in tags) + '</div><div class="detail-actions"><a class="btn btn-dark" href="' + pdf + '" target="_blank" rel="noopener">Abrir PDF ' + arrow + '</a><a class="btn btn-outline" href="contato.html?catalogo=' + quote(pdf, safe='') + '">Solicitar este catálogo</a><a class="product-link" href="#catalogLibrary" data-close>Voltar à biblioteca</a></div><div class="detail-sections">' + ''.join(section_parts) + '</div>' + gallery_html + '</div></div></div></section>')
+
 lib_body = """
 <main>
-<section class="page-hero"><div class="wrap page-hero-inner"><span class="eyebrow">Biblioteca técnica</span><h1>Todos os catálogos, em um só lugar.</h1><p class="lead">Acesse as publicações originais por linha, marca ou produto. A busca reúne os termos usados nos PDFs para você encontrar a ficha certa sem percorrer a lista completa.</p><div class="crumbs"><a href="index.html">Início</a> / Catálogos</div></div></section>
+<section class="catalog-hero" id="catalogLibrary"><div class="wrap catalog-hero-inner"><div><h1>Cada produto no seu lugar.</h1><p class="lead">Explore as publicações Blanc'IE por capa, linha ou nome de produto. Abra a ficha para ver os itens originais de cada PDF, as páginas de referência e o documento completo.</p><div class="crumbs"><a href="index.html">Início</a> / Catálogos</div></div><a class="catalog-hero-cover" href="#catalogo-completo" data-open="completo" aria-label="Abrir ficha do Catálogo Completo 2026"><img src="images/catalogos/catalogo-completo.webp" alt="Capa do Catálogo Completo 2026 da Blanc'IE" /><span style="letter-spacing:.01em">14 publicações · 10 categorias</span></a></div></section>
 <section class="section"><div class="wrap library-layout">
 <div class="library-toolbar"><label class="library-count" for="librarySearch" style="font-weight:700">Buscar por produto, marca ou catálogo</label><span class="library-count" id="libraryCount" aria-live="polite">14 publicações</span></div>
+<div class="library-nav" id="libraryNav" aria-label="Filtrar por linha"></div>
+<label class="library-search-label" for="librarySearch">Busca por item</label>
 <input class="library-search" id="librarySearch" type="search" placeholder="Ex.: Colibri, Braille, Modelix, playground..." autocomplete="off" />
 <div class="library-grid" id="libraryGrid">""" + ''.join(lib_cards) + """</div>
 <div class="library-empty" id="libraryEmpty"><p>Nenhuma publicação corresponde a essa busca. Tente outro produto ou linha.</p></div>
-<h2 class="library-section-title">Famílias e produtos em destaque</h2><p class="library-intro">Os nomes abaixo aparecem nos PDFs e ajudam a identificar o item desejado. Para especificações, converse com a equipe Blanc'IE.</p>
-<div class="library-index">""" + lib_family_parts + """</div>
+<div class="catalog-results" id="catalogResults"><h3>Itens encontrados nos catálogos</h3><div class="item-tags" id="catalogResultItems"></div></div>
+<h2 class="library-section-title">Como encontrar o item certo</h2><p class="library-intro">Cada ficha reúne o que aparece na publicação original: seções, modelos e páginas de referência. Use os filtros para reduzir a lista e abra a capa para conferir o documento completo.</p>
+<div class="path-grid"><div class="path-card reveal"><h3>Filtre por linha</h3><p>Selecione uma família para ver apenas as publicações daquele escopo.</p></div><div class="path-card reveal"><h3>Busque pelo nome</h3><p>Digite o modelo, a marca ou o termo usado no PDF. A busca ignora acentos.</p></div><div class="path-card reveal"><h3>Abra a ficha</h3><p>Veja os itens da publicação, as páginas destacadas e solicite a especificação.</p></div></div>
 </div></section>
+""" + ''.join(detail_parts) + """
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Precisa indicar um produto específico?</h2><p>Copie o nome do item ou do catálogo e conte o que a sua instituição precisa. Nossa equipe faz a especificação.</p></div><a class="btn btn-light" href="contato.html">Solicitar especificação """ + arrow + """</a></div></section>
 """
 lib_html = page("Catálogos e PDFs | Blanc'IE", "Biblioteca com todos os catálogos Blanc'IE: mobiliário, Snoezelen, Colibri, Freso, Sport Bras, Modelix, Real Touch, Eco Store e Grupo Mozzer.", 'catalogos.html', lib_body)
@@ -411,17 +510,93 @@ lib_script = """
   const libraryCards = Array.from(document.querySelectorAll('#libraryGrid .library-card'));
   const libraryCount = document.getElementById('libraryCount');
   const libraryEmpty = document.getElementById('libraryEmpty');
-  librarySearch.addEventListener('input', function() {
-    const normalize = function(value) { return value.trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+  const libraryNav = document.getElementById('libraryNav');
+  const detailViews = Array.from(document.querySelectorAll('[data-detail]'));
+  const resultBox = document.getElementById('catalogResults');
+  const resultItems = document.getElementById('catalogResultItems');
+  const itemIndex = [];
+  libraryCards.forEach(function(card) {
+    const key = card.dataset.catalog;
+    const view = document.querySelector('[data-detail="' + key + '"]');
+    if (!view) return;
+    view.querySelectorAll('.detail-section').forEach(function(section) {
+      const group = section.querySelector('h3');
+      section.querySelectorAll('.item-tags span').forEach(function(tag) {
+        itemIndex.push({ name: tag.textContent.trim(), key: key, section: group ? group.textContent.trim() : '' });
+      });
+    });
+  });
+  const seenItems = new Set();
+  const uniqueItems = itemIndex.filter(function(item) {
+    const id = normalize(item.name);
+    if (seenItems.has(id)) return false;
+    seenItems.add(id);
+    return true;
+  });
+  const familyLabels = { 'Visão geral': 'Visão geral', 'Mobiliário': 'Mobiliário', 'Conservação': 'Conservação', 'Inclusão': 'Inclusão', 'Recreação': 'Recreação', 'Tecnologia': 'Tecnologia', 'Papelaria': 'Papelaria', 'Pedagogia': 'Pedagogia', 'Esporte': 'Esporte', 'Robótica': 'Robótica' };
+  const families = ['Todas'].concat(Array.from(new Set(libraryCards.map(function(card) { return card.dataset.family; }))));
+  let activeFilter = 'Todas';
+  families.forEach(function(label) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = familyLabels[label] || label;
+    button.setAttribute('aria-pressed', String(label === activeFilter));
+    button.addEventListener('click', function() {
+      activeFilter = label;
+      Array.from(libraryNav.children).forEach(function(child) { child.setAttribute('aria-pressed', String(child === button)); });
+      detailViews.forEach(function(view) { view.classList.remove('open'); });
+      if (window.location.hash.indexOf('#catalogo-') === 0) history.replaceState(null, '', '#catalogLibrary');
+      applyFilters();
+    });
+    libraryNav.appendChild(button);
+  });
+  const normalize = function(value) { return value.trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); };
+  function applyFilters() {
     const term = normalize(librarySearch.value);
+    libraryCards.forEach(function(card) { card.dataset.hidden = 'false'; });
     let visible = 0;
     libraryCards.forEach(function(card) {
-      const match = !term || normalize(card.dataset.search).includes(term);
+      const matchesFilter = activeFilter === 'Todas' || card.dataset.family === activeFilter;
+      const match = matchesFilter && (!term || normalize(card.dataset.search).includes(term));
       card.dataset.hidden = String(!match);
       if (match) visible += 1;
     });
     libraryCount.textContent = visible + (visible === 1 ? ' publicação' : ' publicações');
     libraryEmpty.classList.toggle('show', visible === 0);
+    const matches = term.length >= 3 ? uniqueItems.filter(function(item) { return normalize(item.name).includes(term); }).slice(0, 30) : [];
+    resultItems.replaceChildren();
+    matches.forEach(function(item) {
+      const link = document.createElement('a');
+      link.href = '#catalogo-' + item.key;
+      link.dataset.open = item.key;
+      link.title = item.name;
+      link.textContent = item.name;
+      resultItems.appendChild(link);
+    });
+    resultBox.classList.toggle('show', matches.length > 0);
+  }
+  librarySearch.addEventListener('input', applyFilters);
+  function openCatalog(key) {
+    window.location.hash = 'catalogo-' + key;
+    detailViews.forEach(function(view) { view.classList.toggle('open', view.dataset.detail === key); });
+    const section = document.querySelector('[data-detail="' + key + '"]');
+    if (section && !matchMedia('(prefers-reduced-motion: reduce)').matches) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function closeCatalog() {
+    window.location.hash = 'catalogLibrary';
+    detailViews.forEach(function(view) { view.classList.remove('open'); });
+    const library = document.getElementById('catalogLibrary');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) library.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (window.location.hash.indexOf('#catalogo-') === 0) {
+    const initialDetail = window.location.hash.replace('#catalogo-', '');
+    detailViews.forEach(function(view) { view.classList.toggle('open', view.dataset.detail === initialDetail); });
+  }
+  document.addEventListener('click', function(event) {
+    const opener = event.target.closest('[data-open]');
+    if (opener) { event.preventDefault(); openCatalog(opener.dataset.open); return; }
+    const closer = event.target.closest('[data-close]');
+    if (closer) { event.preventDefault(); closeCatalog(); }
   });
 </script>
 """

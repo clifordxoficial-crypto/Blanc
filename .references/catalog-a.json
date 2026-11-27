@@ -1,0 +1,380 @@
+{
+  "interativo": {
+    "title": "Catálogo Interativo 2026",
+    "headline": "Toque no segmento da sua instituição e veja os produtos ideais para cada espaço.",
+    "sections": [
+      {
+        "name": "Ensino fundamental e médio",
+        "items": [
+          "Conjuntos ergonômicos",
+          "Círculo pentágono fixo",
+          "Poltrona monobloco",
+          "Porta-livros e porta-objetos",
+          "Laboratório e maker",
+          "Quadras e pisos"
+        ],
+        "pages": [
+          2,
+          3
+        ]
+      },
+      {
+        "name": "Creche e pré-escola",
+        "items": [
+          "Berçário",
+          "Área Kids",
+          "Montessori",
+          "Brinquedoteca",
+          "Refeitório",
+          "Salas de aula"
+        ],
+        "pages": [
+          2,
+          3
+        ]
+      },
+      {
+        "name": "Prefeitura e espaços públicos",
+        "items": [
+          "Refeitório",
+          "Biblioteca",
+          "Auditório",
+          "Sala multissensorial",
+          "Apoio pedagógico",
+          "Quadras e pisos"
+        ],
+        "pages": [
+          4,
+          5
+        ]
+      },
+      {
+        "name": "Inclusão",
+        "items": [
+          "Sala multissensorial",
+          "Mobiliário acessível",
+          "Recursos pedagógicos",
+          "Tecnologia assistiva",
+          "Robótica"
+        ],
+        "pages": [
+          5,
+          6
+        ]
+      },
+      {
+        "name": "Tecnologia e educação",
+        "items": [
+          "Laboratório e maker",
+          "Robótica",
+          "Tecnologia interativa",
+          "Sala de professores",
+          "Biblioteca"
+        ],
+        "pages": [
+          3,
+          4,
+          7
+        ]
+      },
+      {
+        "name": "Recreação e comunidade",
+        "items": [
+          "Playground",
+          "Brinquedoteca",
+          "Montessori",
+          "Área Kids",
+          "Quadras e pisos"
+        ],
+        "pages": [
+          6,
+          7,
+          8
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "page": 1
+      },
+      {
+        "page": 2
+      },
+      {
+        "page": 3
+      },
+      {
+        "page": 4
+      },
+      {
+        "page": 5
+      },
+      {
+        "page": 6
+      },
+      {
+        "page": 7
+      },
+      {
+        "page": 8
+      }
+    ]
+  },
+  "completo": {
+    "title": "Catálogo Completo 2026",
+    "headline": "Todo o portfólio Blanc reunido em uma única referência, dos ambientes de aprendizagem às soluções de recreação e inclusão.",
+    "sections": [
+      {
+        "name": "Mobiliário escolar",
+        "items": [
+          "Conjunto Sentado",
+          "Conjunto Empilhável",
+          "Poltrona Monobloco",
+          "Carteira com braço",
+          "Mesa Redonda",
+          "Cadeira Empilhável"
+        ],
+        "pages": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "name": "Estruturas e espaços",
+        "items": [
+          "Pré-escola",
+          "Fundamental",
+          "Ensino Médio",
+          "Educação Superior",
+          "Prefeitura",
+          "Inclusão"
+        ],
+        "pages": [
+          4,
+          5
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "page": 1
+      },
+      {
+        "page": 2
+      },
+      {
+        "page": 3
+      },
+      {
+        "page": 4
+      },
+      {
+        "page": 5
+      },
+      {
+        "page": 6
+      },
+      {
+        "page": 7
+      },
+      {
+        "page": 8
+      },
+      {
+        "page": 9
+      },
+      {
+        "page": 10
+      }
+    ]
+  },
+  "resumido": {
+    "title": "Catálogo Resumido 2026",
+    "headline": "Uma seleção objetiva das principais linhas Blanc para você começar a explorar o portfólio.",
+    "sections": [
+      {
+        "name": "Linhas incluídas",
+        "items": [
+          "Mobiliário escolar",
+          "Playgrounds",
+          "Brinquedos",
+          "Sala multissensorial",
+          "Tecnologia interativa",
+          "Apoio pedagógico"
+        ],
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "page": 1
+      },
+      {
+        "page": 2
+      },
+      {
+        "page": 3
+      },
+      {
+        "page": 4
+      },
+      {
+        "page": 5
+      },
+      {
+        "page": 6
+      }
+    ]
+  },
+  "mobiliario": {
+    "title": "Mobiliário Escolar — DMX",
+    "headline": "Mobiliário escolar DMX para diferentes faixas etárias, com ergonomia, resistência e configurações para o dia a dia da escola.",
+    "sections": [
+      {
+        "name": "Conjuntos e carteiras",
+        "items": [
+          "Conjunto DMX regulável",
+          "Conjunto DMX híbrido",
+          "Conjunto DMX pentágono",
+          "Conjunto estudantil híbrido",
+          "Conjunto estudantil plus",
+          "Conjunto estudantil empilhável"
+        ],
+        "pages": [
+          2,
+          3
+        ]
+      },
+      {
+        "name": "Mesas e poltronas",
+        "items": [
+          "Mesa e cadeiras empilháveis",
+          "Mesa pentágono com cadeiras",
+          "Círculo pentágono fixo",
+          "Poltrona monobloco",
+          "Poltrona monobloco 4 pólos"
+        ],
+        "pages": [
+          3,
+          4
+        ]
+      },
+      {
+        "name": "Acessórios e organização",
+        "items": [
+          "Porta-livros",
+          "Porta-objetos",
+          "Mochileiro",
+          "Quadro verde",
+          "Quadro branco"
+        ],
+        "pages": [
+          4,
+          5
+        ]
+      },
+      {
+        "name": "Editora e pedagogia",
+        "items": [
+          "Lousa Risque e Rabilo",
+          "Kit de pintura com cavalete",
+          "Livro Vila Neve",
+          "Os Três Porquinhos",
+          "Dinossauros"
+        ],
+        "pages": [
+          5,
+          6
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "page": 1
+      },
+      {
+        "page": 2
+      },
+      {
+        "page": 3
+      },
+      {
+        "page": 4
+      },
+      {
+        "page": 5
+      },
+      {
+        "page": 6
+      }
+    ]
+  },
+  "ecoclean": {
+    "title": "Eco Mobili / EcoClean",
+    "headline": "Limpeza inteligente para ambientes escolares: remove sujeiras e riscos de caneta sem enxágue, com fórmula biodegradável.",
+    "sections": [
+      {
+        "name": "Linha de produtos",
+        "items": [
+          "Eco Mobili pronto para uso 500 ml",
+          "Eco Mobili refil 500 ml",
+          "Eco Mobili profissional 5 L"
+        ],
+        "pages": [
+          2,
+          3
+        ]
+      },
+      {
+        "name": "Kits e reposição",
+        "items": [
+          "Kit com 3 Smart",
+          "Kit com 6 Smart",
+          "Kit com 6 Spray"
+        ],
+        "pages": [
+          3,
+          4
+        ]
+      },
+      {
+        "name": "Modo de uso",
+        "items": [
+          "Borrife e limpe com pano úmido",
+          "Não enxágue",
+          "Não use esponja abrasiva",
+          "Armazene em local fresco"
+        ],
+        "pages": [
+          4,
+          5
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "page": 1
+      },
+      {
+        "page": 2
+      },
+      {
+        "page": 3
+      },
+      {
+        "page": 4
+      },
+      {
+        "page": 5
+      }
+    ]
+  }
+}
