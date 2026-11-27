@@ -202,6 +202,43 @@ def fit_size(text, max_width, start, minimum, font=FONT):
     return size
 
 
+def format_pages(pages):
+    labels = [str(page) for page in pages]
+    if not labels:
+        return 'CATÁLOGO'
+    if len(labels) > 2 and labels[0].isdigit() and labels[-1].isdigit():
+        return labels[0] + '-' + labels[-1]
+    return ', '.join(labels[:3])
+
+
+def index_entries(key, limit=3):
+    info = catalogs.get(key, {})
+    entries, seen = [], set()
+    for section in info.get('sections', []):
+        label = str(section.get('name', '')).strip()
+        marker = label.casefold()
+        if not label or 'orçamento' in marker or marker in seen:
+            continue
+        pages = section.get('pages') or ([section['page']] if section.get('page') else [])
+        seen.add(marker)
+        entries.append((label, format_pages(pages)))
+        if len(entries) == limit:
+            return entries
+    for section in info.get('sections', []):
+        pages = section.get('pages') or ([section['page']] if section.get('page') else [])
+        ref = format_pages(pages)
+        for item in section.get('items', []):
+            label = str(item).strip()
+            marker = label.casefold()
+            if not label or '@' in label or marker in seen:
+                continue
+            seen.add(marker)
+            entries.append((label, ref))
+            if len(entries) == limit:
+                return entries
+    return entries
+
+
 def content_entries(key, config, limit=6):
     info = catalogs.get(key, {})
     entries, seen = [], set()
@@ -251,7 +288,7 @@ def cover(key, config):
 
     run(canvas, '-fill', 'white', '-draw', 'roundrectangle 62,48 336,92 10,10', canvas)
     annotate(canvas, 'BLANC', 57, 23, '#000000', FONT, 78)
-    annotate(canvas, 'Inovações Educacionais', 82, 11, '#000000', FONT_REG, 192)
+    annotate(canvas, 'Inovações Educacionais', 82, 12, '#000000', FONT_REG, 192)
 
     title = (FALLBACK.get(key) or catalogs[key].get('title', '')).upper()
     title_size = fit_size(title, 760, 50, 31)
@@ -277,10 +314,24 @@ def cover(key, config):
         annotate(canvas, label, y - 3, entry_size, '#000000', FONT_REG, 126)
         y += row_height
 
-    info = catalogs.get(key, {})
-    item_count = sum(len(section.get('items', [])) for section in info.get('sections', []))
-    page_count = len(info.get('pages', []))
-    annotate(canvas, f'{item_count} itens · {page_count} páginas', y + 26, 15, '#555555', FONT_REG, 68)
+    strip_top = max(y + 15, 946)
+    run(canvas, '-fill', '#F5F5F5', '-draw', f'rectangle 68,{strip_top} 832,{H - 86}', canvas)
+    annotate(canvas, 'ÍNDICE DO CATÁLOGO', strip_top + 14, 14, '#555555', FONT, 84)
+
+    for index, (label, ref) in enumerate(index_entries(key, 3)):
+        row_top = strip_top + 42 + index * 52
+        run(canvas, '-fill', '#FFFFFF', '-stroke', '#E4E4E4', '-strokewidth', '1',
+            '-draw', f'roundrectangle 68,{row_top} 832,{row_top + 44} 8,8', canvas)
+        run(canvas, '-fill', accent, '-draw',
+            f'roundrectangle 82,{row_top + 11} 108,{row_top + 33} 5,5', canvas)
+        annotate(canvas, str(index + 1).zfill(2), row_top + 16, 12, '#FFFFFF', FONT, 87)
+        label_size = fit_size(label.upper(), 560, 17, 11, FONT_REG)
+        annotate(canvas, label.upper(), row_top + 15, label_size, '#000000', FONT_REG, 124)
+        page_label = 'PÁG. ' + ref
+        page_size = fit_size(page_label, 80, 12, 9)
+        run(canvas, '-fill', accent, '-draw',
+            f'roundrectangle 716,{row_top + 9} 820,{row_top + 35} 6,6', canvas)
+        annotate(canvas, page_label, row_top + 16, page_size, '#FFFFFF', FONT, 724)
 
     run(canvas, '-fill', '#000000', '-draw', f'rectangle 0,{H - 64} {W},{H}', canvas)
     annotate(canvas, config['edition'], H - 46, 16, '#FFFFFF', FONT, 68)

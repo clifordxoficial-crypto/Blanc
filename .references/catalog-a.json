@@ -36,12 +36,10 @@
       {
         "name": "Prefeitura e espaços públicos",
         "items": [
-          "Refeitório",
           "Biblioteca",
           "Auditório",
           "Sala multissensorial",
-          "Apoio pedagógico",
-          "Quadras e pisos"
+          "Apoio pedagógico"
         ],
         "pages": [
           4,
@@ -51,7 +49,6 @@
       {
         "name": "Inclusão",
         "items": [
-          "Sala multissensorial",
           "Mobiliário acessível",
           "Recursos pedagógicos",
           "Tecnologia assistiva",
@@ -65,11 +62,8 @@
       {
         "name": "Tecnologia e educação",
         "items": [
-          "Laboratório e maker",
-          "Robótica",
           "Tecnologia interativa",
-          "Sala de professores",
-          "Biblioteca"
+          "Sala de professores"
         ],
         "pages": [
           3,
@@ -80,11 +74,7 @@
       {
         "name": "Recreação e comunidade",
         "items": [
-          "Playground",
-          "Brinquedoteca",
-          "Montessori",
-          "Área Kids",
-          "Quadras e pisos"
+          "Playground"
         ],
         "pages": [
           6,

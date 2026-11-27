@@ -399,6 +399,22 @@ contato_html = contato_html.replace('<script>\n  const menuBtn', extra_script + 
 Path('contato.html').write_text(contato_html)
 
 catalog_keys = ['interativo', 'completo', 'resumido', 'mobiliario', 'ecoclean', 'colibri', 'playgrounds', 'sala-sensorial', 'real-touch', 'clifordx', 'ecostore', 'mozzer', 'pisos', 'robotica']
+gallery_previews = {
+    'interativo': [2, 3, 4, 5, 6, 7, 8],
+    'completo': [1, 2, 3, 4, 5],
+    'resumido': [3, 4, 5, 6],
+    'mobiliario': [3, 4, 5, 6],
+    'ecoclean': [2, 3, 4, 5],
+    'colibri': [],
+    'playgrounds': [10, 14, 16],
+    'sala-sensorial': [1],
+    'real-touch': [],
+    'clifordx': [1],
+    'ecostore': [1, 11, 14, 16],
+    'mozzer': [1, 4, 5],
+    'pisos': [1, 2, 3, 4],
+    'robotica': [1, 3, 5, 8],
+}
 catalog_families = ['Visão geral', 'Visão geral', 'Visão geral', 'Mobiliário', 'Conservação', 'Inclusão', 'Recreação', 'Inclusão', 'Tecnologia', 'Tecnologia', 'Papelaria', 'Pedagogia', 'Esporte', 'Robótica']
 catalog_data = {}
 for part in ('a', 'b', 'c'):
@@ -408,6 +424,17 @@ for part in ('a', 'b', 'c'):
 
 def esc(value):
     return str(value).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+def gallery_label(data, page_num, fallback=''):
+    labels = []
+    for sec in data.get('sections', []):
+        pages = sec.get('pages') or ([sec['page']] if sec.get('page') else [])
+        if page_num not in pages:
+            continue
+        name = str(sec.get('name', '')).strip()
+        if name and name.casefold() not in {label.casefold() for label in labels}:
+            labels.append(name)
+    return ' · '.join(labels[:2]) or fallback or 'Página do catálogo'
 
 lib_cards = []
 for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
@@ -442,12 +469,13 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
         page_ref = ' <span class="page-ref">pág. ' + esc(', '.join(str(page) for page in pages)) + '</span>' if pages else ''
         section_parts.append('<div class="detail-section"><h3>' + esc(sec.get('name', '')) + page_ref + '</h3><div class="item-tags">' + ''.join('<span>' + esc(item) + '</span>' for item in items) + '</div></div>')
     gallery_parts = []
-    for item in data.get('pages', [])[:6]:
-        page_num = item.get('page')
+    page_labels = {item.get('page'): item.get('label', '') for item in data.get('pages', [])}
+    for page_num in gallery_previews.get(key, []):
         image = 'images/catalogos/paginas/' + key + '-' + str(page_num) + '.webp'
         if not Path(image).exists():
             continue
-        gallery_parts.append('<a href="' + pdf + '#page=' + str(page_num) + '" target="_blank" rel="noopener" aria-label="Abrir PDF na página ' + str(page_num) + '"><img src="' + image + '" alt="' + esc(item.get('label', 'Página do catálogo')) + '" loading="lazy" /><span>Página ' + str(page_num) + ' — ' + esc(item.get('label', '')) + '</span></a>')
+        label = esc(page_labels.get(page_num) or gallery_label(data, page_num))
+        gallery_parts.append('<a href="' + pdf + '#page=' + str(page_num) + '" target="_blank" rel="noopener" aria-label="Abrir PDF na página ' + str(page_num) + '"><img src="' + image + '" alt="' + label + '" loading="lazy" /><span>Página ' + str(page_num) + ' — ' + label + '</span></a>')
     gallery_html = ''
     if gallery_parts:
         gallery_html = '<div class="detail-gallery"><h3>Páginas do catálogo</h3><div class="gallery-strip">' + ''.join(gallery_parts) + '</div></div>'
