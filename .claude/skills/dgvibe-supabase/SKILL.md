@@ -148,6 +148,10 @@ Regras:
   ```
 
 ## 4. Regra Anti-Mock: Nunca Simule o Banco de Dados
+> Vale para projetos **COM_SUPABASE** (decisão `[DECISÃO BANCO — COM_SUPABASE]`
+> no turno, ou pedido com login/dados persistentes). Em **MVP_SEM_BANCO**
+> (decisão `[DECISÃO BANCO — MVP_SEM_BANCO]`) o mock é permitido — pule esta
+> seção.
 - **Proibido criar mocks elaborados**: serviços fake (`mockService.js`), dados fictícios em `localStorage`, ou camadas offline de simulação de banco que depois precisam ser reescritas.
 - **Fluxo correto desde a PRIMEIRA mensagem:**
   1. Crie o schema SQL real imediatamente em `supabase/migrations/001_initial_schema.sql` com todas as tabelas, RLS e índices que o app precisa.

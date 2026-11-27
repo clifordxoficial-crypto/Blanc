@@ -14,39 +14,63 @@ header = header.replace('<a href="index.html" class="active" aria-current="page"
 footer = s[s.index('<footer class="site-footer">'):s.rindex('<script>')]
 script = s[s.rindex('<script>'):s.index('</body>')]
 
-extra = """
-  .field input::placeholder, .field textarea::placeholder { color: var(--muted); }
-  .library-layout { display: grid; grid-template-columns: 1fr; gap: 1.4rem; }
+extra = """  .field input::placeholder, .field textarea::placeholder { color: var(--muted); }
+  .catalog-hero { background: var(--black); color: #fff; border-bottom: 1px solid #2F2F2F; overflow: hidden; }
+  .catalog-hero-inner { padding: clamp(3.5rem, 7vw, 6rem) 1.25rem clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .catalog-hero h1 { margin-top: 1.1rem; font-size: clamp(2.4rem, 4.8vw, 4.1rem); }
+  .catalog-hero .lead { color: #C8C8C8; margin-top: 1.3rem; max-width: 620px; }
+  .catalog-hero .crumbs { color: #AFAFAF; }
+  .catalog-hero .crumbs a:hover { color: #FFC483; }
+  .hero-stack { position: relative; width: 100%; max-width: 430px; aspect-ratio: 1/1; margin-inline: auto; }
+  .hero-stack::before { content: ''; position: absolute; inset: 4% 2% 8% 12%; border: 1px solid rgba(255,255,255,.14); border-radius: 26px; transform: rotate(5deg); }
+  .hero-stack::after { content: ''; position: absolute; inset: 8% 10% 4% 4%; border: 1px solid rgba(232,96,12,.5); border-radius: 26px; transform: rotate(-4deg); }
+  .hero-sheet { position: absolute; inset: 0 16% 4% 16%; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgba(0,0,0,.5); transform: rotate(1deg); }
+  .hero-sheet img { width: 100%; height: 100%; object-fit: contain; }
+  .hero-badge { position: absolute; right: -1rem; bottom: 1.2rem; z-index: 2; border-radius: 14px; background: var(--laranja); color: #fff; padding: .9rem 1.1rem; box-shadow: 0 18px 36px rgba(0,0,0,.35); }
+  .hero-badge strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; letter-spacing: -.05em; line-height: 1; }
+  .hero-badge span { font-size: .72rem; font-weight: 600; }
+
+  .library-layout { display: grid; grid-template-columns: 220px 1fr; gap: clamp(1.8rem, 4vw, 3.5rem); align-items: start; }
+  .library-aside { position: sticky; top: 100px; }
+  .library-aside h2 { font-family: 'Geist', sans-serif; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted-strong); margin-bottom: .9rem; }
+  .library-aside nav { display: grid; gap: .15rem; }
+  .library-aside button { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; border-radius: 9px; padding: .65rem .8rem; background: transparent; color: var(--muted-strong); font: inherit; font-size: .85rem; font-weight: 600; text-align: left; cursor: pointer; }
+  .library-aside button:hover { background: var(--soft); color: var(--ink); }
+  .library-aside button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .library-aside button span { font-size: .72rem; opacity: .65; }
+  .library-main { min-width: 0; }
   .library-toolbar { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; justify-content: space-between; margin-bottom: .4rem; }
   .library-search-label { font-size: .78rem; font-weight: 700; color: var(--muted-strong); }
   .library-search { flex: 1 1 320px; min-width: 240px; padding: .95rem 1.1rem; border: 1px solid var(--border-soft); border-radius: 12px; font: inherit; font-size: .92rem; color: var(--ink); background: #fff; }
   .library-search:focus { outline: none; border-color: var(--laranja-texto); box-shadow: 0 0 0 3px rgba(232,96,12,.12); }
   .library-count { font-size: .86rem; color: var(--muted-strong); }
-  .library-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
-  .library-card { border: 1px solid var(--line); border-radius: 18px; padding: 1.45rem; background: #fff; display: flex; flex-direction: column; gap: .85rem; }
-  .library-card h2 { font-size: 1.4rem; margin: 0; }
+  .library-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+  .library-card { position: relative; border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; display: flex; flex-direction: column; min-width: 0; transition: transform .25s, box-shadow .25s, border-color .25s; }
+  .library-card:hover { transform: translateY(-4px); border-color: rgba(232,96,12,.35); box-shadow: 0 18px 40px rgba(0,0,0,.09); }
+  .library-card h2 { font-size: 1.35rem; margin: 0; }
   .library-card p { font-size: .87rem; color: var(--muted-strong); line-height: 1.6; margin: 0; flex: 1; }
   .library-card .chip-row { margin: 0; }
-  .library-card .chip { font-size: .71rem; }
-  .library-card { padding: 0; overflow: hidden; }
-  .library-card a { align-self: flex-start; }
-  .library-card .btn { margin-top: .2rem; font-size: .78rem; padding: .55rem .85rem; }
-  .library-cover { display: block; width: 100%; aspect-ratio: 1.414/2; overflow: hidden; background: var(--soft); border-bottom: 1px solid var(--border-soft); }
-  .library-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s; }
-  .library-card:hover .library-cover img { transform: scale(1.035); }
-  .library-card-body { padding: 1.45rem; display: flex; flex-direction: column; gap: .85rem; flex: 1; }
+  .library-card .chip { font-size: .7rem; }
+  .library-cover { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4/3; overflow: hidden; background: #F2ECE6; border: 0; padding: 1.4rem 0 0; cursor: pointer; }
+  .library-cover::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 20%, rgba(255,255,255,.7), rgba(242,236,230,.25)); }
+  .library-cover img { position: relative; z-index: 1; width: auto; height: 100%; max-width: 82%; object-fit: contain; border-radius: 7px; box-shadow: 0 14px 30px rgba(0,0,0,.22); transition: transform .5s; }
+  .library-card:hover .library-cover img { transform: translateY(-6px) scale(1.02); }
+  .cover-caption { display: none; }
+  .cover-family { position: absolute; z-index: 2; left: .85rem; bottom: .85rem; background: var(--ink); color: #fff; border-radius: 999px; padding: .4rem .75rem; font-size: .66rem; font-weight: 700; letter-spacing: .04em; }
+  .library-card-body { padding: 1.35rem; display: flex; flex-direction: column; gap: .8rem; flex: 1; }
   .library-card-body > p { flex: 1; }
   .library-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .74rem; color: var(--muted-strong); }
   .library-card-actions { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
   .library-card-actions .product-link { border: 0; background: none; padding: 0; }
+  .library-card .btn { margin-top: .2rem; font-size: .78rem; padding: .55rem .85rem; }
   .library-toolbar, .library-search, .library-section-title { scroll-margin-top: 100px; }
   .library-card[data-hidden='true'] { display: none; }
   .library-empty { display: none; border: 1px dashed var(--border-soft); border-radius: 18px; padding: 2.2rem; text-align: center; background: #fff; }
   .library-empty.show { display: block; }
+  .library-empty p { color: var(--muted-strong); margin: 0; }
   .catalog-results { margin: 1.5rem 0 .6rem; display: none; }
   .catalog-results.show { display: block; }
   .catalog-results h3 { font-size: 1.1rem; margin-bottom: .8rem; }
-  .library-empty p { color: var(--muted-strong); margin: 0; }
   .library-section-title { margin: 2.5rem 0 1rem; font-size: clamp(1.5rem, 3vw, 2rem); }
   .library-intro { margin: -.4rem 0 1.4rem; max-width: 780px; font-size: .9rem; color: var(--muted-strong); line-height: 1.6; }
   .library-index article { min-width: 0; }
@@ -55,34 +79,24 @@ extra = """
   .library-index article { border-top: 1px solid var(--line); padding-top: 1.2rem; }
   .library-index h3 { font-size: 1rem; margin: 0 0 .6rem; }
   .library-index p { font-size: .88rem; color: var(--muted-strong); line-height: 1.6; margin: 0; }
-  .catalog-hero { background: var(--black); color: #fff; border-bottom: 1px solid #2F2F2F; }
-  .catalog-hero-inner { padding: clamp(3.5rem, 7vw, 6rem) 1.25rem clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem,5vw,5rem); align-items: center; }
-  .catalog-hero .eyebrow { color: #FFC483; }
-  .catalog-hero .eyebrow::before { background: var(--amber); }
-  .catalog-hero h1 { margin-top: 1.1rem; font-size: clamp(2.4rem, 4.8vw, 4.1rem); }
-  .catalog-hero .lead { color: #C8C8C8; margin-top: 1.3rem; max-width: 620px; }
-  .catalog-hero .crumbs { color: #AFAFAF; }
-  .catalog-hero .crumbs a:hover { color: #FFC483; }
-  .catalog-hero-cover { display: block; width: 100%; border: 0; padding: 0; cursor: pointer; position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 1.414/2; max-width: 330px; margin-inline: auto; box-shadow: 0 24px 60px rgba(0,0,0,.45); background: #1a1a1a; }
-  .catalog-hero-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-  .catalog-hero-cover span { position: absolute; left: 1rem; bottom: 1rem; background: rgba(0,0,0,.82); border: 1px solid rgba(255,255,255,.2); color: #fff; border-radius: 999px; padding: .45rem .8rem; font-size: .72rem; font-weight: 700; letter-spacing: .06em; }
+
   .catalog-detail { display: none; }
   .catalog-detail.open, .catalog-detail:target { display: block; }
   .catalog-detail .crumbs { margin-bottom: 1.1rem; }
-  .detail-grid { display: grid; grid-template-columns: 300px 1fr; gap: clamp(2rem,5vw,4rem); align-items: start; }
-  .detail-cover { border-radius: 18px; overflow: hidden; aspect-ratio: 1.414/2; box-shadow: 0 16px 40px rgba(0,0,0,.12); background: var(--soft); }
-  .detail-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .detail-hero { background: var(--soft); border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: 260px 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+  .detail-cover { border-radius: 16px; overflow: hidden; aspect-ratio: 1.414/2; box-shadow: 0 18px 40px rgba(0,0,0,.15); background: #fff; display: grid; place-items: center; }
+  .detail-cover img { width: 100%; height: 100%; object-fit: contain; }
   .detail-grid > div:first-child > p { font-size: .76rem; color: var(--muted-strong); text-align: center; margin: .7rem 0 0; }
   .detail-body > p { font-size: .93rem; color: var(--muted); max-width: 720px; line-height: 1.65; margin: .9rem 0 1.2rem; }
-  .detail-head { display: flex; flex-wrap: wrap; gap: .9rem 1.5rem; align-items: center; justify-content: space-between; }
   .detail-head h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
   .detail-head p { color: var(--muted); font-size: .93rem; margin: .9rem 0 1.2rem; max-width: 720px; }
   .detail-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
   .detail-actions .btn { font-size: .84rem; padding: .75rem 1.2rem; }
   .detail-actions .product-link { padding: .75rem .2rem; }
-  .detail-sections { margin-top: 2.2rem; display: grid; gap: 1.2rem; }
-  .detail-section { border-top: 1px solid var(--line); padding-top: 1.4rem; }
-  .detail-section h3 { font-size: 1.28rem; margin-bottom: .9rem; }
+  .detail-sections { margin-top: 2.2rem; display: grid; gap: 1.3rem; }
+  .detail-section { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 1.3rem 1.4rem; }
+  .detail-section h3::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--laranja); margin-right: .55rem; vertical-align: middle; }
+  .detail-section h3 { font-size: 1.16rem; margin-bottom: .9rem; }
   .detail-section .page-ref { font-family: 'Geist', sans-serif; font-size: .72rem; color: var(--laranja-texto); letter-spacing: .08em; margin-left: .6rem; }
   .item-tags { display: flex; flex-wrap: wrap; gap: .45rem; }
   .item-tags span { font-size: .78rem; padding: .5rem .75rem; border: 1px solid var(--border-soft); background: var(--soft); border-radius: 8px; line-height: 1.35; }
@@ -96,16 +110,8 @@ extra = """
   .gallery-strip a:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(0,0,0,.1); }
   .gallery-strip img { width: 100%; aspect-ratio: 1/1.414; object-fit: contain; object-position: top center; background: #fff; }
   .gallery-strip span { display: block; padding: .6rem .7rem; font-size: .72rem; color: var(--muted-strong); line-height: 1.4; }
-  .library-cover { border: 0; padding: 0; cursor: pointer; background: var(--soft); }
-  .library-nav { margin-bottom: 1.8rem; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .library-nav button { border: 1px solid var(--border-soft); background: #fff; color: var(--muted-strong); border-radius: 999px; padding: .5rem .95rem; font-size: .78rem; font-weight: 650; }
-  .library-nav button:hover, .library-nav button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .library-card .library-card-title { display: block; }
-  @media (max-width: 960px) { .catalog-hero-inner, .detail-grid { grid-template-columns: 1fr; } .catalog-hero-cover { max-width: 260px; } }
-  @media (max-width: 600px) { .gallery-strip { grid-template-columns: repeat(2, 1fr); } }
-
   .catalog-aside nav a::after { content: '↗'; font-size: .8rem; color: var(--laranja); opacity: .5; }
-  .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .catalog-aside a:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(232,96,12,.5); outline-offset: 3px; }
+  .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .catalog-aside a:focus-visible, .library-aside button:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(232,96,12,.5); outline-offset: 3px; }
   @media (max-width: 420px) { .brand-mark { width: 37px; height: 37px; } .brand-name { font-size: 1.1rem; } .hero-cta .btn { width: 100%; } }
   @media (max-width: 420px) { .cta-inner .btn { width: 100%; } .footer-bottom { flex-direction: column; gap: .4rem; } }
   .cta-inner { padding-block: clamp(3.5rem,7vw,5rem); }
@@ -139,66 +145,19 @@ extra = """
   .catalog-item:first-child { border-top: 0; padding-top: 0; }
   .catalog-thumb { border-radius: 18px; overflow: hidden; aspect-ratio: 4/3; box-shadow: 0 12px 30px rgba(0,0,0,.08); }
   .catalog-thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .catalog-copy .product-index { display: block; margin-bottom: .7rem; }
-  .catalog-copy h2 { font-size: clamp(1.6rem, 2.5vw, 2.1rem); margin-bottom: .9rem; }
-  .catalog-copy p { font-size: .93rem; color: var(--muted); margin: 0 0 1.2rem; }
-  .chip-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.4rem; }
-  .chip { font-size: .74rem; font-weight: 650; background: var(--surface-tint); border-radius: 999px; padding: .45rem .8rem; color: var(--muted-strong); }
-  .solutions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
-  .solution-card { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: #fff; display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; }
-  .solution-card:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(0,0,0,.08); }
-  .solution-card > img { width: 100%; height: 230px; object-fit: cover; }
-  .solution-body { padding: 1.7rem; flex: 1; display: flex; flex-direction: column; }
-  .solution-body h3 { font-size: 1.3rem; }
-  .solution-body p { font-size: .9rem; color: var(--muted); margin: .75rem 0 1.2rem; flex: 1; }
-  .solution-body ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
-  .solution-body li { font-size: .85rem; display: flex; gap: .6rem; align-items: flex-start; }
-  .solution-body li::before { content: ''; width: 6px; height: 6px; background: var(--laranja); border-radius: 50%; margin-top: .5rem; flex: none; }
-  .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
-  .contact-info h2 { margin-top: 1rem; }
-  .contact-info .lead { margin-top: 1.2rem; }
-  .contact-points { margin-top: 2rem; display: grid; gap: 1rem; }
-  .contact-point { display: flex; gap: 1rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 15px; padding: 1.15rem; background: #fff; }
-  .contact-point .audience-icon { flex: none; }
-  .contact-point strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: .92rem; }
-  .contact-point span { display: block; font-size: .84rem; color: var(--muted); margin-top: .25rem; line-height: 1.5; }
-  .form-card { border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: 0 20px 55px rgba(0,0,0,.07); background: #fff; }
-  .form-card h3 { font-size: 1.35rem; margin-bottom: .5rem; }
-  .form-card > p { font-size: .88rem; color: var(--muted); margin: 0 0 1.6rem; }
-  .field { margin-bottom: 1.1rem; }
-  .field label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: .45rem; }
-  .field input, .field select, .field textarea { width: 100%; border: 1px solid #DDD7D0; border-radius: 10px; padding: .82rem .95rem; font-size: .9rem; font-family: inherit; color: var(--ink); background: #fff; transition: border-color .2s, box-shadow .2s; outline: none; }
-  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--laranja); box-shadow: 0 0 0 3px rgba(232,96,12,.1); }
-  .field textarea { resize: vertical; min-height: 115px; }
-  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .form-card .btn { width: 100%; margin-top: .6rem; }
-  .form-note { font-size: .8rem; color: var(--muted-strong); text-align: center; margin-top: .9rem; }
-  .form-success { display: none; background: #F1F8F2; border: 1px solid #CDE6D1; border-radius: 14px; padding: 1.2rem; margin-top: 1rem; font-size: .9rem; color: #256b32; }
-  .form-success.show { display: block; }
-  button:disabled { opacity: .65; cursor: wait; }
-  .form-card form[style*="none"] + .form-success { border-radius: 14px; }
-  .path-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
-  .path-card { border: 1px solid var(--line); border-radius: 20px; background: #fff; padding: 1.7rem; }
-  .path-card .product-index { display: block; margin-bottom: .7rem; }
-  .path-card h3 { font-size: 1.08rem; }
-  .path-card p { font-size: .88rem; color: var(--muted); margin: .7rem 0 1.1rem; line-height: 1.6; }
-  .path-card a { font-size: .84rem; }
-  .field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #C0392B; box-shadow: 0 0 0 3px rgba(192,57,43,.08); }
-  .field-error { display: none; color: #C0392B; font-size: .76rem; margin-top: .35rem; }
-  .field-error.show { display: block; }
+  .catalog-item h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); }
+  .catalog-item p { color: var(--muted); font-size: .92rem; line-height: 1.65; margin: .9rem 0 1.2rem; }
+  .catalog-item ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+  .catalog-item li { font-size: .85rem; color: var(--muted-strong); display: flex; gap: .55rem; align-items: baseline; }
+  .catalog-item li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--laranja); flex: 0 0 auto; }
   @media (max-width: 960px) {
-    .catalog-layout { grid-template-columns: 1fr; }
-    .catalog-aside { position: static; }
-    .catalog-aside nav { display: flex; flex-wrap: wrap; gap: .35rem; }
-    .catalog-aside .btn { width: auto; }
-    .contact-grid { grid-template-columns: 1fr; }
+    .catalog-hero-inner, .detail-hero, .library-layout, .detail-grid { grid-template-columns: 1fr; }
+    .hero-stack { max-width: 320px; }
+    .library-aside { position: static; }
+    .library-aside nav { display: flex; flex-wrap: wrap; }
+    .library-aside button { width: auto; }
   }
-  @media (max-width: 760px) {
-    .split, .solutions-grid, .stats-grid, .path-grid, .library-grid, .library-index { grid-template-columns: 1fr; }
-    .catalog-item { grid-template-columns: 1fr; gap: 1.3rem; padding: 2rem 0; }
-    .field-row { grid-template-columns: 1fr; }
-  }
-"""
+  @media (max-width: 600px) { .gallery-strip, .library-grid { grid-template-columns: repeat(2, 1fr); } }"""
 h = h.replace('</style>', extra + '\n</style>')
 
 ORIG_TITLE = "<title>Blanc'IE | Mobiliário, Inclusão e Soluções Educacionais no Paraná</title>"
@@ -466,13 +425,21 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     key = catalog_keys[index]
     data = catalog_data.get(key, {})
     section_parts = []
+    seen_items = set()
     for sec in data.get('sections', []):
         if 'orçamento' in sec.get('name', '').lower():
             continue
-        items = [item for item in sec.get('items', []) if '@' not in item]
+        items = []
+        for item in sec.get('items', []):
+            marker = item.casefold()
+            if '@' in item or marker in seen_items:
+                continue
+            seen_items.add(marker)
+            items.append(item)
         if not items:
             continue
-        page_ref = ' <span class="page-ref">' + esc(sec.get('page', '')) + '</span>' if sec.get('page') else ''
+        pages = sec.get('pages') or ([sec['page']] if sec.get('page') else [])
+        page_ref = ' <span class="page-ref">pág. ' + esc(', '.join(str(page) for page in pages)) + '</span>' if pages else ''
         section_parts.append('<div class="detail-section"><h3>' + esc(sec.get('name', '')) + page_ref + '</h3><div class="item-tags">' + ''.join('<span>' + esc(item) + '</span>' for item in items) + '</div></div>')
     gallery_parts = []
     for item in data.get('pages', [])[:6]:
@@ -484,22 +451,22 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     gallery_html = ''
     if gallery_parts:
         gallery_html = '<div class="detail-gallery"><h3>Páginas do catálogo</h3><div class="gallery-strip">' + ''.join(gallery_parts) + '</div></div>'
-    detail_parts.append('<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"><div class="wrap"><div class="crumbs"><a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div><div class="detail-grid"><div><div class="detail-cover"><img src="' + cover + '" alt="Capa do catálogo ' + esc(title) + '" loading="lazy" /></div><p>Publicação original Blanc\'IE</p></div><div class="detail-body"><h2>' + esc(title) + '</h2><p>' + esc(data.get('headline') or desc) + '</p><div class="chip-row">' + ''.join('<span class="chip">' + esc(t) + '</span>' for t in tags) + '</div><div class="detail-actions"><a class="btn btn-dark" href="' + pdf + '" target="_blank" rel="noopener">Abrir PDF ' + arrow + '</a><a class="btn btn-outline" href="contato.html?catalogo=' + quote(pdf, safe='') + '">Solicitar este catálogo</a><a class="product-link" href="#catalogLibrary" data-close>Voltar à biblioteca</a></div><div class="detail-sections">' + ''.join(section_parts) + '</div>' + gallery_html + '</div></div></div></section>')
+    detail_parts.append('<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"><div class="wrap"><div class="crumbs"><a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div><div class="detail-hero"><div><div class="detail-cover"><img src="' + cover + '" alt="Capa do catálogo ' + esc(title) + '" loading="lazy" /></div></div><div class="detail-body"><h2>' + esc(title) + '</h2><p>' + esc(data.get('headline') or desc) + '</p><div class="chip-row">' + ''.join('<span class="chip">' + esc(t) + '</span>' for t in tags) + '</div><div class="detail-actions"><a class="btn btn-dark" href="' + pdf + '" target="_blank" rel="noopener">Abrir PDF ' + arrow + '</a><a class="btn btn-outline" href="contato.html?catalogo=' + quote(pdf, safe='') + '">Solicitar este catálogo</a><a class="product-link" href="#catalogLibrary" data-close>Voltar à biblioteca</a></div><div class="detail-sections">' + ''.join(section_parts) + '</div>' + gallery_html + '</div></div></div></section>')
 
 lib_body = """
 <main>
-<section class="catalog-hero" id="catalogLibrary"><div class="wrap catalog-hero-inner"><div><h1>Cada produto no seu lugar.</h1><p class="lead">Explore as publicações Blanc'IE por capa, linha ou nome de produto. Abra a ficha para ver os itens originais de cada PDF, as páginas de referência e o documento completo.</p><div class="crumbs"><a href="index.html">Início</a> / Catálogos</div></div><a class="catalog-hero-cover" href="#catalogo-completo" data-open="completo" aria-label="Abrir ficha do Catálogo Completo 2026"><img src="images/catalogos/catalogo-completo.webp" alt="Capa do Catálogo Completo 2026 da Blanc'IE" /><span style="letter-spacing:.01em">14 publicações · 10 categorias</span></a></div></section>
-<section class="section"><div class="wrap library-layout">
-<div class="library-toolbar"><label class="library-count" for="librarySearch" style="font-weight:700">Buscar por produto, marca ou catálogo</label><span class="library-count" id="libraryCount" aria-live="polite">14 publicações</span></div>
-<div class="library-nav" id="libraryNav" aria-label="Filtrar por linha"></div>
-<label class="library-search-label" for="librarySearch">Busca por item</label>
+<section class="catalog-hero" id="catalogLibrary"><div class="wrap catalog-hero-inner"><div><h1>Cada produto no seu lugar.</h1><p class="lead">Explore as publicações Blanc'IE por capa, linha ou nome de produto. Abra a ficha para ver os itens originais de cada PDF, as páginas de referência e o documento completo.</p><div class="crumbs"><a href="index.html">Início</a> / Catálogos</div></div><div class="hero-stack"><div class="hero-sheet"><img src="images/catalogos/catalogo-completo.webp" alt="Capa do Catálogo Completo 2026 da Blanc'IE" /></div><div class="hero-badge"><strong>14</strong><span>publicações originais</span></div></div></div></section>
+<section class="section"><div class="wrap"><div class="library-layout">
+<aside class="library-aside" aria-label="Filtros da biblioteca"><h2>Famílias</h2><nav id="libraryNav"></nav></aside>
+<div class="library-main">
+<div class="library-toolbar"><label class="library-search-label" for="librarySearch">Buscar por produto, marca ou catálogo</label><span class="library-count" id="libraryCount" aria-live="polite">14 publicações</span></div>
 <input class="library-search" id="librarySearch" type="search" placeholder="Ex.: Colibri, Braille, Modelix, playground..." autocomplete="off" />
 <div class="library-grid" id="libraryGrid">""" + ''.join(lib_cards) + """</div>
 <div class="library-empty" id="libraryEmpty"><p>Nenhuma publicação corresponde a essa busca. Tente outro produto ou linha.</p></div>
 <div class="catalog-results" id="catalogResults"><h3>Itens encontrados nos catálogos</h3><div class="item-tags" id="catalogResultItems"></div></div>
 <h2 class="library-section-title">Como encontrar o item certo</h2><p class="library-intro">Cada ficha reúne o que aparece na publicação original: seções, modelos e páginas de referência. Use os filtros para reduzir a lista e abra a capa para conferir o documento completo.</p>
 <div class="path-grid"><div class="path-card reveal"><h3>Filtre por linha</h3><p>Selecione uma família para ver apenas as publicações daquele escopo.</p></div><div class="path-card reveal"><h3>Busque pelo nome</h3><p>Digite o modelo, a marca ou o termo usado no PDF. A busca ignora acentos.</p></div><div class="path-card reveal"><h3>Abra a ficha</h3><p>Veja os itens da publicação, as páginas destacadas e solicite a especificação.</p></div></div>
-</div></section>
+</div></div></section>
 """ + ''.join(detail_parts) + """
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Precisa indicar um produto específico?</h2><p>Copie o nome do item ou do catálogo e conte o que a sua instituição precisa. Nossa equipe faz a especificação.</p></div><a class="btn btn-light" href="contato.html">Solicitar especificação """ + arrow + """</a></div></section>
 """
@@ -540,6 +507,10 @@ lib_script = """
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = familyLabels[label] || label;
+    const count = libraryCards.filter(function(card) { return card.dataset.family === label; }).length;
+    const countSpan = document.createElement('span');
+    countSpan.textContent = String(count);
+    button.appendChild(countSpan);
     button.setAttribute('aria-pressed', String(label === activeFilter));
     button.addEventListener('click', function() {
       activeFilter = label;
