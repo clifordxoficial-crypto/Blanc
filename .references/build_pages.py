@@ -297,17 +297,17 @@ lib_catalogs = [
 ('Tecnologia Interativa — Real Touch', 'RT-10 e kits com projetor e notebook: a projeção vira touch sem trocar a infraestrutura.', 'Catalogo_Blanc_06_Tecnologia_Interativa.pdf', ['RT-10', 'Projeção touch', 'Canetas e acessórios']),
 ('ClifordX', 'Recursos interativos e de tecnologia educacional para complementar ambientes de aprendizagem.', 'Catalogo_Blanc_ClifordX.pdf', ['ClifordX', 'Tecnologia educacional']),
 ('Eco Store 2027', 'Materiais personalizados: diários, agendas, bolsas, mochilas, necessaires e fantoches.', 'Catalogo_2027_-_EcoStore.pdf', ['Diário do professor', 'Agendas', 'Bolsas e mochilas', 'Fantoches']),
-('Apoio Pedagógico — Grupo Mozzer', 'Brinquedoteca e apoio pedagógico: alfabetização, jogos, construção, quebra-cabeças, faz de conta e esporte.', 'Catalogo_Apoio_Pedagogico_Grupo_Mozzer__2_.pdf', ['Grupo Mozzer', 'Q.C.', 'Tangram', 'Rummi Game', 'Montessori']),
-('Pisos Modulares — Sport Bras', 'Placas indoor e outdoor para quadras poliesportivas e ginásios, com montagem ágil e travas anti-furto.', 'Catalogo_Blanc_Pisos_Modulares_2026.pdf', ['Sport Bras', 'Indoor e Outdoor', 'Antiderrapante', 'Anti-UV']),
-('Robótica Educacional — Modelix', 'Kits infantil, fundamental e ensino médio, AVA Modelix e formação do professor com certificado.', 'Catalogo_Robotica_Modelix_-_Blanc.pdf', ['Modelix Robotics', 'AVA Modelix', 'Fabricação nacional', 'Sem mensalidade']),
+('Apoio Pedagógico — Grupo Mozzer', 'Brinquedos educativos em madeira e MDF para brinquedoteca, com linha inclusiva, jogos de tabuleiro, construção, quebra-cabeças e esportes recreativos.', 'Catalogo_Apoio_Pedagogico_Grupo_Mozzer__2_.pdf', ['Grupo Mozzer', 'Linha inclusiva', 'MDF 15 mm', 'Produto certificado INMETRO']),
+('Pisos Modulares — Sport Bras', 'Indoor, Outdoor e piso para playground com absorção de impacto, travas antifurto e montagem ágil em 48 horas.', 'Catalogo_Blanc_Pisos_Modulares_2026.pdf', ['Sport Bras', 'Indoor Premium', 'Outdoor Premium', 'Antiderrapante']),
+('Robótica Educacional — Modelix', 'Kits, aulas, software e formação de professores do Infantil ao Ensino Médio, com Modelix System e AVA Modelix.', 'Catalogo_Robotica_Modelix_-_Blanc.pdf', ['MODELIX ROBOTICS', 'Modelix System', 'AVA Modelix', 'Fabricante 100% nacional']),
 ]
 lib_families = [
 ('Mobiliário escolar e corporativo', 'Conjunto DMX Regulável, Híbrido, Pentágono e Estudantil; Poltrona Monobloco; Refeitório Slim; Babyfood; Estantes Chest, Smart e Library; Armários Elgo e One; Cadeira Higuia; Identificação do Aluno e porta-livros em resina ou metal.'),
 ('Inclusão e acessibilidade', 'Conjunto Sensorial com Braille; Colibri, Conversia, Expressia, Conversia Link, My Colibri e Tablet Expressia; salas Snoezelen com Coluna de Bolhas, Fibras Ópticas, Painel de Cores, Piso Interativo e formação Snoezelen Expert V2.0.'),
 ('Recreação e áreas externas', 'Soft Play, Mini Mundo, Mini Play Fly, Premium Prata e Ouro, Blue Spring, Playground Infinito, Multiplay com Escalada, Dinoplay, Gira-Gira, Trenzinho, Piscina de Bolinhas Compet e balanços Freso.'),
-('Pisos e esporte', 'Placas Indoor e Outdoor, quadras cobertas e externas, ginásio, travas anti-furto, superfície antiderrapante e anti-UV.'),
-('Pedagogia e brinquedoteca', 'Alfabeto Centopeia, Q.C. Biomas do Brasil, Q.C. Mapa do Brasil, Q.C. Mapa-Múndi Gigante, Q.C. Alfabeto em Libras, Partes do Corpo Humano, Relógio Didático, Tangram, Rummi Game, Xadrez Oficial, Casinha SweetHome, Cozinha Super Chef e Carrinhos temáticos.'),
-('Robótica e tecnologia', 'Kits Modelix com mais de 200 a 750 peças, AVA Modelix, programação por blocos, Real Touch RT-10 com projetor e notebook, e soluções ClifordX.'),
+('Pisos e esporte', 'Indoor, Outdoor, Indoor Premium, Outdoor Premium e piso para playground, com 10 e 10 travas, 2 travas antifurto, antiderrapante, anti-UV, antioxidante, antiestático e absorção de impacto.'),
+('Pedagogia e brinquedoteca', 'LAIKALÂNDIA B, CAVALINHO GANGORRA MONTESSORI, QC. CORES & ASSOCIAÇÕES, QC. CONTA & MONTA NÚMEROS, MEU 1° QUEBRA-CABEÇA, QC. ANIMAIS & SONS DA FAZENDA, CONSTRUTOR, RUMMI GAME, XILOFONE LITTLE CAT, XILOFONE LITTLE LION e CAR SERVICE - POSTINHO E GARAGEM.'),
+('Robótica e tecnologia', 'MODELIX ROBOTICS do Infantil ao Ensino Médio: 32 aulas, Monta, Programa, Testa e cria, Modelix System com programação por blocos e AVA Modelix; Real Touch RT-10 e soluções ClifordX.'),
 ('Materiais personalizados', 'Eco Store: planejamento pedagógico, diários e agendas, necessaires, estojos, bolsas, mochilas, ecobags, fantoches e kits do aluno personalizados.'),
 ('Conservação', 'Eco Mobili Spray 500 ml, Smart e Pro — biodegradável, sem enxágue, remove riscos de caneta e usa embalagens recicláveis.'),
 ]
