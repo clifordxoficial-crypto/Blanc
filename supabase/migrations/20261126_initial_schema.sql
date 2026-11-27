@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS public.orcamentos (
   telefone text,
   interesse text NOT NULL,
   mensagem text NOT NULL,
+  catalogo text,
   created_at timestamptz NOT NULL DEFAULT now()
 );
 

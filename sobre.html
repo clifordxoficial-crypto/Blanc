@@ -29,12 +29,20 @@
     --border-soft: #DDD6CE;
     --orange-deep: #9A3D06;
   }
+  ::selection { background: var(--amber); color: var(--black); }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--white); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   img { display: block; max-width: 100%; }
-  a { color: inherit; text-decoration: none; }
+  a { color: inherit; text-decoration: none; text-decoration-color: var(--laranja); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  a:hover { text-decoration: underline; }
   button { font-family: inherit; cursor: pointer; }
+  input, select, textarea { caret-color: var(--laranja-texto); }
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: var(--soft); }
+  ::-webkit-scrollbar-thumb { background: #D3C8BD; border: 3px solid var(--soft); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--laranja-texto); }
+  @media (prefers-color-scheme: dark) { ::-webkit-scrollbar-track { background: #0C0C0C; } ::-webkit-scrollbar-thumb { background: #4A4A4A; border-color: #0C0C0C; } }
   .font-display { font-family: 'Plus Jakarta Sans', Inter, sans-serif !important; }
   .font-geist { font-family: 'Geist', Inter, sans-serif !important; }
   .wrap { width: min(100% - 2.5rem, 1240px); margin-inline: auto; }
@@ -69,7 +77,7 @@
   .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.24rem; letter-spacing: -.06em; line-height: 1; }
   .brand-name span { color: var(--laranja); }
   .brand-sub { display: block; font-family: 'Geist', Inter, sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; margin-top: .28rem; }
-  .desktop-nav { display: flex; align-items: center; gap: 1.7rem; font-size: .85rem; font-weight: 650; }
+  .desktop-nav { display: flex; align-items: center; gap: clamp(1rem, 1.5vw, 1.7rem); font-size: .82rem; font-weight: 650; }
   .desktop-nav a { position: relative; padding: .4rem 0; color: var(--muted-strong); transition: color .2s; }
   .desktop-nav a::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: var(--laranja); transition: width .25s; }
   .desktop-nav a:hover, .desktop-nav a.active { color: var(--laranja); }
@@ -117,7 +125,7 @@
   .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
   .product-card { position: relative; overflow: hidden; border-radius: 20px; border: 1px solid var(--line); background: #fff; transition: transform .3s, box-shadow .3s, border-color .3s; display: flex; flex-direction: column; min-height: 340px; }
   .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 44px rgba(0,0,0,.09); border-color: #E3D6C9; }
-  .product-img { height: 190px; overflow: hidden; background: var(--soft); }
+  .product-img { height: 190px; overflow: hidden; background: var(--soft); border-bottom: 1px solid var(--border-soft); }
   .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s; }
   .product-card:hover .product-img img { transform: scale(1.06); }
   .product-body { padding: 1.35rem 1.3rem 1.45rem; display: flex; flex-direction: column; flex: 1; }
@@ -214,6 +222,33 @@
   }
 
   .field input::placeholder, .field textarea::placeholder { color: var(--muted); }
+  .library-layout { display: grid; grid-template-columns: 1fr; gap: 1.4rem; }
+  .library-toolbar { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; justify-content: space-between; margin-bottom: .4rem; }
+  .library-search { flex: 1 1 320px; min-width: 240px; padding: .95rem 1.1rem; border: 1px solid var(--border-soft); border-radius: 12px; font: inherit; font-size: .92rem; color: var(--ink); background: #fff; }
+  .library-search:focus { outline: none; border-color: var(--laranja-texto); box-shadow: 0 0 0 3px rgba(232,96,12,.12); }
+  .library-count { font-size: .86rem; color: var(--muted-strong); }
+  .library-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+  .library-card { border: 1px solid var(--line); border-radius: 18px; padding: 1.45rem; background: #fff; display: flex; flex-direction: column; gap: .85rem; }
+  .library-card h2 { font-size: 1.12rem; margin: 0; }
+  .library-card p { font-size: .87rem; color: var(--muted-strong); line-height: 1.6; margin: 0; flex: 1; }
+  .library-card .chip-row { margin: 0; }
+  .library-card .chip { font-size: .71rem; }
+  .library-card a { align-self: flex-start; }
+  .library-card .btn { margin-top: .2rem; font-size: .78rem; padding: .55rem .85rem; }
+  .library-toolbar, .library-search, .library-section-title { scroll-margin-top: 100px; }
+  .library-card[data-hidden='true'] { display: none; }
+  .library-empty { display: none; border: 1px dashed var(--border-soft); border-radius: 18px; padding: 2.2rem; text-align: center; background: #fff; }
+  .library-empty.show { display: block; }
+  .library-empty p { color: var(--muted-strong); margin: 0; }
+  .library-section-title { margin: 2.5rem 0 1rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+  .library-intro { margin: -.4rem 0 1.4rem; max-width: 780px; font-size: .9rem; color: var(--muted-strong); line-height: 1.6; }
+  .library-index article { min-width: 0; }
+  .library-index p { overflow-wrap: anywhere; }
+  .library-index { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+  .library-index article { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+  .library-index h3 { font-size: 1rem; margin: 0 0 .6rem; }
+  .library-index p { font-size: .88rem; color: var(--muted-strong); line-height: 1.6; margin: 0; }
+
   .catalog-aside nav a::after { content: '↗'; font-size: .8rem; color: var(--laranja); opacity: .5; }
   .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .catalog-aside a:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(232,96,12,.5); outline-offset: 3px; }
   @media (max-width: 420px) { .brand-mark { width: 37px; height: 37px; } .brand-name { font-size: 1.1rem; } .hero-cta .btn { width: 100%; } }
@@ -304,7 +339,7 @@
     .contact-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
-    .split, .solutions-grid, .stats-grid, .path-grid { grid-template-columns: 1fr; }
+    .split, .solutions-grid, .stats-grid, .path-grid, .library-grid, .library-index { grid-template-columns: 1fr; }
     .catalog-item { grid-template-columns: 1fr; gap: 1.3rem; padding: 2rem 0; }
     .field-row { grid-template-columns: 1fr; }
   }
@@ -320,6 +355,7 @@
       <a href="index.html">Início</a>
       <a href="sobre.html" class="active" aria-current="page">Sobre</a>
       <a href="produtos.html">Produtos</a>
+      <a href="catalogos.html">Catálogos</a>
       <a href="solucoes.html">Soluções</a>
       <a href="contato.html">Contato</a>
     </nav>
@@ -330,15 +366,16 @@
       </button>
     </div>
   </div>
-  <div class="mobile-menu" id="mobileMenu">
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Navegação móvel">
     <div class="wrap">
       <a href="index.html">Início</a>
       <a href="sobre.html">Sobre a Blanc'IE</a>
-      <a href="produtos.html">Catálogo de produtos</a>
+      <a href="produtos.html">Produtos</a>
+      <a href="catalogos.html">Catálogos e PDFs</a>
       <a href="solucoes.html">Soluções por ambiente</a>
       <a href="contato.html">Contato e orçamento</a>
     </div>
-  </div>
+  </nav>
 </header>
 
 
@@ -375,7 +412,7 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div><a class="brand" href="index.html"><span class="brand-mark">B'</span><span><span class="brand-name">Blanc<span>'IE</span></span><span class="brand-sub">Inovações Educacionais</span></span></a><p class="footer-about">Transformamos espaços de aprendizagem, inclusão e convivência. Do projeto à entrega final, em todo o Paraná.</p></div>
-    <div class="footer-col"><h4>Navegação</h4><a href="index.html">Início</a><a href="sobre.html">Sobre</a><a href="produtos.html">Produtos</a><a href="solucoes.html">Soluções</a><a href="contato.html">Contato</a></div>
+    <div class="footer-col"><h4>Navegação</h4><a href="index.html">Início</a><a href="sobre.html">Sobre</a><a href="produtos.html">Produtos</a><a href="catalogos.html">Catálogos</a><a href="solucoes.html">Soluções</a><a href="contato.html">Contato</a></div>
     <div class="footer-col"><h4>Linhas</h4><a href="produtos.html#mobiliario">Mobiliário</a><a href="produtos.html#sensorial">Salas sensoriais</a><a href="produtos.html#assistiva">Tecnologia assistiva</a><a href="produtos.html#real-touch">Real Touch</a></div>
     <div class="footer-col"><h4>Fale com a gente</h4><p>Atendimento consultivo para escolas, prefeituras e instituições no Paraná.</p><a class="btn btn-primary" href="contato.html">Solicitar orçamento</a></div>
   </div>

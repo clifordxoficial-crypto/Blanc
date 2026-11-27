@@ -1,4 +1,5 @@
 from pathlib import Path
+from urllib.parse import quote
 
 s = Path('index.html').read_text()
 h = s[:s.index('<main>')]
@@ -14,6 +15,33 @@ script = s[s.rindex('<script>'):s.index('</body>')]
 
 extra = """
   .field input::placeholder, .field textarea::placeholder { color: var(--muted); }
+  .library-layout { display: grid; grid-template-columns: 1fr; gap: 1.4rem; }
+  .library-toolbar { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; justify-content: space-between; margin-bottom: .4rem; }
+  .library-search { flex: 1 1 320px; min-width: 240px; padding: .95rem 1.1rem; border: 1px solid var(--border-soft); border-radius: 12px; font: inherit; font-size: .92rem; color: var(--ink); background: #fff; }
+  .library-search:focus { outline: none; border-color: var(--laranja-texto); box-shadow: 0 0 0 3px rgba(232,96,12,.12); }
+  .library-count { font-size: .86rem; color: var(--muted-strong); }
+  .library-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+  .library-card { border: 1px solid var(--line); border-radius: 18px; padding: 1.45rem; background: #fff; display: flex; flex-direction: column; gap: .85rem; }
+  .library-card h2 { font-size: 1.12rem; margin: 0; }
+  .library-card p { font-size: .87rem; color: var(--muted-strong); line-height: 1.6; margin: 0; flex: 1; }
+  .library-card .chip-row { margin: 0; }
+  .library-card .chip { font-size: .71rem; }
+  .library-card a { align-self: flex-start; }
+  .library-card .btn { margin-top: .2rem; font-size: .78rem; padding: .55rem .85rem; }
+  .library-toolbar, .library-search, .library-section-title { scroll-margin-top: 100px; }
+  .library-card[data-hidden='true'] { display: none; }
+  .library-empty { display: none; border: 1px dashed var(--border-soft); border-radius: 18px; padding: 2.2rem; text-align: center; background: #fff; }
+  .library-empty.show { display: block; }
+  .library-empty p { color: var(--muted-strong); margin: 0; }
+  .library-section-title { margin: 2.5rem 0 1rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+  .library-intro { margin: -.4rem 0 1.4rem; max-width: 780px; font-size: .9rem; color: var(--muted-strong); line-height: 1.6; }
+  .library-index article { min-width: 0; }
+  .library-index p { overflow-wrap: anywhere; }
+  .library-index { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+  .library-index article { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+  .library-index h3 { font-size: 1rem; margin: 0 0 .6rem; }
+  .library-index p { font-size: .88rem; color: var(--muted-strong); line-height: 1.6; margin: 0; }
+
   .catalog-aside nav a::after { content: '↗'; font-size: .8rem; color: var(--laranja); opacity: .5; }
   .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .catalog-aside a:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(232,96,12,.5); outline-offset: 3px; }
   @media (max-width: 420px) { .brand-mark { width: 37px; height: 37px; } .brand-name { font-size: 1.1rem; } .hero-cta .btn { width: 100%; } }
@@ -104,7 +132,7 @@ extra = """
     .contact-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
-    .split, .solutions-grid, .stats-grid, .path-grid { grid-template-columns: 1fr; }
+    .split, .solutions-grid, .stats-grid, .path-grid, .library-grid, .library-index { grid-template-columns: 1fr; }
     .catalog-item { grid-template-columns: 1fr; gap: 1.3rem; padding: 2rem 0; }
     .field-row { grid-template-columns: 1fr; }
   }
@@ -121,16 +149,11 @@ def page(title, desc, active, body):
     if 'ENV_SUPABASE_ANON_KEY' not in hh:
         hh = hh.replace('<meta charset="UTF-8" />', '<meta charset="UTF-8" />\n' + CONFIG, 1)
     hh_header = header
-    if active == 'index.html':
-        hh_header = hh_header.replace('<a href="index.html" class="active">Início</a>', '<a href="index.html" class="active" aria-current="page">Início</a>')
-    labels = {'sobre.html': 'Sobre', 'produtos.html': 'Produtos', 'solucoes.html': 'Soluções', 'contato.html': 'Contato'}
-    if active != 'index.html':
-        hh_header = hh_header.replace('<a href="index.html" class="active">Início</a>', '<a href="index.html">Início</a>')
-        hh_header = hh_header.replace('<a href="index.html" class="active" aria-current="page">Início</a>', '<a href="index.html">Início</a>')
-        hh_header = hh_header.replace('<a href="index.html" class="active" aria-current="page">Início</a>', '<a href="index.html">Início</a>')
-        hh_header = hh_header.replace('<a href="index.html" aria-current="page">Início</a>', '<a href="index.html">Início</a>')
-        hh_header = hh_header.replace('<a href="' + active + '">' + labels[active] + '</a>', '<a href="' + active + '" class="active">' + labels[active] + '</a>')
-        hh_header = hh_header.replace('<a href="' + active + '" class="active">' + labels[active] + '</a>', '<a href="' + active + '" class="active" aria-current="page">' + labels[active] + '</a>')
+    for href in ['index.html', 'sobre.html', 'produtos.html', 'catalogos.html', 'solucoes.html', 'contato.html']:
+        hh_header = hh_header.replace('<a href="' + href + '" class="active" aria-current="page">', '<a href="' + href + '">')
+        hh_header = hh_header.replace('<a href="' + href + '" class="active">', '<a href="' + href + '">')
+        hh_header = hh_header.replace('<a href="' + href + '" aria-current="page">', '<a href="' + href + '">')
+    hh_header = hh_header.replace('<a href="' + active + '">', '<a href="' + active + '" class="active" aria-current="page">', 1)
     return hh + hh_header + body + '\n</main>\n\n' + footer + script + '</body>\n</html>\n'
 
 arrow = '<svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -172,9 +195,9 @@ items = [
  ('sensorial', '02 — INCLUSÃO', 'Salas Sensoriais — Método Snoezelen', 'images/sala-sensorial-snoezelen.webp', 'Projetos completos voltados para inclusão, neurodivergência e regulação sensorial. Planejamos cada elemento do ambiente para acolher, estimular e acalmar, respeitando o ritmo e as necessidades de cada estudante.', ['Projeto completo', 'Estimulação multisensorial', 'Regulação sensorial', 'Acessibilidade e segurança']),
  ('assistiva', '03 — ACESSIBILIDADE', 'Tecnologia Assistiva e Comunicação Alternativa', 'images/tecnologia-assistiva.webp', 'Soluções de acessibilidade e comunicação por movimentos da cabeça, gestos faciais e olhar. Contamos ainda com aplicativos de comunicação alternativa e atividades adaptadas para inclusão e aprendizagem.', ['Comunicação por olhar', 'Gestos faciais e cabeça', 'Apps de comunicação alternativa', 'Atividades adaptadas']),
  ('playgrounds', '04 — RECREAÇÃO', 'Playgrounds, Recreação e Áreas Externas', 'images/playground-modular.webp', 'Linha completa para crianças a partir de 2 anos, com playgrounds modulares que permitem ao cliente comprar um modelo inicial e expandir a estrutura ao longo do tempo. Também oferecemos casinhas, bancos de jardim e diversos itens recreativos.', ['Playgrounds modulares', 'Expansão por etapas', 'Casinhas e bancos', 'Áreas externas']),
- ('pedagogicos', '05 — PEDAGÓGICO', 'Materiais Escolares e Recursos Pedagógicos', 'images/materiais-escolares.webp', 'Agendas, diários e fichários docentes, kits e cadernos ecológicos para alunos, bolsas, estojos e recursos lúdicos para contação de histórias. Personalização para a identidade de cada instituição.', ['Agendas e diários', 'Fichários docentes', 'Cadernos ecológicos', 'Recursos de contação de histórias']),
+ ('pedagogicos', '05 — PEDAGÓGICO', 'Materiais Escolares e Apoio Pedagógico', 'images/materiais-escolares.webp', 'Agendas, diários, fichários, cadernos ecológicos, brinquedoteca e recursos para contação de histórias. Personalização para a identidade de cada instituição.', ['Agendas e diários', 'Fichários docentes', 'Brinquedoteca', 'Recursos de contação de histórias']),
  ('pisos', '06 — ESPORTE', 'Pisos Esportivos e Emborrachados', 'images/pisos-esportivos.webp', 'Pisos modulares para quadras e pisos de absorção de impacto para playgrounds. Uma base segura para o esporte, a recreação e o brincar com tranquilidade.', ['Pisos modulares para quadras', 'Absorção de impacto', 'Áreas de playground', 'Instalação acompanhada']),
- ('robotica', '07 — TECH & BRINCAR', 'Brinquedos Pedagógicos e Robótica', 'images/robotica-brinquedos.webp', 'Brinquedos educativos em madeira, kits de robótica e equipamentos complementares que unem brincar, experimentar e aprender — da educação infantil ao ensino fundamental.', ['Brinquedos em madeira', 'Kits de robótica', 'Equipamentos complementares', 'Aprendizagem pela prática']),
+ ('robotica', '07 — TECH & BRINCAR', 'Brinquedos Pedagógicos e Robótica', 'images/robotica-brinquedos.webp', 'Jogos, brinquedos educativos em madeira e kits Modelix que unem brincar, experimentar e aprender — da educação infantil ao ensino médio.', ['Jogos e brinquedos em madeira', 'Kits Modelix', 'AVA Modelix', 'Aprendizagem pela prática']),
  ('real-touch', '08 — INTERATIVIDADE', 'Real Touch', 'images/tecnologia-assistiva.webp', 'Dispositivo que transforma a projeção em qualquer superfície, como parede ou chão, e também a própria TV em um ambiente interativo sensível ao toque — sem depender da compra de uma tela interativa pronta.', ['Projeção interativa', 'Parede e chão', 'TV sensível ao toque', 'Sem tela interativa dedicada']),
 ]
 
@@ -194,9 +217,9 @@ cat = ''.join(cat_parts)
 
 produtos_body = '''
 <main>
-<section class="page-hero"><div class="wrap page-hero-inner"><span class="eyebrow">Catálogo Blanc'IE</span><h1>Oito linhas. Um mesmo compromisso com a aprendizagem.</h1><p class="lead">Explore as soluções disponíveis para mobiliar, adaptar, estimular e equipar ambientes educacionais. Cada linha pode ser especificada de forma isolada ou integrada a um projeto completo.</p><div class="crumbs"><a href="index.html">Início</a> / Produtos</div></div></section>
+<section class="page-hero"><div class="wrap page-hero-inner"><span class="eyebrow">Catálogo Blanc'IE</span><h1>Oito linhas para equipar cada ambiente de aprendizagem.</h1><p class="lead">Esta página resume as famílias de soluções. Para nomes de produtos, marcas e fichas técnicas, acesse a <a href="catalogos.html">biblioteca de catálogos</a>.</p><div class="crumbs"><a href="index.html">Início</a> / Produtos</div></div></section>
 <section class="section"><div class="wrap catalog-layout">
-<aside class="catalog-aside"><h2>Navegue pelo catálogo</h2><nav>''' + nav + '''</nav><a class="btn btn-primary" href="contato.html">Solicitar orçamento ''' + arrow + '''</a></aside>
+<aside class="catalog-aside"><h2>Navegue pelo catálogo</h2><nav aria-label="Linhas de produto">''' + nav + '''</nav><a class="btn btn-primary" href="contato.html">Solicitar orçamento ''' + arrow + '''</a><a class="btn btn-outline" style="margin-top:.7rem;width:100%" href="catalogos.html">Ver catálogos ''' + arrow + '''</a></aside>
 <div>''' + cat + '''</div>
 </div></section>
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Precisa de uma especificação personalizada?</h2><p>Nossa equipe técnica ajuda a combinar linhas e definir a configuração ideal para o seu espaço.</p></div><a class="btn btn-light" href="contato.html">Falar com um especialista ''' + arrow + '''</a></div></section>
@@ -246,7 +269,7 @@ contato_body = '''
 <form id="quoteForm" novalidate>
 <div class="field-row"><div class="field"><label for="nome">Nome completo *</label><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required /><span class="field-error" id="erro-nome" role="alert">Informe seu nome.</span></div><div class="field"><label for="instituicao">Instituição</label><input id="instituicao" name="instituicao" type="text" autocomplete="organization" placeholder="Escola, prefeitura, APAE..." /></div></div>
 <div class="field-row"><div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@instituicao.com.br" required /><span class="field-error" id="erro-email" role="alert">Informe um e-mail válido.</span></div><div class="field"><label for="telefone">Telefone / WhatsApp</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" /></div></div>
-<div class="field"><label for="interesse">O que você precisa? *</label><select id="interesse" name="interesse" required><option value="">Selecione uma opção</option><option>Mobiliário escolar, corporativo e inclusivo</option><option>Sala sensorial Snoezelen</option><option>Tecnologia assistiva e comunicação alternativa</option><option>Playgrounds e áreas externas</option><option>Materiais e recursos pedagógicos</option><option>Pisos esportivos e emborrachados</option><option>Brinquedos pedagógicos e robótica</option><option>Real Touch</option><option>Projeto completo / múltiplas linhas</option></select><span class="field-error" id="erro-interesse" role="alert">Selecione uma opção.</span></div>
+<div class="field"><label for="interesse">O que você precisa? *</label><select id="interesse" name="interesse" required><option value="">Selecione uma opção</option><option>Mobiliário escolar, corporativo e inclusivo</option><option>Sala sensorial Snoezelen</option><option>Tecnologia assistiva e comunicação alternativa</option><option>Playgrounds e áreas externas</option><option>Materiais e recursos pedagógicos</option><option>Pisos esportivos e emborrachados</option><option>Brinquedos pedagógicos e robótica</option><option>Real Touch</option><option>Projeto completo / múltiplas linhas</option><option>Catálogo específico / produto identificado</option></select><span class="field-error" id="erro-interesse" role="alert">Selecione uma opção.</span></div>
 <div class="field"><label for="mensagem">Conte mais sobre o projeto *</label><textarea id="mensagem" name="mensagem" placeholder="Quantidade de alunos, tamanho do espaço, prazo e demais informações..." required></textarea><span class="field-error" id="erro-mensagem" role="alert">Descreva um pouco sobre o projeto.</span></div>
 <button class="btn btn-primary" type="submit">Enviar solicitação ''' + arrow + '''</button>
 <p class="form-note">Ao enviar, você concorda em receber contato da Blanc'IE sobre esta solicitação.</p>
@@ -261,6 +284,34 @@ contato_body = '''
 <div class="path-card reveal"><span class="product-index">03 — PRAZO</span><h3>Quando precisa estar pronto</h3><p>Compartilhe a data desejada e se a entrega será feita por etapas. Você também pode consultar o catálogo antes.</p></div>
 </div></div></section>
 '''
+# --- Biblioteca de catálogos (PDFs canônicos) ---
+lib_catalogs = [
+('Catálogo Interativo 2026', 'Visão navegável por segmento e ambiente: CEI, escola, colégio, faculdade, prefeituras, APAEs, igrejas e condomínios, com nomes de produtos de todas as linhas.', 'Blanc_Catalogo_Interativo_2026.pdf.pdf', ['Catálogo-mestre', '12 ambientes', 'Produtos por segmento', 'Referência canônica']),
+('Catálogo Completo 2026', 'Índice das dez linhas Blanc com as publicações técnicas de cada família.', 'Cat_logo_Blanc_-_Completo_-_2026.pdf', ['10 linhas', 'Índice de publicações', 'Visão geral']),
+('Catálogo Resumido 2026', 'Seleção compacta das linhas e orientação para receber o catálogo completo.', 'Cat_logo_Blanc_-_Resumido_-_2026.pdf', ['Visão compacta', 'Solicitação do completo']),
+('Mobiliário Escolar — DMX', 'Conjuntos reguláveis, híbridos, pentágono, refeitórios, estantes, armários e poltronas para diferentes faixas etárias.', 'Catalogo_Blanc_01_Mobiliario_Escolar.pdf', ['DMX Móveis Escolares', 'Conjuntos escolares', 'Armários e estantes']),
+('Eco Mobili / EcoClean', 'Linha de limpeza e conservação de mobiliário: spray, refil e galão, com embalagens recicláveis.', 'Catalogo_Eco_Mobili_Blanc_sem_valores.pdf', ['Biodegradável', 'Sem enxágue', 'Marca própria Blanc']),
+('Colibri Interfaces', 'Mouse de cabeça, comunicador por olhar, aplicativo de CAA e escrita por webcam para inclusão e comunicação alternativa.', 'Catalogo-Colibri-Blanc.pdf', ['Colibri', 'Conversia', 'Expressia', 'Conversia Link']),
+('Playgrounds e Brinquedos — Freso', 'Playgrounds modulares, casinhas, túneis, balanços e brinquedos recreativos para áreas externas.', 'Catalogo_Blanc_02_Playgrounds_e_Brinquedos.pdf', ['Freso', 'Mini Mundo', 'Dinoplay', 'Gira-Gira']),
+('Sala Multissensorial 2026', 'Sala branca, sala negra, coluna de bolhas, fibras ópticas, piso interativo e formação da equipe.', 'Catalogo_Blanc_-_Sala_Multissensorial_2026..pdf', ['Mundo dos Sentidos', 'Snoezelen', 'Formação com certificado']),
+('Tecnologia Interativa — Real Touch', 'RT-10 e kits com projetor e notebook: a projeção vira touch sem trocar a infraestrutura.', 'Catalogo_Blanc_06_Tecnologia_Interativa.pdf', ['RT-10', 'Projeção touch', 'Canetas e acessórios']),
+('ClifordX', 'Recursos interativos e de tecnologia educacional para complementar ambientes de aprendizagem.', 'Catalogo_Blanc_ClifordX.pdf', ['ClifordX', 'Tecnologia educacional']),
+('Eco Store 2027', 'Materiais personalizados: diários, agendas, bolsas, mochilas, necessaires e fantoches.', 'Catalogo_2027_-_EcoStore.pdf', ['Diário do professor', 'Agendas', 'Bolsas e mochilas', 'Fantoches']),
+('Apoio Pedagógico — Grupo Mozzer', 'Brinquedoteca e apoio pedagógico: alfabetização, jogos, construção, quebra-cabeças, faz de conta e esporte.', 'Catalogo_Apoio_Pedagogico_Grupo_Mozzer__2_.pdf', ['Grupo Mozzer', 'Q.C.', 'Tangram', 'Rummi Game', 'Montessori']),
+('Pisos Modulares — Sport Bras', 'Placas indoor e outdoor para quadras poliesportivas e ginásios, com montagem ágil e travas anti-furto.', 'Catalogo_Blanc_Pisos_Modulares_2026.pdf', ['Sport Bras', 'Indoor e Outdoor', 'Antiderrapante', 'Anti-UV']),
+('Robótica Educacional — Modelix', 'Kits infantil, fundamental e ensino médio, AVA Modelix e formação do professor com certificado.', 'Catalogo_Robotica_Modelix_-_Blanc.pdf', ['Modelix Robotics', 'AVA Modelix', 'Fabricação nacional', 'Sem mensalidade']),
+]
+lib_families = [
+('Mobiliário escolar e corporativo', 'Conjunto DMX Regulável, Híbrido, Pentágono e Estudantil; Poltrona Monobloco; Refeitório Slim; Babyfood; Estantes Chest, Smart e Library; Armários Elgo e One; Cadeira Higuia; Identificação do Aluno e porta-livros em resina ou metal.'),
+('Inclusão e acessibilidade', 'Conjunto Sensorial com Braille; Colibri, Conversia, Expressia, Conversia Link, My Colibri e Tablet Expressia; salas Snoezelen com Coluna de Bolhas, Fibras Ópticas, Painel de Cores, Piso Interativo e formação Snoezelen Expert V2.0.'),
+('Recreação e áreas externas', 'Soft Play, Mini Mundo, Mini Play Fly, Premium Prata e Ouro, Blue Spring, Playground Infinito, Multiplay com Escalada, Dinoplay, Gira-Gira, Trenzinho, Piscina de Bolinhas Compet e balanços Freso.'),
+('Pisos e esporte', 'Placas Indoor e Outdoor, quadras cobertas e externas, ginásio, travas anti-furto, superfície antiderrapante e anti-UV.'),
+('Pedagogia e brinquedoteca', 'Alfabeto Centopeia, Q.C. Biomas do Brasil, Q.C. Mapa do Brasil, Q.C. Mapa-Múndi Gigante, Q.C. Alfabeto em Libras, Partes do Corpo Humano, Relógio Didático, Tangram, Rummi Game, Xadrez Oficial, Casinha SweetHome, Cozinha Super Chef e Carrinhos temáticos.'),
+('Robótica e tecnologia', 'Kits Modelix com mais de 200 a 750 peças, AVA Modelix, programação por blocos, Real Touch RT-10 com projetor e notebook, e soluções ClifordX.'),
+('Materiais personalizados', 'Eco Store: planejamento pedagógico, diários e agendas, necessaires, estojos, bolsas, mochilas, ecobags, fantoches e kits do aluno personalizados.'),
+('Conservação', 'Eco Mobili Spray 500 ml, Smart e Pro — biodegradável, sem enxágue, remove riscos de caneta e usa embalagens recicláveis.'),
+]
+
 extra_script = '''
 <script>
   const quoteForm = document.getElementById('quoteForm');
@@ -294,7 +345,8 @@ extra_script = '''
       email: document.getElementById('email').value.trim(),
       telefone: document.getElementById('telefone').value.trim() || null,
       interesse: document.getElementById('interesse').value,
-      mensagem: document.getElementById('mensagem').value.trim()
+      mensagem: document.getElementById('mensagem').value.trim(),
+      catalogo: new URLSearchParams(window.location.search).get('catalogo') || null
     };
 
     try {
@@ -334,5 +386,46 @@ extra_script = '''
 contato_html = page("Contato e Orçamento | Blanc'IE", "Solicite um orçamento à Blanc Inovações Educacionais para mobiliário escolar, salas sensoriais, tecnologia assistiva e projetos completos no Paraná.", 'contato.html', contato_body)
 contato_html = contato_html.replace('<script>\n  const menuBtn', extra_script + '<script>\n  const menuBtn')
 Path('contato.html').write_text(contato_html)
+
+lib_cards = []
+for title, desc, pdf, tags in lib_catalogs:
+    lib_cards.append('<article class="library-card reveal" data-hidden="false" data-search="' + (title + ' ' + desc + ' ' + pdf + ' ' + ' '.join(tags)).lower() + '"><h2>' + title + '</h2><p>' + desc + '</p><div class="chip-row">' + ''.join('<span class="chip">' + t + '</span>' for t in tags) + '</div><a class="product-link" href="' + pdf + '" target="_blank" rel="noopener">Abrir PDF ' + arrow + '</a><a class="btn btn-outline" href="contato.html?catalogo=' + quote(pdf, safe='') + '">Solicitar este catálogo</a></article>')
+lib_family_parts = ''.join('<article class="reveal"><h3>' + t + '</h3><p>' + d + '</p></article>' for t, d in lib_families)
+lib_body = """
+<main>
+<section class="page-hero"><div class="wrap page-hero-inner"><span class="eyebrow">Biblioteca técnica</span><h1>Todos os catálogos, em um só lugar.</h1><p class="lead">Acesse as publicações originais por linha, marca ou produto. A busca reúne os termos usados nos PDFs para você encontrar a ficha certa sem percorrer a lista completa.</p><div class="crumbs"><a href="index.html">Início</a> / Catálogos</div></div></section>
+<section class="section"><div class="wrap library-layout">
+<div class="library-toolbar"><label class="library-count" for="librarySearch" style="font-weight:700">Buscar por produto, marca ou catálogo</label><span class="library-count" id="libraryCount" aria-live="polite">14 publicações</span></div>
+<input class="library-search" id="librarySearch" type="search" placeholder="Ex.: Colibri, Braille, Modelix, playground..." autocomplete="off" />
+<div class="library-grid" id="libraryGrid">""" + ''.join(lib_cards) + """</div>
+<div class="library-empty" id="libraryEmpty"><p>Nenhuma publicação corresponde a essa busca. Tente outro produto ou linha.</p></div>
+<h2 class="library-section-title">Famílias e produtos em destaque</h2><p class="library-intro">Os nomes abaixo aparecem nos PDFs e ajudam a identificar o item desejado. Para especificações, converse com a equipe Blanc'IE.</p>
+<div class="library-index">""" + lib_family_parts + """</div>
+</div></section>
+<section class="cta-band"><div class="wrap cta-inner"><div><h2>Precisa indicar um produto específico?</h2><p>Copie o nome do item ou do catálogo e conte o que a sua instituição precisa. Nossa equipe faz a especificação.</p></div><a class="btn btn-light" href="contato.html">Solicitar especificação """ + arrow + """</a></div></section>
+"""
+lib_html = page("Catálogos e PDFs | Blanc'IE", "Biblioteca com todos os catálogos Blanc'IE: mobiliário, Snoezelen, Colibri, Freso, Sport Bras, Modelix, Real Touch, Eco Store e Grupo Mozzer.", 'catalogos.html', lib_body)
+lib_script = """
+<script>
+  const librarySearch = document.getElementById('librarySearch');
+  const libraryCards = Array.from(document.querySelectorAll('#libraryGrid .library-card'));
+  const libraryCount = document.getElementById('libraryCount');
+  const libraryEmpty = document.getElementById('libraryEmpty');
+  librarySearch.addEventListener('input', function() {
+    const normalize = function(value) { return value.trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+    const term = normalize(librarySearch.value);
+    let visible = 0;
+    libraryCards.forEach(function(card) {
+      const match = !term || normalize(card.dataset.search).includes(term);
+      card.dataset.hidden = String(!match);
+      if (match) visible += 1;
+    });
+    libraryCount.textContent = visible + (visible === 1 ? ' publicação' : ' publicações');
+    libraryEmpty.classList.toggle('show', visible === 0);
+  });
+</script>
+"""
+lib_html = lib_html.replace('<script>\n  const menuBtn', lib_script + '<script>\n  const menuBtn', 1)
+Path('catalogos.html').write_text(lib_html)
 
 print('pages written')
