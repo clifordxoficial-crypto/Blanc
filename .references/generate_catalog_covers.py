@@ -37,7 +37,7 @@ CURATION = {
         'line': 'GUIA INTERATIVO',
         'edition': 'EDIÇÃO 2026',
         'highlights': ['Ensino fundamental e médio', 'Creche e pré-escola', 'Inclusão', 'Tecnologia e educação', 'Recreação e comunidade'],
-        'palette': ('#E8600C', '#FF8C00', '#000000'),
+        'palette': ('#EF3B42', '#FFC845', '#2563C4'),
     },
     'completo': {
         'photo': 'images/mobiliario-inclusivo.webp',
@@ -45,7 +45,7 @@ CURATION = {
         'line': 'CATÁLOGO GERAL',
         'edition': 'EDIÇÃO 2026',
         'highlights': ['Mobiliário escolar', 'Estruturas e espaços', 'Inclusão', 'Recreação', 'Tecnologia assistiva'],
-        'palette': ('#000000', '#E8600C', '#FF8C00'),
+        'palette': ('#2563C4', '#EF3B42', '#FFC845'),
     },
     'resumido': {
         'photo': 'images/materiais-escolares.webp',
@@ -53,7 +53,7 @@ CURATION = {
         'line': 'CATÁLOGO RESUMIDO',
         'edition': 'EDIÇÃO 2026',
         'highlights': ['Mobiliário escolar', 'Salas sensoriais', 'Tecnologia assistiva', 'Playgrounds', 'Materiais escolares'],
-        'palette': ('#FF8C00', '#E8600C', '#000000'),
+        'palette': ('#FFC845', '#F58250', '#2563C4'),
     },
     'mobiliario': {
         'photo': 'images/mobiliario-inclusivo.webp',
@@ -61,7 +61,7 @@ CURATION = {
         'line': 'MOBILIÁRIO ESCOLAR',
         'edition': 'DMX · 2026',
         'highlights': ['Conjuntos e carteiras', 'Mesas e poltronas', 'Acessórios e organização', 'Editora e pedagogia'],
-        'palette': ('#E8600C', '#000000', '#FF8C00'),
+        'palette': ('#EF3B42', '#2563C4', '#FFC845'),
     },
     'ecoclean': {
         'photo': '.pdf-research/revisao/cover-ecoclean.png',
@@ -70,7 +70,7 @@ CURATION = {
         'line': 'ECO MOBILI / ECOCLEAN',
         'edition': 'MARCA PRÓPRIA BLANC',
         'highlights': ['Linha de produtos', 'Kits e reposição', 'Modo de uso'],
-        'palette': ('#000000', '#E8600C', '#FF8C00'),
+        'palette': ('#2563C4', '#EF3B42', '#FFC845'),
     },
     'colibri': {
         'photo': 'images/tecnologia-assistiva.webp',
@@ -78,7 +78,7 @@ CURATION = {
         'line': 'COLIBRI',
         'edition': 'TECNOLOGIA ASSISTIVA',
         'highlights': ['A linha completa', 'Colibri — acesso digital', 'Conversia — comunicação alternativa', 'Expressia — fala e aprendizagem', 'Conversia Link — escrita com os olhos'],
-        'palette': ('#E8600C', '#FF8C00', '#000000'),
+        'palette': ('#EF3B42', '#FFC845', '#2563C4'),
     },
     'playgrounds': {
         'photo': 'images/playground-modular.webp',
@@ -86,7 +86,7 @@ CURATION = {
         'line': 'PLAYGROUNDS E BRINQUEDOS',
         'edition': 'FRESO · 2026',
         'highlights': ['Playgrounds', 'Playgrounds premium', 'Casinhas e chalés', 'Balanços', 'Escorregadores e gangorras'],
-        'palette': ('#FF8C00', '#E8600C', '#000000'),
+        'palette': ('#FFC845', '#F58250', '#2563C4'),
     },
     'sala-sensorial': {
         'photo': 'images/sala-sensorial-snoezelen.webp',
@@ -94,7 +94,7 @@ CURATION = {
         'line': 'SALA MULTISSENSORIAL',
         'edition': 'SNOEZELEN · 2026',
         'highlights': ['Sala branca e sala negra', 'Equipamentos visuais', 'Equipamentos táteis', 'Interação e tecnologia', 'Luz e som'],
-        'palette': ('#E8600C', '#000000', '#FF8C00'),
+        'palette': ('#EF3B42', '#2563C4', '#FFC845'),
     },
     'real-touch': {
         'photo': 'images/tecnologia-assistiva.webp',
@@ -102,7 +102,7 @@ CURATION = {
         'line': 'REAL TOUCH',
         'edition': 'TECNOLOGIA INTERATIVA',
         'highlights': ['Real Touch RT-10', 'Como funciona', 'Kits Real Touch', 'Projetor inteligente', 'Aplicações'],
-        'palette': ('#000000', '#E8600C', '#FF8C00'),
+        'palette': ('#2563C4', '#EF3B42', '#FFC845'),
     },
     'clifordx': {
         'photo': 'images/tecnologia-assistiva.webp',
@@ -110,7 +110,7 @@ CURATION = {
         'line': 'CLIFORDX',
         'edition': 'GESTÃO E COMUNICAÇÃO',
         'highlights': ['Gestão da escola', 'Atendimento às famílias', 'Marketing para matrículas', 'Segurança escolar', 'Imagem e conteúdo'],
-        'palette': ('#FF8C00', '#000000', '#E8600C'),
+        'palette': ('#FFC845', '#2563C4', '#EF3B42'),
     },
     'ecostore': {
         'photo': 'images/materiais-escolares.webp',
@@ -118,7 +118,7 @@ CURATION = {
         'line': 'ECO STORE',
         'edition': 'CATÁLOGO 2027',
         'highlights': ['Planejamento pedagógico', 'Higiene bucal', 'Estojos', 'Bolsas e mochilas', 'Recursos pedagógicos'],
-        'palette': ('#E8600C', '#FF8C00', '#000000'),
+        'palette': ('#EF3B42', '#FFC845', '#2563C4'),
     },
     'mozzer': {
         'photo': '.pdf-research/revisao/cover-mozzer.png',
@@ -127,7 +127,7 @@ CURATION = {
         'line': 'APOIO PEDAGÓGICO',
         'edition': 'GRUPO MOZZER',
         'highlights': ['Mapas e painéis', 'Alfabetização e matemática'],
-        'palette': ('#FF8C00', '#E8600C', '#000000'),
+        'palette': ('#FFC845', '#F58250', '#2563C4'),
     },
     'pisos': {
         'photo': 'images/pisos-esportivos.webp',
@@ -135,7 +135,7 @@ CURATION = {
         'line': 'PISOS MODULARES',
         'edition': 'SPORT BRAS · 2026',
         'highlights': ['Indoor ou Outdoor', 'Piso para playground', 'Quadras com piso modular', 'Travas antifurto'],
-        'palette': ('#000000', '#E8600C', '#FF8C00'),
+        'palette': ('#2563C4', '#EF3B42', '#FFC845'),
     },
     'robotica': {
         'photo': 'images/robotica-brinquedos.webp',
@@ -143,7 +143,7 @@ CURATION = {
         'line': 'ROBÓTICA EDUCACIONAL',
         'edition': 'MODELIX ROBOTICS',
         'highlights': ['Trilha de robótica', 'Kits de robótica', 'Software de programação', 'Formação e suporte'],
-        'palette': ('#E8600C', '#000000', '#FF8C00'),
+        'palette': ('#EF3B42', '#2563C4', '#FFC845'),
     },
 }
 
@@ -274,32 +274,33 @@ def draw(canvas, *args):
 
 
 def cover(key, config):
-    accent = '#E8600C' if '#E8600C' in config['palette'] else '#FF8C00'
+    accent = config['palette'][0]
     canvas = WORK / (key + '-base.png')
     photo = ROOT / config['photo']
 
     dim = max(W, H) * 2
     run(photo, '-resize', f'{dim}x{dim}^', '-gravity', 'center', '-extent', f'{dim}x{dim}', WORK / (key + '-square.png'))
-    run('-size', f'{W}x{H}', 'gradient:#FFFFFF-#FFF6EF', WORK / (key + '-paper.png'))
+    run('-size', f'{W}x{H}', 'gradient:#FFFFFF-#F7F8FC', WORK / (key + '-paper.png'))
     run(WORK / (key + '-paper.png'), canvas)
     run(canvas, WORK / (key + '-square.png'), '-gravity', 'north',
         '-geometry', f'{W}x500+0+0', '-composite', canvas)
     run(canvas, '-fill', accent, '-draw', 'rectangle 0,500 900,509', canvas)
 
-    run(canvas, '-fill', 'white', '-draw', 'roundrectangle 62,48 336,92 10,10', canvas)
-    annotate(canvas, 'BLANC', 57, 23, '#000000', FONT, 78)
-    annotate(canvas, 'Inovações Educacionais', 82, 12, '#000000', FONT_REG, 192)
+    run(canvas, '-fill', 'white', '-draw', 'roundrectangle 62,48 370,92 10,10', canvas)
+    for letter, color, offset in [('B', '#EF3B42', 78), ('L', '#159C8B', 120), ('A', '#2563C4', 162), ('N', '#FFC845', 204), ('C', '#F58250', 246)]:
+        annotate(canvas, letter, 57, 23, color, FONT, offset)
+    annotate(canvas, 'Inovações Educacionais', 82, 12, '#16203A', FONT_REG, 228)
 
     title = (FALLBACK.get(key) or catalogs[key].get('title', '')).upper()
     title_size = fit_size(title, 760, 50, 31)
-    annotate(canvas, title, 558, title_size, '#000000', FONT, 68)
+    annotate(canvas, title, 558, title_size, '#16203A', FONT, 68)
 
     y = 558 + title_size + 20
     run(canvas, '-fill', accent, '-draw', f'rectangle 68,{y} 190,{y + 5}', canvas)
     y += 27
-    annotate(canvas, config['line'].upper(), y, 22, '#000000', FONT, 68)
+    annotate(canvas, config['line'].upper(), y, 22, '#16203A', FONT, 68)
     y += 34
-    annotate(canvas, config['lead'], y, 16, '#4A4A4A', FONT_REG, 68)
+    annotate(canvas, config['lead'], y, 16, '#4B556B', FONT_REG, 68)
     y += 38
 
     entries = content_entries(key, config)
@@ -307,35 +308,35 @@ def cover(key, config):
     row_height = entry_size + 25
     for item in entries:
         label = item.upper() if len(item) < 34 else item
-        run(canvas, '-fill', '#FFFFFF', '-stroke', '#E4E4E4', '-strokewidth', '1',
+        run(canvas, '-fill', '#FFFFFF', '-stroke', '#E2E6F0', '-strokewidth', '1',
             '-draw', f'roundrectangle 68,{y - 12} 832,{y + row_height - 22} 9,9', canvas)
         run(canvas, '-fill', accent, '-draw',
             f'circle 96,{y + row_height // 2 - 16} 103,{y + row_height // 2 - 16}', canvas)
-        annotate(canvas, label, y - 3, entry_size, '#000000', FONT_REG, 126)
+        annotate(canvas, label, y - 3, entry_size, '#16203A', FONT_REG, 126)
         y += row_height
 
     strip_top = max(y + 15, 946)
-    run(canvas, '-fill', '#F5F5F5', '-draw', f'rectangle 68,{strip_top} 832,{H - 86}', canvas)
-    annotate(canvas, 'ÍNDICE DO CATÁLOGO', strip_top + 14, 14, '#555555', FONT, 84)
+    run(canvas, '-fill', '#F7F8FC', '-draw', f'rectangle 68,{strip_top} 832,{H - 86}', canvas)
+    annotate(canvas, 'ÍNDICE DO CATÁLOGO', strip_top + 14, 14, '#6B7285', FONT, 84)
 
     for index, (label, ref) in enumerate(index_entries(key, 3)):
         row_top = strip_top + 42 + index * 52
-        run(canvas, '-fill', '#FFFFFF', '-stroke', '#E4E4E4', '-strokewidth', '1',
+        run(canvas, '-fill', '#FFFFFF', '-stroke', '#E2E6F0', '-strokewidth', '1',
             '-draw', f'roundrectangle 68,{row_top} 832,{row_top + 44} 8,8', canvas)
         run(canvas, '-fill', accent, '-draw',
             f'roundrectangle 82,{row_top + 11} 108,{row_top + 33} 5,5', canvas)
         annotate(canvas, str(index + 1).zfill(2), row_top + 16, 12, '#FFFFFF', FONT, 87)
         label_size = fit_size(label.upper(), 560, 17, 11, FONT_REG)
-        annotate(canvas, label.upper(), row_top + 15, label_size, '#000000', FONT_REG, 124)
+        annotate(canvas, label.upper(), row_top + 15, label_size, '#16203A', FONT_REG, 124)
         page_label = 'PÁG. ' + ref
         page_size = fit_size(page_label, 80, 12, 9)
         run(canvas, '-fill', accent, '-draw',
             f'roundrectangle 716,{row_top + 9} 820,{row_top + 35} 6,6', canvas)
         annotate(canvas, page_label, row_top + 16, page_size, '#FFFFFF', FONT, 724)
 
-    run(canvas, '-fill', '#000000', '-draw', f'rectangle 0,{H - 64} {W},{H}', canvas)
+    run(canvas, '-fill', '#121A2E', '-draw', f'rectangle 0,{H - 64} {W},{H}', canvas)
     annotate(canvas, config['edition'], H - 46, 16, '#FFFFFF', FONT, 68)
-    annotate(canvas, 'blanc.com.br', H - 46, 14, '#FFC483', FONT_REG, 730)
+    annotate(canvas, 'blanc.com.br', H - 46, 14, '#FFD67A', FONT_REG, 730)
 
     target = OUT / FILES[key]
     run(canvas, '-resize', f'{W}x{H}', '-strip', '-quality', '88', target)

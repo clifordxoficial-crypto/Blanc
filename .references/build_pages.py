@@ -15,18 +15,19 @@ footer = s[s.index('<footer class="site-footer">'):s.rindex('<script>')]
 script = s[s.rindex('<script>'):s.index('</body>')]
 
 extra = """  .field input::placeholder, .field textarea::placeholder { color: var(--muted); }
-  .catalog-hero { background: var(--black); color: #fff; border-bottom: 1px solid #2F2F2F; overflow: hidden; }
+  .catalog-hero { background: var(--black); color: #fff; border-bottom: 1px solid rgba(255,255,255,.12); overflow: hidden; }
   .catalog-hero-inner { padding: clamp(3.5rem, 7vw, 6rem) 1.25rem clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .catalog-hero h1 { margin-top: 1.1rem; font-size: clamp(2.4rem, 4.8vw, 4.1rem); }
-  .catalog-hero .lead { color: #C8C8C8; margin-top: 1.3rem; max-width: 620px; }
-  .catalog-hero .crumbs { color: #AFAFAF; }
-  .catalog-hero .crumbs a:hover { color: #FFC483; }
+  .catalog-hero h1 { font-size: clamp(2.4rem, 4.8vw, 4.1rem); }
+  .catalog-hero .title-blue { color: #7BA9FF; }
+  .catalog-hero .lead { color: #C5CAD8; margin-top: 1.3rem; max-width: 620px; }
+  .catalog-hero .crumbs { color: #B7C0D4; }
+  .catalog-hero .crumbs a:hover { color: #FFD67A; }
   .hero-stack { position: relative; width: 100%; max-width: 430px; aspect-ratio: 1/1; margin-inline: auto; }
   .hero-stack::before { content: ''; position: absolute; inset: 4% 2% 8% 12%; border: 1px solid rgba(255,255,255,.14); border-radius: 26px; transform: rotate(5deg); }
-  .hero-stack::after { content: ''; position: absolute; inset: 8% 10% 4% 4%; border: 1px solid rgba(232,96,12,.5); border-radius: 26px; transform: rotate(-4deg); }
+  .hero-stack::after { content: ''; position: absolute; inset: 8% 10% 4% 4%; border: 1px solid rgba(255,200,69,.55); border-radius: 26px; transform: rotate(-4deg); }
   .hero-sheet { position: absolute; inset: 0 16% 4% 16%; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgba(0,0,0,.5); transform: rotate(1deg); }
   .hero-sheet img { width: 100%; height: 100%; object-fit: contain; }
-  .hero-badge { position: absolute; right: -1rem; bottom: 1.2rem; z-index: 2; border-radius: 14px; background: var(--laranja); color: #fff; padding: .9rem 1.1rem; box-shadow: 0 18px 36px rgba(0,0,0,.35); }
+  .hero-badge { position: absolute; right: -1rem; bottom: 1.2rem; z-index: 2; border-radius: 14px; background: linear-gradient(135deg, #EF3B42, #F58250 55%, #FFC845); color: #fff; padding: .9rem 1.1rem; box-shadow: 0 18px 36px rgba(0,0,0,.35); }
   .hero-badge strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; letter-spacing: -.05em; line-height: 1; }
   .hero-badge span { font-size: .72rem; font-weight: 600; }
 
@@ -36,7 +37,7 @@ extra = """  .field input::placeholder, .field textarea::placeholder { color: va
   .library-aside nav { display: grid; gap: .15rem; }
   .library-aside button { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; border-radius: 9px; padding: .65rem .8rem; background: transparent; color: var(--muted-strong); font: inherit; font-size: .85rem; font-weight: 600; text-align: left; cursor: pointer; }
   .library-aside button:hover { background: var(--soft); color: var(--ink); }
-  .library-aside button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .library-aside button[aria-pressed='true'] { background: var(--azul); color: #fff; }
   .library-aside button span { font-size: .72rem; opacity: .65; }
   .library-main { min-width: 0; }
   .library-toolbar { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; justify-content: space-between; margin-bottom: .4rem; }
@@ -95,7 +96,7 @@ extra = """  .field input::placeholder, .field textarea::placeholder { color: va
   .detail-actions .product-link { padding: .75rem .2rem; }
   .detail-sections { margin-top: 2.2rem; display: grid; gap: 1.3rem; }
   .detail-section { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 1.3rem 1.4rem; }
-  .detail-section h3::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--laranja); margin-right: .55rem; vertical-align: middle; }
+  .detail-section h3::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #EF3B42, #FFC845); margin-right: .55rem; vertical-align: middle; }
   .detail-section h3 { font-size: 1.16rem; margin-bottom: .9rem; }
   .detail-section .page-ref { font-family: 'Geist', sans-serif; font-size: .72rem; color: var(--laranja-texto); letter-spacing: .08em; margin-left: .6rem; }
   .item-tags { display: flex; flex-wrap: wrap; gap: .45rem; }
@@ -111,22 +112,21 @@ extra = """  .field input::placeholder, .field textarea::placeholder { color: va
   .gallery-strip img { width: 100%; aspect-ratio: 1/1.414; object-fit: contain; object-position: top center; background: #fff; }
   .gallery-strip span { display: block; padding: .6rem .7rem; font-size: .72rem; color: var(--muted-strong); line-height: 1.4; }
   .catalog-aside nav a::after { content: '↗'; font-size: .8rem; color: var(--laranja); opacity: .5; }
-  .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .catalog-aside a:focus-visible, .library-aside button:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(232,96,12,.5); outline-offset: 3px; }
+  .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .catalog-aside a:focus-visible, .library-aside button:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(255,200,69,.55); outline-offset: 3px; }
   @media (max-width: 420px) { .brand-mark { width: 37px; height: 37px; } .brand-name { font-size: 1.1rem; } .hero-cta .btn { width: 100%; } }
   @media (max-width: 420px) { .cta-inner .btn { width: 100%; } .footer-bottom { flex-direction: column; gap: .4rem; } }
   .cta-inner { padding-block: clamp(3.5rem,7vw,5rem); }
   /* inner pages */
   .page-hero { background: var(--soft); border-bottom: 1px solid var(--line); overflow: hidden; }
   .page-hero-inner { padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); position: relative; }
-  .page-hero h1 { margin-top: 1.1rem; max-width: 900px; }
+  .page-hero h1 { max-width: 900px; }
   .page-hero .lead { max-width: 690px; margin-top: 1.3rem; }
   .crumbs { font-size: .8rem; color: var(--muted-strong); margin-top: 1.5rem; font-family: 'Geist', sans-serif; }
   .crumbs a:hover { color: var(--laranja); }
-  .page-hero .eyebrow { max-width: 100%; }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5.5rem); align-items: center; }
   .split .image-card { border-radius: 24px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.1); aspect-ratio: 4/3.4; }
   .split .image-card img { width: 100%; height: 100%; object-fit: cover; }
-  .split h2 { margin-top: 1rem; }
+  .split h2 { margin-top: 0; }
   .split .lead { margin-top: 1.2rem; }
   .feature-list { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; gap: .9rem; }
   .feature-list li { display: flex; gap: .85rem; align-items: flex-start; font-size: .94rem; line-height: 1.55; }
@@ -161,7 +161,7 @@ extra = """  .field input::placeholder, .field textarea::placeholder { color: va
   .solution-body li { font-size: .85rem; display: flex; gap: .6rem; align-items: flex-start; }
   .solution-body li::before { content: ''; width: 6px; height: 6px; background: var(--laranja); border-radius: 50%; margin-top: .5rem; flex: none; }
   .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
-  .contact-info h2 { margin-top: 1rem; }
+  .contact-info h2 { margin-top: 0; }
   .contact-info .lead { margin-top: 1.2rem; }
   .contact-points { margin-top: 2rem; display: grid; gap: 1rem; }
   .contact-point { display: flex; gap: 1rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 15px; padding: 1.15rem; background: #fff; }
@@ -236,9 +236,9 @@ check = '<svg class="svg-i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg
 
 sobre_body = '''
 <main>
-<section class="page-hero"><div class="wrap page-hero-inner"><span class="eyebrow">Quem somos</span><h1>Inovação educacional com presença, escuta e propósito.</h1><p class="lead">A Blanc Inovações Educacionais — Blanc'IE — transforma espaços de aprendizagem, inclusão e convivência. Somos parceiros de escolas e instituições em todo o Paraná, do primeiro desenho à entrega final.</p><div class="crumbs"><a href="index.html">Início</a> / Sobre</div></div></section>
+<section class="page-hero"><div class="wrap page-hero-inner"><h1>Inovação educacional com presença, escuta e propósito.</h1><p class="lead">A Blanc Inovações Educacionais — Blanc'IE — transforma espaços de aprendizagem, inclusão e convivência. Somos parceiros de escolas e instituições em todo o Paraná, do primeiro desenho à entrega final.</p><div class="crumbs"><a href="index.html">Início</a> / Sobre</div></div></section>
 <section class="section"><div class="wrap split">
-  <div class="reveal"><span class="eyebrow">Nossa história</span><h2>Um braço da indústria dentro da escola</h2><p class="lead">Atuamos como extensão da própria indústria na grande maioria das nossas linhas. Essa proximidade nos permite unir duas coisas que raramente caminham juntas: preço direto de fábrica e atendimento verdadeiramente consultivo.</p><p class="lead">Cada projeto começa pela escuta. Entendemos o espaço, o público e a proposta pedagógica antes de indicar qualquer produto. O resultado é um ambiente que funciona no dia a dia — seguro, acessível e durável.</p><ul class="feature-list"><li>''' + check + '''<span><strong>Escola pública e privada:</strong> soluções para diferentes realidades orçamentárias e pedagógicas.</span></li><li>''' + check + '''<span><strong>Poder público:</strong> atendimento a prefeituras e secretarias de educação com especificação técnica.</span></li><li>''' + check + '''<span><strong>Inclusão:</strong> produtos e projetos para APAEs, neurodivergência e acessibilidade.</span></li></ul></div>
+  <div class="reveal"><h2>Um braço da indústria dentro da escola</h2><p class="lead">Atuamos como extensão da própria indústria na grande maioria das nossas linhas. Essa proximidade nos permite unir duas coisas que raramente caminham juntas: preço direto de fábrica e atendimento verdadeiramente consultivo.</p><p class="lead">Cada projeto começa pela escuta. Entendemos o espaço, o público e a proposta pedagógica antes de indicar qualquer produto. O resultado é um ambiente que funciona no dia a dia — seguro, acessível e durável.</p><ul class="feature-list"><li>''' + check + '''<span><strong>Escola pública e privada:</strong> soluções para diferentes realidades orçamentárias e pedagógicas.</span></li><li>''' + check + '''<span><strong>Poder público:</strong> atendimento a prefeituras e secretarias de educação com especificação técnica.</span></li><li>''' + check + '''<span><strong>Inclusão:</strong> produtos e projetos para APAEs, neurodivergência e acessibilidade.</span></li></ul></div>
   <div class="image-card reveal"><img src="images/hero-sala-inclusiva.webp" alt="Ambiente escolar inclusivo projetado pela Blanc'IE" loading="lazy" /></div>
 </div>
 <div class="wrap stats-grid">
@@ -247,14 +247,14 @@ sobre_body = '''
   <div class="stat-box reveal"><strong>100%</strong><span>do projeto ao acompanhamento final</span></div>
 </div>
 </section>
-<section class="section process"><div class="wrap"><div class="head-row reveal"><div><span class="eyebrow">Nosso compromisso</span><h2 style="margin-top:1rem">O que nos guia todos os dias</h2></div></div>
+<section class="section process"><div class="wrap"><div class="head-row reveal"><div><h2>O que nos guia todos os dias</h2></div></div>
 <div class="solutions-grid">
   <div class="solution-card reveal"><div class="solution-body"><h3>Acessibilidade de verdade</h3><p>Não tratamos inclusão como acessório. Do tampo tátil em Braille à comunicação por olhar, buscamos autonomia para cada estudante.</p></div></div>
   <div class="solution-card reveal"><div class="solution-body"><h3>Qualidade que permanece</h3><p>Produtos pensados para o uso intensivo da rotina escolar: resistência, segurança e manutenção simples.</p></div></div>
   <div class="solution-card reveal"><div class="solution-body"><h3>Relação de confiança</h3><p>Acompanhamos gestores e educadores antes, durante e depois da entrega. Cada espaço é um relacionamento de longo prazo.</p></div></div>
   <div class="solution-card reveal"><div class="solution-body"><h3>Preço com transparência</h3><p>Como braço extensor da indústria, entregamos valor direto de fábrica sem abrir mão do suporte técnico.</p></div></div>
 </div></div></section>
-<section class="section process"><div class="wrap"><div class="head-row reveal"><div><span class="eyebrow">Da intenção ao resultado</span><h2 style="margin-top:1rem">Como uma parceria Blanc'IE acontece</h2></div><p class="lead">O processo é simples e transparente. Você participa das decisões e recebe suporte técnico em cada etapa.</p></div>
+<section class="section process"><div class="wrap"><div class="head-row reveal"><div><h2>Como uma parceria Blanc'IE acontece</h2></div><p class="lead">O processo é simples e transparente. Você participa das decisões e recebe suporte técnico em cada etapa.</p></div>
 <div class="steps">
 <div class="step reveal"><h3>1. Conversa inicial</h3><p>Conte o que a instituição precisa, o público atendido e o prazo desejado.</p></div>
 <div class="step reveal"><h3>2. Visita e diagnóstico</h3><p>Analisamos o espaço e as rotinas para indicar configurações realmente adequadas.</p></div>
@@ -292,7 +292,7 @@ cat = ''.join(cat_parts)
 
 produtos_body = '''
 <main>
-<section class="page-hero"><div class="wrap page-hero-inner"><span class="eyebrow">Catálogo Blanc'IE</span><h1>Oito linhas para equipar cada ambiente de aprendizagem.</h1><p class="lead">Esta página resume as famílias de soluções. Para nomes de produtos, marcas e fichas técnicas, acesse a <a href="catalogos.html">biblioteca de catálogos</a>.</p><div class="crumbs"><a href="index.html">Início</a> / Produtos</div></div></section>
+<section class="page-hero"><div class="wrap page-hero-inner"><h1>Oito linhas para equipar cada ambiente de aprendizagem.</h1><p class="lead">Esta página resume as famílias de soluções. Para nomes de produtos, marcas e fichas técnicas, acesse a <a href="catalogos.html">biblioteca de catálogos</a>.</p><div class="crumbs"><a href="index.html">Início</a> / Produtos</div></div></section>
 <section class="section"><div class="wrap catalog-layout">
 <aside class="catalog-aside"><h2>Navegue pelo catálogo</h2><nav aria-label="Linhas de produto">''' + nav + '''</nav><a class="btn btn-primary" href="contato.html">Solicitar orçamento ''' + arrow + '''</a><a class="btn btn-outline" style="margin-top:.7rem;width:100%" href="catalogos.html">Ver catálogos ''' + arrow + '''</a></aside>
 <div>''' + cat + '''</div>
@@ -321,18 +321,18 @@ solcards = ''.join(solparts)
 
 solucoes_body = '''
 <main>
-<section class="page-hero"><div class="wrap page-hero-inner"><span class="eyebrow">Soluções por ambiente</span><h1>Do projeto à entrega: o espaço inteiro pensado como uma experiência.</h1><p class="lead">Mais do que fornecer produtos, combinamos linhas, atendimento técnico e especificação para que cada ambiente cumpra seu papel pedagógico.</p><div class="crumbs"><a href="index.html">Início</a> / Soluções</div></div></section>
-<section class="section"><div class="wrap"><div class="head-row reveal"><div><span class="eyebrow">Ambientes que transformam</span><h2 style="margin-top:1rem">Escolha o desafio. Nós ajudamos a desenhar a resposta.</h2></div><p class="lead">Cada solução pode ser adaptada à realidade da instituição, ao público atendido e ao investimento disponível.</p></div><div class="solutions-grid">''' + solcards + '''</div></div></section>
-<section class="section process"><div class="wrap split"><div class="reveal"><span class="eyebrow">Metodologia</span><h2>Um projeto integrado, com um único interlocutor</h2><p class="lead">Você não precisa coordenar diversos fornecedores. A Blanc'IE acompanha diagnóstico, especificação, fabricação, entrega e implantação em cada uma das soluções.</p><ul class="feature-list"><li>''' + check + '''<span>Diagnóstico do espaço e das necessidades reais da equipe pedagógica.</span></li><li>''' + check + '''<span>Combinação de produtos das nossas oito linhas conforme o objetivo do ambiente.</span></li><li>''' + check + '''<span>Preço direto de fábrica na maior parte das linhas, com transparência desde o início.</span></li><li>''' + check + '''<span>Acompanhamento técnico na entrega e nas etapas seguintes.</span></li></ul></div><div class="image-card reveal"><img src="images/sala-sensorial-snoezelen.webp" alt="Sala sensorial Snoezelen implantada pela Blanc'IE" loading="lazy" /></div></div></section>
+<section class="page-hero"><div class="wrap page-hero-inner"><h1>Do projeto à entrega: o espaço inteiro pensado como uma experiência.</h1><p class="lead">Mais do que fornecer produtos, combinamos linhas, atendimento técnico e especificação para que cada ambiente cumpra seu papel pedagógico.</p><div class="crumbs"><a href="index.html">Início</a> / Soluções</div></div></section>
+<section class="section"><div class="wrap"><div class="head-row reveal"><div><h2>Escolha o desafio. Nós ajudamos a desenhar a resposta.</h2></div><p class="lead">Cada solução pode ser adaptada à realidade da instituição, ao público atendido e ao investimento disponível.</p></div><div class="solutions-grid">''' + solcards + '''</div></div></section>
+<section class="section process"><div class="wrap split"><div class="reveal"><h2>Um projeto integrado, com um único interlocutor</h2><p class="lead">Você não precisa coordenar diversos fornecedores. A Blanc'IE acompanha diagnóstico, especificação, fabricação, entrega e implantação em cada uma das soluções.</p><ul class="feature-list"><li>''' + check + '''<span>Diagnóstico do espaço e das necessidades reais da equipe pedagógica.</span></li><li>''' + check + '''<span>Combinação de produtos das nossas oito linhas conforme o objetivo do ambiente.</span></li><li>''' + check + '''<span>Preço direto de fábrica na maior parte das linhas, com transparência desde o início.</span></li><li>''' + check + '''<span>Acompanhamento técnico na entrega e nas etapas seguintes.</span></li></ul></div><div class="image-card reveal"><img src="images/sala-sensorial-snoezelen.webp" alt="Sala sensorial Snoezelen implantada pela Blanc'IE" loading="lazy" /></div></div></section>
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Tem um espaço para transformar?</h2><p>Conte sua ideia. Devolvemos uma proposta consultiva com as melhores opções para a sua instituição.</p></div><a class="btn btn-light" href="contato.html">Iniciar um projeto ''' + arrow + '''</a></div></section>
 '''
 Path('solucoes.html').write_text(page("Soluções por Ambiente | Blanc'IE", "Soluções Blanc'IE para salas de aula inclusivas, salas sensoriais, áreas externas, quadras, robótica e rotina pedagógica, do projeto à entrega.", 'solucoes.html', solucoes_body))
 
 contato_body = '''
 <main>
-<section class="page-hero"><div class="wrap page-hero-inner"><span class="eyebrow">Contato e orçamento</span><h1>Vamos conversar sobre o seu projeto?</h1><p class="lead">Preencha o formulário com os detalhes da sua necessidade. Nossa equipe entra em contato para entender o espaço, indicar soluções e preparar uma proposta.</p><div class="crumbs"><a href="index.html">Início</a> / Contato</div></div></section>
+<section class="page-hero"><div class="wrap page-hero-inner"><h1>Vamos conversar sobre o seu projeto?</h1><p class="lead">Preencha o formulário com os detalhes da sua necessidade. Nossa equipe entra em contato para entender o espaço, indicar soluções e preparar uma proposta.</p><div class="crumbs"><a href="index.html">Início</a> / Contato</div></div></section>
 <section class="section"><div class="wrap contact-grid">
-<div class="contact-info reveal"><span class="eyebrow">Atendimento consultivo</span><h2>Uma conversa é o primeiro passo</h2><p class="lead">Atendemos escolas públicas e privadas, prefeituras, secretarias de educação, APAEs e instituições em todo o Paraná. Quanto mais contexto você nos der, mais precisa será a nossa proposta.</p>
+<div class="contact-info reveal"><h2>Uma conversa é o primeiro passo</h2><p class="lead">Atendemos escolas públicas e privadas, prefeituras, secretarias de educação, APAEs e instituições em todo o Paraná. Quanto mais contexto você nos der, mais precisa será a nossa proposta.</p>
 <div class="contact-points">
 <div class="contact-point"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg></div><div><strong>Orçamentos e especificações</strong><span>Envie a lista de itens, medidas do espaço e prazo desejado. Retornamos com uma proposta consultiva.</span></div></div>
 <div class="contact-point"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div><div><strong>Atendimento em todo o Paraná</strong><span>Planejamento, entrega e acompanhamento para instituições de todas as regiões do estado.</span></div></div>
@@ -352,7 +352,7 @@ contato_body = '''
 <div class="form-success" id="formSuccess" role="status" aria-live="polite"><strong>Solicitação registrada!</strong><br />Obrigado pelo contato. Nossa equipe retornará em breve para conversar sobre o seu projeto.</div>
 </div>
 </div></section>
-<section class="section process"><div class="wrap"><div class="head-row reveal"><div><span class="eyebrow">Antes de escrever</span><h2 style="margin-top:1rem">O que vale registrar na sua mensagem</h2></div><p class="lead">Alguns detalhes aceleram o diagnóstico e deixam a proposta mais próxima do que a sua instituição realmente precisa.</p></div>
+<section class="section process"><div class="wrap"><div class="head-row reveal"><div><h2>O que vale registrar na sua mensagem</h2></div><p class="lead">Alguns detalhes aceleram o diagnóstico e deixam a proposta mais próxima do que a sua instituição realmente precisa.</p></div>
 <div class="path-grid">
 <div class="path-card reveal"><span class="product-index">01 — ESPAÇO</span><h3>Onde será implantado</h3><p>Informe o tipo de ambiente, a área disponível e se já existe mobiliário a manter ou substituir.</p></div>
 <div class="path-card reveal"><span class="product-index">02 — PÚBLICO</span><h3>Quem vai utilizar</h3><p>Descreva a faixa etária, a quantidade de estudantes e eventuais necessidades de acessibilidade.</p></div>
@@ -537,7 +537,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
 
 lib_body = """
 <main>
-<section class="catalog-hero" id="catalogLibrary"><div class="wrap catalog-hero-inner"><div><h1>Cada produto no seu lugar.</h1><p class="lead">Explore as publicações Blanc'IE por capa, linha ou nome de produto. Abra a ficha para ver os itens originais de cada PDF, as páginas de referência e o documento completo.</p><div class="crumbs"><a href="index.html">Início</a> / Catálogos</div></div><div class="hero-stack"><div class="hero-sheet"><img src="images/catalogos/catalogo-completo.webp" alt="Capa do Catálogo Completo 2026 da Blanc'IE" /></div><div class="hero-badge"><strong>14</strong><span>publicações originais</span></div></div></div></section>
+<section class="catalog-hero" id="catalogLibrary"><div class="wrap catalog-hero-inner"><div><h1>Cada produto no seu <span class="title-blue">lugar.</span></h1><p class="lead">Explore as publicações Blanc'IE por capa, linha ou nome de produto. Abra a ficha para ver os itens originais de cada PDF, as páginas de referência e o documento completo.</p><div class="crumbs"><a href="index.html">Início</a> / Catálogos</div></div><div class="hero-stack"><div class="hero-sheet"><img src="images/catalogos/catalogo-completo.webp" alt="Capa do Catálogo Completo 2026 da Blanc'IE" /></div><div class="hero-badge"><strong>14</strong><span>publicações originais</span></div></div></div></section>
 <section class="section"><div class="wrap"><div class="library-layout">
 <aside class="library-aside" aria-label="Filtros da biblioteca"><h2>Famílias</h2><nav id="libraryNav"></nav></aside>
 <div class="library-main">
