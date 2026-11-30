@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 from urllib.parse import quote
+import html as html_lib
 
 s = Path('index.html').read_text()
 h = s[:s.index('<main>')]
@@ -14,204 +15,8 @@ header = header.replace('<a href="index.html" class="active" aria-current="page"
 footer = s[s.index('<footer class="site-footer">'):s.rindex('<script>')]
 script = s[s.rindex('<script>'):s.index('</body>')]
 
-extra = """  .field input::placeholder, .field textarea::placeholder { color: var(--muted); }
-  .catalog-hero { background: var(--black); color: #fff; border-bottom: 1px solid rgba(255,255,255,.12); overflow: hidden; }
-  .catalog-hero-inner { padding: clamp(3.5rem, 7vw, 6rem) 1.25rem clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .catalog-hero h1 { font-size: clamp(2.4rem, 4.8vw, 4.1rem); }
-  .catalog-hero .title-blue { color: #7BA9FF; }
-  .catalog-hero .lead { color: #C5CAD8; margin-top: 1.3rem; max-width: 620px; }
-  .catalog-hero .crumbs { color: #B7C0D4; }
-  .catalog-hero .crumbs a:hover { color: #FFD67A; }
-  .hero-stack { position: relative; width: 100%; max-width: 430px; aspect-ratio: 1/1; margin-inline: auto; }
-  .hero-stack::before { content: ''; position: absolute; inset: 4% 2% 8% 12%; border: 1px solid rgba(255,255,255,.14); border-radius: 26px; transform: rotate(5deg); }
-  .hero-stack::after { content: ''; position: absolute; inset: 8% 10% 4% 4%; border: 1px solid rgba(255,200,69,.55); border-radius: 26px; transform: rotate(-4deg); }
-  .hero-sheet { position: absolute; inset: 0 16% 4% 16%; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgba(0,0,0,.5); transform: rotate(1deg); }
-  .hero-sheet img { width: 100%; height: 100%; object-fit: contain; }
-  .hero-badge { position: absolute; right: -1rem; bottom: 1.2rem; z-index: 2; border-radius: 14px; background: linear-gradient(135deg, #EF3B42, #F58250 55%, #FFC845); color: #fff; padding: .9rem 1.1rem; box-shadow: 0 18px 36px rgba(0,0,0,.35); }
-  .hero-badge strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; letter-spacing: -.05em; line-height: 1; }
-  .hero-badge span { font-size: .72rem; font-weight: 600; }
+extra = """"""
 
-  .library-layout { display: grid; grid-template-columns: 220px 1fr; gap: clamp(1.8rem, 4vw, 3.5rem); align-items: start; }
-  .library-aside { position: sticky; top: 100px; }
-  .library-aside h2 { font-family: 'Geist', sans-serif; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted-strong); margin-bottom: .9rem; }
-  .library-aside nav { display: grid; gap: .15rem; }
-  .library-aside button { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; border-radius: 9px; padding: .65rem .8rem; background: transparent; color: var(--muted-strong); font: inherit; font-size: .85rem; font-weight: 600; text-align: left; cursor: pointer; }
-  .library-aside button:hover { background: var(--soft); color: var(--ink); }
-  .library-aside button[aria-pressed='true'] { background: var(--azul); color: #fff; }
-  .library-aside button span { font-size: .72rem; opacity: .65; }
-  .library-main { min-width: 0; }
-  .library-toolbar { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; justify-content: space-between; margin-bottom: .4rem; }
-  .library-search-label { font-size: .78rem; font-weight: 700; color: var(--muted-strong); }
-  .library-search { flex: 1 1 320px; min-width: 240px; padding: .95rem 1.1rem; border: 1px solid var(--border-soft); border-radius: 12px; font: inherit; font-size: .92rem; color: var(--ink); background: #fff; }
-  .library-search:focus { outline: none; border-color: var(--laranja-texto); box-shadow: 0 0 0 3px rgba(232,96,12,.12); }
-  .library-count { font-size: .86rem; color: var(--muted-strong); }
-  .library-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
-  .library-card { position: relative; border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; display: flex; flex-direction: column; min-width: 0; transition: transform .25s, box-shadow .25s, border-color .25s; }
-  .library-card:hover { transform: translateY(-4px); border-color: rgba(232,96,12,.35); box-shadow: 0 18px 40px rgba(0,0,0,.09); }
-  .library-card h2 { font-size: 1.35rem; margin: 0; }
-  .library-card p { font-size: .87rem; color: var(--muted-strong); line-height: 1.6; margin: 0; flex: 1; }
-  .library-card .chip-row { margin: 0; }
-  .library-card .chip { font-size: .7rem; }
-  .library-cover { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4/3; overflow: hidden; background: #F2ECE6; border: 0; padding: 1.4rem 0 0; cursor: pointer; }
-  .library-cover::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 20%, rgba(255,255,255,.7), rgba(242,236,230,.25)); }
-  .library-cover img { position: relative; z-index: 1; width: auto; height: 100%; max-width: 82%; object-fit: contain; border-radius: 7px; box-shadow: 0 14px 30px rgba(0,0,0,.22); transition: transform .5s; }
-  .library-card:hover .library-cover img { transform: translateY(-6px) scale(1.02); }
-  .cover-caption { display: none; }
-  .cover-family { position: absolute; z-index: 2; left: .85rem; bottom: .85rem; background: var(--ink); color: #fff; border-radius: 999px; padding: .4rem .75rem; font-size: .66rem; font-weight: 700; letter-spacing: .04em; }
-  .library-card-body { padding: 1.35rem; display: flex; flex-direction: column; gap: .8rem; flex: 1; }
-  .library-card-body > p { flex: 1; }
-  .library-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .74rem; color: var(--muted-strong); }
-  .library-card-actions { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
-  .library-card-actions .product-link { border: 0; background: none; padding: 0; }
-  .library-card .btn { margin-top: .2rem; font-size: .78rem; padding: .55rem .85rem; }
-  .library-toolbar, .library-search, .library-section-title { scroll-margin-top: 100px; }
-  .library-card[data-hidden='true'] { display: none; }
-  .library-empty { display: none; border: 1px dashed var(--border-soft); border-radius: 18px; padding: 2.2rem; text-align: center; background: #fff; }
-  .library-empty.show { display: block; }
-  .library-empty p { color: var(--muted-strong); margin: 0; }
-  .catalog-results { margin: 1.5rem 0 .6rem; display: none; }
-  .catalog-results.show { display: block; }
-  .catalog-results h3 { font-size: 1.1rem; margin-bottom: .8rem; }
-  .library-section-title { margin: 2.5rem 0 1rem; font-size: clamp(1.5rem, 3vw, 2rem); }
-  .library-intro { margin: -.4rem 0 1.4rem; max-width: 780px; font-size: .9rem; color: var(--muted-strong); line-height: 1.6; }
-  .library-index article { min-width: 0; }
-  .library-index p { overflow-wrap: anywhere; }
-  .library-index { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
-  .library-index article { border-top: 1px solid var(--line); padding-top: 1.2rem; }
-  .library-index h3 { font-size: 1rem; margin: 0 0 .6rem; }
-  .library-index p { font-size: .88rem; color: var(--muted-strong); line-height: 1.6; margin: 0; }
-
-  .catalog-detail { display: none; }
-  .catalog-detail.open, .catalog-detail:target { display: block; }
-  .catalog-detail .crumbs { margin-bottom: 1.1rem; }
-  .detail-hero { background: var(--soft); border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: 260px 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
-  .detail-cover { border-radius: 16px; overflow: hidden; aspect-ratio: 1.414/2; box-shadow: 0 18px 40px rgba(0,0,0,.15); background: #fff; display: grid; place-items: center; }
-  .detail-cover img { width: 100%; height: 100%; object-fit: contain; }
-  .detail-grid > div:first-child > p { font-size: .76rem; color: var(--muted-strong); text-align: center; margin: .7rem 0 0; }
-  .detail-body > p { font-size: .93rem; color: var(--muted); max-width: 720px; line-height: 1.65; margin: .9rem 0 1.2rem; }
-  .detail-head h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
-  .detail-head p { color: var(--muted); font-size: .93rem; margin: .9rem 0 1.2rem; max-width: 720px; }
-  .detail-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
-  .detail-actions .btn { font-size: .84rem; padding: .75rem 1.2rem; }
-  .detail-actions .product-link { padding: .75rem .2rem; }
-  .detail-sections { margin-top: 2.2rem; display: grid; gap: 1.3rem; }
-  .detail-section { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 1.3rem 1.4rem; }
-  .detail-section h3::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #EF3B42, #FFC845); margin-right: .55rem; vertical-align: middle; }
-  .detail-section h3 { font-size: 1.16rem; margin-bottom: .9rem; }
-  .detail-section .page-ref { font-family: 'Geist', sans-serif; font-size: .72rem; color: var(--laranja-texto); letter-spacing: .08em; margin-left: .6rem; }
-  .item-tags { display: flex; flex-wrap: wrap; gap: .45rem; }
-  .item-tags span { font-size: .78rem; padding: .5rem .75rem; border: 1px solid var(--border-soft); background: var(--soft); border-radius: 8px; line-height: 1.35; }
-  .item-tags a { font-size: .78rem; padding: .5rem .75rem; border: 1px solid var(--border-soft); background: var(--soft); border-radius: 8px; line-height: 1.35; text-align: left; color: var(--ink); }
-  .item-tags a:hover { border-color: var(--laranja-texto); color: var(--laranja-texto); }
-  .detail-sections:empty::after { content: 'Consulte o PDF desta publicação para a lista completa de itens.'; display: block; font-size: .86rem; color: var(--muted-strong); border-top: 1px solid var(--line); padding-top: 1.4rem; }
-  .detail-gallery { margin-top: 2.5rem; }
-  .detail-gallery h3 { margin-bottom: 1rem; }
-  .gallery-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
-  .gallery-strip a { display: block; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--soft); transition: transform .25s, box-shadow .25s; }
-  .gallery-strip a:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(0,0,0,.1); }
-  .gallery-strip img { width: 100%; aspect-ratio: 1/1.414; object-fit: contain; object-position: top center; background: #fff; }
-  .gallery-strip span { display: block; padding: .6rem .7rem; font-size: .72rem; color: var(--muted-strong); line-height: 1.4; }
-  .catalog-aside nav a::after { content: '↗'; font-size: .8rem; color: var(--laranja); opacity: .5; }
-  .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .catalog-aside a:focus-visible, .library-aside button:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(255,200,69,.55); outline-offset: 3px; }
-  @media (max-width: 420px) { .brand-logo { height: 44px; } .hero-cta .btn { width: 100%; } }
-  @media (max-width: 420px) { .cta-inner .btn { width: 100%; } .footer-bottom { flex-direction: column; gap: .4rem; } .footer-grid .brand-logo { height: 64px; } }
-  .cta-inner { padding-block: clamp(3.5rem,7vw,5rem); }
-  /* inner pages */
-  .page-hero { background: var(--soft); border-bottom: 1px solid var(--line); overflow: hidden; }
-  .page-hero-inner { padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); position: relative; }
-  .page-hero h1 { max-width: 900px; }
-  .page-hero .lead { max-width: 690px; margin-top: 1.3rem; }
-  .crumbs { font-size: .8rem; color: var(--muted-strong); margin-top: 1.5rem; font-family: 'Geist', sans-serif; }
-  .crumbs a:hover { color: var(--laranja); }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5.5rem); align-items: center; }
-  .split .image-card { border-radius: 24px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.1); aspect-ratio: 4/3.4; }
-  .split .image-card img { width: 100%; height: 100%; object-fit: cover; }
-  .split h2 { margin-top: 0; }
-  .split .lead { margin-top: 1.2rem; }
-  .feature-list { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; gap: .9rem; }
-  .feature-list li { display: flex; gap: .85rem; align-items: flex-start; font-size: .94rem; line-height: 1.55; }
-  .feature-list li svg { color: var(--laranja); margin-top: .12rem; }
-  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3.5rem; }
-  .stat-box { border: 1px solid var(--line); border-radius: 18px; padding: 1.8rem; background: #fff; }
-  .stat-box strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 800; letter-spacing: -.06em; color: var(--laranja); }
-  .stat-box span { font-size: .86rem; color: var(--muted); }
-  .catalog-layout { display: grid; grid-template-columns: 250px 1fr; gap: 3rem; align-items: start; }
-  .catalog-aside { position: sticky; top: 100px; }
-  .catalog-aside h2 { font-family: 'Geist', sans-serif; font-size: .86rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-strong); margin-bottom: 1rem; }
-  .catalog-aside nav a { display: flex; align-items: center; justify-content: space-between; padding: .68rem .85rem; border-radius: 9px; font-size: .83rem; font-weight: 600; color: var(--muted-strong); transition: background .2s, color .2s; }
-  .catalog-aside nav a:hover, .catalog-aside nav a:focus-visible { background: #EADFD5; color: #7A3202; }
-  .catalog-aside .btn { margin-top: 1.4rem; width: 100%; }
-  .catalog-item { display: grid; grid-template-columns: 320px 1fr; gap: 2rem; padding: 2.5rem 0; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
-  .catalog-item:first-child { border-top: 0; padding-top: 0; }
-  .catalog-thumb { border-radius: 18px; overflow: hidden; aspect-ratio: 4/3; box-shadow: 0 12px 30px rgba(0,0,0,.08); }
-  .catalog-thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .catalog-item h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); }
-  .catalog-item p { color: var(--muted); font-size: .92rem; line-height: 1.65; margin: .9rem 0 1.2rem; }
-  .catalog-item ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
-  .catalog-item li { font-size: .85rem; color: var(--muted-strong); display: flex; gap: .55rem; align-items: baseline; }
-  .catalog-item li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--laranja); flex: 0 0 auto; }
-  .solutions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
-  .solution-card { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: #fff; display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; }
-  .solution-card:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(0,0,0,.08); }
-  .solution-card > img { width: 100%; height: 230px; object-fit: cover; }
-  .solution-body { padding: 1.7rem; flex: 1; display: flex; flex-direction: column; }
-  .solution-body h3 { font-size: 1.3rem; }
-  .solution-body p { font-size: .9rem; color: var(--muted); margin: .75rem 0 1.2rem; flex: 1; }
-  .solution-body ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
-  .solution-body li { font-size: .85rem; display: flex; gap: .6rem; align-items: flex-start; }
-  .solution-body li::before { content: ''; width: 6px; height: 6px; background: var(--laranja); border-radius: 50%; margin-top: .5rem; flex: none; }
-  .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
-  .contact-info h2 { margin-top: 0; }
-  .contact-info .lead { margin-top: 1.2rem; }
-  .contact-points { margin-top: 2rem; display: grid; gap: 1rem; }
-  .contact-point { display: flex; gap: 1rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 15px; padding: 1.15rem; background: #fff; }
-  .contact-point .audience-icon { flex: none; }
-  .contact-point strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: .92rem; }
-  .contact-point span { display: block; font-size: .84rem; color: var(--muted); margin-top: .25rem; line-height: 1.5; }
-  .form-card { border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: 0 20px 55px rgba(0,0,0,.07); background: #fff; }
-  .form-card h3 { font-size: 1.35rem; margin-bottom: .5rem; }
-  .form-card > p { font-size: .88rem; color: var(--muted); margin: 0 0 1.6rem; }
-  .field { margin-bottom: 1.1rem; }
-  .field label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: .45rem; }
-  .field input, .field select, .field textarea { width: 100%; border: 1px solid #DDD7D0; border-radius: 10px; padding: .82rem .95rem; font-size: .9rem; font-family: inherit; color: var(--ink); background: #fff; transition: border-color .2s, box-shadow .2s; outline: none; }
-  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--laranja); box-shadow: 0 0 0 3px rgba(232,96,12,.1); }
-  .field textarea { resize: vertical; min-height: 115px; }
-  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .form-card .btn { width: 100%; margin-top: .6rem; }
-  .form-note { font-size: .8rem; color: var(--muted-strong); text-align: center; margin-top: .9rem; }
-  .form-success { display: none; background: #F1F8F2; border: 1px solid #CDE6D1; border-radius: 14px; padding: 1.2rem; margin-top: 1rem; font-size: .9rem; color: #256b32; }
-  .form-success.show { display: block; }
-  button:disabled { opacity: .65; cursor: wait; }
-  .form-card form[style*="none"] + .form-success { border-radius: 14px; }
-  .path-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
-  .path-card { border: 1px solid var(--line); border-radius: 20px; background: #fff; padding: 1.7rem; }
-  .path-card .product-index { display: block; margin-bottom: .7rem; }
-  .path-card h3 { font-size: 1.08rem; }
-  .path-card p { font-size: .88rem; color: var(--muted); margin: .7rem 0 1.1rem; line-height: 1.6; }
-  .path-card a { font-size: .84rem; }
-  .field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #C0392B; box-shadow: 0 0 0 3px rgba(192,57,43,.08); }
-  .field-error { display: none; color: #C0392B; font-size: .76rem; margin-top: .35rem; }
-  .field-error.show { display: block; }
-  @media (max-width: 960px) {
-    .catalog-layout { grid-template-columns: 1fr; }
-    .catalog-aside { position: static; }
-    .catalog-aside nav { display: flex; flex-wrap: wrap; gap: .35rem; }
-    .catalog-aside .btn { width: auto; }
-    .contact-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 760px) {
-    .split, .solutions-grid, .stats-grid, .path-grid, .library-grid, .library-index { grid-template-columns: 1fr; }
-    .catalog-item { grid-template-columns: 1fr; gap: 1.3rem; padding: 2rem 0; }
-    .field-row { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 960px) {
-    .catalog-hero-inner, .detail-hero, .library-layout, .detail-grid { grid-template-columns: 1fr; }
-    .hero-stack { max-width: 320px; }
-    .library-aside { position: static; }
-    .library-aside nav { display: flex; flex-wrap: wrap; }
-    .library-aside button { width: auto; }
-  }
-  @media (max-width: 600px) { .gallery-strip, .library-grid { grid-template-columns: repeat(2, 1fr); } }"""
 h = h.replace('</style>', extra + '\n</style>')
 
 ORIG_TITLE = "<title>Blanc'IE | Mobiliário, Inclusão e Soluções Educacionais em todo o Brasil</title>"
@@ -292,7 +97,7 @@ cat = ''.join(cat_parts)
 
 produtos_body = '''
 <main>
-<section class="page-hero"><div class="wrap page-hero-inner"><h1>Oito linhas para equipar cada ambiente de aprendizagem.</h1><p class="lead">Esta página resume as famílias de soluções. Para nomes de produtos, marcas e fichas técnicas, acesse a <a href="catalogos.html">biblioteca de catálogos</a>.</p><div class="crumbs"><a href="index.html">Início</a> / Produtos</div></div></section>
+<section class="page-hero"><div class="wrap page-hero-inner"><h1>Oito linhas para equipar cada ambiente de aprendizagem.</h1><p class="lead">Esta página resume as famílias de soluções. Para nomes de produtos, marcas e fichas técnicas, acesse as <a href="catalogos.html">fichas dos catálogos</a>.</p><div class="crumbs"><a href="index.html">Início</a> / Produtos</div></div></section>
 <section class="section"><div class="wrap catalog-layout">
 <aside class="catalog-aside"><h2>Navegue pelo catálogo</h2><nav aria-label="Linhas de produto">''' + nav + '''</nav><a class="btn btn-primary" href="contato.html">Solicitar orçamento ''' + arrow + '''</a><a class="btn btn-outline" style="margin-top:.7rem;width:100%" href="catalogos.html">Ver catálogos ''' + arrow + '''</a></aside>
 <div>''' + cat + '''</div>
@@ -453,23 +258,23 @@ contato_html = contato_html.replace('<script>\n  const menuBtn', extra_script + 
 Path('contato.html').write_text(contato_html)
 
 catalog_keys = ['interativo', 'completo', 'resumido', 'mobiliario', 'ecoclean', 'colibri', 'playgrounds', 'sala-sensorial', 'real-touch', 'clifordx', 'ecostore', 'mozzer', 'pisos', 'robotica']
-gallery_previews = {
-    'interativo': [2, 3, 4, 5, 6, 7, 8],
-    'completo': [1, 2, 3, 4, 5],
-    'resumido': [3, 4, 5, 6],
-    'mobiliario': [3, 4, 5, 6],
-    'ecoclean': [2, 3, 4, 5],
-    'colibri': [],
-    'playgrounds': [10, 14, 16],
-    'sala-sensorial': [1],
-    'real-touch': [],
-    'clifordx': [1],
-    'ecostore': [1, 11, 14, 16],
-    'mozzer': [1, 4, 5],
-    'pisos': [1, 2, 3, 4],
-    'robotica': [1, 3, 5, 8],
-}
 catalog_families = ['Visão geral', 'Visão geral', 'Visão geral', 'Mobiliário', 'Conservação', 'Inclusão', 'Recreação', 'Inclusão', 'Tecnologia', 'Tecnologia', 'Papelaria', 'Pedagogia', 'Esporte', 'Robótica']
+catalog_photos = {
+    'interativo': 'images/hero-sala-inclusiva-hd.webp',
+    'completo': 'images/mobiliario-inclusivo.webp',
+    'resumido': 'images/materiais-escolares.webp',
+    'mobiliario': 'images/mobiliario-inclusivo.webp',
+    'ecoclean': 'images/mobiliario-inclusivo.webp',
+    'colibri': 'images/tecnologia-assistiva.webp',
+    'playgrounds': 'images/playground-modular.webp',
+    'sala-sensorial': 'images/sala-sensorial-snoezelen.webp',
+    'real-touch': 'images/tecnologia-assistiva.webp',
+    'clifordx': 'images/tecnologia-assistiva.webp',
+    'ecostore': 'images/materiais-escolares.webp',
+    'mozzer': 'images/robotica-brinquedos.webp',
+    'pisos': 'images/pisos-esportivos.webp',
+    'robotica': 'images/robotica-brinquedos.webp',
+}
 catalog_data = {}
 for part in ('a', 'b', 'c'):
     source = Path('.references/catalog-' + part + '.json')
@@ -477,158 +282,259 @@ for part in ('a', 'b', 'c'):
         catalog_data.update(json.loads(source.read_text()))
 
 def esc(value):
-    return str(value).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+    return html_lib.escape(str(value), quote=True)
 
-def gallery_label(data, page_num, fallback=''):
-    labels = []
-    for sec in data.get('sections', []):
-        pages = sec.get('pages') or ([sec['page']] if sec.get('page') else [])
-        if page_num not in pages:
-            continue
-        name = str(sec.get('name', '')).strip()
-        if name and name.casefold() not in {label.casefold() for label in labels}:
-            labels.append(name)
-    return ' · '.join(labels[:2]) or fallback or 'Página do catálogo'
+def norm(value):
+    return ' '.join(str(value).split()).casefold()
+
+def contact_url(key, title):
+    subject = 'Solicitação do catálogo ' + title
+    body = ('Olá, Blanc’IE!\\n\\nGostaria de receber mais informações sobre o catálogo “' + title + '”.\\n'
+            'Público atendido: \\nAmbiente / projeto: \\nCidade e estado: \\nPrazo: \\n\\nObrigado.')
+    return 'https://wa.me/?text=' + quote(subject + '\\n\\n' + body, safe='')
 
 lib_cards = []
 for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     key = catalog_keys[index]
     data = catalog_data.get(key, {})
-    terms = [title, desc, pdf, catalog_families[index]] + tags
-    for sec in data.get('sections', []):
-        terms.append(sec.get('name', ''))
-        terms.extend(item for item in sec.get('items', []) if '@' not in item)
-    searchable = esc(' '.join(terms).lower())
-    lib_cards.append('<article class="library-card reveal" data-hidden="false" data-catalog="' + key + '" data-family="' + esc(catalog_families[index]) + '" data-search="' + searchable + '"><a class="library-cover" href="#catalogo-' + key + '" data-open="' + key + '" aria-label="Abrir ficha de ' + esc(title) + '"><img src="' + cover + '" alt="Capa do catálogo ' + esc(title) + '" loading="lazy" /></a><div class="library-card-body"><span class="product-index">CATÁLOGO EM PDF</span><h2 class="library-card-title">' + esc(title) + '</h2><p>' + esc(desc) + '</p><div class="chip-row">' + ''.join('<span class="chip">' + esc(t) + '</span>' for t in tags) + '</div><div class="library-card-actions"><a class="product-link" href="#catalogo-' + key + '" data-open="' + key + '">Ver itens e páginas ' + arrow + '</a><a class="btn btn-outline" href="contato.html?catalogo=' + quote(pdf, safe='') + '">Solicitar</a></div></div></article>')
+    family = catalog_families[index]
+    sections = [s for s in data.get('sections', []) if 'orçamento' not in str(s.get('name', '')).casefold()]
+    previews = []
+    seen = set()
+    for section in sections:
+        for item in section.get('items', []):
+            label = str(item).strip()
+            marker = norm(label)
+            if not label or '@' in label or marker in seen:
+                continue
+            seen.add(marker)
+            previews.append(label)
+        if len(previews) >= 4:
+            break
+    terms = [title, desc, family] + tags + [data.get('headline', '')]
+    for section in sections:
+        terms.append(section.get('name', ''))
+        terms.extend(str(i) for i in section.get('items', []) if '@' not in str(i))
+    lib_cards.append(
+        '<article class="showcase-card reveal" data-hidden="false" data-catalog="' + key + '" data-family="' + esc(family) + '" data-search="' + esc(' '.join(terms).casefold()) + '">'
+        '<button class="showcase-visual" type="button" data-open="' + key + '" aria-label="Ver detalhes de ' + esc(title) + '">'
+        '<span class="showcase-photo"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" /></span>'
+        '<span class="showcase-cover"><img src="' + cover + '" alt="Capa do catálogo ' + esc(title) + '" loading="lazy" /></span>'
+        '<span class="showcase-family">' + esc(family) + '</span></button>'
+        '<div class="showcase-body"><span class="product-index">CATÁLOGO COMERCIAL</span>'
+        '<h2 class="showcase-title">' + esc(title) + '</h2>'
+        '<p class="showcase-desc">' + esc(data.get('headline') or desc) + '</p>'
+        '<ul class="showcase-highlights">' + ''.join('<li>' + esc(item) + '</li>' for item in previews[:3]) + '</ul>'
+        '<div class="chip-row">' + ''.join('<span class="chip">' + esc(t) + '</span>' for t in tags[:3]) + '</div>'
+        '<div class="showcase-actions"><button class="product-link" type="button" data-open="' + key + '">Ver detalhes ' + arrow + '</button>'
+        '<a class="btn btn-primary" href="' + contact_url(key, title) + '" target="_blank" rel="noopener">Falar no WhatsApp</a></div>'
+        '</div></article>')
 
 detail_parts = []
 for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     key = catalog_keys[index]
     data = catalog_data.get(key, {})
     section_parts = []
+    total_items = 0
     seen_items = set()
-    for sec in data.get('sections', []):
-        if 'orçamento' in sec.get('name', '').lower():
+    for section in data.get('sections', []):
+        name = str(section.get('name', '')).strip()
+        if 'orçamento' in name.casefold():
             continue
         items = []
-        for item in sec.get('items', []):
-            marker = item.casefold()
-            if '@' in item or marker in seen_items:
+        for item in section.get('items', []):
+            label = str(item).strip()
+            marker = norm(label)
+            if not label or '@' in label or marker in seen_items:
                 continue
             seen_items.add(marker)
-            items.append(item)
+            items.append(label)
         if not items:
             continue
-        pages = sec.get('pages') or ([sec['page']] if sec.get('page') else [])
+        total_items += len(items)
+        pages = section.get('pages') or ([section['page']] if section.get('page') else [])
         page_ref = ' <span class="page-ref">pág. ' + esc(', '.join(str(page) for page in pages)) + '</span>' if pages else ''
-        section_parts.append('<div class="detail-section"><h3>' + esc(sec.get('name', '')) + page_ref + '</h3><div class="item-tags">' + ''.join('<span>' + esc(item) + '</span>' for item in items) + '</div></div>')
-    gallery_parts = []
-    page_labels = {item.get('page'): item.get('label', '') for item in data.get('pages', [])}
-    for page_num in gallery_previews.get(key, []):
-        image = 'images/catalogos/paginas/' + key + '-' + str(page_num) + '.webp'
-        if not Path(image).exists():
-            continue
-        label = esc(page_labels.get(page_num) or gallery_label(data, page_num))
-        gallery_parts.append('<a href="' + pdf + '#page=' + str(page_num) + '" target="_blank" rel="noopener" aria-label="Abrir PDF na página ' + str(page_num) + '"><img src="' + image + '" alt="' + label + '" loading="lazy" /><span>Página ' + str(page_num) + ' — ' + label + '</span></a>')
-    gallery_html = ''
-    if gallery_parts:
-        gallery_html = '<div class="detail-gallery"><h3>Páginas do catálogo</h3><div class="gallery-strip">' + ''.join(gallery_parts) + '</div></div>'
-    detail_parts.append('<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"><div class="wrap"><div class="crumbs"><a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div><div class="detail-hero"><div><div class="detail-cover"><img src="' + cover + '" alt="Capa do catálogo ' + esc(title) + '" loading="lazy" /></div></div><div class="detail-body"><h2>' + esc(title) + '</h2><p>' + esc(data.get('headline') or desc) + '</p><div class="chip-row">' + ''.join('<span class="chip">' + esc(t) + '</span>' for t in tags) + '</div><div class="detail-actions"><a class="btn btn-dark" href="' + pdf + '" target="_blank" rel="noopener">Abrir PDF ' + arrow + '</a><a class="btn btn-outline" href="contato.html?catalogo=' + quote(pdf, safe='') + '">Solicitar este catálogo</a><a class="product-link" href="#catalogLibrary" data-close>Voltar à biblioteca</a></div><div class="detail-sections">' + ''.join(section_parts) + '</div>' + gallery_html + '</div></div></div></section>')
+        section_parts.append('<div class="detail-section"><h3>' + esc(name) + page_ref + '</h3><div class="item-tags">' + ''.join('<span>' + esc(item) + '</span>' for item in items) + '</div></div>')
+    detail_parts.append(
+        '<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"><div class="wrap">'
+        '<div class="crumbs"><a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div>'
+        '<div class="detail-hero"><div class="detail-cover"><img src="' + cover + '" alt="Capa do catálogo ' + esc(title) + '" loading="lazy" /></div>'
+        '<div class="detail-body"><span class="product-index">FICHA DO CATÁLOGO</span><h2>' + esc(title) + '</h2>'
+        '<p>' + esc(data.get('headline') or desc) + '</p>'
+        '<div class="detail-metrics"><div><strong>' + str(len(section_parts)) + '</strong><span>grupos de solução</span></div><div><strong>' + str(total_items) + '</strong><span>itens catalogados</span></div><div><strong>' + esc(catalog_families[index]) + '</strong><span>família principal</span></div></div>'
+        '<div class="chip-row">' + ''.join('<span class="chip">' + esc(t) + '</span>' for t in tags) + '</div>'
+        '<p class="detail-note">A relação abaixo é um recorte do conteúdo original. A equipe Blanc’IE envia o catálogo completo e especifica os itens conforme o seu projeto.</p>'
+        '<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '" target="_blank" rel="noopener">Falar no WhatsApp ' + arrow + '</a>'
+        '<a class="btn btn-outline" href="contato.html?catalogo=' + quote(pdf, safe='') + '">Preencher formulário</a>'
+        '<button class="product-link" type="button" data-close>Voltar aos catálogos</button></div>'
+        '</div></div>'
+        '<div class="detail-sections">' + ''.join(section_parts) + '</div>'
+        '<div class="detail-foot"><p><strong>Quer o catálogo na mão?</strong> Receba a publicação completa e uma especificação alinhada ao seu espaço.</p>'
+        '<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '" target="_blank" rel="noopener">Solicitar pelo WhatsApp</a>'
+        '<a class="btn btn-outline" href="contato.html?catalogo=' + quote(pdf, safe='') + '">Solicitar por formulário</a></div></div>'
+        '</div></section>')
+
+showcase_css = """
+  .catalog-hero { background: var(--black); color: #fff; border-bottom: 1px solid rgba(255,255,255,.12); overflow: hidden; }
+  .catalog-hero-inner { padding: clamp(3.5rem, 7vw, 6rem) 1.25rem clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .catalog-hero h1 { font-size: clamp(2.4rem, 4.8vw, 4.1rem); }
+  .catalog-hero .title-blue { color: #7BA9FF; }
+  .catalog-hero .lead { color: #C5CAD8; margin-top: 1.3rem; max-width: 620px; }
+  .catalog-hero .crumbs { color: #B7C0D4; }
+  .catalog-hero .crumbs a:hover { color: #FFD67A; }
+  .hero-stack { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1/1; margin-inline: auto; }
+  .hero-stack::before { content: ''; position: absolute; inset: 4% 2% 8% 12%; border: 1px solid rgba(255,255,255,.14); border-radius: 26px; transform: rotate(5deg); }
+  .hero-stack::after { content: ''; position: absolute; inset: 8% 10% 4% 4%; border: 1px solid rgba(255,200,69,.55); border-radius: 26px; transform: rotate(-4deg); }
+  .hero-sheet { position: absolute; inset: 0 16% 4% 16%; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgba(0,0,0,.5); transform: rotate(1deg); }
+  .hero-sheet img { width: 100%; height: 100%; object-fit: contain; }
+  .hero-badge { position: absolute; right: -1rem; bottom: 1.2rem; z-index: 2; border-radius: 14px; background: var(--laranja-texto); color: #fff; padding: .9rem 1.1rem; box-shadow: 0 18px 36px rgba(0,0,0,.35); }
+  .hero-badge strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; letter-spacing: -.05em; line-height: 1; }
+  .hero-badge span { font-size: .72rem; font-weight: 600; }
+  .showcase-layout { display: grid; grid-template-columns: 220px 1fr; gap: clamp(1.8rem, 4vw, 3.5rem); align-items: start; }
+  .showcase-aside { position: sticky; top: 100px; }
+  .showcase-aside h2 { font-family: 'Geist', sans-serif; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted-strong); margin-bottom: .9rem; }
+  .showcase-aside nav { display: grid; gap: .15rem; }
+  .showcase-aside button { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; border-radius: 9px; padding: .65rem .8rem; background: transparent; color: var(--muted-strong); font: inherit; font-size: .85rem; font-weight: 600; text-align: left; cursor: pointer; }
+  .showcase-aside button:hover { background: var(--soft); color: var(--ink); }
+  .showcase-aside button[aria-pressed='true'] { background: var(--laranja-texto); color: #fff; }
+  .showcase-aside button span { font-size: .72rem; opacity: .75; }
+  .showcase-main { min-width: 0; }
+  .showcase-toolbar { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; justify-content: space-between; margin-bottom: .4rem; }
+  .showcase-search-label { font-size: .78rem; font-weight: 700; color: var(--muted-strong); }
+  .showcase-search { flex: 1 1 320px; min-width: 240px; padding: .95rem 1.1rem; border: 1px solid var(--border-soft); border-radius: 12px; font: inherit; font-size: .92rem; color: var(--ink); background: #fff; }
+  .showcase-search:focus { outline: none; border-color: var(--laranja-texto); box-shadow: 0 0 0 3px rgba(232,96,12,.12); }
+  .showcase-count { font-size: .86rem; color: var(--muted-strong); }
+  .showcase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
+  .showcase-card { border: 1px solid var(--line); border-radius: 22px; background: #fff; overflow: hidden; display: flex; flex-direction: column; min-width: 0; transition: transform .25s, box-shadow .25s, border-color .25s; }
+  .showcase-card:hover { transform: translateY(-4px); border-color: rgba(232,96,12,.35); box-shadow: 0 20px 48px rgba(0,0,0,.10); }
+  .showcase-card[data-hidden='true'] { display: none; }
+  .showcase-visual { position: relative; display: block; width: 100%; aspect-ratio: 1.7/1; border: 0; padding: 0; background: var(--soft); overflow: hidden; cursor: pointer; text-align: left; }
+  .showcase-photo { position: absolute; inset: 0; }
+  .showcase-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(18,26,46,.46), rgba(18,26,46,.14)); }
+  .showcase-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .showcase-card:hover .showcase-photo img { transform: scale(1.05); }
+  .showcase-cover { position: absolute; right: 1.1rem; top: 50%; transform: translateY(-50%); width: 33%; aspect-ratio: 1.414/2; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 16px 36px rgba(0,0,0,.3); }
+  .showcase-cover img { width: 100%; height: 100%; object-fit: contain; }
+  .showcase-family { position: absolute; left: 1rem; bottom: 1rem; z-index: 2; background: #fff; color: var(--ink); border-radius: 999px; padding: .38rem .8rem; font-size: .67rem; font-weight: 750; letter-spacing: .03em; }
+  .showcase-body { padding: 1.4rem 1.45rem 1.5rem; display: flex; flex-direction: column; gap: .75rem; flex: 1; }
+  .showcase-title { font-size: 1.28rem; margin: 0; }
+  .showcase-desc { font-size: .88rem; color: var(--muted); line-height: 1.6; margin: 0; flex: 1; }
+  .showcase-highlights { list-style: none; padding: 0; margin: .1rem 0 0; display: grid; gap: .45rem; }
+  .showcase-highlights li { position: relative; padding-left: 1rem; font-size: .8rem; color: var(--muted-strong); line-height: 1.45; }
+  .showcase-highlights li::before { content: ''; position: absolute; left: 0; top: .55rem; width: 5px; height: 5px; border-radius: 50%; background: var(--laranja-texto); }
+  .showcase-body .chip-row { margin: 0; }
+  .showcase-body .chip { font-size: .68rem; }
+  .showcase-actions { display: flex; align-items: center; justify-content: space-between; gap: .7rem; flex-wrap: wrap; margin-top: .35rem; }
+  .showcase-actions .product-link { border: 0; background: none; padding: 0; }
+  .showcase-actions .btn { font-size: .77rem; padding: .65rem .95rem; }
+  .showcase-empty { display: none; border: 1px dashed var(--border-soft); border-radius: 18px; padding: 2.2rem; text-align: center; background: #fff; }
+  .showcase-empty.show { display: block; }
+  .showcase-empty p { color: var(--muted-strong); margin: 0; }
+  .showcase-guidance { margin-top: 3rem; padding: 2rem; border-radius: 22px; background: var(--soft); border: 1px solid var(--line); }
+  .showcase-guidance h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+  .showcase-guidance > p { color: var(--muted); max-width: 760px; margin: 1rem 0 1.8rem; }
+  .guidance-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .guidance-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; }
+  .guidance-card .product-index { margin-bottom: .7rem; }
+  .guidance-card h3 { font-size: 1.05rem; }
+  .guidance-card p { font-size: .86rem; color: var(--muted); line-height: 1.6; margin: .7rem 0 0; }
+  .catalog-detail { display: none; }
+  .catalog-detail.open, .catalog-detail:target { display: block; }
+  .detail-hero { background: var(--soft); border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: 260px 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+  .detail-cover { border-radius: 16px; overflow: hidden; aspect-ratio: 1.414/2; box-shadow: 0 18px 40px rgba(0,0,0,.15); background: #fff; display: grid; place-items: center; }
+  .detail-cover img { width: 100%; height: 100%; object-fit: contain; }
+  .detail-body h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); margin: .5rem 0 0; }
+  .detail-body > p { font-size: .93rem; color: var(--muted); max-width: 760px; line-height: 1.65; margin: .9rem 0 1.2rem; }
+  .detail-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1rem 0 1.4rem; }
+  .detail-metrics > div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+  .detail-metrics strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.3rem; color: var(--laranja-texto); letter-spacing: -.04em; }
+  .detail-metrics span { display: block; font-size: .72rem; color: var(--muted-strong); margin-top: .25rem; }
+  .detail-note { font-size: .84rem !important; font-style: italic; }
+  .detail-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+  .detail-actions .btn { font-size: .84rem; padding: .75rem 1.2rem; }
+  .detail-sections { margin-top: 2.2rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+  .detail-section { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 1.3rem 1.4rem; }
+  .detail-section h3::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--laranja-texto); margin-right: .55rem; vertical-align: middle; }
+  .detail-section h3 { font-size: 1.08rem; margin-bottom: .9rem; }
+  .detail-section .page-ref { font-family: 'Geist', sans-serif; font-size: .72rem; color: var(--laranja-texto); letter-spacing: .08em; margin-left: .6rem; }
+  .item-tags { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .item-tags span { font-size: .76rem; padding: .45rem .7rem; border: 1px solid var(--border-soft); background: var(--soft); border-radius: 8px; line-height: 1.35; }
+  .detail-foot { margin-top: 2rem; border-radius: 20px; background: var(--ink); color: #fff; padding: 1.6rem 1.8rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+  .detail-foot p { margin: 0; max-width: 560px; font-size: .94rem; line-height: 1.6; }
+  .detail-foot .btn-outline { border-color: rgba(255,255,255,.4); color: #fff; background: transparent; }
+  .detail-foot .detail-actions { margin-top: 0; }
+  .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .showcase-visual:focus-visible, .showcase-aside button:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(255,200,69,.55); outline-offset: 3px; }
+  @media (max-width: 960px) {
+    .showcase-layout, .detail-hero { grid-template-columns: 1fr; }
+    .showcase-aside { position: static; }
+    .showcase-aside nav { display: flex; flex-wrap: wrap; }
+    .showcase-aside button { width: auto; }
+  }
+  @media (max-width: 760px) {
+    .showcase-grid, .guidance-grid, .detail-sections { grid-template-columns: 1fr; }
+    .detail-metrics { grid-template-columns: 1fr; }
+  }
+"""
 
 lib_body = """
 <main>
-<section class="catalog-hero" id="catalogLibrary"><div class="wrap catalog-hero-inner"><div><h1>Cada produto no seu <span class="title-blue">lugar.</span></h1><p class="lead">Explore as publicações Blanc'IE por capa, linha ou nome de produto. Abra a ficha para ver os itens originais de cada PDF, as páginas de referência e o documento completo.</p><div class="crumbs"><a href="index.html">Início</a> / Catálogos</div></div><div class="hero-stack"><div class="hero-sheet"><img src="images/catalogos/catalogo-completo.webp" alt="Capa do Catálogo Completo 2026 da Blanc'IE" /></div><div class="hero-badge"><strong>14</strong><span>publicações originais</span></div></div></div></section>
-<section class="section"><div class="wrap"><div class="library-layout">
-<aside class="library-aside" aria-label="Filtros da biblioteca"><h2>Famílias</h2><nav id="libraryNav"></nav></aside>
-<div class="library-main">
-<div class="library-toolbar"><label class="library-search-label" for="librarySearch">Buscar por produto, marca ou catálogo</label><span class="library-count" id="libraryCount" aria-live="polite">14 publicações</span></div>
-<input class="library-search" id="librarySearch" type="search" placeholder="Ex.: Colibri, Braille, Modelix, playground..." autocomplete="off" />
-<div class="library-grid" id="libraryGrid">""" + ''.join(lib_cards) + """</div>
-<div class="library-empty" id="libraryEmpty"><p>Nenhuma publicação corresponde a essa busca. Tente outro produto ou linha.</p></div>
-<div class="catalog-results" id="catalogResults"><h3>Itens encontrados nos catálogos</h3><div class="item-tags" id="catalogResultItems"></div></div>
-<h2 class="library-section-title">Como encontrar o item certo</h2><p class="library-intro">Cada ficha reúne o que aparece na publicação original: seções, modelos e páginas de referência. Use os filtros para reduzir a lista e abra a capa para conferir o documento completo.</p>
-<div class="path-grid"><div class="path-card reveal"><h3>Filtre por linha</h3><p>Selecione uma família para ver apenas as publicações daquele escopo.</p></div><div class="path-card reveal"><h3>Busque pelo nome</h3><p>Digite o modelo, a marca ou o termo usado no PDF. A busca ignora acentos.</p></div><div class="path-card reveal"><h3>Abra a ficha</h3><p>Veja os itens da publicação, as páginas destacadas e solicite a especificação.</p></div></div>
+<section class="catalog-hero" id="catalogLibrary"><div class="wrap catalog-hero-inner"><div><h1>Escolha o catálogo. <span class="title-blue">Nós revelamos o caminho.</span></h1><p class="lead">Quatorze publicações técnicas organizadas para você entender cada linha antes de pedir o PDF. Explore por família, descubra os produtos e fale com um especialista Blanc’IE no WhatsApp ou pelo formulário.</p><div class="crumbs"><a href="index.html">Início</a> / Catálogos</div></div><div class="hero-stack"><div class="hero-sheet"><img src="images/catalogos/catalogo-interativo.webp" alt="Capa do Catálogo Interativo Blanc'IE 2026" /></div><div class="hero-badge"><strong>14</strong><span>publicações para explorar</span></div></div></div></section>
+<section class="section"><div class="wrap"><div class="showcase-layout">
+<aside class="showcase-aside" aria-label="Filtros dos catálogos"><h2>Famílias</h2><nav id="showcaseNav"></nav></aside>
+<div class="showcase-main">
+<div class="showcase-toolbar"><label class="showcase-search-label" for="showcaseSearch">Busque por linha, produto ou marca</label><span class="showcase-count" id="showcaseCount" aria-live="polite">14 catálogos</span></div>
+<input class="showcase-search" id="showcaseSearch" type="search" placeholder="Ex.: Braille, Colibri, Modelix, playground..." autocomplete="off" />
+<div class="showcase-grid" id="showcaseGrid">""" + ''.join(lib_cards) + """</div>
+<div class="showcase-empty" id="showcaseEmpty"><p>Nenhum catálogo corresponde a essa busca. Tente outro termo ou selecione “Todas”.</p></div>
+<div class="showcase-guidance"><h2>Como funciona na prática</h2><p>Você não precisa baixar todos os PDFs para entender o que fazemos. Cada ficha resume a publicação, mostra os grupos de produtos e oferece dois caminhos diretos para receber o material completo e a especificação certa para a sua instituição.</p><div class="guidance-grid"><div class="guidance-card reveal"><span class="product-index">01 — EXPLORE</span><h3>Filtre e compare</h3><p>Escolha uma família ou busque pelo nome do produto. As capas e fotos mostram onde cada linha se aplica.</p></div><div class="guidance-card reveal"><span class="product-index">02 — ENTENDA</span><h3>Abra a ficha</h3><p>Veja os grupos de solução, os itens catalogados e a linguagem original de cada publicação.</p></div><div class="guidance-card reveal"><span class="product-index">03 — CONVERSE</span><h3>Peça o catálogo</h3><p>Mande uma mensagem pelo WhatsApp ou preencha o formulário. Nossa equipe envia o PDF e ajuda na especificação.</p></div></div></div>
 </div></div></section>
 """ + ''.join(detail_parts) + """
-<section class="cta-band"><div class="wrap cta-inner"><div><h2>Precisa indicar um produto específico?</h2><p>Copie o nome do item ou do catálogo e conte o que a sua instituição precisa. Nossa equipe faz a especificação.</p></div><a class="btn btn-light" href="contato.html">Solicitar especificação """ + arrow + """</a></div></section>
+<section class="cta-band"><div class="wrap cta-inner"><div><h2>Não encontrou o que procurava?</h2><p>Descreva o ambiente e o objetivo. A Blanc’IE cruza as linhas certas e monta uma proposta consultiva para o seu projeto.</p></div><a class="btn btn-light" href="contato.html">Falar com a Blanc’IE """ + arrow + """</a></div></section>
 """
-lib_html = page("Catálogos e PDFs | Blanc'IE", "Biblioteca com todos os catálogos Blanc'IE: mobiliário, Snoezelen, Colibri, Freso, Sport Bras, Modelix, Real Touch, Eco Store e Grupo Mozzer.", 'catalogos.html', lib_body)
+lib_html = page("Catálogos | Blanc'IE — Explore por linha e solicite o PDF", "Explore os 14 catálogos Blanc'IE por linha e produto. Veja fichas completas, tire dúvidas no WhatsApp ou solicite o PDF pelo formulário.", 'catalogos.html', lib_body)
+lib_html = lib_html.replace('</style>', '\n' + showcase_css + '\n</style>', 1)
 lib_script = """
 <script>
-  const librarySearch = document.getElementById('librarySearch');
-  const libraryCards = Array.from(document.querySelectorAll('#libraryGrid .library-card'));
-  const libraryCount = document.getElementById('libraryCount');
-  const libraryEmpty = document.getElementById('libraryEmpty');
-  const libraryNav = document.getElementById('libraryNav');
+  const showcaseSearch = document.getElementById('showcaseSearch');
+  const showcaseCards = Array.from(document.querySelectorAll('#showcaseGrid .showcase-card'));
+  const showcaseCount = document.getElementById('showcaseCount');
+  const showcaseEmpty = document.getElementById('showcaseEmpty');
+  const showcaseNav = document.getElementById('showcaseNav');
   const detailViews = Array.from(document.querySelectorAll('[data-detail]'));
-  const resultBox = document.getElementById('catalogResults');
-  const resultItems = document.getElementById('catalogResultItems');
-  const itemIndex = [];
-  libraryCards.forEach(function(card) {
-    const key = card.dataset.catalog;
-    const view = document.querySelector('[data-detail="' + key + '"]');
-    if (!view) return;
-    view.querySelectorAll('.detail-section').forEach(function(section) {
-      const group = section.querySelector('h3');
-      section.querySelectorAll('.item-tags span').forEach(function(tag) {
-        itemIndex.push({ name: tag.textContent.trim(), key: key, section: group ? group.textContent.trim() : '' });
-      });
-    });
-  });
-  const seenItems = new Set();
-  const uniqueItems = itemIndex.filter(function(item) {
-    const id = normalize(item.name);
-    if (seenItems.has(id)) return false;
-    seenItems.add(id);
-    return true;
-  });
-  const familyLabels = { 'Visão geral': 'Visão geral', 'Mobiliário': 'Mobiliário', 'Conservação': 'Conservação', 'Inclusão': 'Inclusão', 'Recreação': 'Recreação', 'Tecnologia': 'Tecnologia', 'Papelaria': 'Papelaria', 'Pedagogia': 'Pedagogia', 'Esporte': 'Esporte', 'Robótica': 'Robótica' };
-  const families = ['Todas'].concat(Array.from(new Set(libraryCards.map(function(card) { return card.dataset.family; }))));
+  const normalizeText = function(value) { return String(value).trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); };
+  const families = ['Todas'].concat(Array.from(new Set(showcaseCards.map(function(card) { return card.dataset.family; }))));
   let activeFilter = 'Todas';
   families.forEach(function(label) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = familyLabels[label] || label;
-    const count = libraryCards.filter(function(card) { return card.dataset.family === label; }).length;
+    button.textContent = label;
+    const count = label === 'Todas' ? showcaseCards.length : showcaseCards.filter(function(card) { return card.dataset.family === label; }).length;
     const countSpan = document.createElement('span');
     countSpan.textContent = String(count);
     button.appendChild(countSpan);
     button.setAttribute('aria-pressed', String(label === activeFilter));
     button.addEventListener('click', function() {
       activeFilter = label;
-      Array.from(libraryNav.children).forEach(function(child) { child.setAttribute('aria-pressed', String(child === button)); });
+      Array.from(showcaseNav.children).forEach(function(child) { child.setAttribute('aria-pressed', String(child === button)); });
       detailViews.forEach(function(view) { view.classList.remove('open'); });
       if (window.location.hash.indexOf('#catalogo-') === 0) history.replaceState(null, '', '#catalogLibrary');
       applyFilters();
     });
-    libraryNav.appendChild(button);
+    showcaseNav.appendChild(button);
   });
-  const normalize = function(value) { return value.trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); };
   function applyFilters() {
-    const term = normalize(librarySearch.value);
-    libraryCards.forEach(function(card) { card.dataset.hidden = 'false'; });
+    const term = normalizeText(showcaseSearch.value);
     let visible = 0;
-    libraryCards.forEach(function(card) {
+    showcaseCards.forEach(function(card) {
       const matchesFilter = activeFilter === 'Todas' || card.dataset.family === activeFilter;
-      const match = matchesFilter && (!term || normalize(card.dataset.search).includes(term));
+      const match = matchesFilter && (!term || normalizeText(card.dataset.search).includes(term));
       card.dataset.hidden = String(!match);
       if (match) visible += 1;
     });
-    libraryCount.textContent = visible + (visible === 1 ? ' publicação' : ' publicações');
-    libraryEmpty.classList.toggle('show', visible === 0);
-    const matches = term.length >= 3 ? uniqueItems.filter(function(item) { return normalize(item.name).includes(term); }).slice(0, 30) : [];
-    resultItems.replaceChildren();
-    matches.forEach(function(item) {
-      const link = document.createElement('a');
-      link.href = '#catalogo-' + item.key;
-      link.dataset.open = item.key;
-      link.title = item.name;
-      link.textContent = item.name;
-      resultItems.appendChild(link);
-    });
-    resultBox.classList.toggle('show', matches.length > 0);
+    showcaseCount.textContent = visible + (visible === 1 ? ' catálogo' : ' catálogos');
+    showcaseEmpty.classList.toggle('show', visible === 0);
   }
-  librarySearch.addEventListener('input', applyFilters);
+  showcaseSearch.addEventListener('input', applyFilters);
   function openCatalog(key) {
     window.location.hash = 'catalogo-' + key;
     detailViews.forEach(function(view) { view.classList.toggle('open', view.dataset.detail === key); });
