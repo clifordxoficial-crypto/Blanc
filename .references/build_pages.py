@@ -15,7 +15,7 @@ header = header.replace('<a href="index.html" class="active" aria-current="page"
 footer = s[s.index('<footer class="site-footer">'):s.rindex('<script>')]
 script = s[s.rindex('<script>'):s.index('</body>')]
 
-extra = """"""
+extra = Path('.references/pages-base.css').read_text()
 
 h = h.replace('</style>', extra + '\n</style>')
 
@@ -408,13 +408,15 @@ showcase_css = """
   .showcase-card { border: 1px solid var(--line); border-radius: 22px; background: #fff; overflow: hidden; display: flex; flex-direction: column; min-width: 0; transition: transform .25s, box-shadow .25s, border-color .25s; }
   .showcase-card:hover { transform: translateY(-4px); border-color: rgba(232,96,12,.35); box-shadow: 0 20px 48px rgba(0,0,0,.10); }
   .showcase-card[data-hidden='true'] { display: none; }
-  .showcase-visual { position: relative; display: block; width: 100%; aspect-ratio: 1.7/1; border: 0; padding: 0; background: var(--soft); overflow: hidden; cursor: pointer; text-align: left; }
-  .showcase-photo { position: absolute; inset: 0; }
-  .showcase-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(18,26,46,.46), rgba(18,26,46,.14)); }
+  .showcase-visual { position: relative; display: grid; grid-template-columns: 1fr 38%; width: 100%; min-height: 260px; border: 0; padding: 0; background: var(--soft); overflow: hidden; cursor: pointer; text-align: left; }
+  .showcase-photo { position: relative; display: block; height: 100%; min-height: 260px; overflow: hidden; }
+  .showcase-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,26,46,.08), rgba(18,26,46,.24)); }
   .showcase-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
-  .showcase-card:hover .showcase-photo img { transform: scale(1.05); }
-  .showcase-cover { position: absolute; right: 1.1rem; top: 50%; transform: translateY(-50%); width: 33%; aspect-ratio: 1.414/2; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 16px 36px rgba(0,0,0,.3); }
-  .showcase-cover img { width: 100%; height: 100%; object-fit: contain; }
+  .showcase-card:hover .showcase-photo img { transform: scale(1.04); }
+  .showcase-cover { position: relative; display: grid; place-items: center; height: 100%; min-height: 260px; padding: 1rem .9rem; background: linear-gradient(145deg, #121A2E, #243257); overflow: hidden; }
+  .showcase-cover::before { content: ''; position: absolute; width: 260px; height: 260px; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); right: -110px; top: -70px; }
+  .showcase-cover img { position: relative; z-index: 1; width: 100%; max-width: 160px; height: 100%; max-height: 224px; object-fit: contain; border-radius: 8px; box-shadow: 0 16px 32px rgba(0,0,0,.36); transition: transform .4s; }
+  .showcase-card:hover .showcase-cover img { transform: translateY(-4px) rotate(-1deg); }
   .showcase-family { position: absolute; left: 1rem; bottom: 1rem; z-index: 2; background: #fff; color: var(--ink); border-radius: 999px; padding: .38rem .8rem; font-size: .67rem; font-weight: 750; letter-spacing: .03em; }
   .showcase-body { padding: 1.4rem 1.45rem 1.5rem; display: flex; flex-direction: column; gap: .75rem; flex: 1; }
   .showcase-title { font-size: 1.28rem; margin: 0; }
@@ -473,6 +475,13 @@ showcase_css = """
   @media (max-width: 760px) {
     .showcase-grid, .guidance-grid, .detail-sections { grid-template-columns: 1fr; }
     .detail-metrics { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .showcase-visual { grid-template-columns: 1fr; }
+    .showcase-photo, .showcase-cover { min-height: 0; }
+    .showcase-photo { aspect-ratio: 16/9; }
+    .showcase-cover { aspect-ratio: 4/3; padding: 1.25rem; }
+    .showcase-cover img { max-width: 130px; max-height: 170px; }
   }
 """
 

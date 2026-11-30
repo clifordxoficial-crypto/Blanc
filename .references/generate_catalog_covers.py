@@ -164,6 +164,23 @@ FILES = {
     'robotica': 'robotica.webp',
 }
 
+COVER_TITLES = {
+    'interativo': ('GUIA', 'INTERATIVO'),
+    'completo': ('CATÁLOGO', 'GERAL'),
+    'resumido': ('VISÃO', 'ESSENCIAL'),
+    'mobiliario': ('MOBILIÁRIO', 'ESCOLAR'),
+    'ecoclean': ('ECOCLEAN', 'LIMPEZA'),
+    'colibri': ('COLIBRI', 'ASSISTIVA'),
+    'playgrounds': ('PLAYGROUNDS', ''),
+    'sala-sensorial': ('SALA', 'SENSORIAL'),
+    'real-touch': ('REAL', 'TOUCH'),
+    'clifordx': ('CLIFORDX', 'GESTÃO'),
+    'ecostore': ('ECO', 'STORE'),
+    'mozzer': ('GRUPO', 'MOZZER'),
+    'pisos': ('PISOS', 'MODULARES'),
+    'robotica': ('ROBÓTICA', 'EDUCACIONAL'),
+}
+
 W, H = 900, 1273
 FONT = 'DejaVu-Sans-Bold'
 FONT_REG = 'DejaVu-Sans'
@@ -277,68 +294,76 @@ def cover(key, config):
     accent = config['palette'][0]
     canvas = WORK / (key + '-base.png')
     photo = ROOT / config['photo']
+    logo = ROOT / 'images' / 'logo-blanc-trimmed-clean.png'
 
-    dim = max(W, H) * 2
-    run(photo, '-resize', f'{dim}x{dim}^', '-gravity', 'center', '-extent', f'{dim}x{dim}', WORK / (key + '-square.png'))
-    run('-size', f'{W}x{H}', 'gradient:#FFFFFF-#F7F8FC', WORK / (key + '-paper.png'))
-    run(WORK / (key + '-paper.png'), canvas)
-    run(canvas, WORK / (key + '-square.png'), '-gravity', 'north',
-        '-geometry', f'{W}x500+0+0', '-composite', canvas)
-    run(canvas, '-fill', accent, '-draw', 'rectangle 0,500 900,509', canvas)
+    run('-size', f'{W}x{H}', 'xc:#FFFFFF', canvas)
 
-    run(canvas, '-fill', '#FFFFFF', '-draw', 'roundrectangle 28,30 872,300 16,16', canvas)
-    run(canvas, ROOT / 'images' / 'logo-blanc-trimmed.png', '-resize', '640x',
-        '-gravity', 'northwest', '-geometry', '+130+54', '-composite', canvas)
+    crop = config.get('crop')
+    if crop:
+        run(photo, '-crop', crop, '+repage', '-resize', f'{W}x620^', '-gravity', 'center',
+            '-extent', f'{W}x620', WORK / (key + '-crop.png'))
+    else:
+        run(photo, '-resize', f'{W}x620^', '-gravity', 'center', '-extent', f'{W}x620',
+            WORK / (key + '-crop.png'))
+    run(canvas, WORK / (key + '-crop.png'), '-gravity', 'north',
+        '-geometry', '+0+0', '-composite', canvas)
+    run(canvas, '-fill', '#FFFFFF', '-draw', 'roundrectangle 44,32 284,110 12,12', canvas)
+    logo_width = 216
+    logo_resized = WORK / (key + '-logo.png')
+    run(logo, '-resize', f'{logo_width}x', '-strip', logo_resized)
+    run(canvas, logo_resized, '-gravity', 'northwest', '-geometry', '+58+41', '-composite', canvas)
 
-    title = (FALLBACK.get(key) or catalogs[key].get('title', '')).upper()
-    title_size = fit_size(title, 760, 50, 31)
-    annotate(canvas, title, 558, title_size, '#16203A', FONT, 68)
+    run(canvas, '-fill', accent, '-draw', 'rectangle 0,620 900,628', canvas)
+    run(canvas, '-fill', '#FFFFFF', '-draw', 'rectangle 0,628 900,1273', canvas)
 
-    y = 558 + title_size + 20
-    run(canvas, '-fill', accent, '-draw', f'rectangle 68,{y} 190,{y + 5}', canvas)
-    y += 27
-    annotate(canvas, config['line'].upper(), y, 22, '#16203A', FONT, 68)
-    y += 34
-    annotate(canvas, config['lead'], y, 16, '#4B556B', FONT_REG, 68)
-    y += 38
+    title1, title2 = COVER_TITLES[key]
+    title_size = fit_size(title1, 780, 68, 48)
+    annotate(canvas, title1, 658, title_size, '#16203A', FONT, 60)
+    y = 658 + title_size + 4
+    if title2:
+        size2 = fit_size(title2, 780, 68, 48)
+        annotate(canvas, title2, y, size2, accent, FONT, 60)
+        y += size2 + 24
+    else:
+        y += 18
 
-    entries = content_entries(key, config)
-    entry_size = fit_size(max(entries, key=len), 660, 17, 12, FONT_REG)
-    row_height = entry_size + 25
+    run(canvas, '-fill', accent, '-draw', f'roundrectangle 60,{y} 168,{y + 6} 3,3', canvas)
+    y += 30
+    annotate(canvas, config['lead'], y, 18, '#4B556B', FONT, 60)
+    y += 36
+
+    entries = content_entries(key, config, 4)
+    entry_size = fit_size(max(entries, key=len), 530, 18, 13, FONT_REG)
     for item in entries:
-        label = item.upper() if len(item) < 34 else item
-        run(canvas, '-fill', '#FFFFFF', '-stroke', '#E2E6F0', '-strokewidth', '1',
-            '-draw', f'roundrectangle 68,{y - 12} 832,{y + row_height - 22} 9,9', canvas)
+        label = item.upper() if len(item) < 32 else item
+        label = label[:44] + ('…' if len(label) > 44 else '')
+        run(canvas, '-fill', '#F7F8FC', '-draw',
+            f'roundrectangle 60,{y} 840,{y + 42} 8,8', canvas)
         run(canvas, '-fill', accent, '-draw',
-            f'circle 96,{y + row_height // 2 - 16} 103,{y + row_height // 2 - 16}', canvas)
-        annotate(canvas, label, y - 3, entry_size, '#16203A', FONT_REG, 126)
-        y += row_height
+            f'circle 84,{y + 21} 90,{y + 21}', canvas)
+        annotate(canvas, label, y + 12, entry_size, '#16203A', FONT_REG, 110)
+        y += 50
 
-    strip_top = max(y + 15, 946)
-    run(canvas, '-fill', '#F7F8FC', '-draw', f'rectangle 68,{strip_top} 832,{H - 86}', canvas)
-    annotate(canvas, 'ÍNDICE DO CATÁLOGO', strip_top + 14, 14, '#6B7285', FONT, 84)
+    strip_top = max(y + 12, 950)
+    run(canvas, '-fill', '#F1F3F8', '-draw', f'rectangle 60,{strip_top} 840,{H - 48}', canvas)
+    annotate(canvas, config['line'].upper(), strip_top + 12, 14, '#6B7285', FONT, 76)
 
-    for index, (label, ref) in enumerate(index_entries(key, 3)):
-        row_top = strip_top + 42 + index * 52
-        run(canvas, '-fill', '#FFFFFF', '-stroke', '#E2E6F0', '-strokewidth', '1',
-            '-draw', f'roundrectangle 68,{row_top} 832,{row_top + 44} 8,8', canvas)
-        run(canvas, '-fill', accent, '-draw',
-            f'roundrectangle 82,{row_top + 11} 108,{row_top + 33} 5,5', canvas)
-        annotate(canvas, str(index + 1).zfill(2), row_top + 16, 12, '#FFFFFF', FONT, 87)
-        label_size = fit_size(label.upper(), 560, 17, 11, FONT_REG)
-        annotate(canvas, label.upper(), row_top + 15, label_size, '#16203A', FONT_REG, 124)
-        page_label = 'PÁG. ' + ref
-        page_size = fit_size(page_label, 80, 12, 9)
-        run(canvas, '-fill', accent, '-draw',
-            f'roundrectangle 716,{row_top + 9} 820,{row_top + 35} 6,6', canvas)
-        annotate(canvas, page_label, row_top + 16, page_size, '#FFFFFF', FONT, 724)
+    refs = index_entries(key, 3)
+    if refs:
+        col_width = 252
+        for index, (label, ref) in enumerate(refs):
+            x = 78 + index * col_width
+            annotate(canvas, str(index + 1).zfill(2), strip_top + 40, 14, accent, FONT, x)
+            compact = label.upper()[:20] + ('…' if len(label) > 20 else '')
+            annotate(canvas, compact, strip_top + 60, 12, '#16203A', FONT_REG, x)
+            annotate(canvas, 'PÁG. ' + ref, strip_top + 79, 11, '#6B7285', FONT_REG, x)
 
-    run(canvas, '-fill', '#121A2E', '-draw', f'rectangle 0,{H - 64} {W},{H}', canvas)
-    annotate(canvas, config['edition'], H - 46, 16, '#FFFFFF', FONT, 68)
-    annotate(canvas, 'blanc.com.br', H - 46, 14, '#FFD67A', FONT_REG, 730)
+    run(canvas, '-fill', '#121A2E', '-draw', f'rectangle 0,{H - 36} {W},{H}', canvas)
+    annotate(canvas, 'BLANC\'IE · INOVAÇÕES EDUCACIONAIS', H - 26, 12, '#FFFFFF', FONT_REG, 60)
+    annotate(canvas, 'blanc.com.br', H - 26, 12, '#FFD67A', FONT_REG, 738)
 
     target = OUT / FILES[key]
-    run(canvas, '-resize', f'{W}x{H}', '-strip', '-quality', '88', target)
+    run(canvas, '-resize', f'{W}x{H}', '-strip', '-quality', '90', target)
     print(target.name, target.stat().st_size)
 
 
