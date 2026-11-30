@@ -260,20 +260,20 @@ Path('contato.html').write_text(contato_html)
 catalog_keys = ['interativo', 'completo', 'resumido', 'mobiliario', 'ecoclean', 'colibri', 'playgrounds', 'sala-sensorial', 'real-touch', 'clifordx', 'ecostore', 'mozzer', 'pisos', 'robotica']
 catalog_families = ['Visão geral', 'Visão geral', 'Visão geral', 'Mobiliário', 'Conservação', 'Inclusão', 'Recreação', 'Inclusão', 'Tecnologia', 'Tecnologia', 'Papelaria', 'Pedagogia', 'Esporte', 'Robótica']
 catalog_photos = {
-    'interativo': 'images/hero-sala-inclusiva-hd.webp',
-    'completo': 'images/mobiliario-inclusivo.webp',
-    'resumido': 'images/materiais-escolares.webp',
-    'mobiliario': 'images/mobiliario-inclusivo.webp',
-    'ecoclean': 'images/mobiliario-inclusivo.webp',
-    'colibri': 'images/tecnologia-assistiva.webp',
-    'playgrounds': 'images/playground-modular.webp',
-    'sala-sensorial': 'images/sala-sensorial-snoezelen.webp',
-    'real-touch': 'images/tecnologia-assistiva.webp',
-    'clifordx': 'images/tecnologia-assistiva.webp',
-    'ecostore': 'images/materiais-escolares.webp',
-    'mozzer': 'images/robotica-brinquedos.webp',
-    'pisos': 'images/pisos-esportivos.webp',
-    'robotica': 'images/robotica-brinquedos.webp',
+    'interativo': 'images/catalogos/produtos/interativo.webp',
+    'completo': 'images/catalogos/produtos/completo.webp',
+    'resumido': 'images/catalogos/produtos/resumido.webp',
+    'mobiliario': 'images/catalogos/produtos/mobiliario.webp',
+    'ecoclean': 'images/catalogos/produtos/ecoclean.webp',
+    'colibri': 'images/catalogos/produtos/colibri.webp',
+    'playgrounds': 'images/catalogos/produtos/playgrounds.webp',
+    'sala-sensorial': 'images/catalogos/produtos/sala-sensorial.webp',
+    'real-touch': 'images/catalogos/produtos/real-touch.webp',
+    'clifordx': 'images/catalogos/produtos/clifordx.webp',
+    'ecostore': 'images/catalogos/produtos/ecostore.webp',
+    'mozzer': 'images/catalogos/produtos/mozzer.webp',
+    'pisos': 'images/catalogos/produtos/pisos.webp',
+    'robotica': 'images/catalogos/produtos/robotica.webp',
 }
 catalog_data = {}
 for part in ('a', 'b', 'c'):

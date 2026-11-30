@@ -32,7 +32,7 @@ FALLBACK = {
 
 CURATION = {
     'interativo': {
-        'photo': 'images/hero-sala-inclusiva.webp',
+        'photo': 'images/hero-sala-inclusiva-hd.webp',
         'lead': 'POR AMBIENTE',
         'line': 'GUIA INTERATIVO',
         'edition': 'EDIÇÃO 2026',
@@ -40,7 +40,7 @@ CURATION = {
         'palette': ('#EF3B42', '#FFC845', '#2563C4'),
     },
     'completo': {
-        'photo': 'images/mobiliario-inclusivo.webp',
+        'photo': 'images/catalogos/produtos/mobiliario.webp',
         'lead': 'TODO O PORTFÓLIO',
         'line': 'CATÁLOGO GERAL',
         'edition': 'EDIÇÃO 2026',
@@ -48,7 +48,7 @@ CURATION = {
         'palette': ('#2563C4', '#EF3B42', '#FFC845'),
     },
     'resumido': {
-        'photo': 'images/materiais-escolares.webp',
+        'photo': 'images/catalogos/produtos/playgrounds.webp',
         'lead': 'VISÃO ESSENCIAL',
         'line': 'CATÁLOGO RESUMIDO',
         'edition': 'EDIÇÃO 2026',
@@ -56,7 +56,7 @@ CURATION = {
         'palette': ('#FFC845', '#F58250', '#2563C4'),
     },
     'mobiliario': {
-        'photo': 'images/mobiliario-inclusivo.webp',
+        'photo': 'images/catalogos/produtos/mobiliario.webp',
         'lead': 'CONJUNTOS ERGONÔMICOS',
         'line': 'MOBILIÁRIO ESCOLAR',
         'edition': 'DMX · 2026',
@@ -64,8 +64,7 @@ CURATION = {
         'palette': ('#EF3B42', '#2563C4', '#FFC845'),
     },
     'ecoclean': {
-        'photo': '.pdf-research/revisao/cover-ecoclean.png',
-        'crop': '900x1150+160+40',
+        'photo': 'images/catalogos/produtos/ecoclean.webp',
         'lead': 'LIMPEZA INTELIGENTE',
         'line': 'ECO MOBILI / ECOCLEAN',
         'edition': 'MARCA PRÓPRIA BLANC',
@@ -73,7 +72,7 @@ CURATION = {
         'palette': ('#2563C4', '#EF3B42', '#FFC845'),
     },
     'colibri': {
-        'photo': 'images/tecnologia-assistiva.webp',
+        'photo': 'images/catalogos/produtos/colibri.webp',
         'lead': 'COMUNICAÇÃO ALTERNATIVA',
         'line': 'COLIBRI',
         'edition': 'TECNOLOGIA ASSISTIVA',
@@ -81,7 +80,7 @@ CURATION = {
         'palette': ('#EF3B42', '#FFC845', '#2563C4'),
     },
     'playgrounds': {
-        'photo': 'images/playground-modular.webp',
+        'photo': 'images/catalogos/produtos/playgrounds.webp',
         'lead': 'RECRIAÇÃO EM ESCALA',
         'line': 'PLAYGROUNDS E BRINQUEDOS',
         'edition': 'FRESO · 2026',
@@ -89,7 +88,7 @@ CURATION = {
         'palette': ('#FFC845', '#F58250', '#2563C4'),
     },
     'sala-sensorial': {
-        'photo': 'images/sala-sensorial-snoezelen.webp',
+        'photo': 'images/catalogos/produtos/sala-sensorial.webp',
         'lead': 'ESTIMULAÇÃO SENSORIAL',
         'line': 'SALA MULTISSENSORIAL',
         'edition': 'SNOEZELEN · 2026',
@@ -97,7 +96,7 @@ CURATION = {
         'palette': ('#EF3B42', '#2563C4', '#FFC845'),
     },
     'real-touch': {
-        'photo': 'images/tecnologia-assistiva.webp',
+        'photo': 'images/catalogos/produtos/real-touch.webp',
         'lead': 'PROJEÇÃO QUE TOCA',
         'line': 'REAL TOUCH',
         'edition': 'TECNOLOGIA INTERATIVA',
@@ -105,7 +104,7 @@ CURATION = {
         'palette': ('#2563C4', '#EF3B42', '#FFC845'),
     },
     'clifordx': {
-        'photo': 'images/tecnologia-assistiva.webp',
+        'photo': 'images/catalogos/produtos/clifordx.webp',
         'lead': 'TECNOLOGIA PARA ESCOLAS',
         'line': 'CLIFORDX',
         'edition': 'GESTÃO E COMUNICAÇÃO',
@@ -113,7 +112,7 @@ CURATION = {
         'palette': ('#FFC845', '#2563C4', '#EF3B42'),
     },
     'ecostore': {
-        'photo': 'images/materiais-escolares.webp',
+        'photo': 'images/catalogos/produtos/ecostore.webp',
         'lead': 'IDENTIDADE NO COTIDIANO',
         'line': 'ECO STORE',
         'edition': 'CATÁLOGO 2027',
@@ -121,8 +120,7 @@ CURATION = {
         'palette': ('#EF3B42', '#FFC845', '#2563C4'),
     },
     'mozzer': {
-        'photo': '.pdf-research/revisao/cover-mozzer.png',
-        'crop': '1500x1500+900+500',
+        'photo': 'images/catalogos/produtos/mozzer.webp',
         'lead': 'APRENDIZADO EM MADEIRA',
         'line': 'APOIO PEDAGÓGICO',
         'edition': 'GRUPO MOZZER',
@@ -130,7 +128,7 @@ CURATION = {
         'palette': ('#FFC845', '#F58250', '#2563C4'),
     },
     'pisos': {
-        'photo': 'images/pisos-esportivos.webp',
+        'photo': 'images/catalogos/produtos/pisos.webp',
         'lead': 'DESEMPENHO E SEGURANÇA',
         'line': 'PISOS MODULARES',
         'edition': 'SPORT BRAS · 2026',
@@ -138,7 +136,7 @@ CURATION = {
         'palette': ('#2563C4', '#EF3B42', '#FFC845'),
     },
     'robotica': {
-        'photo': 'images/robotica-brinquedos.webp',
+        'photo': 'images/catalogos/produtos/robotica.webp',
         'lead': 'DO INFANTIL AO ENSINO MÉDIO',
         'line': 'ROBÓTICA EDUCACIONAL',
         'edition': 'MODELIX ROBOTICS',
