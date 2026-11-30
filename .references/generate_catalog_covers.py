@@ -286,10 +286,9 @@ def cover(key, config):
         '-geometry', f'{W}x500+0+0', '-composite', canvas)
     run(canvas, '-fill', accent, '-draw', 'rectangle 0,500 900,509', canvas)
 
-    run(canvas, '-fill', 'white', '-draw', 'roundrectangle 62,48 370,92 10,10', canvas)
-    for letter, color, offset in [('B', '#EF3B42', 78), ('L', '#159C8B', 120), ('A', '#2563C4', 162), ('N', '#FFC845', 204), ('C', '#F58250', 246)]:
-        annotate(canvas, letter, 57, 23, color, FONT, offset)
-    annotate(canvas, 'Inovações Educacionais', 82, 12, '#16203A', FONT_REG, 228)
+    run(canvas, '-fill', '#FFFFFF', '-draw', 'roundrectangle 28,30 872,300 16,16', canvas)
+    run(canvas, ROOT / 'images' / 'logo-blanc-trimmed.png', '-resize', '640x',
+        '-gravity', 'northwest', '-geometry', '+130+54', '-composite', canvas)
 
     title = (FALLBACK.get(key) or catalogs[key].get('title', '')).upper()
     title_size = fit_size(title, 760, 50, 31)

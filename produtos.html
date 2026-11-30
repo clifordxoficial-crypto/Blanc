@@ -75,15 +75,7 @@
   .site-header { position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,.93); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(0,0,0,.07); }
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 78px; }
   .brand { display: flex; align-items: center; gap: .7rem; flex: none; }
-  .brand-mark { width: 43px; height: 43px; border-radius: 12px; background: linear-gradient(135deg, #EF3B42 0 33%, #2563C4 33% 66%, #FFC845 66%); color: #fff; display: grid; place-items: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: -.06em; box-shadow: 0 6px 16px rgba(37,99,196,.22); }
-  .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.24rem; letter-spacing: -.06em; line-height: 1; }
-  .brand-name .word-b { color: #EF3B42; }
-  .brand-name .word-l { color: #159C8B; }
-  .brand-name .word-a { color: #2563C4; }
-  .brand-name .word-n { color: #FFC845; }
-  .brand-name .word-c { color: #F58250; }
-  .brand-name .word-ie { color: #16203A; font-size: .8em; letter-spacing: -.03em; }
-  .brand-sub { display: block; font-family: 'Geist', Inter, sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; margin-top: .28rem; }
+  .brand-logo { display: block; width: auto; height: 52px; object-fit: contain; }
   .desktop-nav { display: flex; align-items: center; gap: clamp(1rem, 1.5vw, 1.7rem); font-size: .82rem; font-weight: 650; }
   .desktop-nav a { position: relative; padding: .4rem 0; color: var(--muted-strong); transition: color .2s; }
   .desktop-nav a::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: var(--laranja); transition: width .25s; }
@@ -181,10 +173,8 @@
   .cta-inner .btn { flex: none; }
   /* footer */
   .site-footer { background: #121A2E; color: #D4D9E5; padding-top: 4.5rem; }
-  .site-footer .brand-sub { color: #B7C0D4; }
   .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.1fr; gap: 2.5rem; padding-bottom: 3.5rem; }
-  .footer-grid .brand-name { font-size: 1.35rem; }
-  .footer-grid .word-ie { color: #D4D9E5; }
+  .footer-grid .brand-logo { height: 58px; }
   .footer-about { font-size: .87rem; max-width: 340px; margin-top: 1.2rem; line-height: 1.7; }
   .footer-col h4 { color: #fff; font-family: 'Geist', sans-serif; font-size: .78rem; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 1.3rem; }
   .footer-col a { display: block; font-size: .87rem; padding: .38rem 0; transition: color .2s; }
@@ -214,7 +204,6 @@
   @media (max-width: 600px) {
     .wrap { width: min(100% - 1.75rem, 1240px); }
     .header-inner { height: 68px; }
-    .brand-sub { font-size: .7rem; letter-spacing: .06em; }
     .product-grid, .why-cards, .steps, .audience-grid, .footer-grid { grid-template-columns: 1fr; }
     .step::after { display: none !important; }
     .cta-inner { flex-direction: column; align-items: flex-start; }
@@ -326,7 +315,7 @@
   .gallery-strip span { display: block; padding: .6rem .7rem; font-size: .72rem; color: var(--muted-strong); line-height: 1.4; }
   .catalog-aside nav a::after { content: '↗'; font-size: .8rem; color: var(--laranja); opacity: .5; }
   .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .catalog-aside a:focus-visible, .library-aside button:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(255,200,69,.55); outline-offset: 3px; }
-  @media (max-width: 420px) { .brand-mark { width: 37px; height: 37px; } .brand-name { font-size: 1.1rem; } .hero-cta .btn { width: 100%; } }
+  @media (max-width: 420px) { .brand-logo { height: 44px; } .hero-cta .btn { width: 100%; } }
   @media (max-width: 420px) { .cta-inner .btn { width: 100%; } .footer-bottom { flex-direction: column; gap: .4rem; } }
   .cta-inner { padding-block: clamp(3.5rem,7vw,5rem); }
   /* inner pages */
@@ -428,9 +417,8 @@
 </style>
 </head><header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="Blanc'IE — página inicial">
-      <span class="brand-mark">B'</span>
-      <span><span class="brand-name"><span class="word-b">B</span><span class="word-l">L</span><span class="word-a">A</span><span class="word-n">N</span><span class="word-c">C</span><span class="word-ie">'IE</span></span><span class="brand-sub">Inovações Educacionais</span></span>
+    <a class="brand" href="index.html" aria-label="Blanc Inovações Educacionais — página inicial">
+      <img class="brand-logo" src="images/logo-blanc.webp" alt="Blanc Inovações Educacionais" />
     </a>
     <nav class="desktop-nav" aria-label="Navegação principal">
       <a href="index.html">Início</a>
@@ -472,7 +460,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div><a class="brand" href="index.html"><span class="brand-mark">B'</span><span><span class="brand-name"><span class="word-b">B</span><span class="word-l">L</span><span class="word-a">A</span><span class="word-n">N</span><span class="word-c">C</span><span class="word-ie">'IE</span></span><span class="brand-sub">Inovações Educacionais</span></span></a><p class="footer-about">Transformamos espaços de aprendizagem, inclusão e convivência. Do projeto à entrega final, em todo o Paraná.</p></div>
+    <div><a class="brand" href="index.html" aria-label="Blanc Inovações Educacionais — página inicial"><img class="brand-logo" src="images/logo-blanc.webp" alt="Blanc Inovações Educacionais" /></a><p class="footer-about">Transformamos espaços de aprendizagem, inclusão e convivência. Do projeto à entrega final, em todo o Paraná.</p></div>
     <div class="footer-col"><h4>Navegação</h4><a href="index.html">Início</a><a href="sobre.html">Sobre</a><a href="produtos.html">Produtos</a><a href="catalogos.html">Catálogos</a><a href="solucoes.html">Soluções</a><a href="contato.html">Contato</a></div>
     <div class="footer-col"><h4>Linhas</h4><a href="produtos.html#mobiliario">Mobiliário</a><a href="produtos.html#sensorial">Salas sensoriais</a><a href="produtos.html#assistiva">Tecnologia assistiva</a><a href="produtos.html#real-touch">Real Touch</a></div>
     <div class="footer-col"><h4>Fale com a gente</h4><p>Atendimento consultivo para escolas, prefeituras e instituições no Paraná.</p><a class="btn btn-primary" href="contato.html">Solicitar orçamento</a></div>
