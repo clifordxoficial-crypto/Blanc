@@ -145,14 +145,14 @@ contato_body = '''
 </div>
 <p style="margin-top:2rem"><a class="btn btn-outline" href="catalogos.html">Ver catálogo antes de solicitar ''' + arrow + '''</a></p>
 </div>
-<div class="form-card reveal"><h3>Solicite uma proposta</h3><p>Preencha os campos abaixo. Quanto mais detalhes, melhor poderemos ajudar.</p>
+<div class="form-card reveal"><h3>Solicite uma proposta</h3><p>Preencha todos os campos abaixo para gerar o seu pedido em PDF.</p>
 <form id="quoteForm" novalidate>
-<div class="field-row"><div class="field"><label for="nome">Nome completo *</label><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required /><span class="field-error" id="erro-nome" role="alert">Informe seu nome.</span></div><div class="field"><label for="instituicao">Instituição</label><input id="instituicao" name="instituicao" type="text" autocomplete="organization" placeholder="Escola, prefeitura, APAE..." /></div></div>
-<div class="field-row"><div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@instituicao.com.br" required /><span class="field-error" id="erro-email" role="alert">Informe um e-mail válido.</span></div><div class="field"><label for="telefone">Telefone / WhatsApp</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" /></div></div>
+<div class="field-row"><div class="field"><label for="nome">Nome completo *</label><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required /><span class="field-error" id="erro-nome" role="alert">Informe seu nome.</span></div><div class="field"><label for="instituicao">Instituição *</label><input id="instituicao" name="instituicao" type="text" autocomplete="organization" placeholder="Escola, prefeitura, APAE..." required /><span class="field-error" id="erro-instituicao" role="alert">Informe a instituição.</span></div></div>
+<div class="field-row"><div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@instituicao.com.br" required /><span class="field-error" id="erro-email" role="alert">Informe um e-mail válido.</span></div><div class="field"><label for="telefone">Telefone *</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required /><span class="field-error" id="erro-telefone" role="alert">Informe um telefone para contato.</span></div></div>
 <div class="field"><label for="interesse">O que você precisa? *</label><select id="interesse" name="interesse" required><option value="">Selecione uma opção</option><option>Mobiliário escolar, corporativo e inclusivo</option><option>Sala sensorial Snoezelen</option><option>Tecnologia assistiva e comunicação alternativa</option><option>Playgrounds e áreas externas</option><option>Materiais e recursos pedagógicos</option><option>Pisos esportivos e emborrachados</option><option>Brinquedos pedagógicos e robótica</option><option>Real Touch</option><option>Projeto completo / múltiplas linhas</option><option>Catálogo específico / produto identificado</option></select><span class="field-error" id="erro-interesse" role="alert">Selecione uma opção.</span></div>
 <div class="field"><label for="mensagem">Conte mais sobre o projeto *</label><textarea id="mensagem" name="mensagem" placeholder="Quantidade de alunos, tamanho do espaço, prazo e demais informações..." required></textarea><span class="field-error" id="erro-mensagem" role="alert">Descreva um pouco sobre o projeto.</span></div>
 <button class="btn btn-primary" type="submit">Enviar solicitação ''' + arrow + '''</button>
-<p class="form-note">Ao clicar em Enviar solicitação, o pedido abre pronto no WhatsApp da Blanc'IE — (41) 99934-7879 — com todos os campos preenchidos.</p>
+
 </form>
 <div class="form-success" id="formSuccess" role="status" aria-live="polite"><strong>Solicitação registrada!</strong><br />Obrigado pelo contato. Nossa equipe retornará em breve para conversar sobre o seu projeto.</div>
 </div>
@@ -183,12 +183,14 @@ lib_catalogs = [
 ]
 
 extra_script = '''
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
   const quoteForm = document.getElementById('quoteForm');
-  const requiredFields = ['nome', 'email', 'interesse', 'mensagem'];
+  const requiredFields = ['nome', 'instituicao', 'email', 'telefone', 'interesse', 'mensagem'];
   function validateField(field) {
     const error = document.getElementById('erro-' + field.id);
-    const valid = field.checkValidity() && field.value.trim().length > 0;
+    let valid = field.checkValidity() && field.value.trim().length > 0;
+    if (valid && field.type === 'email') valid = /.+@.+\\..+/.test(field.value.trim());
     field.setAttribute('aria-invalid', String(!valid));
     if (error) error.classList.toggle('show', !valid);
     return valid;
@@ -198,21 +200,7 @@ extra_script = '''
     field.addEventListener('blur', function() { validateField(field); });
     field.addEventListener('input', function() { if (field.getAttribute('aria-invalid') === 'true') validateField(field); });
   });
-  const submitButton = quoteForm.querySelector('button[type="submit"]');
-  const submitLabel = submitButton.innerHTML;
-  quoteForm.addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const valid = requiredFields.map(function(id) { return validateField(document.getElementById(id)); }).every(Boolean);
-    if (!valid) return;
-
-    const nome = document.getElementById('nome').value.trim();
-    const instituicao = document.getElementById('instituicao').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const telefone = document.getElementById('telefone').value.trim();
-    const interesse = document.getElementById('interesse').value;
-    const mensagem = document.getElementById('mensagem').value.trim();
-    const catalogoParam = new URLSearchParams(window.location.search).get('catalogo');
-    if (catalogoParam) {
+if (catalogoParam) {
       const interesseField = document.getElementById('interesse');
       const opt = Array.from(interesseField.options).find(function(o) { return o.text.indexOf('Catálogo específico') === 0; });
       if (opt) interesseField.value = opt.value || opt.text;
@@ -229,7 +217,20 @@ extra_script = '''
         card.after(hint);
       }
     }
+  const submitButton = quoteForm.querySelector('button[type="submit"]');
+  const submitLabel = submitButton.innerHTML;
+  quoteForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const valid = requiredFields.map(function(id) { return validateField(document.getElementById(id)); }).every(Boolean);
+    if (!valid) return;
 
+    const nome = document.getElementById('nome').value.trim();
+    const instituicao = document.getElementById('instituicao').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const telefone = document.getElementById('telefone').value.trim();
+    const interesse = document.getElementById('interesse').value;
+    const mensagem = document.getElementById('mensagem').value.trim();
+    const catalogoParam = new URLSearchParams(window.location.search).get('catalogo');
     const lines = [
       '*PEDIDO DE ORCAMENTO — BLANC’IE*',
       '',
@@ -241,17 +242,8 @@ extra_script = '''
     ];
     if (catalogoParam) lines.push('*Catalogo:* ' + catalogoParam);
     lines.push('', '*Sobre o projeto:*', mensagem, '', 'Enviado pelo site Blanc’IE');
-    const waUrl = 'https://wa.me/5541999347879?text=' + encodeURIComponent(lines.join('\\n'));
+    const waUrl = 'https://wa.me/5541999347879?text=' + encodeURIComponent(lines.join('\n'));
 
-    const payload = {
-      nome: nome,
-      instituicao: instituicao || null,
-      email: email,
-      telefone: telefone || null,
-      interesse: interesse,
-      mensagem: mensagem,
-      catalogo: catalogoParam || null
-    };
     try {
       fetch('https://yxylsiihvdcujdlsoufc.supabase.co/rest/v1/orcamentos', {
         method: 'POST',
@@ -261,17 +253,69 @@ extra_script = '''
           'Authorization': 'Bearer ' + window.ENV_SUPABASE_ANON_KEY,
           'Prefer': 'return=minimal'
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ nome: nome, instituicao: instituicao, email: email, telefone: telefone, interesse: interesse, mensagem: mensagem, catalogo: catalogoParam || null })
       }).catch(function() {});
     } catch (error) {}
 
+    function pdfRow(doc, label, value, y) {
+      doc.setFont('helvetica', 'bold');
+      doc.text(label, 14, y);
+      doc.setFont('helvetica', 'normal');
+      const wrapped = doc.splitTextToSize(String(value || '—'), 182);
+      doc.text(wrapped, 14, y + 6);
+      return y + 6 + wrapped.length * 6 + 4;
+    }
+    function downloadPdf() {
+      try {
+        const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+        doc.setFillColor(18, 26, 46);
+        doc.rect(0, 0, 210, 34, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(16);
+        doc.text('PEDIDO DE ORCAMENTO', 14, 15);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(11);
+        doc.text("Blanc'IE - Inovacoes Educacionais", 14, 23);
+        doc.setFontSize(9);
+        doc.setTextColor(200, 205, 220);
+        doc.text('Gerado pelo site em ' + new Date().toLocaleString('pt-BR'), 14, 29);
+        doc.setTextColor(30, 30, 30);
+        doc.setFontSize(11);
+        let y = 46;
+        y = pdfRow(doc, 'Nome', nome, y);
+        y = pdfRow(doc, 'Instituicao', instituicao, y);
+        y = pdfRow(doc, 'E-mail', email, y);
+        y = pdfRow(doc, 'Telefone / WhatsApp', telefone, y);
+        y = pdfRow(doc, 'O que voce precisa', interesse, y);
+        if (catalogoParam) y = pdfRow(doc, 'Catalogo', catalogoParam, y);
+        y = pdfRow(doc, 'Sobre o projeto', mensagem, y);
+        doc.setFontSize(9);
+        doc.setTextColor(120, 120, 120);
+        doc.text('Este pedido foi gerado pelo site da Blanc\'IE e enviado para atendimento.', 14, 285);
+        doc.save('pedido-blanc-ie.pdf');
+        return true;
+      } catch (err) { return false; }
+    }
+    function fallbackPrint() {
+      const w = window.open('', '_blank');
+      if (!w) return;
+      const rows = [['Nome', nome], ['Instituicao', instituicao], ['E-mail', email], ['Telefone / WhatsApp', telefone], ['O que voce precisa', interesse]];
+      if (catalogoParam) rows.push(['Catalogo', catalogoParam]);
+      rows.push(['Sobre o projeto', mensagem]);
+      w.document.write('<html><head><title>Pedido de Orcamento - Blanc\'IE</title></head><body style="font-family:Arial,sans-serif;padding:32px"><h1>Pedido de Orcamento — Blanc\'IE</h1><p>Gerado em ' + new Date().toLocaleString('pt-BR') + '</p><hr />' + rows.map(function(r) { return '<p><strong>' + r[0] + ':</strong><br />' + String(r[1]).replace(/</g, '&lt;').replace(/\n/g, '<br />') + '</p>'; }).join('') + '<script>window.print()<\\/script></body></html>');
+      w.document.close();
+    }
+
     submitButton.disabled = true;
-    submitButton.innerHTML = 'Abrindo WhatsApp...';
+    submitButton.innerHTML = 'Gerando PDF...';
+    if (!downloadPdf()) fallbackPrint();
     window.open(waUrl, '_blank', 'noopener');
     quoteForm.style.display = 'none';
     const success = document.getElementById('formSuccess');
-    success.innerHTML = '<strong>Pedido pronto no WhatsApp!</strong><br />Abrimos o WhatsApp da Blanc’IE com todos os seus dados preenchidos. Se a janela nao abriu, <a href=\"' + waUrl + '\" target=\"_blank\" rel=\"noopener\" style=\"font-weight:700;text-decoration:underline\">clique aqui para enviar o pedido para (41) 99934-7879</a>.';
+    success.innerHTML = '<strong>Pedido enviado com sucesso!</strong><br />O PDF do seu pedido foi baixado. Nossa equipe retornara em breve.<br /><button class="btn btn-outline" type="button" id="pdfAgain" style="margin-top:.9rem">Baixar PDF novamente</button>';
     success.classList.add('show');
+    document.getElementById('pdfAgain').addEventListener('click', downloadPdf);
   });
 </script>
 '''
@@ -506,7 +550,7 @@ showcase_css = """
 
 lib_body = """
 <main>
-<section class="catalog-hero" id="catalogLibrary"><div class="wrap catalog-hero-inner"><div><h1>Escolha o catálogo. <span class="title-blue">Nós revelamos o caminho.</span></h1><p class="lead">Quatorze publicações técnicas organizadas para você entender cada linha antes de pedir o PDF. Explore por família, descubra os produtos e fale com um especialista Blanc’IE no WhatsApp ou pelo formulário.</p><div class="crumbs"><a href="index.html">Início</a> / Catálogos</div></div><div class="hero-stack"><div class="hero-sheet"><img src="images/catalogos/catalogo-interativo.webp" alt="Capa do Catálogo Interativo Blanc'IE 2026" /></div><div class="hero-badge"><strong>14</strong><span>publicações para explorar</span></div></div></div></section>
+<section class="catalog-hero" id="catalogLibrary"><div class="wrap catalog-hero-inner"><div><h1>Escolha o catálogo. <span class="title-blue">Nós revelamos o caminho.</span></h1><p class="lead">Quatorze publicações técnicas organizadas para você entender cada linha antes de pedir o PDF. Explore por família, descubra os produtos e preencha o formulário para gerar seu pedido em PDF.</p><div class="crumbs"><a href="index.html">Início</a> / Catálogos</div></div><div class="hero-stack"><div class="hero-sheet"><img src="images/catalogos/catalogo-interativo.webp" alt="Capa do Catálogo Interativo Blanc'IE 2026" /></div><div class="hero-badge"><strong>14</strong><span>publicações para explorar</span></div></div></div></section>
 <section class="section"><div class="wrap"><div class="showcase-layout">
 <aside class="showcase-aside" aria-label="Filtros dos catálogos"><h2>Famílias</h2><nav id="showcaseNav"></nav></aside>
 <div class="showcase-main">
@@ -514,12 +558,12 @@ lib_body = """
 <input class="showcase-search" id="showcaseSearch" type="search" placeholder="Ex.: Braille, Colibri, Modelix, playground..." autocomplete="off" />
 <div class="showcase-grid" id="showcaseGrid">""" + ''.join(lib_cards) + """</div>
 <div class="showcase-empty" id="showcaseEmpty"><p>Nenhum catálogo corresponde a essa busca. Tente outro termo ou selecione “Todas”.</p></div>
-<div class="showcase-guidance"><h2>Como funciona na prática</h2><p>Você não precisa baixar todos os PDFs para entender o que fazemos. Cada ficha resume a publicação, mostra os grupos de produtos e oferece dois caminhos diretos para receber o material completo e a especificação certa para a sua instituição.</p><div class="guidance-grid"><div class="guidance-card reveal"><span class="product-index">01 — EXPLORE</span><h3>Filtre e compare</h3><p>Escolha uma família ou busque pelo nome do produto. As capas e fotos mostram onde cada linha se aplica.</p></div><div class="guidance-card reveal"><span class="product-index">02 — ENTENDA</span><h3>Abra a ficha</h3><p>Veja os grupos de solução, os itens catalogados e a linguagem original de cada publicação.</p></div><div class="guidance-card reveal"><span class="product-index">03 — CONVERSE</span><h3>Peça o catálogo</h3><p>Mande uma mensagem pelo WhatsApp ou preencha o formulário. Nossa equipe envia o PDF e ajuda na especificação.</p></div></div></div>
+<div class="showcase-guidance"><h2>Como funciona na prática</h2><p>Você não precisa baixar todos os PDFs para entender o que fazemos. Cada ficha resume a publicação, mostra os grupos de produtos e oferece dois caminhos diretos para receber o material completo e a especificação certa para a sua instituição.</p><div class="guidance-grid"><div class="guidance-card reveal"><span class="product-index">01 — EXPLORE</span><h3>Filtre e compare</h3><p>Escolha uma família ou busque pelo nome do produto. As capas e fotos mostram onde cada linha se aplica.</p></div><div class="guidance-card reveal"><span class="product-index">02 — ENTENDA</span><h3>Abra a ficha</h3><p>Veja os grupos de solução, os itens catalogados e a linguagem original de cada publicação.</p></div><div class="guidance-card reveal"><span class="product-index">03 — CONVERSE</span><h3>Peça o catálogo</h3><p>Preencha o formulário para gerar seu pedido em PDF. Nossa equipe envia o catálogo e ajuda na especificação.</p></div></div></div>
 </div></div></section>
 """ + ''.join(detail_parts) + """
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Não encontrou o que procurava?</h2><p>Descreva o ambiente e o objetivo. A Blanc’IE cruza as linhas certas e monta uma proposta consultiva para o seu projeto.</p></div><a class="btn btn-light" href="contato.html">Falar com a Blanc’IE """ + arrow + """</a></div></section>
 """
-lib_html = page("Catálogos | Blanc'IE — Explore por linha e solicite o PDF", "Explore os 14 catálogos Blanc'IE por linha e produto. Veja fichas completas, tire dúvidas no WhatsApp ou solicite o PDF pelo formulário.", 'catalogos.html', lib_body)
+lib_html = page("Catálogos | Blanc'IE — Explore por linha e solicite o PDF", "Explore os 14 catálogos Blanc'IE por linha e produto. Veja fichas completas e solicite o PDF pelo formulário.", 'catalogos.html', lib_body)
 lib_html = lib_html.replace('</style>', '\n' + showcase_css + '\n</style>', 1)
 lib_script = """
 <script>
