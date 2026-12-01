@@ -15,7 +15,6 @@ for part in ('a', 'b', 'c'):
 
 FALLBACK = {
     'interativo': 'Blanc Inovações Educacionais',
-    'completo': 'Blanc Inovações Educacionais',
     'resumido': 'Blanc Inovações Educacionais',
     'mobiliario': 'DMX Móveis Escolares',
     'ecoclean': 'Linha de limpeza',
@@ -38,14 +37,6 @@ CURATION = {
         'edition': 'EDIÇÃO 2026',
         'highlights': ['Ensino fundamental e médio', 'Creche e pré-escola', 'Inclusão', 'Tecnologia e educação', 'Recreação e comunidade'],
         'palette': ('#EF3B42', '#FFC845', '#2563C4'),
-    },
-    'completo': {
-        'photo': 'images/hero-sala-inclusiva-hd.webp',
-        'lead': 'TODO O PORTFÓLIO',
-        'line': 'CATÁLOGO GERAL',
-        'edition': 'EDIÇÃO 2026',
-        'highlights': ['Mobiliário escolar', 'Estruturas e espaços', 'Inclusão', 'Recreação', 'Tecnologia assistiva'],
-        'palette': ('#2563C4', '#EF3B42', '#FFC845'),
     },
     'resumido': {
         'photo': 'images/vitrine-resumido.jpg',
@@ -147,7 +138,6 @@ CURATION = {
 
 FILES = {
     'interativo': 'catalogo-interativo.webp',
-    'completo': 'catalogo-completo.webp',
     'resumido': 'catalogo-resumido.webp',
     'mobiliario': 'mobiliario.webp',
     'ecoclean': 'ecoclean.webp',
@@ -164,7 +154,6 @@ FILES = {
 
 COVER_TITLES = {
     'interativo': ('GUIA', 'INTERATIVO'),
-    'completo': ('CATÁLOGO', 'GERAL'),
     'resumido': ('VISÃO', 'ESSENCIAL'),
     'mobiliario': ('MOBILIÁRIO', 'ESCOLAR'),
     'ecoclean': ('ECOCLEAN', 'LIMPEZA'),

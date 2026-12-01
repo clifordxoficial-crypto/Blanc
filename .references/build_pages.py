@@ -166,8 +166,7 @@ contato_body = '''
 '''
 # --- Biblioteca de catálogos (PDFs canônicos) ---
 lib_catalogs = [
-('Catálogo Interativo 2026', 'Visão navegável por segmento e ambiente: CEI, escola, colégio, faculdade, prefeituras, APAEs, igrejas e condomínios, com nomes de produtos de todas as linhas.', 'Blanc_Catalogo_Interativo_2026.pdf.pdf', ['Catálogo-mestre', '12 ambientes', 'Produtos por segmento', 'Referência canônica'], 'images/catalogos/catalogo-interativo.webp'),
-('Catálogo Completo 2026', 'Índice das dez linhas Blanc com as publicações técnicas de cada família.', 'Cat_logo_Blanc_-_Completo_-_2026.pdf', ['10 linhas', 'Índice de publicações', 'Visão geral'], 'images/catalogos/catalogo-completo.webp'),
+('Catálogo Geral Blanc', 'Mapa visual das linhas Blanc: mobiliário, salas sensoriais, tecnologia assistiva, playgrounds, robótica, pisos e materiais pedagógicos. Um único card para entender toda a Blanc em segundos.', 'Blanc_Catalogo_Interativo_2026.pdf.pdf', ['Todas as linhas', 'Mapa visual', 'Referência canônica'], 'images/catalogos/catalogo-interativo.webp'),
 ('Catálogo Resumido 2026', 'Seleção compacta das linhas e orientação para receber o catálogo completo.', 'Cat_logo_Blanc_-_Resumido_-_2026.pdf', ['Visão compacta', 'Solicitação do completo'], 'images/catalogos/catalogo-resumido.webp'),
 ('Mobiliário Escolar — DMX', 'Conjuntos reguláveis, híbridos, pentágono, refeitórios, estantes, armários e poltronas para diferentes faixas etárias.', 'Catalogo_Blanc_01_Mobiliario_Escolar.pdf', ['DMX Móveis Escolares', 'Conjuntos escolares', 'Armários e estantes'], 'images/catalogos/mobiliario.webp'),
 ('Eco Mobili / EcoClean', 'Linha de limpeza e conservação de mobiliário: spray, refil e galão, com embalagens recicláveis.', 'Catalogo_Eco_Mobili_Blanc_sem_valores.pdf', ['Biodegradável', 'Sem enxágue', 'Marca própria Blanc'], 'images/catalogos/ecoclean.webp'),
@@ -188,11 +187,10 @@ FORM_TAGS = '<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jsp
 contato_html = contato_html.replace('<script>\n  const menuBtn', FORM_TAGS + '<script>\n  const menuBtn')
 Path('contato.html').write_text(contato_html)
 
-catalog_keys = ['interativo', 'completo', 'resumido', 'mobiliario', 'ecoclean', 'colibri', 'playgrounds', 'sala-sensorial', 'real-touch', 'clifordx', 'ecostore', 'mozzer', 'pisos', 'robotica']
-catalog_families = ['Visão geral', 'Visão geral', 'Visão geral', 'Mobiliário', 'Conservação', 'Inclusão', 'Recreação', 'Inclusão', 'Tecnologia', 'Tecnologia', 'Papelaria', 'Pedagogia', 'Esporte', 'Robótica']
+catalog_keys = ['interativo', 'resumido', 'mobiliario', 'ecoclean', 'colibri', 'playgrounds', 'sala-sensorial', 'real-touch', 'clifordx', 'ecostore', 'mozzer', 'pisos', 'robotica']
+catalog_families = ['Visão geral', 'Visão geral', 'Mobiliário', 'Conservação', 'Inclusão', 'Recreação', 'Inclusão', 'Tecnologia', 'Tecnologia', 'Papelaria', 'Pedagogia', 'Esporte', 'Robótica']
 catalog_photos = {
     'interativo': 'images/vitrine-interativo.jpg',
-    'completo': 'images/hero-sala-inclusiva-hd.webp',
     'resumido': 'images/vitrine-resumido.jpg',
     'mobiliario': 'images/vitrine-mobiliario-escolar.jpg',
     'ecoclean': 'images/vitrine-ecoclean.jpg',
@@ -415,11 +413,11 @@ showcase_css = """
 
 lib_body = """
 <main>
-<section class="catalog-hero" id="catalogLibrary"><div class="wrap catalog-hero-inner"><div><h1>Escolha o catálogo. <span class="title-blue">Nós revelamos o caminho.</span></h1><p class="lead">Quatorze publicações técnicas organizadas para você entender cada linha antes de pedir o PDF. Explore por família, descubra os produtos e preencha o formulário para gerar seu pedido em PDF.</p><div class="crumbs"><a href="index.html">Início</a> / Catálogos</div></div><div class="hero-stack"><div class="hero-sheet"><img src="images/catalogos/catalogo-interativo.webp" alt="Capa do Catálogo Interativo Blanc'IE 2026" /></div><div class="hero-badge"><strong>14</strong><span>publicações para explorar</span></div></div></div></section>
+<section class="catalog-hero" id="catalogLibrary"><div class="wrap catalog-hero-inner"><div><h1>Escolha o catálogo. <span class="title-blue">Nós revelamos o caminho.</span></h1><p class="lead">Treze publicações técnicas organizadas para você entender cada linha antes de pedir o PDF. Explore por família, descubra os produtos e preencha o formulário para gerar seu pedido em PDF.</p><div class="crumbs"><a href="index.html">Início</a> / Catálogos</div></div><div class="hero-stack"><div class="hero-sheet"><img src="images/catalogos/catalogo-interativo.webp" alt="Capa do Catálogo Interativo Blanc'IE 2026" /></div><div class="hero-badge"><strong>13</strong><span>publicações para explorar</span></div></div></div></section>
 <section class="section"><div class="wrap"><div class="showcase-layout">
 <aside class="showcase-aside" aria-label="Filtros dos catálogos"><h2>Famílias</h2><nav id="showcaseNav"></nav></aside>
 <div class="showcase-main">
-<div class="showcase-toolbar"><label class="showcase-search-label" for="showcaseSearch">Busque por linha, produto ou marca</label><span class="showcase-count" id="showcaseCount" aria-live="polite">14 catálogos</span></div>
+<div class="showcase-toolbar"><label class="showcase-search-label" for="showcaseSearch">Busque por linha, produto ou marca</label><span class="showcase-count" id="showcaseCount" aria-live="polite">13 catálogos</span></div>
 <input class="showcase-search" id="showcaseSearch" type="search" placeholder="Ex.: Braille, Colibri, Modelix, playground..." autocomplete="off" />
 <div class="showcase-grid" id="showcaseGrid">""" + ''.join(lib_cards) + """</div>
 <div class="showcase-empty" id="showcaseEmpty"><p>Nenhum catálogo corresponde a essa busca. Tente outro termo ou selecione “Todas”.</p></div>
@@ -428,7 +426,7 @@ lib_body = """
 """ + ''.join(detail_parts) + """
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Não encontrou o que procurava?</h2><p>Descreva o ambiente e o objetivo. A Blanc’IE cruza as linhas certas e monta uma proposta consultiva para o seu projeto.</p></div><a class="btn btn-light" href="contato.html">Falar com a Blanc’IE """ + arrow + """</a></div></section>
 """
-lib_html = page("Catálogos | Blanc'IE — Explore por linha e solicite o PDF", "Explore os 14 catálogos Blanc'IE por linha e produto. Veja fichas completas e solicite o PDF pelo formulário.", 'catalogos.html', lib_body)
+lib_html = page("Catálogos | Blanc'IE — Explore por linha e solicite o PDF", "Explore os 13 catálogos Blanc'IE por linha e produto. Veja fichas completas e solicite o PDF pelo formulário.", 'catalogos.html', lib_body)
 lib_html = lib_html.replace('</style>', '\n' + showcase_css + '\n</style>', 1)
 lib_script = """
 <script>
