@@ -94,7 +94,7 @@ CAT_BY_KEY = {
 }
 cat_parts = []
 for i in items:
-    chips = ''.join('<span class="chip">' + c + '</span>' for c in i[5])
+    chips = ' '.join('<span class="chip">' + c + '</span>' for c in i[5])
     catalogo = CAT_BY_KEY.get(i[0], '')
     catalogo_link = ('<a class="btn btn-primary" href="catalogos.html#catalogo-' + catalogo + '">Ver ficha no catálogo</a> ' if catalogo else '')
     cat_parts.append(
@@ -261,7 +261,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
         '<h2 class="showcase-title">' + esc(title) + '</h2>'
         '<p class="showcase-desc">' + esc(data.get('headline') or desc) + '</p>'
         '<ul class="showcase-highlights">' + ''.join('<li>' + esc(item) + '</li>' for item in previews[:3]) + '</ul>'
-        '<div class="chip-row">' + ''.join('<span class="chip">' + esc(t) + '</span>' for t in tags[:3]) + '</div>'
+        '<div class="chip-row">' + ' '.join('<span class="chip">' + esc(t) + '</span>' for t in tags[:3]) + '</div>'
         '<div class="showcase-actions"><button class="product-link" type="button" data-open="' + key + '">Ver detalhes ' + arrow + '</button>'
         '<a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento</a></div>'
         '</div></article>')
@@ -299,7 +299,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
         '<div class="detail-body"><span class="product-index">FICHA DO CATÁLOGO</span><h2>' + esc(title) + '</h2>'
         '<p>' + esc(data.get('headline') or desc) + '</p>'
         '<div class="detail-metrics"><div><strong>' + str(len(section_parts)) + '</strong><span>grupos de solução</span></div><div><strong>' + str(total_items) + '</strong><span>itens catalogados</span></div><div><strong>' + esc(catalog_families[index]) + '</strong><span>família principal</span></div></div>'
-        '<div class="chip-row">' + ''.join('<span class="chip">' + esc(t) + '</span>' for t in tags) + '</div>'
+        '<div class="chip-row">' + ' '.join('<span class="chip">' + esc(t) + '</span>' for t in tags) + '</div>'
         '<p class="detail-note">A relação abaixo é um recorte do conteúdo original. A equipe Blanc’IE envia o catálogo completo e especifica os itens conforme o seu projeto.</p>'
         '<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento ' + arrow + '</a>'
         ''
