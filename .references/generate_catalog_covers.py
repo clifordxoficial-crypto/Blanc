@@ -14,8 +14,6 @@ for part in ('a', 'b', 'c'):
         catalogs.update(json.loads(path.read_text()))
 
 FALLBACK = {
-    'interativo': 'Blanc Inovações Educacionais',
-    'resumido': 'Blanc Inovações Educacionais',
     'mobiliario': 'DMX Móveis Escolares',
     'ecoclean': 'Linha de limpeza',
     'playgrounds': 'Freso Playgrounds',
@@ -30,22 +28,6 @@ FALLBACK = {
 }
 
 CURATION = {
-    'interativo': {
-        'photo': 'images/vitrine-interativo.jpg',
-        'lead': 'POR AMBIENTE',
-        'line': 'GUIA INTERATIVO',
-        'edition': 'EDIÇÃO 2026',
-        'highlights': ['Ensino fundamental e médio', 'Creche e pré-escola', 'Inclusão', 'Tecnologia e educação', 'Recreação e comunidade'],
-        'palette': ('#EF3B42', '#FFC845', '#2563C4'),
-    },
-    'resumido': {
-        'photo': 'images/vitrine-resumido.jpg',
-        'lead': 'VISÃO ESSENCIAL',
-        'line': 'CATÁLOGO RESUMIDO',
-        'edition': 'EDIÇÃO 2026',
-        'highlights': ['Mobiliário escolar', 'Salas sensoriais', 'Tecnologia assistiva', 'Playgrounds', 'Materiais escolares'],
-        'palette': ('#FFC845', '#F58250', '#2563C4'),
-    },
     'mobiliario': {
         'photo': 'images/vitrine-mobiliario-escolar.jpg',
         'lead': 'CONJUNTOS ERGONÔMICOS',
@@ -137,8 +119,6 @@ CURATION = {
 }
 
 FILES = {
-    'interativo': 'catalogo-interativo.webp',
-    'resumido': 'catalogo-resumido.webp',
     'mobiliario': 'mobiliario.webp',
     'ecoclean': 'ecoclean.webp',
     'colibri': 'colibri.webp',
