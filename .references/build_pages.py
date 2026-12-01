@@ -290,7 +290,8 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
         total_items += len(items)
         pages = section.get('pages') or ([section['page']] if section.get('page') else [])
         page_ref = ' <span class="page-ref">pág. ' + esc(', '.join(str(page) for page in pages)) + '</span>' if pages else ''
-        section_parts.append('<div class="detail-section"><h3>' + esc(name) + page_ref + '</h3><div class="item-tags">' + ''.join('<span>' + esc(item) + '</span>' for item in items) + '</div></div>')
+        tag_html = ' '.join('<span>' + esc(item) + '</span>' for item in items)
+        section_parts.append('<div class="detail-section"><h3>' + esc(name) + page_ref + '</h3><div class="item-tags">' + tag_html + '</div></div>')
     detail_parts.append(
         '<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"><div class="wrap">'
         '<div class="crumbs"><a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div>'
