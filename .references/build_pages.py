@@ -152,7 +152,7 @@ contato_body = '''
 <div class="field"><label for="interesse">O que você precisa? *</label><select id="interesse" name="interesse" required><option value="">Selecione uma opção</option><option>Mobiliário escolar, corporativo e inclusivo</option><option>Sala sensorial Snoezelen</option><option>Tecnologia assistiva e comunicação alternativa</option><option>Playgrounds e áreas externas</option><option>Materiais e recursos pedagógicos</option><option>Pisos esportivos e emborrachados</option><option>Brinquedos pedagógicos e robótica</option><option>Real Touch</option><option>Projeto completo / múltiplas linhas</option><option>Catálogo específico / produto identificado</option></select><span class="field-error" id="erro-interesse" role="alert">Selecione uma opção.</span></div>
 <div class="field"><label for="mensagem">Conte mais sobre o projeto *</label><textarea id="mensagem" name="mensagem" placeholder="Quantidade de alunos, tamanho do espaço, prazo e demais informações..." required></textarea><span class="field-error" id="erro-mensagem" role="alert">Descreva um pouco sobre o projeto.</span></div>
 <button class="btn btn-primary" type="submit">Enviar solicitação ''' + arrow + '''</button>
-<p class="form-note">Ao enviar, você concorda em receber contato da Blanc'IE sobre esta solicitação.</p>
+<p class="form-note">Ao clicar em Enviar solicitação, o pedido abre pronto no WhatsApp da Blanc'IE — (41) 99934-7879 — com todos os campos preenchidos.</p>
 </form>
 <div class="form-success" id="formSuccess" role="status" aria-live="polite"><strong>Solicitação registrada!</strong><br />Obrigado pelo contato. Nossa equipe retornará em breve para conversar sobre o seu projeto.</div>
 </div>
@@ -205,22 +205,55 @@ extra_script = '''
     const valid = requiredFields.map(function(id) { return validateField(document.getElementById(id)); }).every(Boolean);
     if (!valid) return;
 
-    submitButton.disabled = true;
-    submitButton.innerHTML = 'Enviando...';
-    document.getElementById('formSuccess').classList.remove('show');
+    const nome = document.getElementById('nome').value.trim();
+    const instituicao = document.getElementById('instituicao').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const telefone = document.getElementById('telefone').value.trim();
+    const interesse = document.getElementById('interesse').value;
+    const mensagem = document.getElementById('mensagem').value.trim();
+    const catalogoParam = new URLSearchParams(window.location.search).get('catalogo');
+    if (catalogoParam) {
+      const interesseField = document.getElementById('interesse');
+      const opt = Array.from(interesseField.options).find(function(o) { return o.text.indexOf('Catálogo específico') === 0; });
+      if (opt) interesseField.value = opt.value || opt.text;
+      const msgField = document.getElementById('mensagem');
+      if (msgField && !msgField.value) msgField.value = 'Tenho interesse no catálogo: ' + catalogoParam + '
+
+';
+      const card = document.querySelector('.form-card > p');
+      if (card && !document.getElementById('catalogoHint')) {
+        const hint = document.createElement('p');
+        hint.id = 'catalogoHint';
+        hint.style.cssText = 'background:#FFF7EC;border:1px solid #F5D9A8;border-radius:10px;padding:.7rem .9rem;font-size:.84rem;color:#7A4A12;margin:0 0 1.1rem';
+        hint.textContent = 'Você está solicitando o catálogo: ' + catalogoParam;
+        card.after(hint);
+      }
+    }
+
+    const lines = [
+      '*PEDIDO DE ORCAMENTO — BLANC’IE*',
+      '',
+      '*Nome:* ' + nome,
+      '*Instituicao:* ' + (instituicao || '—'),
+      '*E-mail:* ' + email,
+      '*Telefone / WhatsApp:* ' + (telefone || '—'),
+      '*O que voce precisa:* ' + interesse
+    ];
+    if (catalogoParam) lines.push('*Catalogo:* ' + catalogoParam);
+    lines.push('', '*Sobre o projeto:*', mensagem, '', 'Enviado pelo site Blanc’IE');
+    const waUrl = 'https://wa.me/5541999347879?text=' + encodeURIComponent(lines.join('\\n'));
 
     const payload = {
-      nome: document.getElementById('nome').value.trim(),
-      instituicao: document.getElementById('instituicao').value.trim() || null,
-      email: document.getElementById('email').value.trim(),
-      telefone: document.getElementById('telefone').value.trim() || null,
-      interesse: document.getElementById('interesse').value,
-      mensagem: document.getElementById('mensagem').value.trim(),
-      catalogo: new URLSearchParams(window.location.search).get('catalogo') || null
+      nome: nome,
+      instituicao: instituicao || null,
+      email: email,
+      telefone: telefone || null,
+      interesse: interesse,
+      mensagem: mensagem,
+      catalogo: catalogoParam || null
     };
-
     try {
-      const response = await fetch('https://yxylsiihvdcujdlsoufc.supabase.co/rest/v1/orcamentos', {
+      fetch('https://yxylsiihvdcujdlsoufc.supabase.co/rest/v1/orcamentos', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -229,27 +262,16 @@ extra_script = '''
           'Prefer': 'return=minimal'
         },
         body: JSON.stringify(payload)
-      });
-      if (!response.ok) throw new Error('Falha no envio');
-      quoteForm.style.display = 'none';
-      document.getElementById('formSuccess').classList.add('show');
-    } catch (error) {
-      let notice = document.getElementById('formError');
-      if (!notice) {
-        notice = document.createElement('div');
-        notice.id = 'formError';
-        notice.className = 'form-success show';
-        notice.setAttribute('role', 'status');
-        notice.setAttribute('aria-live', 'polite');
-        notice.style.background = '#FFF3EA';
-        notice.style.borderColor = '#F3D4BC';
-        notice.style.color = '#954A10';
-        quoteForm.appendChild(notice);
-      }
-      notice.textContent = 'Não foi possível enviar agora. Tente novamente em instantes.';
-      submitButton.disabled = false;
-      submitButton.innerHTML = submitLabel;
-    }
+      }).catch(function() {});
+    } catch (error) {}
+
+    submitButton.disabled = true;
+    submitButton.innerHTML = 'Abrindo WhatsApp...';
+    window.open(waUrl, '_blank', 'noopener');
+    quoteForm.style.display = 'none';
+    const success = document.getElementById('formSuccess');
+    success.innerHTML = '<strong>Pedido pronto no WhatsApp!</strong><br />Abrimos o WhatsApp da Blanc’IE com todos os seus dados preenchidos. Se a janela nao abriu, <a href=\"' + waUrl + '\" target=\"_blank\" rel=\"noopener\" style=\"font-weight:700;text-decoration:underline\">clique aqui para enviar o pedido para (41) 99934-7879</a>.';
+    success.classList.add('show');
   });
 </script>
 '''
@@ -288,10 +310,7 @@ def norm(value):
     return ' '.join(str(value).split()).casefold()
 
 def contact_url(key, title):
-    subject = 'Solicitação do catálogo ' + title
-    body = ('Olá, Blanc’IE!\\n\\nGostaria de receber mais informações sobre o catálogo “' + title + '”.\\n'
-            'Público atendido: \\nAmbiente / projeto: \\nCidade e estado: \\nPrazo: \\n\\nObrigado.')
-    return 'https://wa.me/?text=' + quote(subject + '\\n\\n' + body, safe='')
+    return 'contato.html?catalogo=' + quote(title, safe='')
 
 lib_cards = []
 for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
@@ -327,7 +346,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
         '<ul class="showcase-highlights">' + ''.join('<li>' + esc(item) + '</li>' for item in previews[:3]) + '</ul>'
         '<div class="chip-row">' + ''.join('<span class="chip">' + esc(t) + '</span>' for t in tags[:3]) + '</div>'
         '<div class="showcase-actions"><button class="product-link" type="button" data-open="' + key + '">Ver detalhes ' + arrow + '</button>'
-        '<a class="btn btn-primary" href="' + contact_url(key, title) + '" target="_blank" rel="noopener">Falar no WhatsApp</a></div>'
+        '<a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento</a></div>'
         '</div></article>')
 
 detail_parts = []
@@ -364,14 +383,14 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
         '<div class="detail-metrics"><div><strong>' + str(len(section_parts)) + '</strong><span>grupos de solução</span></div><div><strong>' + str(total_items) + '</strong><span>itens catalogados</span></div><div><strong>' + esc(catalog_families[index]) + '</strong><span>família principal</span></div></div>'
         '<div class="chip-row">' + ''.join('<span class="chip">' + esc(t) + '</span>' for t in tags) + '</div>'
         '<p class="detail-note">A relação abaixo é um recorte do conteúdo original. A equipe Blanc’IE envia o catálogo completo e especifica os itens conforme o seu projeto.</p>'
-        '<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '" target="_blank" rel="noopener">Falar no WhatsApp ' + arrow + '</a>'
-        '<a class="btn btn-outline" href="contato.html?catalogo=' + quote(pdf, safe='') + '">Preencher formulário</a>'
+        '<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento ' + arrow + '</a>'
+        ''
         '<button class="product-link" type="button" data-close>Voltar aos catálogos</button></div>'
         '</div></div>'
         '<div class="detail-sections">' + ''.join(section_parts) + '</div>'
         '<div class="detail-foot"><p><strong>Quer o catálogo na mão?</strong> Receba a publicação completa e uma especificação alinhada ao seu espaço.</p>'
-        '<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '" target="_blank" rel="noopener">Solicitar pelo WhatsApp</a>'
-        '<a class="btn btn-outline" href="contato.html?catalogo=' + quote(pdf, safe='') + '">Solicitar por formulário</a></div></div>'
+        '<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento</a>'
+        '</div></div>'
         '</div></section>')
 
 showcase_css = """
