@@ -260,20 +260,20 @@ Path('contato.html').write_text(contato_html)
 catalog_keys = ['interativo', 'completo', 'resumido', 'mobiliario', 'ecoclean', 'colibri', 'playgrounds', 'sala-sensorial', 'real-touch', 'clifordx', 'ecostore', 'mozzer', 'pisos', 'robotica']
 catalog_families = ['Visão geral', 'Visão geral', 'Visão geral', 'Mobiliário', 'Conservação', 'Inclusão', 'Recreação', 'Inclusão', 'Tecnologia', 'Tecnologia', 'Papelaria', 'Pedagogia', 'Esporte', 'Robótica']
 catalog_photos = {
-    'interativo': 'images/catalogos/produtos/interativo.webp',
-    'completo': 'images/catalogos/produtos/completo.webp',
-    'resumido': 'images/catalogos/produtos/resumido.webp',
-    'mobiliario': 'images/catalogos/produtos/mobiliario.webp',
-    'ecoclean': 'images/catalogos/produtos/ecoclean.webp',
-    'colibri': 'images/catalogos/produtos/colibri.webp',
-    'playgrounds': 'images/catalogos/produtos/playgrounds.webp',
-    'sala-sensorial': 'images/catalogos/produtos/sala-sensorial.webp',
-    'real-touch': 'images/catalogos/produtos/real-touch.webp',
-    'clifordx': 'images/catalogos/produtos/clifordx.webp',
-    'ecostore': 'images/catalogos/produtos/ecostore.webp',
-    'mozzer': 'images/catalogos/produtos/mozzer.webp',
-    'pisos': 'images/catalogos/produtos/pisos.webp',
-    'robotica': 'images/catalogos/produtos/robotica.webp',
+    'interativo': 'images/vitrine-interativo.jpg',
+    'completo': 'images/hero-sala-inclusiva-hd.webp',
+    'resumido': 'images/vitrine-resumido.jpg',
+    'mobiliario': 'images/vitrine-mobiliario-escolar.jpg',
+    'ecoclean': 'images/vitrine-ecoclean.jpg',
+    'colibri': 'images/vitrine-colibri-assistiva.jpg',
+    'playgrounds': 'images/vitrine-playgrounds.jpg',
+    'sala-sensorial': 'images/vitrine-sala-sensorial.jpg',
+    'real-touch': 'images/vitrine-real-touch.jpg',
+    'clifordx': 'images/vitrine-clifordx.jpg',
+    'ecostore': 'images/vitrine-ecostore.jpg',
+    'mozzer': 'images/vitrine-mozzer.jpg',
+    'pisos': 'images/pisos-esportivos.webp',
+    'robotica': 'images/vitrine-robotica.jpg',
 }
 catalog_data = {}
 for part in ('a', 'b', 'c'):
