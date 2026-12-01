@@ -82,16 +82,29 @@ items = [
 ]
 
 nav = ''.join('<a href="#' + i[0] + '">' + i[2].split(' — ')[0][:32] + '</a>' for i in items)
+CAT_BY_KEY = {
+    'mobiliario': 'mobiliario',
+    'sensorial': 'sala-sensorial',
+    'assistiva': 'colibri',
+    'playgrounds': 'playgrounds',
+    'pedagogicos': 'ecostore',
+    'pisos': 'pisos',
+    'robotica': 'robotica',
+    'real-touch': 'real-touch',
+}
 cat_parts = []
 for i in items:
     chips = ''.join('<span class="chip">' + c + '</span>' for c in i[5])
+    catalogo = CAT_BY_KEY.get(i[0], '')
+    catalogo_link = ('<a class="btn btn-primary" href="catalogos.html#catalogo-' + catalogo + '">Ver ficha no catálogo</a> ' if catalogo else '')
     cat_parts.append(
         '<article class="catalog-item reveal" id="' + i[0] + '">'
         '<div class="catalog-thumb"><img src="' + i[3] + '" alt="' + i[2] + '" loading="lazy" /></div>'
         '<div class="catalog-copy"><span class="product-index">' + i[1] + '</span>'
         '<h2>' + i[2] + '</h2><p>' + i[4] + '</p>'
         '<div class="chip-row">' + chips + '</div>'
-        '<a class="product-link" href="contato.html">Solicitar informações sobre esta linha ' + arrow + '</a></div></article>'
+        '<a class="product-link" href="contato.html">Solicitar informações sobre esta linha ' + arrow + '</a>'
+        '<div class="catalogo-links" style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap">' + catalogo_link + '</div></div></article>'
     )
 cat = ''.join(cat_parts)
 
