@@ -1,472 +1,472 @@
 {
-  "playgrounds": {
-    "headline": "Linha completa de playgrounds e brinquedos para escolas, creches e espaços infantis, com materiais resistentes e seguros.",
-    "sections": [
-      {
-        "name": "Playgrounds",
-        "page": "3-5",
-        "items": [
-          "Castelo Spring",
-          "Aqua Spring",
-          "Blue Spring com Telhadinho",
-          "Casa da Árvore com Balanço",
-          "Dinoplay Bebê",
-          "Dinoplay Tubo",
-          "Play Infinity",
-          "Play Infinity com Tubo"
-        ]
-      },
-      {
-        "name": "Playgrounds premium",
-        "page": "6-8",
-        "items": [
-          "Royal Play",
-          "Royal Play House",
-          "Royal Play Top",
-          "Premium Prata",
-          "Premium Ouro",
-          "Supremo",
-          "Supremo Plus 2 Tubos",
-          "Polaris"
-        ]
-      },
-      {
-        "name": "Casinhas e chalés",
-        "page": "8-9",
-        "items": [
-          "Casinha Dino",
-          "Casinha Petit Standard",
-          "Casinha de Campo com Cerquinha",
-          "Gran Chalé"
-        ]
-      },
-      {
-        "name": "Balanços",
-        "page": "10",
-        "items": [
-          "Balanço Bebê",
-          "Balanço Jet Colorido",
-          "Balanço Criança com Suporte",
-          "Balanço Jet Duplo",
-          "Balanço Viking 4 Lugares"
-        ]
-      },
-      {
-        "name": "Escorregadores e gangorras",
-        "page": "11-12",
-        "items": [
-          "Escorregador Reto Gummy",
-          "Escorregador Curvo",
-          "Cavalo Marinho Baby Dream",
-          "Gangorra Peixinho Individual",
-          "Gangorra Viking"
-        ]
-      }
-    ],
-    "pages": [
-      {
-        "page": 1,
-        "label": "Capa Catálogo 2026 Playgrounds e Brinquedos"
-      },
-      {
-        "page": 3,
-        "label": "Grade de playgrounds: Castelo Spring, Aqua Spring, Blue Spring e Dinoplay"
-      },
-      {
-        "page": 6,
-        "label": "Grade de playgrounds Multiplay, Royal Play e Premium Prata"
-      },
-      {
-        "page": 10,
-        "label": "Balanços com dimensões"
-      },
-      {
-        "page": 14,
-        "label": "Mobiliário infantil: bancos, mesinhas e baús"
-      },
-      {
-        "page": 16,
-        "label": "Esportes: tabelas de basquete, gols e kit multi esporte"
-      }
+ "playgrounds": {
+  "headline": "Linha completa de playgrounds e brinquedos para escolas, creches e espaços infantis, com materiais resistentes e seguros.",
+  "sections": [
+   {
+    "name": "Playgrounds",
+    "page": "3-5",
+    "items": [
+     "Castelo Spring",
+     "Aqua Spring",
+     "Blue Spring com Telhadinho",
+     "Casa da Árvore com Balanço",
+     "Dinoplay Bebê",
+     "Dinoplay Tubo",
+     "Play Infinity",
+     "Play Infinity com Tubo"
     ]
-  },
-  "sala-sensorial": {
-    "headline": "Salas multissensoriais com abordagem Snoezelen: projeto, equipamentos, instalação e formação da equipe em uma única proposta.",
-    "sections": [
-      {
-        "name": "Sala branca e sala negra",
-        "page": "5",
-        "items": [
-          "Fibra óptica",
-          "Painel de bolhas",
-          "Céu estrelado",
-          "Piscina de bolinhas LED",
-          "Tapete sensorial",
-          "Tela interativa",
-          "Luz negra (UV)",
-          "Galáxia projetada",
-          "Cabana sensorial"
-        ]
-      },
-      {
-        "name": "Equipamentos visuais",
-        "page": "8",
-        "items": [
-          "Coluna de Bolhas",
-          "Fibras Ópticas"
-        ]
-      },
-      {
-        "name": "Equipamentos táteis",
-        "page": "9",
-        "items": [
-          "Piscina Terapêutica com LED",
-          "Pufe Cubo Iluminado",
-          "Espelho Infinito"
-        ]
-      },
-      {
-        "name": "Interação e tecnologia",
-        "page": "10",
-        "items": [
-          "Cubo Falante",
-          "Painel de Cores",
-          "Piso Interativo",
-          "Display Terapêutico Interativo"
-        ]
-      },
-      {
-        "name": "Luz e som",
-        "page": "11",
-        "items": [
-          "Nuvem de LED",
-          "Globo Espelhado",
-          "Ocean Drum",
-          "Pau de Chuva"
-        ]
-      },
-      {
-        "name": "Formação",
-        "page": "14",
-        "items": [
-          "Snoezelen Expert V2.0",
-          "Curso presencial de 2 dias"
-        ]
-      }
-    ],
-    "pages": [
-      {
-        "page": 1,
-        "label": "Capa Catálogo Interativo 2026 Sala Multissensorial"
-      },
-      {
-        "page": 2,
-        "label": "Sumário com os temas do catálogo"
-      },
-      {
-        "page": 5,
-        "label": "Sala branca e sala negra: estímulos visuais, táteis e auditivos"
-      },
-      {
-        "page": 8,
-        "label": "Equipamentos visuais: Coluna de Bolhas, Painel de Bolhas, Fibras Ópticas e Céu Estrelado"
-      },
-      {
-        "page": 10,
-        "label": "Interação e tecnologia: Cubo Falante, Painel de Cores, Piso Interativo e Display Terapêutico"
-      },
-      {
-        "page": 14,
-        "label": "Cursos e capacitações Snoezelen Expert V2.0"
-      }
+   },
+   {
+    "name": "Playgrounds premium",
+    "page": "6-8",
+    "items": [
+     "Royal Play",
+     "Royal Play House",
+     "Royal Play Top",
+     "Premium Prata",
+     "Premium Ouro",
+     "Supremo",
+     "Supremo Plus 2 Tubos",
+     "Polaris"
     ]
-  },
-  "real-touch": {
-    "headline": "Tecnologia interativa Real Touch: transforme qualquer projetor ou TV em uma tela interativa para salas de aula e treinamentos.",
-    "sections": [
-      {
-        "name": "Real Touch RT-10",
-        "page": "3",
-        "items": [
-          "Real Touch RT-10",
-          "Caneta eletrônica",
-          "Câmera com tecnologia infravermelho",
-          "Suporte de parede",
-          "Varinha mágica"
-        ]
-      },
-      {
-        "name": "Como funciona",
-        "page": "3",
-        "items": [
-          "CONECTE AO PROJETOR",
-          "PROJETE NORMALMENTE",
-          "A IMAGEM VIRA TOUCH"
-        ]
-      },
-      {
-        "name": "Kits Real Touch",
-        "page": "4",
-        "items": [
-          "Real Touch + Projetor",
-          "Projetor Inteligente",
-          "Real Touch + Projetor + Notebook",
-          "Projetor + Notebook DELL"
-        ]
-      },
-      {
-        "name": "Projetor inteligente",
-        "page": "4",
-        "items": [
-          "Full HD 1080p",
-          "Brilho anunciado de 22.000 lúmens",
-          "Projeção de até 300 polegadas",
-          "Android 12",
-          "Wi-Fi 6",
-          "Alto-falantes Hi-Fi"
-        ]
-      },
-      {
-        "name": "Notebook Dell",
-        "page": "4",
-        "items": [
-          "Intel Core i7 (8ª geração)",
-          "SSD de 256 GB e tela de 14 polegadas",
-          "Windows 11 e pacote Office instalados",
-          "Webcam, Wi-Fi dual band e saída HDMI"
-        ]
-      },
-      {
-        "name": "Aplicações",
-        "page": "2",
-        "items": [
-          "Escola",
-          "Universidades",
-          "Centros de Treinamento",
-          "Bibliotecas",
-          "Laboratórios",
-          "Espaços Maker"
-        ]
-      }
-    ],
-    "pages": [
-      {
-        "page": 1,
-        "label": "Capa Catálogo 2026 Tecnologia Interativa - Real Touch"
-      },
-      {
-        "page": 2,
-        "label": "Linha Tecnologia Interativa: benefícios, aplicações e diferenciais"
-      },
-      {
-        "page": 3,
-        "label": "Real Touch RT-10 e os 3 passos: conecte, projete, imagem vira touch"
-      },
-      {
-        "page": 4,
-        "label": "Kits Real Touch: opção com projetor e solução completa com notebook Dell"
-      },
-      {
-        "page": 5,
-        "label": "Solicite um Orçamento e contatos Blanc"
-      }
+   },
+   {
+    "name": "Casinhas e chalés",
+    "page": "8-9",
+    "items": [
+     "Casinha Dino",
+     "Casinha Petit Standard",
+     "Casinha de Campo com Cerquinha",
+     "Gran Chalé"
     ]
-  },
-  "clifordx": {
-    "headline": "Nova parceria Blanc e ClifordX: tecnologia, comunicação e segurança para escolas, com sistemas, IA, WhatsApp, marketing e audiovisual.",
-    "sections": [
-      {
-        "name": "Tecnologia para a gestão da escola",
-        "page": "3",
-        "items": [
-          "Sistemas de gestão (ERP e CRM)",
-          "Sites e aplicativos",
-          "E-commerce e páginas de conversão",
-          "Suporte e infraestrutura de TI"
-        ]
-      },
-      {
-        "name": "Atendimento inteligente às famílias",
-        "page": "4",
-        "items": [
-          "Automação do WhatsApp Business",
-          "Chatbots",
-          "Agentes de inteligência artificial",
-          "Campanhas automatizadas no WhatsApp",
-          "Automação de rotinas internas"
-        ]
-      },
-      {
-        "name": "Marketing para matrículas",
-        "page": "5",
-        "items": [
-          "Tráfego pago e publicidade digital",
-          "Gestão estratégica de redes sociais",
-          "Consultoria em estratégias comerciais"
-        ]
-      },
-      {
-        "name": "Segurança escolar",
-        "page": "6",
-        "items": [
-          "Videomonitoramento inteligente",
-          "Câmeras IP e CFTV",
-          "Inteligência digital (OSINT)",
-          "Florence: investigação estratégica"
-        ]
-      },
-      {
-        "name": "Imagem, registro e conteúdo",
-        "page": "7",
-        "items": [
-          "Vídeos profissionais e com IA",
-          "Fotografia profissional",
-          "Cobertura de eventos",
-          "Filmagens aéreas com drone",
-          "Podcasts e canais no YouTube",
-          "Educação digital e cursos on-line"
-        ]
-      },
-      {
-        "name": "Como funciona",
-        "page": "8",
-        "items": [
-          "Contato com a Blanc",
-          "Diagnóstico",
-          "Proposta",
-          "Execução em ciclos",
-          "Entrega e evolução"
-        ]
-      }
-    ],
-    "pages": [
-      {
-        "page": 1,
-        "label": "Capa da nova parceria Blanc e ClifordX"
-      },
-      {
-        "page": 2,
-        "label": "Quem é a ClifordX, o papel da Blanc e sumário"
-      },
-      {
-        "page": 3,
-        "label": "Tecnologia para a gestão: sistemas, sites, e-commerce e TI"
-      },
-      {
-        "page": 4,
-        "label": "Atendimento inteligente: WhatsApp Business, IA e campanhas"
-      },
-      {
-        "page": 6,
-        "label": "Segurança escolar: videomonitoramento, OSINT e Florence"
-      },
-      {
-        "page": 7,
-        "label": "Audiovisual: vídeos, fotos, drone, podcasts e cursos on-line"
-      }
+   },
+   {
+    "name": "Balanços",
+    "page": "10",
+    "items": [
+     "Balanço Bebê",
+     "Balanço Jet Colorido",
+     "Balanço Criança com Suporte",
+     "Balanço Jet Duplo",
+     "Balanço Viking 4 Lugares"
     ]
-  },
-  "ecostore": {
-    "headline": "Catálogo 2027 de materiais escolares personalizados da Eco Store: planejamento, agendas, estojos, bolsas e recursos pedagógicos.",
-    "sections": [
-      {
-        "name": "Planejamento pedagógico",
-        "page": "2-4",
-        "items": [
-          "Fichário inteligente para planejamento pedagógico",
-          "Pasta de atividades e agenda administrativa",
-          "Agenda personalizada para coordenação e administrativo",
-          "Planejamento de aulas / planner"
-        ]
-      },
-      {
-        "name": "Higiene bucal",
-        "page": "5",
-        "items": [
-          "Necessaire de higiene bucal",
-          "Kit de higiene bucal avulso",
-          "Necessaire + kit bucal",
-          "Necessaire + kit bucal + toalha"
-        ]
-      },
-      {
-        "name": "Estojos",
-        "page": "6-7",
-        "items": [
-          "Estojo de mão · couro ecológico",
-          "Bolsa de ombro · couro ecológico",
-          "Estojo grande · couro ecológico",
-          "Estojo canoa · couro ecológico"
-        ]
-      },
-      {
-        "name": "Bolsas e mochilas",
-        "page": "8-10",
-        "items": [
-          "Bolsa vertical · matelassê",
-          "Bolsa horizontal · couro ecológico",
-          "Mochila executiva · couro ecológico",
-          "Mochilinha em couro ecológico"
-        ]
-      },
-      {
-        "name": "Frasqueiras e ecobags",
-        "page": "11-12",
-        "items": [
-          "Frasqueira personalizada cristal",
-          "Frasqueira · couro ecológico",
-          "Ecobags personalizadas"
-        ]
-      },
-      {
-        "name": "Recursos pedagógicos",
-        "page": "14",
-        "items": [
-          "Mala lúdica para contação de histórias",
-          "Jogo de fantoches grandes",
-          "Luvas pedagógicas",
-          "Dedoches · animais",
-          "Avental pedagógico"
-        ]
-      },
-      {
-        "name": "Materiais para alunos",
-        "page": "15-16",
-        "items": [
-          "Pastas e cadernos em PP ecológico",
-          "Kit do aluno personalizado com o município",
-          "Cartografia",
-          "Linguagem",
-          "Caligrafia",
-          "Agenda do aluno"
-        ]
-      }
-    ],
-    "pages": [
-      {
-        "page": 1,
-        "label": "Capa Catálogo 2027 Materiais escolares personalizados"
-      },
-      {
-        "page": 2,
-        "label": "Fichário inteligente para planejamento pedagógico"
-      },
-      {
-        "page": 5,
-        "label": "Necessaire de higiene bucal e opções de kit"
-      },
-      {
-        "page": 11,
-        "label": "Frasqueiras personalizadas em couro ecológico, xadrez e matelassê"
-      },
-      {
-        "page": 14,
-        "label": "Recursos pedagógicos: mala lúdica, fantoches, dedoches e luvas"
-      },
-      {
-        "page": 16,
-        "label": "Kit do aluno: pasta ecológica com 7 itens"
-      }
+   },
+   {
+    "name": "Escorregadores e gangorras",
+    "page": "11-12",
+    "items": [
+     "Escorregador Reto Gummy",
+     "Escorregador Curvo",
+     "Cavalo Marinho Baby Dream",
+     "Gangorra Peixinho Individual",
+     "Gangorra Viking"
     ]
-  }
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "label": "Capa Catálogo 2026 Playgrounds e Brinquedos"
+   },
+   {
+    "page": 3,
+    "label": "Grade de playgrounds: Castelo Spring, Aqua Spring, Blue Spring e Dinoplay"
+   },
+   {
+    "page": 6,
+    "label": "Grade de playgrounds Multiplay, Royal Play e Premium Prata"
+   },
+   {
+    "page": 10,
+    "label": "Balanços com dimensões"
+   },
+   {
+    "page": 14,
+    "label": "Mobiliário infantil: bancos, mesinhas e baús"
+   },
+   {
+    "page": 16,
+    "label": "Esportes: tabelas de basquete, gols e kit multi esporte"
+   }
+  ]
+ },
+ "sala-sensorial": {
+  "headline": "Salas multissensoriais com abordagem Snoezelen: projeto, equipamentos, instalação e formação da equipe em uma única proposta.",
+  "sections": [
+   {
+    "name": "Sala branca e sala negra",
+    "page": "5",
+    "items": [
+     "Fibra óptica",
+     "Painel de bolhas",
+     "Céu estrelado",
+     "Piscina de bolinhas LED",
+     "Tapete sensorial",
+     "Tela interativa",
+     "Luz negra (UV)",
+     "Galáxia projetada",
+     "Cabana sensorial"
+    ]
+   },
+   {
+    "name": "Equipamentos visuais",
+    "page": "8",
+    "items": [
+     "Coluna de Bolhas",
+     "Fibras Ópticas"
+    ]
+   },
+   {
+    "name": "Equipamentos táteis",
+    "page": "9",
+    "items": [
+     "Piscina Terapêutica com LED",
+     "Pufe Cubo Iluminado",
+     "Espelho Infinito"
+    ]
+   },
+   {
+    "name": "Interação e tecnologia",
+    "page": "10",
+    "items": [
+     "Cubo Falante",
+     "Painel de Cores",
+     "Piso Interativo",
+     "Display Terapêutico Interativo"
+    ]
+   },
+   {
+    "name": "Luz e som",
+    "page": "11",
+    "items": [
+     "Nuvem de LED",
+     "Globo Espelhado",
+     "Ocean Drum",
+     "Pau de Chuva"
+    ]
+   },
+   {
+    "name": "Formação",
+    "page": "14",
+    "items": [
+     "Snoezelen Expert V2.0",
+     "Curso presencial de 2 dias"
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "label": "Capa Catálogo Interativo 2026 Sala Multissensorial"
+   },
+   {
+    "page": 2,
+    "label": "Sumário com os temas do catálogo"
+   },
+   {
+    "page": 5,
+    "label": "Sala branca e sala negra: estímulos visuais, táteis e auditivos"
+   },
+   {
+    "page": 8,
+    "label": "Equipamentos visuais: Coluna de Bolhas, Painel de Bolhas, Fibras Ópticas e Céu Estrelado"
+   },
+   {
+    "page": 10,
+    "label": "Interação e tecnologia: Cubo Falante, Painel de Cores, Piso Interativo e Display Terapêutico"
+   },
+   {
+    "page": 14,
+    "label": "Cursos e capacitações Snoezelen Expert V2.0"
+   }
+  ]
+ },
+ "real-touch": {
+  "headline": "Tecnologia interativa Real Touch: transforme qualquer projetor ou TV em uma tela interativa para salas de aula e treinamentos.",
+  "sections": [
+   {
+    "name": "Real Touch RT-10",
+    "page": "3",
+    "items": [
+     "Real Touch RT-10",
+     "Caneta eletrônica",
+     "Câmera com tecnologia infravermelho",
+     "Suporte de parede",
+     "Varinha mágica"
+    ]
+   },
+   {
+    "name": "Como funciona",
+    "page": "3",
+    "items": [
+     "CONECTE AO PROJETOR",
+     "PROJETE NORMALMENTE",
+     "A IMAGEM VIRA TOUCH"
+    ]
+   },
+   {
+    "name": "Kits Real Touch",
+    "page": "4",
+    "items": [
+     "Real Touch + Projetor",
+     "Projetor Inteligente",
+     "Real Touch + Projetor + Notebook",
+     "Projetor + Notebook DELL"
+    ]
+   },
+   {
+    "name": "Projetor inteligente",
+    "page": "4",
+    "items": [
+     "Full HD 1080p",
+     "Brilho anunciado de 22.000 lúmens",
+     "Projeção de até 300 polegadas",
+     "Android 12",
+     "Wi-Fi 6",
+     "Alto-falantes Hi-Fi"
+    ]
+   },
+   {
+    "name": "Notebook Dell",
+    "page": "4",
+    "items": [
+     "Intel Core i7 (8ª geração)",
+     "SSD de 256 GB e tela de 14 polegadas",
+     "Windows 11 e pacote Office instalados",
+     "Webcam, Wi-Fi dual band e saída HDMI"
+    ]
+   },
+   {
+    "name": "Aplicações",
+    "page": "2",
+    "items": [
+     "Escola",
+     "Universidades",
+     "Centros de Treinamento",
+     "Bibliotecas",
+     "Laboratórios",
+     "Espaços Maker"
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "label": "Capa Catálogo 2026 Tecnologia Interativa - Real Touch"
+   },
+   {
+    "page": 2,
+    "label": "Linha Tecnologia Interativa: benefícios, aplicações e diferenciais"
+   },
+   {
+    "page": 3,
+    "label": "Real Touch RT-10 e os 3 passos: conecte, projete, imagem vira touch"
+   },
+   {
+    "page": 4,
+    "label": "Kits Real Touch: opção com projetor e solução completa com notebook Dell"
+   },
+   {
+    "page": 5,
+    "label": "Solicite um Orçamento e contatos Blanc"
+   }
+  ]
+ },
+ "clifordx": {
+  "headline": "Tecnologia, comunicação e segurança para escolas, com sistemas, IA, WhatsApp, marketing e audiovisual.",
+  "sections": [
+   {
+    "name": "Tecnologia para a gestão da escola",
+    "page": "3",
+    "items": [
+     "Sistemas de gestão (ERP e CRM)",
+     "Sites e aplicativos",
+     "E-commerce e páginas de conversão",
+     "Suporte e infraestrutura de TI"
+    ]
+   },
+   {
+    "name": "Atendimento inteligente às famílias",
+    "page": "4",
+    "items": [
+     "Automação do WhatsApp Business",
+     "Chatbots",
+     "Agentes de inteligência artificial",
+     "Campanhas automatizadas no WhatsApp",
+     "Automação de rotinas internas"
+    ]
+   },
+   {
+    "name": "Marketing para matrículas",
+    "page": "5",
+    "items": [
+     "Tráfego pago e publicidade digital",
+     "Gestão estratégica de redes sociais",
+     "Consultoria em estratégias comerciais"
+    ]
+   },
+   {
+    "name": "Segurança escolar",
+    "page": "6",
+    "items": [
+     "Videomonitoramento inteligente",
+     "Câmeras IP e CFTV",
+     "Inteligência digital (OSINT)",
+     "Florence: investigação estratégica"
+    ]
+   },
+   {
+    "name": "Imagem, registro e conteúdo",
+    "page": "7",
+    "items": [
+     "Vídeos profissionais e com IA",
+     "Fotografia profissional",
+     "Cobertura de eventos",
+     "Filmagens aéreas com drone",
+     "Podcasts e canais no YouTube",
+     "Educação digital e cursos on-line"
+    ]
+   },
+   {
+    "name": "Como funciona",
+    "page": "8",
+    "items": [
+     "Contato com a Blanc",
+     "Diagnóstico",
+     "Proposta",
+     "Execução em ciclos",
+     "Entrega e evolução"
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "label": "Capa da nova parceria Blanc e ClifordX"
+   },
+   {
+    "page": 2,
+    "label": "Quem é a ClifordX, o papel da Blanc e sumário"
+   },
+   {
+    "page": 3,
+    "label": "Tecnologia para a gestão: sistemas, sites, e-commerce e TI"
+   },
+   {
+    "page": 4,
+    "label": "Atendimento inteligente: WhatsApp Business, IA e campanhas"
+   },
+   {
+    "page": 6,
+    "label": "Segurança escolar: videomonitoramento, OSINT e Florence"
+   },
+   {
+    "page": 7,
+    "label": "Audiovisual: vídeos, fotos, drone, podcasts e cursos on-line"
+   }
+  ]
+ },
+ "ecostore": {
+  "headline": "Catálogo 2027 de materiais escolares personalizados da Eco Store: planejamento, agendas, estojos, bolsas e recursos pedagógicos.",
+  "sections": [
+   {
+    "name": "Planejamento pedagógico",
+    "page": "2-4",
+    "items": [
+     "Fichário inteligente para planejamento pedagógico",
+     "Pasta de atividades e agenda administrativa",
+     "Agenda personalizada para coordenação e administrativo",
+     "Planejamento de aulas / planner"
+    ]
+   },
+   {
+    "name": "Higiene bucal",
+    "page": "5",
+    "items": [
+     "Necessaire de higiene bucal",
+     "Kit de higiene bucal avulso",
+     "Necessaire + kit bucal",
+     "Necessaire + kit bucal + toalha"
+    ]
+   },
+   {
+    "name": "Estojos",
+    "page": "6-7",
+    "items": [
+     "Estojo de mão · couro ecológico",
+     "Bolsa de ombro · couro ecológico",
+     "Estojo grande · couro ecológico",
+     "Estojo canoa · couro ecológico"
+    ]
+   },
+   {
+    "name": "Bolsas e mochilas",
+    "page": "8-10",
+    "items": [
+     "Bolsa vertical · matelassê",
+     "Bolsa horizontal · couro ecológico",
+     "Mochila executiva · couro ecológico",
+     "Mochilinha em couro ecológico"
+    ]
+   },
+   {
+    "name": "Frasqueiras e ecobags",
+    "page": "11-12",
+    "items": [
+     "Frasqueira personalizada cristal",
+     "Frasqueira · couro ecológico",
+     "Ecobags personalizadas"
+    ]
+   },
+   {
+    "name": "Recursos pedagógicos",
+    "page": "14",
+    "items": [
+     "Mala lúdica para contação de histórias",
+     "Jogo de fantoches grandes",
+     "Luvas pedagógicas",
+     "Dedoches · animais",
+     "Avental pedagógico"
+    ]
+   },
+   {
+    "name": "Materiais para alunos",
+    "page": "15-16",
+    "items": [
+     "Pastas e cadernos em PP ecológico",
+     "Kit do aluno personalizado com o município",
+     "Cartografia",
+     "Linguagem",
+     "Caligrafia",
+     "Agenda do aluno"
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "label": "Capa Catálogo 2027 Materiais escolares personalizados"
+   },
+   {
+    "page": 2,
+    "label": "Fichário inteligente para planejamento pedagógico"
+   },
+   {
+    "page": 5,
+    "label": "Necessaire de higiene bucal e opções de kit"
+   },
+   {
+    "page": 11,
+    "label": "Frasqueiras personalizadas em couro ecológico, xadrez e matelassê"
+   },
+   {
+    "page": 14,
+    "label": "Recursos pedagógicos: mala lúdica, fantoches, dedoches e luvas"
+   },
+   {
+    "page": 16,
+    "label": "Kit do aluno: pasta ecológica com 7 itens"
+   }
+  ]
+ }
 }
