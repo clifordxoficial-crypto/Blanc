@@ -352,7 +352,7 @@ showcase_css = """
   .showcase-cover::before { content: ''; position: absolute; width: 260px; height: 260px; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); right: -110px; top: -70px; }
   .showcase-cover img { position: relative; z-index: 1; width: 100%; max-width: 160px; height: 100%; max-height: 224px; object-fit: contain; border-radius: 8px; box-shadow: 0 16px 32px rgba(0,0,0,.36); transition: transform .4s; }
   .showcase-card:hover .showcase-cover img { transform: translateY(-4px) rotate(-1deg); }
-  .showcase-family { position: absolute; left: 1rem; bottom: 1rem; z-index: 2; background: #fff; color: var(--ink); border-radius: 999px; padding: .38rem .8rem; font-size: .67rem; font-weight: 750; letter-spacing: .03em; }
+  .showcase-family { position: absolute; left: 1rem; bottom: 1rem; z-index: 2; background: #fff; color: var(--ink); border-radius: 999px; padding: .38rem .8rem; font-size: .72rem; font-weight: 750; letter-spacing: .03em; }
   .showcase-body { padding: 1.4rem 1.45rem 1.5rem; display: flex; flex-direction: column; gap: .75rem; flex: 1; }
   .showcase-title { font-size: 1.28rem; margin: 0; }
   .showcase-desc { font-size: .88rem; color: var(--muted); line-height: 1.6; margin: 0; flex: 1; }
@@ -360,7 +360,7 @@ showcase_css = """
   .showcase-highlights li { position: relative; padding-left: 1rem; font-size: .8rem; color: var(--muted-strong); line-height: 1.45; }
   .showcase-highlights li::before { content: ''; position: absolute; left: 0; top: .55rem; width: 5px; height: 5px; border-radius: 50%; background: var(--laranja-texto); }
   .showcase-body .chip-row { margin: 0; }
-  .showcase-body .chip { font-size: .68rem; }
+  .showcase-body .chip { font-size: .72rem; }
   .showcase-actions { display: flex; align-items: center; justify-content: space-between; gap: .7rem; flex-wrap: wrap; margin-top: .35rem; }
   .showcase-actions .product-link { border: 0; background: none; padding: 0; }
   .showcase-actions .btn { font-size: .77rem; padding: .65rem .95rem; }
