@@ -288,10 +288,8 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
         if not items:
             continue
         total_items += len(items)
-        pages = section.get('pages') or ([section['page']] if section.get('page') else [])
-        page_ref = ' <span class="page-ref">pág. ' + esc(', '.join(str(page) for page in pages)) + '</span>' if pages else ''
         tag_html = ' '.join('<span>' + esc(item) + '</span>' for item in items)
-        section_parts.append('<div class="detail-section"><h3>' + esc(name) + page_ref + '</h3><div class="item-tags">' + tag_html + '</div></div>')
+        section_parts.append('<div class="detail-section"><h3>' + esc(name) + '</h3><div class="item-tags">' + tag_html + '</div></div>')
     detail_parts.append(
         '<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"><div class="wrap">'
         '<div class="crumbs"><a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div>'
@@ -395,8 +393,7 @@ showcase_css = """
   .detail-section { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 1.3rem 1.4rem; }
   .detail-section h3::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--laranja-texto); margin-right: .55rem; vertical-align: middle; }
   .detail-section h3 { font-size: 1.08rem; margin-bottom: .9rem; }
-  .detail-section .page-ref { font-family: 'Geist', sans-serif; font-size: .72rem; color: var(--laranja-texto); letter-spacing: .08em; margin-left: .6rem; }
-  .item-tags { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .item-tags { display: flex; flex-wrap: wrap; gap: .45rem; }
   .item-tags span { font-size: .76rem; padding: .45rem .7rem; border: 1px solid var(--border-soft); background: var(--soft); border-radius: 8px; line-height: 1.35; }
   .detail-foot { margin-top: 2rem; border-radius: 20px; background: var(--ink); color: #fff; padding: 1.6rem 1.8rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
   .detail-foot p { margin: 0; max-width: 560px; font-size: .94rem; line-height: 1.6; }
