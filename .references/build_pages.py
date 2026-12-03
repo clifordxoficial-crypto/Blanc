@@ -255,7 +255,6 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
         '<article class="showcase-card reveal" data-hidden="false" data-catalog="' + key + '" data-family="' + esc(family) + '" data-search="' + esc(' '.join(terms).casefold()) + '">'
         '<button class="showcase-visual" type="button" data-open="' + key + '" aria-label="Ver detalhes de ' + esc(title) + '">'
         '<span class="showcase-photo"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" /></span>'
-        '<span class="showcase-cover"><img src="' + cover + '" alt="Capa do catálogo ' + esc(title) + '" loading="lazy" /></span>'
         '<span class="showcase-family">' + esc(family) + '</span></button>'
         '<div class="showcase-body"><span class="product-index">CATÁLOGO COMERCIAL</span>'
         '<h2 class="showcase-title">' + esc(title) + '</h2>'
@@ -343,15 +342,11 @@ showcase_css = """
   .showcase-card { border: 1px solid var(--line); border-radius: 22px; background: #fff; overflow: hidden; display: flex; flex-direction: column; min-width: 0; transition: transform .25s, box-shadow .25s, border-color .25s; }
   .showcase-card:hover { transform: translateY(-4px); border-color: rgba(232,96,12,.35); box-shadow: 0 20px 48px rgba(0,0,0,.10); }
   .showcase-card[data-hidden='true'] { display: none; }
-  .showcase-visual { position: relative; display: grid; grid-template-columns: 1fr 38%; width: 100%; min-height: 260px; border: 0; padding: 0; background: var(--soft); overflow: hidden; cursor: pointer; text-align: left; }
+  .showcase-visual { position: relative; display: grid; grid-template-columns: 1fr; width: 100%; min-height: 260px; border: 0; padding: 0; background: var(--soft); overflow: hidden; cursor: pointer; text-align: left; }
   .showcase-photo { position: relative; display: block; height: 100%; min-height: 260px; overflow: hidden; }
   .showcase-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,26,46,.08), rgba(18,26,46,.24)); }
   .showcase-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
   .showcase-card:hover .showcase-photo img { transform: scale(1.04); }
-  .showcase-cover { position: relative; display: grid; place-items: center; height: 100%; min-height: 260px; padding: 1rem .9rem; background: linear-gradient(145deg, #121A2E, #243257); overflow: hidden; }
-  .showcase-cover::before { content: ''; position: absolute; width: 260px; height: 260px; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); right: -110px; top: -70px; }
-  .showcase-cover img { position: relative; z-index: 1; width: 100%; max-width: 160px; height: 100%; max-height: 224px; object-fit: contain; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 18px 36px rgba(0,0,0,.4); transition: transform .4s, box-shadow .4s; }
-  .showcase-card:hover .showcase-cover img { transform: translateY(-4px) rotate(-1deg); }
   .showcase-family { position: absolute; left: 1rem; bottom: 1rem; z-index: 2; background: #fff; color: var(--ink); border-radius: 999px; padding: .38rem .8rem; font-size: .72rem; font-weight: 750; letter-spacing: .03em; }
   .showcase-body { padding: 1.4rem 1.45rem 1.5rem; display: flex; flex-direction: column; gap: .75rem; flex: 1; }
   .showcase-title { font-size: 1.28rem; margin: 0; }
@@ -413,10 +408,8 @@ showcase_css = """
   }
   @media (max-width: 480px) {
     .showcase-visual { grid-template-columns: 1fr; }
-    .showcase-photo, .showcase-cover { min-height: 0; }
+    .showcase-photo { min-height: 0; }
     .showcase-photo { aspect-ratio: 16/9; }
-    .showcase-cover { aspect-ratio: 4/3; padding: 1.25rem; }
-    .showcase-cover img { max-width: 62%; max-height: 92%; }
     .showcase-body { padding: 1.1rem 1.15rem 1.25rem; }
     .showcase-body h3 { font-size: 1.15rem; }
   }
