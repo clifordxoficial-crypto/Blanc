@@ -137,7 +137,8 @@
   .catalog-item li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--laranja); flex: 0 0 auto; }
   @media (max-width: 960px) {
     .catalog-hero-inner, .detail-hero, .library-layout, .detail-grid { grid-template-columns: 1fr; }
-    .hero-stack { max-width: 320px; }
+    .hero-stack { max-width: 320px; margin-bottom: 7.5rem; }
+    .hero-badge { right: 0; bottom: -7.5rem; }
     .library-aside { position: static; }
     .library-aside nav { display: flex; flex-wrap: wrap; }
     .library-aside button { width: auto; }
