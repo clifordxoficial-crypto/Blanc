@@ -354,8 +354,8 @@ showcase_css = """
   .showcase-highlights { list-style: none; padding: 0; margin: .1rem 0 0; display: grid; gap: .45rem; }
   .showcase-highlights li { position: relative; padding-left: 1rem; font-size: .8rem; color: var(--muted-strong); line-height: 1.45; }
   .showcase-highlights li::before { content: ''; position: absolute; left: 0; top: .55rem; width: 5px; height: 5px; border-radius: 50%; background: var(--laranja-texto); }
-  .showcase-body .chip-row { margin: 0; }
-  .showcase-body .chip { font-size: .72rem; }
+  .showcase-body .chip-row { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+  .showcase-body .chip { display: inline-block; font-size: .72rem; line-height: 1.3; padding: .32rem .6rem; border: 1px solid var(--border-soft); background: var(--soft); border-radius: 8px; color: var(--muted-strong); }
   .showcase-actions { display: flex; align-items: center; justify-content: space-between; gap: .7rem; flex-wrap: wrap; margin-top: .35rem; }
   .showcase-actions .product-link { border: 0; background: none; padding: 0; }
   .showcase-actions .btn { font-size: .77rem; padding: .65rem .95rem; }
