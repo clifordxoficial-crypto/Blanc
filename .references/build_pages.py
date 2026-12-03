@@ -4,12 +4,12 @@ from urllib.parse import quote
 import html as html_lib
 
 s = Path('index.html').read_text()
-h = s[:s.index('<main>')]
+h = s[:s.index('<main')]
 if 'ENV_SUPABASE_ANON_KEY' not in h:
     key_marker = '<meta charset="UTF-8" />'
     s = s.replace(key_marker, key_marker + '\n' + "<script>window.ENV_SUPABASE_URL = 'https://yxylsiihvdcujdlsoufc.supabase.co'; window.ENV_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl4eWxzaWlodmRjdWpkbHNvdWZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTU5OTEsImV4cCI6MjExMTI5MTk5MX0.GjsIX0aVq1Qmfv7uTe_RXchBxcQfoEkPgXaEjuflAmc';</script>\n", 1)
 h = s[:s.index('</head>') + 7]
-header = s[s.index('<header class="site-header">'):s.index('<main>')]
+header = s[s.index('<header class="site-header">'):s.index('<main')]
 header = header.replace('<a href="index.html" class="active" aria-current="page">Início</a>', '<a href="index.html" class="active">Início</a>')
 header = header.replace('<a href="index.html" class="active" aria-current="page">Início</a>', '<a href="index.html" class="active">Início</a>')
 footer = s[s.index('<footer class="site-footer">'):s.rindex('<script>')]
@@ -21,11 +21,14 @@ h = h.replace('</style>', extra + '\n</style>')
 
 ORIG_TITLE = "<title>Blanc'IE | Mobiliário, Inclusão e Soluções Educacionais em todo o Brasil</title>"
 ORIG_DESC = '<meta name="description" content="Blanc Inovações Educacionais: mobiliário escolar e inclusivo, salas sensoriais, tecnologia assistiva, playgrounds, materiais pedagógicos, pisos esportivos, robótica e Real Touch. Do projeto à entrega, em todo o Brasil." />'
+ORIG_OG_TITLE = ORIG_TITLE.replace('<title>', '<meta property="og:title" content="').replace('</title>', '" />')
+ORIG_OG_DESC = ORIG_DESC.replace('name="description"', 'property="og:description"')
 
 CONFIG = "<script>window.ENV_SUPABASE_URL = 'https://yxylsiihvdcujdlsoufc.supabase.co'; window.ENV_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl4eWxzaWlodmRjdWpkbHNvdWZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTU5OTEsImV4cCI6MjExMTI5MTk5MX0.GjsIX0aVq1Qmfv7uTe_RXchBxcQfoEkPgXaEjuflAmc';</script>"
 
 def page(title, desc, active, body):
     hh = h.replace(ORIG_TITLE, '<title>' + title + '</title>').replace(ORIG_DESC, '<meta name="description" content="' + desc + '" />')
+    hh = hh.replace(ORIG_OG_TITLE, '<meta property="og:title" content="' + title + '" />').replace(ORIG_OG_DESC, '<meta property="og:description" content="' + desc + '" />')
     if 'ENV_SUPABASE_ANON_KEY' not in hh:
         hh = hh.replace('<meta charset="UTF-8" />', '<meta charset="UTF-8" />\n' + CONFIG, 1)
     hh_header = header
@@ -34,7 +37,7 @@ def page(title, desc, active, body):
         hh_header = hh_header.replace('<a href="' + href + '" class="active">', '<a href="' + href + '">')
         hh_header = hh_header.replace('<a href="' + href + '" aria-current="page">', '<a href="' + href + '">')
     hh_header = hh_header.replace('<a href="' + active + '">', '<a href="' + active + '" class="active" aria-current="page">', 1)
-    return hh + hh_header + body + '\n</main>\n\n' + footer + script + '</body>\n</html>\n'
+    return hh + hh_header + body.replace('<main>', '<main id="conteudo">', 1) + '\n</main>\n\n' + footer + script + '</body>\n</html>\n'
 
 arrow = '<svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 check = '<svg class="svg-i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>'
@@ -202,17 +205,17 @@ Path('contato.html').write_text(contato_html)
 catalog_keys = ['mobiliario', 'ecoclean', 'colibri', 'playgrounds', 'sala-sensorial', 'real-touch', 'clifordx', 'ecostore', 'mozzer', 'pisos', 'robotica']
 catalog_families = ['Mobiliário', 'Conservação', 'Inclusão', 'Recreação', 'Inclusão', 'Tecnologia', 'Tecnologia', 'Papelaria', 'Pedagogia', 'Esporte', 'Robótica']
 catalog_photos = {
-    'mobiliario': 'images/vitrine-mobiliario-escolar.jpg',
-    'ecoclean': 'images/vitrine-ecoclean.jpg',
-    'colibri': 'images/vitrine-colibri-assistiva.jpg',
-    'playgrounds': 'images/vitrine-playgrounds.jpg',
-    'sala-sensorial': 'images/vitrine-sala-sensorial.jpg',
-    'real-touch': 'images/vitrine-real-touch.jpg',
-    'clifordx': 'images/vitrine-clifordx.jpg',
-    'ecostore': 'images/vitrine-ecostore.jpg',
-    'mozzer': 'images/vitrine-mozzer.jpg',
+    'mobiliario': 'images/vitrine-mobiliario-escolar.webp',
+    'ecoclean': 'images/vitrine-ecoclean.webp',
+    'colibri': 'images/vitrine-colibri-assistiva.webp',
+    'playgrounds': 'images/vitrine-playgrounds.webp',
+    'sala-sensorial': 'images/vitrine-sala-sensorial.webp',
+    'real-touch': 'images/vitrine-real-touch.webp',
+    'clifordx': 'images/vitrine-clifordx.webp',
+    'ecostore': 'images/vitrine-ecostore.webp',
+    'mozzer': 'images/vitrine-mozzer.webp',
     'pisos': 'images/pisos-esportivos.webp',
-    'robotica': 'images/vitrine-robotica.jpg',
+    'robotica': 'images/vitrine-robotica.webp',
 }
 catalog_data = {}
 for part in ('a', 'b', 'c'):
@@ -355,7 +358,7 @@ showcase_css = """
   .showcase-highlights li { position: relative; padding-left: 1rem; font-size: .8rem; color: var(--muted-strong); line-height: 1.45; }
   .showcase-highlights li::before { content: ''; position: absolute; left: 0; top: .55rem; width: 5px; height: 5px; border-radius: 50%; background: var(--laranja-texto); }
   .showcase-body .chip-row { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
-  .showcase-body .chip { display: inline-block; font-size: .72rem; line-height: 1.3; padding: .32rem .6rem; border: 1px solid var(--border-soft); background: var(--soft); border-radius: 8px; color: var(--muted-strong); }
+  .showcase-body .chip { display: inline-block; font-size: .75rem; line-height: 1.3; padding: .32rem .6rem; border: 1px solid var(--border-soft); background: var(--soft); border-radius: 8px; color: var(--muted-strong); }
   .showcase-actions { display: flex; align-items: center; justify-content: space-between; gap: .7rem; flex-wrap: wrap; margin-top: .35rem; }
   .showcase-actions .product-link { border: 0; background: none; padding: 0; }
   .showcase-actions .btn { font-size: .77rem; padding: .65rem .95rem; }
