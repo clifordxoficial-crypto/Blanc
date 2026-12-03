@@ -390,7 +390,7 @@
     <div class="footer-col"><h4>Linhas</h4><a href="produtos.html#mobiliario">Mobiliário</a> <a href="produtos.html#sensorial">Salas sensoriais</a> <a href="produtos.html#assistiva">Tecnologia assistiva</a> <a href="produtos.html#real-touch">Real Touch</a></div>
     <div class="footer-col"><h4>Fale com a gente</h4><p>Atendimento consultivo para escolas, prefeituras e instituições em todo o Brasil.</p><a class="btn btn-primary" href="contato.html">Solicitar orçamento</a></div>
   </div>
-  <div class="wrap footer-bottom"><span>© <span id="year"></span> Blanc Inovações Educacionais. Todos os direitos reservados.</span> <span>Feito para transformar a aprendizagem.</span></div>
+  <div class="wrap footer-bottom"><span>© Blanc Inovações Educacionais. Todos os direitos reservados.</span> <span>Feito para transformar a aprendizagem.</span></div>
 </footer>
 
 <script>
@@ -400,7 +400,6 @@
     const open = mobileMenu.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', String(open));
   });
-  document.getElementById('year').textContent = new Date().getFullYear();
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
   }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
