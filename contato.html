@@ -113,9 +113,11 @@
   .floating-card span { display: block; color: #FFD67A; font-size: .7rem; margin-bottom: .25rem; font-family: 'Geist', sans-serif; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
   /* marquee */
   .trust-strip { background: var(--black); color: #fff; overflow: hidden; padding: 1.15rem 0; }
-  .trust-track { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2.5rem; width: 100%; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: .9rem; letter-spacing: -.01em; white-space: nowrap; }
+  .trust-track { display: flex; gap: 3.5rem; width: max-content; animation: marquee 34s linear infinite; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: .9rem; letter-spacing: -.01em; white-space: nowrap; }
   .trust-track span { display: inline-flex; align-items: center; gap: 3.5rem; }
   .trust-track b { color: var(--amber); font-size: 1.3rem; font-weight: 400; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .trust-strip:hover .trust-track, .trust-strip:focus-within .trust-track, .trust-strip:focus-visible .trust-track { animation-play-state: paused; }
   /* section heads */
   .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 2.8rem; }
   .head-row .lead { max-width: 470px; margin: 1rem 0 0; }
@@ -216,6 +218,7 @@
     html { scroll-behavior: auto; }
     .reveal.visible { animation: none !important; }
     .btn, .product-card, .solution-card, .audience-item, .why-card { transition: none !important; }
+    .trust-track { animation: none !important; }
   }
   .field input::placeholder, .field textarea::placeholder { color: var(--muted); }
   .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .solution-card:focus-visible, .catalog-aside a:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(255,200,69,.55); outline-offset: 3px; }
