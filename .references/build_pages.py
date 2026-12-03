@@ -401,6 +401,7 @@ showcase_css = """
   .detail-foot .detail-actions { margin-top: 0; }
   .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .showcase-visual:focus-visible, .showcase-aside button:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(255,200,69,.55); outline-offset: 3px; }
   @media (max-width: 960px) {
+    .catalog-hero-inner { grid-template-columns: 1fr; }
     .showcase-layout, .detail-hero { grid-template-columns: 1fr; }
     .showcase-aside { position: static; }
     .showcase-aside nav { display: flex; flex-wrap: wrap; }
@@ -415,7 +416,9 @@ showcase_css = """
     .showcase-photo, .showcase-cover { min-height: 0; }
     .showcase-photo { aspect-ratio: 16/9; }
     .showcase-cover { aspect-ratio: 4/3; padding: 1.25rem; }
-    .showcase-cover img { max-width: 130px; max-height: 170px; }
+    .showcase-cover img { max-width: 62%; max-height: 92%; }
+    .showcase-body { padding: 1.1rem 1.15rem 1.25rem; }
+    .showcase-body h3 { font-size: 1.15rem; }
   }
 """
 
