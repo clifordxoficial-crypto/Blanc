@@ -113,7 +113,7 @@
   .trust-strip { background: var(--black); color: #fff; overflow: hidden; padding: 1.15rem 0; }
   .trust-track { display: flex; gap: 3.5rem; width: max-content; animation: marquee 34s linear infinite; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: .9rem; letter-spacing: -.01em; white-space: nowrap; }
   .trust-track span { display: inline-flex; align-items: center; gap: 3.5rem; }
-  .trust-track b { color: var(--amber); font-size: 1.3rem; font-weight: 400; }
+  .trust-track b { display: inline-block; width: 1px; height: 1.1rem; background: rgba(255,255,255,.35); }
   @keyframes marquee { to { transform: translateX(-50%); } }
   .trust-strip:hover .trust-track, .trust-strip:focus-within .trust-track, .trust-strip:focus-visible .trust-track { animation-play-state: paused; }
   /* section heads */
@@ -282,8 +282,8 @@
 
   <div class="trust-strip" aria-label="Públicos atendidos">
     <div class="trust-track">
-      <span>Escolas públicas <b>✦</b> Escolas privadas <b>✦</b> Prefeituras <b>✦</b> Secretarias de Educação <b>✦</b> APAEs <b>✦</b> Instituições de ensino <b>✦</b></span>
-      <span aria-hidden="true">Escolas públicas <b>✦</b> Escolas privadas <b>✦</b> Prefeituras <b>✦</b> Secretarias de Educação <b>✦</b> APAEs <b>✦</b> Instituições de ensino <b>✦</b></span>
+      <span>Escolas públicas <b aria-hidden="true"></b> Escolas privadas <b aria-hidden="true"></b> Prefeituras <b aria-hidden="true"></b> Secretarias de Educação <b aria-hidden="true"></b> APAEs <b aria-hidden="true"></b> Instituições de ensino <b aria-hidden="true"></b></span>
+      <span aria-hidden="true">Escolas públicas <b aria-hidden="true"></b> Escolas privadas <b aria-hidden="true"></b> Prefeituras <b aria-hidden="true"></b> Secretarias de Educação <b aria-hidden="true"></b> APAEs <b aria-hidden="true"></b> Instituições de ensino <b aria-hidden="true"></b></span>
     </div>
   </div>
 
