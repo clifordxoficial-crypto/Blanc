@@ -29,7 +29,7 @@ FALLBACK = {
 
 CURATION = {
     'mobiliario': {
-        'photo': 'images/vitrine-mobiliario-escolar.jpg',
+        'photo': 'images/vitrine-mobiliario-escolar.webp',
         'lead': 'CONJUNTOS ERGONÔMICOS',
         'line': 'MOBILIÁRIO ESCOLAR',
         'edition': 'DMX · 2026',
@@ -37,7 +37,7 @@ CURATION = {
         'palette': ('#EF3B42', '#2563C4', '#FFC845'),
     },
     'ecoclean': {
-        'photo': 'images/vitrine-ecoclean.jpg',
+        'photo': 'images/vitrine-ecoclean.webp',
         'lead': 'LIMPEZA INTELIGENTE',
         'line': 'ECO MOBILI / ECOCLEAN',
         'edition': 'MARCA PRÓPRIA BLANC',
@@ -45,7 +45,7 @@ CURATION = {
         'palette': ('#2563C4', '#EF3B42', '#FFC845'),
     },
     'colibri': {
-        'photo': 'images/vitrine-colibri-assistiva.jpg',
+        'photo': 'images/vitrine-colibri-assistiva.webp',
         'lead': 'COMUNICAÇÃO ALTERNATIVA',
         'line': 'COLIBRI',
         'edition': 'TECNOLOGIA ASSISTIVA',
@@ -53,7 +53,7 @@ CURATION = {
         'palette': ('#EF3B42', '#FFC845', '#2563C4'),
     },
     'playgrounds': {
-        'photo': 'images/vitrine-playgrounds.jpg',
+        'photo': 'images/vitrine-playgrounds.webp',
         'lead': 'RECRIAÇÃO EM ESCALA',
         'line': 'PLAYGROUNDS E BRINQUEDOS',
         'edition': 'FRESO · 2026',
@@ -61,7 +61,7 @@ CURATION = {
         'palette': ('#FFC845', '#F58250', '#2563C4'),
     },
     'sala-sensorial': {
-        'photo': 'images/vitrine-sala-sensorial.jpg',
+        'photo': 'images/vitrine-sala-sensorial.webp',
         'lead': 'ESTIMULAÇÃO SENSORIAL',
         'line': 'SALA MULTISSENSORIAL',
         'edition': 'SNOEZELEN · 2026',
@@ -69,7 +69,7 @@ CURATION = {
         'palette': ('#EF3B42', '#2563C4', '#FFC845'),
     },
     'real-touch': {
-        'photo': 'images/vitrine-real-touch.jpg',
+        'photo': 'images/vitrine-real-touch.webp',
         'lead': 'PROJEÇÃO QUE TOCA',
         'line': 'REAL TOUCH',
         'edition': 'TECNOLOGIA INTERATIVA',
@@ -77,7 +77,7 @@ CURATION = {
         'palette': ('#2563C4', '#EF3B42', '#FFC845'),
     },
     'clifordx': {
-        'photo': 'images/vitrine-clifordx.jpg',
+        'photo': 'images/vitrine-clifordx.webp',
         'lead': 'TECNOLOGIA PARA ESCOLAS',
         'line': 'CLIFORDX',
         'edition': 'GESTÃO E COMUNICAÇÃO',
@@ -85,7 +85,7 @@ CURATION = {
         'palette': ('#FFC845', '#2563C4', '#EF3B42'),
     },
     'ecostore': {
-        'photo': 'images/vitrine-ecostore.jpg',
+        'photo': 'images/vitrine-ecostore.webp',
         'lead': 'IDENTIDADE NO COTIDIANO',
         'line': 'ECO STORE',
         'edition': 'CATÁLOGO 2027',
@@ -93,7 +93,7 @@ CURATION = {
         'palette': ('#EF3B42', '#FFC845', '#2563C4'),
     },
     'mozzer': {
-        'photo': 'images/vitrine-mozzer.jpg',
+        'photo': 'images/vitrine-mozzer.webp',
         'lead': 'APRENDIZADO EM MADEIRA',
         'line': 'APOIO PEDAGÓGICO',
         'edition': 'GRUPO MOZZER',
@@ -109,7 +109,7 @@ CURATION = {
         'palette': ('#2563C4', '#EF3B42', '#FFC845'),
     },
     'robotica': {
-        'photo': 'images/vitrine-robotica.jpg',
+        'photo': 'images/vitrine-robotica.webp',
         'lead': 'DO INFANTIL AO ENSINO MÉDIO',
         'line': 'ROBÓTICA EDUCACIONAL',
         'edition': 'MODELIX ROBOTICS',

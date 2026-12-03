@@ -12,6 +12,12 @@ h = s[:s.index('</head>') + 7]
 import re as _re
 h = _re.sub(r'\n<link rel="canonical"[^>]*>', '', h)
 h = _re.sub(r'\n<meta property="og:url"[^>]*>', '', h)
+h = _re.sub(r'\n<meta property="og:image"[^>]*>', '', h)
+h = _re.sub(r'\n<meta property="og:image:width"[^>]*>', '', h)
+h = _re.sub(r'\n<meta property="og:image:height"[^>]*>', '', h)
+h = _re.sub(r'\n<meta name="twitter:card"[^>]*>', '', h)
+h = _re.sub(r'\n<link rel="icon"[^>]*>', '', h)
+h = _re.sub(r'\n<link rel="apple-touch-icon"[^>]*>', '', h)
 header = s[s.index('<header class="site-header">'):s.index('<main')]
 header = header.replace('<a href="index.html" class="active" aria-current="page">Início</a>', '<a href="index.html" class="active">Início</a>')
 header = header.replace('<a href="index.html" class="active" aria-current="page">Início</a>', '<a href="index.html" class="active">Início</a>')
@@ -33,7 +39,8 @@ def page(title, desc, active, body):
     hh = h.replace(ORIG_TITLE, '<title>' + title + '</title>').replace(ORIG_DESC, '<meta name="description" content="' + desc + '" />')
     hh = hh.replace(ORIG_OG_TITLE, '<meta property="og:title" content="' + title + '" />').replace(ORIG_OG_DESC, '<meta property="og:description" content="' + desc + '" />')
     url = 'https://www.oficialblanc.com.br/' + active
-    hh = hh.replace('</head>', '<meta property="og:url" content="' + url + '" />\n<link rel="canonical" href="' + url + '" />\n</head>', 1)
+    og_img = 'https://www.oficialblanc.com.br/images/og-blanc.webp'
+    hh = hh.replace('</head>', '<meta property="og:url" content="' + url + '" />\n<meta property="og:image" content="' + og_img + '" />\n<meta property="og:image:width" content="1200" />\n<meta property="og:image:height" content="630" />\n<meta name="twitter:card" content="summary_large_image" />\n<link rel="canonical" href="' + url + '" />\n<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />\n<link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png" />\n<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />\n</head>', 1)
     if 'ENV_SUPABASE_ANON_KEY' not in hh:
         hh = hh.replace('<meta charset="UTF-8" />', '<meta charset="UTF-8" />\n' + CONFIG, 1)
     hh_header = header
@@ -52,7 +59,7 @@ sobre_body = '''
 <section class="page-hero"><div class="wrap page-hero-inner"><h1>Inovação educacional com presença, escuta e propósito.</h1><p class="lead">A Blanc Inovações Educacionais — Blanc'IE — transforma espaços de aprendizagem, inclusão e convivência. Somos parceiros de escolas e instituições em todo o Brasil, do primeiro desenho à entrega final.</p><div class="crumbs"><a href="index.html">Início</a> / Sobre</div></div></section>
 <section class="section"><div class="wrap split">
   <div class="reveal"><h2>Um braço da indústria dentro da escola</h2><p class="lead">Atuamos como extensão da própria indústria na grande maioria das nossas linhas. Essa proximidade nos permite unir duas coisas que raramente caminham juntas: preço direto de fábrica e atendimento verdadeiramente consultivo.</p><p class="lead">Cada projeto começa pela escuta. Entendemos o espaço, o público e a proposta pedagógica antes de indicar qualquer produto. O resultado é um ambiente que funciona no dia a dia — seguro, acessível e durável.</p><ul class="feature-list"><li>''' + check + '''<span><strong>Escola pública e privada:</strong> soluções para diferentes realidades orçamentárias e pedagógicas.</span></li><li>''' + check + '''<span><strong>Poder público:</strong> atendimento a prefeituras e secretarias de educação com especificação técnica.</span></li><li>''' + check + '''<span><strong>Inclusão:</strong> produtos e projetos para APAEs, neurodivergência e acessibilidade.</span></li></ul></div>
-  <div class="image-card reveal"><img src="images/hero-sala-inclusiva-hd.webp" alt="Ambiente escolar inclusivo projetado pela Blanc'IE" loading="lazy" /></div>
+  <div class="image-card reveal"><img src="images/hero-sala-inclusiva-hd.webp" alt="Ambiente escolar inclusivo projetado pela Blanc'IE" loading="lazy" width="2000" height="2075" /></div>
 </div>
 <div class="wrap stats-grid">
   <div class="stat-box reveal"><strong>8</strong><span>linhas de produtos e soluções integradas</span></div>
@@ -107,7 +114,7 @@ for i in items:
     catalogo_link = ('<a class="btn btn-primary" href="catalogos.html#catalogo-' + catalogo + '">Ver ficha no catálogo</a> ' if catalogo else '')
     cat_parts.append(
         '<article class="catalog-item reveal" id="' + i[0] + '">'
-        '<div class="catalog-thumb"><img src="' + i[3] + '" alt="' + i[2] + '" loading="lazy" /></div>'
+        '<div class="catalog-thumb"><img src="' + i[3] + '" alt="' + i[2] + '" loading="lazy" width="1200" height="1200" /></div>'
         '<div class="catalog-copy"><span class="product-index">' + i[1] + '</span>'
         '<h2>' + i[2] + '</h2><p>' + i[4] + '</p>'
         '<div class="chip-row">' + chips + '</div>'
@@ -139,7 +146,7 @@ solparts = []
 for so in sols:
     lis = ''.join('<li>' + x + '</li>' for x in so[3])
     solparts.append(
-        '<article class="solution-card reveal"><img src="' + so[1] + '" alt="' + so[0] + '" loading="lazy" />'
+        '<article class="solution-card reveal"><img src="' + so[1] + '" alt="' + so[0] + '" loading="lazy" width="1200" height="1200" />'
         '<div class="solution-body"><h3>' + so[0] + '</h3><p>' + so[2] + '</p><ul>' + lis + '</ul>'
         '<a class="product-link" style="margin-top:1.2rem" href="contato.html">Planejar este ambiente ' + arrow + '</a></div></article>'
     )
@@ -262,7 +269,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     lib_cards.append(
         '<article class="showcase-card reveal" data-hidden="false" data-catalog="' + key + '" data-family="' + esc(family) + '" data-search="' + esc(' '.join(terms).casefold()) + '">'
         '<button class="showcase-visual" type="button" data-open="' + key + '" aria-label="Ver detalhes de ' + esc(title) + '">'
-        '<span class="showcase-photo"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" /></span>'
+        '<span class="showcase-photo"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024") + '" height="' + ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024") + '" /></span>'
         '<span class="showcase-family">' + esc(family) + '</span></button>'
         '<div class="showcase-body"><span class="product-index">CATÁLOGO COMERCIAL</span>'
         '<h2 class="showcase-title">' + esc(title) + '</h2>'
@@ -300,7 +307,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     detail_parts.append(
         '<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"><div class="wrap">'
         '<div class="crumbs"><a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div>'
-        '<div class="detail-hero"><div class="detail-cover"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" /></div>'
+        '<div class="detail-hero"><div class="detail-cover"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024") + '" height="' + ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024") + '" /></div>'
         '<div class="detail-body"><h2>' + esc(title) + '</h2>'
         '<p>' + esc(data.get('headline') or desc) + '</p>'
         '<div class="detail-metrics"><div><strong>' + str(len(section_parts)) + '</strong><span>grupos de solução</span></div><div><strong>' + str(total_items) + '</strong><span>itens catalogados</span></div><div><strong>' + esc(catalog_families[index]) + '</strong><span>família principal</span></div></div>'
