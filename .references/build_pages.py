@@ -9,6 +9,9 @@ if 'ENV_SUPABASE_ANON_KEY' not in h:
     key_marker = '<meta charset="UTF-8" />'
     s = s.replace(key_marker, key_marker + '\n' + "<script>window.ENV_SUPABASE_URL = 'https://yxylsiihvdcujdlsoufc.supabase.co'; window.ENV_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl4eWxzaWlodmRjdWpkbHNvdWZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTU5OTEsImV4cCI6MjExMTI5MTk5MX0.GjsIX0aVq1Qmfv7uTe_RXchBxcQfoEkPgXaEjuflAmc';</script>\n", 1)
 h = s[:s.index('</head>') + 7]
+import re as _re
+h = _re.sub(r'\n<link rel="canonical"[^>]*>', '', h)
+h = _re.sub(r'\n<meta property="og:url"[^>]*>', '', h)
 header = s[s.index('<header class="site-header">'):s.index('<main')]
 header = header.replace('<a href="index.html" class="active" aria-current="page">Início</a>', '<a href="index.html" class="active">Início</a>')
 header = header.replace('<a href="index.html" class="active" aria-current="page">Início</a>', '<a href="index.html" class="active">Início</a>')
@@ -29,6 +32,8 @@ CONFIG = "<script>window.ENV_SUPABASE_URL = 'https://yxylsiihvdcujdlsoufc.supaba
 def page(title, desc, active, body):
     hh = h.replace(ORIG_TITLE, '<title>' + title + '</title>').replace(ORIG_DESC, '<meta name="description" content="' + desc + '" />')
     hh = hh.replace(ORIG_OG_TITLE, '<meta property="og:title" content="' + title + '" />').replace(ORIG_OG_DESC, '<meta property="og:description" content="' + desc + '" />')
+    url = 'https://www.oficialblanc.com.br/' + active
+    hh = hh.replace('</head>', '<meta property="og:url" content="' + url + '" />\n<link rel="canonical" href="' + url + '" />\n</head>', 1)
     if 'ENV_SUPABASE_ANON_KEY' not in hh:
         hh = hh.replace('<meta charset="UTF-8" />', '<meta charset="UTF-8" />\n' + CONFIG, 1)
     hh_header = header
