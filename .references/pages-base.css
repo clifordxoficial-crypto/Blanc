@@ -91,6 +91,8 @@
   }
   @media (max-width: 960px) {
     .detail-hero, .detail-grid { grid-template-columns: 1fr; }
-    .hero-stack { max-width: 320px; margin-bottom: 6.5rem; }
-    .hero-badge { right: 0; bottom: -6.5rem; }
+    .hero-stack { max-width: 320px; margin-bottom: 5.5rem; }
+    .hero-badge { right: auto; bottom: auto; top: 100%; left: 50%; transform: translateX(-50%); margin-top: .9rem; white-space: nowrap; padding: .7rem 1rem; }
+    .hero-badge strong { display: inline; margin-right: .45rem; font-size: 1.35rem; }
+    .hero-badge span { display: inline; }
   }
