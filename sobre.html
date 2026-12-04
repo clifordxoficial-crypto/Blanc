@@ -215,6 +215,39 @@
     .hero-proof { gap: 1.2rem 1.6rem; }
     .footer-grid { gap: 2rem; }
   }
+  @media (max-width: 480px) {
+    .wrap { width: min(100% - 1.5rem, 1240px); }
+    .section { padding: 3.5rem 0; }
+    .section-compact { padding: 2.25rem 0; }
+    .header-inner { height: 64px; }
+    .brand-logo { height: 44px; }
+    .menu-btn { width: 44px; height: 44px; }
+    .hero-grid { gap: 1.75rem; padding: 2.75rem 0 3.25rem; }
+    .hero h1 { margin-top: .8rem; font-size: clamp(2.2rem, 10vw, 2.8rem); line-height: 1.06; }
+    .hero .lead { margin-top: 1rem; font-size: 1rem; line-height: 1.6; }
+    .hero-cta { gap: .65rem; margin-top: 1.5rem; }
+    .hero-cta .btn { width: 100%; min-height: 48px; }
+    .hero-proof { gap: 1rem 1.25rem; margin-top: 2rem; padding-top: 1.25rem; }
+    .proof-num { font-size: 1.15rem; }
+    .proof-label { font-size: .72rem; }
+    .hero-frame { border-radius: 20px; }
+    .hero-caption { gap: .2rem .4rem; margin-top: 10px; font-size: .72rem; }
+    .hero-caption strong { font-size: .74rem; }
+    .hero-caption p { font-size: .72rem; }
+    .head-row { gap: 1rem; margin-bottom: 2rem; }
+    h2 { font-size: clamp(1.8rem, 8vw, 2.25rem); }
+    .product-card { min-height: 0; }
+    .product-img { height: 180px; }
+    .product-body { padding: 1.1rem; }
+    .why-cards { gap: .7rem; }
+    .why-card { padding: 1.25rem; }
+    .audience-item { padding: 1.1rem; gap: .8rem; }
+    .cta-inner { gap: 1.25rem; padding: 3rem 0; }
+    .cta-inner h2 { font-size: 1.8rem; }
+    .cta-inner .btn { width: 100%; min-height: 48px; }
+    .footer-grid { gap: 1.6rem; }
+    .footer-bottom { flex-direction: column; gap: .5rem; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal.visible { animation: none !important; }
