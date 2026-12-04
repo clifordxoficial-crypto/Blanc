@@ -113,7 +113,7 @@
   .hero-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--laranja); box-shadow: 0 0 0 4px rgba(245,130,80,.18); flex: none; }
   .hero-tag strong { display: block; font-size: .72rem; font-family: 'Plus Jakarta Sans', sans-serif; }
   .hero-tag span { display: block; font-size: .64rem; color: var(--muted); margin-top: .08rem; }
-  .floating-card { position: absolute; top: -22px; right: -18px; background: var(--black); color: #fff; padding: 1rem 1.15rem; border-radius: 16px; box-shadow: 0 16px 36px rgba(0,0,0,.24); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 750; font-size: .84rem; max-width: 190px; }
+  .floating-card { display: inline-block; position: static; margin-top: 10px; background: var(--black); color: #fff; padding: .55rem .75rem; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.16); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 750; font-size: .72rem; max-width: 190px; }
   .floating-card span { display: block; color: #FFD67A; font-size: .7rem; margin-bottom: .25rem; font-family: 'Geist', sans-serif; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
   /* marquee */
   .trust-strip { background: var(--black); color: #fff; overflow: hidden; padding: 1.15rem 0; }
@@ -202,7 +202,7 @@
   @media (max-width: 860px) {
     .hero-grid, .why-grid { grid-template-columns: 1fr; }
     .hero-frame { aspect-ratio: 1447/1087; }
-    .floating-card { right: 12px; top: -14px; max-width: 150px; padding: .75rem .9rem; font-size: .76rem; }
+    .floating-card { max-width: 150px; padding: .5rem .7rem; font-size: .68rem; }
     .hero-tag { width: max-content; max-width: calc(100% - 20px); padding: .45rem .65rem; gap: .5rem; }
     .steps { grid-template-columns: 1fr 1fr; row-gap: 2.5rem; }
     .step:nth-child(2)::after { display: none; }
