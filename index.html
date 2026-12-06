@@ -88,7 +88,7 @@
   .site-header { position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,.93); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(0,0,0,.07); }
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 78px; }
   .brand { display: flex; align-items: center; gap: .7rem; flex: none; }
-  .brand-logo { display: block; width: auto; height: 52px; object-fit: contain; }
+  .brand-logo { display: block; width: auto; height: 42px; aspect-ratio: 1600 / 549; object-fit: contain; }
   .desktop-nav { display: flex; align-items: center; gap: clamp(1rem, 1.5vw, 1.7rem); font-size: .82rem; font-weight: 650; }
   .desktop-nav a { position: relative; padding: .4rem 0; color: var(--muted-strong); transition: color .2s; }
   .desktop-nav a::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: var(--laranja); transition: width .25s; }
@@ -185,7 +185,7 @@
   /* footer */
   .site-footer { background: #FFFFFF; color: #000000; padding-top: 4.5rem; border-top: 1px solid var(--line); }
   .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.1fr; gap: 2.5rem; padding-bottom: 3.5rem; }
-  .footer-grid .brand-logo { height: 72px; width: auto; }
+  .footer-grid .brand-logo { height: 58px; width: auto; }
   .footer-about { font-size: .87rem; color: #000000; max-width: 340px; margin-top: 1.2rem; line-height: 1.7; }
   .footer-col h4 { color: #000000; font-family: 'Geist', sans-serif; font-size: .78rem; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 1.3rem; }
   .footer-col a { display: block; color: #000000; font-size: .87rem; padding: .38rem 0; transition: color .2s; }
@@ -227,7 +227,7 @@
     .section { padding: 3.5rem 0; }
     .section-compact { padding: 2.25rem 0; }
     .header-inner { height: 64px; }
-    .brand-logo { height: 44px; }
+    .brand-logo { height: 36px; }
     .menu-btn { width: 44px; height: 44px; }
     .hero-grid { gap: 1.75rem; padding: 2.75rem 0 3.25rem; }
     .hero h1 { margin-top: .8rem; font-size: clamp(2.2rem, 10vw, 2.8rem); line-height: 1.06; }
@@ -270,7 +270,7 @@
 <header class="site-header"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="Blanc Inovações Educacionais — página inicial">
-      <img class="brand-logo" src="images/logo-blanc.webp" alt="Blanc Inovações Educacionais" />
+      <img class="brand-logo" src="images/logo-blanc-hd.webp" alt="Blanc Inovações Educacionais" />
     </a>
     <nav class="desktop-nav" aria-label="Navegação principal">
       <a href="index.html" class="active" aria-current="page">Início</a>
@@ -435,7 +435,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div><a class="brand" href="index.html" aria-label="Blanc Inovações Educacionais — página inicial"><img class="brand-logo" src="images/logo-blanc.webp" alt="Blanc Inovações Educacionais" /></a><p class="footer-about">Transformamos espaços de aprendizagem, inclusão e convivência. Do projeto à entrega final, em todo o Brasil.</p></div>
+    <div><a class="brand" href="index.html" aria-label="Blanc Inovações Educacionais — página inicial"><img class="brand-logo" src="images/logo-blanc-hd.webp" alt="Blanc Inovações Educacionais" /></a><p class="footer-about">Transformamos espaços de aprendizagem, inclusão e convivência. Do projeto à entrega final, em todo o Brasil.</p></div>
     <div class="footer-col"><h4>Navegação</h4><a href="index.html">Início</a> <a href="sobre.html">Sobre</a> <a href="produtos.html">Produtos</a> <a href="catalogos.html">Catálogos</a> <a href="solucoes.html">Soluções</a> <a href="contato.html">Contato</a></div>
     <div class="footer-col"><h4>Linhas</h4><a href="produtos.html#mobiliario">Mobiliário</a> <a href="produtos.html#sensorial">Salas sensoriais</a> <a href="produtos.html#assistiva">Tecnologia assistiva</a> <a href="produtos.html#real-touch">Real Touch</a></div>
     <div class="footer-col"><h4>Fale com a gente</h4><p>Atendimento consultivo para escolas, prefeituras e instituições em todo o Brasil.</p><a class="btn btn-primary" href="contato.html">Solicitar orçamento</a></div>
