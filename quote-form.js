@@ -1,11 +1,33 @@
 const quoteForm = document.getElementById("quoteForm");
 if (quoteForm) {
-  const requiredFields = ["nome", "instituicao", "email", "telefone", "interesse", "mensagem"];
+  const requiredFields = ["nome", "instituicao", "cnpj", "email", "telefone", "interesse", "mensagem"];
+
+  function validarCNPJ(value) {
+    const digits = String(value).replace(/\D/g, "");
+    if (digits.length !== 14 || /^(\d)\1{13}$/.test(digits)) return false;
+    let sum = 0, pos = 5;
+    for (let i = 0; i < 12; i++) { sum += parseInt(digits[i], 10) * pos--; if (pos < 2) pos = 9; }
+    if (parseInt(digits[12], 10) !== (sum % 11 < 2 ? 0 : 11 - (sum % 11))) return false;
+    sum = 0; pos = 6;
+    for (let i = 0; i < 13; i++) { sum += parseInt(digits[i], 10) * pos--; if (pos < 2) pos = 9; }
+    return parseInt(digits[13], 10) === (sum % 11 < 2 ? 0 : 11 - (sum % 11));
+  }
+
+  function maskCNPJ(value) {
+    const d = String(value).replace(/\D/g, "").slice(0, 14);
+    let out = d.slice(0, 2);
+    if (d.length > 2) out += "." + d.slice(2, 5);
+    if (d.length > 5) out += "." + d.slice(5, 8);
+    if (d.length > 8) out += "/" + d.slice(8, 12);
+    if (d.length > 12) out += "-" + d.slice(12);
+    return out;
+  }
 
   function validateField(field) {
     const error = document.getElementById("erro-" + field.id);
     let valid = field.checkValidity() && field.value.trim().length > 0;
     if (valid && field.type === "email") valid = /.+@.+\..+/.test(field.value.trim());
+    if (valid && field.id === "cnpj") valid = validarCNPJ(field.value);
     field.setAttribute("aria-invalid", String(!valid));
     if (error) error.classList.toggle("show", !valid);
     return valid;
@@ -19,6 +41,15 @@ if (quoteForm) {
       if (field.getAttribute("aria-invalid") === "true") validateField(field);
     });
   });
+
+  const cnpjField = document.getElementById("cnpj");
+  if (cnpjField) {
+    cnpjField.addEventListener("input", function () {
+      const pos = cnpjField.selectionStart;
+      cnpjField.value = maskCNPJ(cnpjField.value);
+      if (cnpjField.getAttribute("aria-invalid") === "true") validateField(cnpjField);
+    });
+  }
 
   const catalogoParam = new URLSearchParams(window.location.search).get("catalogo");
   if (catalogoParam) {
@@ -77,6 +108,7 @@ if (quoteForm) {
       const rows = [
         ["Nome", data.nome],
         ["Instituicao", data.instituicao],
+        ["CNPJ", data.cnpj],
         ["E-mail", data.email],
         ["Telefone", data.telefone],
         ["O que voce precisa", data.interesse]
@@ -105,6 +137,7 @@ if (quoteForm) {
     const rows = [
       ["Nome", data.nome],
       ["Instituicao", data.instituicao],
+      ["CNPJ", data.cnpj],
       ["E-mail", data.email],
       ["Telefone", data.telefone],
       ["O que voce precisa", data.interesse]
@@ -125,6 +158,7 @@ if (quoteForm) {
     const data = {
       nome: document.getElementById("nome").value.trim(),
       instituicao: document.getElementById("instituicao").value.trim(),
+      cnpj: document.getElementById("cnpj").value.trim(),
       email: document.getElementById("email").value.trim(),
       telefone: document.getElementById("telefone").value.trim(),
       interesse: document.getElementById("interesse").value,
@@ -137,6 +171,7 @@ if (quoteForm) {
       "",
       "*Nome:* " + data.nome,
       "*Instituicao:* " + data.instituicao,
+      "*CNPJ:* " + data.cnpj,
       "*E-mail:* " + data.email,
       "*Telefone:* " + data.telefone,
       "*O que voce precisa:* " + data.interesse
@@ -157,6 +192,7 @@ if (quoteForm) {
         body: JSON.stringify({
           nome: data.nome,
           instituicao: data.instituicao,
+          cnpj: data.cnpj,
           email: data.email,
           telefone: data.telefone,
           interesse: data.interesse,
