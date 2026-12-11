@@ -147,21 +147,35 @@ Regras:
   const { data, error } = await supabase.functions.invoke('pdf-report', { body: { pedidoId } });
   ```
 
-## 4. Regra Anti-Mock: Nunca Simule o Banco de Dados
-> Vale para projetos **COM_SUPABASE** (decisão `[DECISÃO BANCO — COM_SUPABASE]`
-> no turno, ou pedido com login/dados persistentes). Em **MVP_SEM_BANCO**
-> (decisão `[DECISÃO BANCO — MVP_SEM_BANCO]`) o mock é permitido — pule esta
-> seção.
-- **Proibido criar mocks elaborados**: serviços fake (`mockService.js`), dados fictícios em `localStorage`, ou camadas offline de simulação de banco que depois precisam ser reescritas.
-- **Fluxo correto desde a PRIMEIRA mensagem:**
-  1. Crie o schema SQL real imediatamente em `supabase/migrations/001_initial_schema.sql` com todas as tabelas, RLS e índices que o app precisa.
-  2. Estruture o client real `src/lib/supabase.js` e todas as queries/chamadas já apontando para as tabelas reais.
-  3. **Se o contexto indicar "Management API ATIVA via ferramentas internas"**: execute o schema com `run_supabase_sql` (seção 3 acima) AGORA, antes de escrever a UI.
-  4. **Se NÃO estão disponíveis**: deixe o código pronto — as queries rodam automaticamente quando o usuário clicar em **⚡ Conectar Supabase**. NÃO perca tempo e tokens construindo uma versão paralela em memória.
-- A única "degradação graciosa" permitida: o app exibe um estado vazio elegante ("Nenhum registro ainda") enquanto a conexão não existe — nunca uma fake-lista de dados de exemplo que terá de ser apagada depois.
+## 4. Persistência e dados fictícios: decisão explícita
+> Use esta skill para projetos Supabase. O bloco `[DECISÃO BANCO — ...]` e `[DADOS: mockOptIn=on|off]` do turno prevalecem; o estado de conexão nunca autoriza mock por si só.
+- **COM_SUPABASE**: sem dados fictícios; use schema/client reais e execute/verifique migrações quando a ferramenta estiver disponível.
+- **BANCO_DEPOIS**: só prepare schema/client se o pedido justificar; use estados vazios até existirem dados reais.
+- **SEM_BANCO**: não crie banco, autenticação ou persistência presumidos.
+- **AGUARDANDO_DISCOVERY**: não assuma backend/dados; avance no que está claro e faça discovery curto apenas para lacunas relevantes.
+- **MVP_MOCK_OPTIN**: mock permitido somente com `[DADOS: mockOptIn=on]`; marque cada camada/arquivo com `// MOCK-OPTIN: remover ao conectar`, e nunca apresente dados como reais.
+- Sem opt-in, proíba listas, métricas, usuários e registros inventados; prefira empty states profissionais. Nunca deixe o app/preview branco enquanto a conexão não existe.
 
 ## 5. Resiliência: O que fazer se o Supabase AINDA NÃO estiver conectado
 - **Nunca trave o preview.** Se o Supabase não estiver configurado no `.env` nem nas integrações ativas:
   - O app carrega normalmente com as telas, formulários e navegação completos, mas exibe estados vazios reais até a conexão ser feita.
   - Finalize sua resposta no chat com apenas UMA frase orientativa:
     *"Para persistir seus dados na nuvem com PostgreSQL, basta conectar o Supabase no botão **⚡ Conectar Supabase** no topo da tela."*
+
+## 6. Higiene PostgreSQL (curadoria — referência, não dependência externa)
+> Resumo de boas práticas inspiradas nas recomendações oficiais de PostgreSQL/Supabase, adaptadas ao DGVibe. Em caso de conflito, prevalecem as regras deste arquivo (§2–§5), as decisões `[DECISÃO BANCO — ...]` / `[DADOS: mockOptIn=]` do turno e as ferramentas internas. Não instale skills externas, não baixe nada e não use CLI/curl/psql para fluxos internos.
+- **Schema intencional:** tipos adequados, `NOT NULL`/checks onde o domínio exige, FKs com `ON DELETE CASCADE` quando fizer sentido, `created_at`/`updated_at` com default `NOW()`. Mudanças via migrações versionadas em `supabase/migrations/`; revise o impacto antes de DDL destrutivo (`DROP`, trocar tipo, remover coluna).
+- **Índices pelo uso real:** indexe FKs e colunas de filtro/ordenação (`CREATE INDEX ... ON tabela(coluna)`); evite índices redundantes e `SELECT *` em listas — selecione colunas, pagine com `limit`/`range`, ordene de forma determinística e não traga N+1 para o client.
+- **Concorrência:** operações multi-etapa que precisam ser atômicas vão em transação/constraints no banco ou em Edge Function, não em N chamadas soltas do frontend.
+- **RLS least-privilege:** mantenha RLS em toda tabela `public` com policies explícitas; separe dados públicos (leitura pública pontual) de dados por usuário/tenant (`auth.uid() = user_id`); não use `USING (true)` como política genérica para dados privados.
+- **Segredos:** o frontend usa só a anon key; `service_role` nunca vai para o navegador nem para o `.env` do frontend — só dentro de Edge Function via variáveis de ambiente, e só para contornar RLS com justificativa explícita.
+- **`updated_at` automático (quando fizer sentido):**
+```sql
+CREATE OR REPLACE FUNCTION public.handle_updated_at()
+RETURNS TRIGGER AS $$ BEGIN NEW.updated_at = NOW(); RETURN NEW; END; $$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_itens_updated_at ON public.itens;
+CREATE TRIGGER trg_itens_updated_at
+  BEFORE UPDATE ON public.itens
+  FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
+```
