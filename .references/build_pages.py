@@ -107,14 +107,16 @@ CAT_BY_KEY = {
     'robotica': 'robotica',
     'real-touch': 'real-touch',
 }
+FULL_FIT_KEYS = {'playgrounds'}
 cat_parts = []
 for i in items:
     chips = ' '.join('<span class="chip">' + c + '</span>' for c in i[5])
     catalogo = CAT_BY_KEY.get(i[0], '')
     catalogo_link = ('<a class="btn btn-primary" href="catalogos.html#catalogo-' + catalogo + '">Ver ficha no catálogo</a> ' if catalogo else '')
+    full_cls = ' catalog-thumb--full' if i[0] in FULL_FIT_KEYS else ''
     cat_parts.append(
         '<article class="catalog-item reveal" id="' + i[0] + '">'
-        '<div class="catalog-thumb"><img src="' + i[3] + '" alt="' + i[2] + '" loading="lazy" width="1200" height="1200" /></div>'
+        '<div class="catalog-thumb' + full_cls + '"><img src="' + i[3] + '" alt="' + i[2] + '" loading="lazy" width="1200" height="938" /></div>'
         '<div class="catalog-copy"><span class="product-index">' + i[1] + '</span>'
         '<h2>' + i[2] + '</h2><p>' + i[4] + '</p>'
         '<div class="chip-row">' + chips + '</div>'
@@ -145,8 +147,9 @@ sols = [
 solparts = []
 for so in sols:
     lis = ''.join('<li>' + x + '</li>' for x in so[3])
+    full_cls = ' solution-card--full' if so[0] == 'Áreas externas e recreação' else ''
     solparts.append(
-        '<article class="solution-card reveal"><img src="' + so[1] + '" alt="' + so[0] + '" loading="lazy" width="1200" height="1200" />'
+        '<article class="solution-card' + full_cls + ' reveal"><img src="' + so[1] + '" alt="' + so[0] + '" loading="lazy" width="1200" height="938" />'
         '<div class="solution-body"><h3>' + so[0] + '</h3><p>' + so[2] + '</p><ul>' + lis + '</ul>'
         '<a class="product-link" style="margin-top:1.2rem" href="contato.html">Planejar este ambiente ' + arrow + '</a></div></article>'
     )
@@ -270,7 +273,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     lib_cards.append(
         '<article class="showcase-card reveal" data-hidden="false" data-catalog="' + key + '" data-family="' + esc(family) + '" data-search="' + esc(' '.join(terms).casefold()) + '">'
         '<button class="showcase-visual" type="button" data-open="' + key + '" aria-label="Ver detalhes de ' + esc(title) + '">'
-        '<span class="showcase-photo"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024") + '" height="' + ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024") + '" /></span>'
+        '<span class="showcase-photo' + (' showcase-photo--full' if key == 'playgrounds' else '') + '"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024") + '" height="' + ("801" if catalog_photos[key].endswith("vitrine-playgrounds.webp") else "1024") + '" /></span>'
         '<span class="showcase-family">' + esc(family) + '</span></button>'
         '<div class="showcase-body"><span class="product-index">CATÁLOGO COMERCIAL</span>'
         '<h2 class="showcase-title">' + esc(title) + '</h2>'
@@ -308,7 +311,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     detail_parts.append(
         '<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"><div class="wrap">'
         '<div class="crumbs"><a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div>'
-        '<div class="detail-hero"><div class="detail-cover"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024") + '" height="' + ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024") + '" /></div>'
+        '<div class="detail-hero"><div class="detail-cover' + (' detail-cover--full' if key == 'playgrounds' else '') + '"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024") + '" height="' + ("801" if catalog_photos[key].endswith("vitrine-playgrounds.webp") else "1024") + '" /></div>'
         '<div class="detail-body"><h2>' + esc(title) + '</h2>'
         '<p>' + esc(data.get('headline') or desc) + '</p>'
         '<div class="detail-metrics"><div><strong>' + str(len(section_parts)) + '</strong><span>grupos de solução</span></div><div><strong>' + str(total_items) + '</strong><span>itens catalogados</span></div><div><strong>' + esc(catalog_families[index]) + '</strong><span>família principal</span></div></div>'
