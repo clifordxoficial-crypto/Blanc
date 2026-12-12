@@ -313,7 +313,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     detail_parts.append(
         '<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"><div class="wrap">'
         '<div class="crumbs"><a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div>'
-        '<div class="detail-hero"><div class="detail-cover' + (' detail-cover--full' if key == 'playgrounds' else '') + '"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024") + '" height="' + ("576" if catalog_photos[key].endswith("vitrine-playgrounds.webp") else "1024") + '" /></div>'
+        '<div class="detail-hero' + (' detail-hero--wide' if key == 'playgrounds' else '') + '"><div class="detail-cover' + (' detail-cover--full' if key == 'playgrounds' else '') + '"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024") + '" height="' + ("576" if catalog_photos[key].endswith("vitrine-playgrounds.webp") else "1024") + '" /></div>'
         '<div class="detail-body"><h2>' + esc(title) + '</h2>'
         '<p>' + esc(data.get('headline') or desc) + '</p>'
         '<div class="detail-metrics"><div><strong>' + str(len(section_parts)) + '</strong><span>grupos de solução</span></div><div><strong>' + str(total_items) + '</strong><span>itens catalogados</span></div><div><strong>' + esc(catalog_families[index]) + '</strong><span>família principal</span></div></div>'
@@ -396,6 +396,9 @@ showcase_css = """
   .detail-hero { background: var(--soft); border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: 260px 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
   .detail-cover { border-radius: 16px; overflow: hidden; aspect-ratio: 1/1; box-shadow: 0 18px 40px rgba(0,0,0,.15); background: #fff; display: grid; place-items: center; }
   .detail-cover img { width: 100%; height: 100%; object-fit: cover; }
+  .detail-hero.detail-hero--wide { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+  .detail-cover.detail-cover--full { aspect-ratio: 16/9; }
+  .detail-cover.detail-cover--full img { object-fit: contain; }
   .detail-body h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); margin: .5rem 0 0; }
   .detail-body > p { font-size: .93rem; color: var(--muted); max-width: 760px; line-height: 1.65; margin: .9rem 0 1.2rem; }
   .detail-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1rem 0 1.4rem; }
@@ -418,7 +421,7 @@ showcase_css = """
   .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .showcase-visual:focus-visible, .showcase-aside button:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(255,200,69,.55); outline-offset: 3px; }
   @media (max-width: 960px) {
     .catalog-hero-inner { grid-template-columns: 1fr; }
-    .showcase-layout, .detail-hero { grid-template-columns: 1fr; }
+    .showcase-layout, .detail-hero, .detail-hero.detail-hero--wide { grid-template-columns: 1fr; }
     .showcase-aside { position: static; }
     .showcase-aside nav { display: flex; flex-wrap: wrap; }
     .showcase-aside button { width: auto; }
