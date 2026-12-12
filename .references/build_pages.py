@@ -421,6 +421,7 @@ catalog_photos = {
     'pisos': 'images/pisos-esportivos.webp',
     'robotica': 'images/vitrine-robotica.webp',
 }
+detail_photos = {'mobiliario': 'images/mobiliario-dmx-produtos.webp'}
 catalog_data = {}
 for part in ('a', 'b', 'c'):
     source = Path('.references/catalog-' + part + '.json')
@@ -496,7 +497,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     detail_parts.append(
         '<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"><div class="wrap">'
         '<div class="crumbs"><a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div>'
-        '<div class="detail-hero' + (' detail-hero--wide' if key == 'playgrounds' else '') + '"><div class="detail-cover' + (' detail-cover--full' if key == 'playgrounds' else '') + '"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024") + '" height="' + ("576" if catalog_photos[key].endswith("vitrine-playgrounds.webp") else "1024") + '" /></div>'
+        '<div class="detail-hero' + (' detail-hero--wide' if key == 'playgrounds' else '') + '"><div class="detail-cover' + (' detail-cover--full' if key == 'playgrounds' else '') + '"><img src="' + detail_photos.get(key, catalog_photos[key]) + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024") + '" height="' + ("576" if catalog_photos[key].endswith("vitrine-playgrounds.webp") else "1024") + '" /></div>'
         '<div class="detail-body"><h2>' + esc(title) + '</h2>'
         '<p>' + esc(data.get('headline') or desc) + '</p>'
         '<div class="detail-metrics"><div><strong>' + str(len(section_parts)) + '</strong><span>grupos de solução</span></div><div><strong>' + str(total_items) + '</strong><span>itens catalogados</span></div><div><strong>' + esc(catalog_families[index]) + '</strong><span>família principal</span></div></div>'
