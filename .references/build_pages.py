@@ -123,6 +123,7 @@ for i in items:
         '<div class="chip-row">' + chips + '</div>'
         '<a class="product-link" href="contato.html">Solicitar informações sobre esta linha ' + arrow + '</a>'
         '<div class="catalogo-links" style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap">' + catalogo_link + '</div></div></article>'
+        + ('<!--MOB_CONSOLE-->' if i[0] == 'mobiliario' else '')
     )
 cat = ''.join(cat_parts)
 
@@ -138,17 +139,16 @@ for p in mob_products:
         mob_cats.append(p['cat'])
 mob_cards = []
 for idx, p in enumerate(mob_products):
-    sizes = ('<span class="mob-sizes">' + esc(p['sizes']) + '</span>') if p['sizes'] else ''
     mob_cards.append(
-        '<article class="mob-card reveal" data-cat="' + esc(p['cat']) + '" data-name="' + esc(p['name'].lower()) + ' ' + esc(p['desc'].lower()) + '">'
+        '<article class="mob-card" data-cat="' + esc(p['cat']) + '" data-name="' + esc(p['name'].lower()) + ' ' + esc(p['desc'].lower()) + '">'
         '<button class="mob-photo" type="button" data-zoom="' + str(idx) + '" aria-label="Ampliar ' + esc(p['name']) + '">'
-        '<img src="' + p['img'] + '" alt="' + esc(p['name']) + '" loading="lazy" width="848" height="848" />'
+        '<img src="' + p['img'] + '" alt="' + esc(p['name']) + '" loading="lazy" width="900" height="900" />'
+        '<span class="mob-photo-tag">' + str(idx + 1).zfill(2) + '</span>'
+        '<span class="mob-photo-zoom" aria-hidden="true">+</span>'
         '</button>'
-        '<div class="mob-info"><span class="mob-cat">' + esc(p['cat']) + '</span>'
-        '<h3>' + esc(p['name']) + '</h3>'
-        '<p>' + esc(p['desc']) + '</p>' + sizes +
-        '<div class="mob-actions"><a class="product-link" href="contato.html">Solicitar orçamento ' + arrow + '</a></div>'
-        '</div></article>'
+        '<div class="mob-info"><h4>' + esc(p['name']) + '</h4>'
+        '<span class="mob-cat">' + esc(p['cat']) + '</span></div>'
+        '</article>'
     )
 mob_filters = '<button class="mob-filter" type="button" data-cat="todos" aria-pressed="true">Todos <span>' + str(len(mob_products)) + '</span></button>' + ''.join(
     '<button class="mob-filter" type="button" data-cat="' + esc(c) + '" aria-pressed="false">' + esc(c) + ' <span>' + str(sum(1 for p in mob_products if p['cat'] == c)) + '</span></button>'
@@ -156,78 +156,122 @@ mob_filters = '<button class="mob-filter" type="button" data-cat="todos" aria-pr
 )
 mob_zoom_data = json.dumps(mob_products, ensure_ascii=False).replace('</', '<\\\\/')
 
-mobiliario_interativo = '''
-<section class="section mob-section" id="catalogo-mobiliario">
-<div class="wrap">
-<div class="mob-head">
-<div><span class="product-index">CATÁLOGO INTERATIVO · DMX MÓVEIS</span>
-<h2>Mobiliário Escolar, peça por peça.</h2>
-<p class="lead">Explore a linha completa DMX: filtre por categoria, amplie cada peça e solicite o orçamento do que a sua escola precisa.</p></div>
-<label class="mob-search-label" for="mobSearch">Busque por produto
-<input id="mobSearch" type="search" class="mob-search" placeholder="Ex.: pentágono, refeitório, armário…" /></label>
+mob_console = '''
+<div class="mob-console" id="catalogo-mobiliario">
+<div class="mob-console-head">
+<div class="mob-console-title">
+<span class="mob-kicker"><i aria-hidden="true"></i>Catálogo interativo · DMX Móveis</span>
+<h3>Mobiliário Escolar, peça por peça.</h3>
+<p class="mob-console-sub">''' + str(len(mob_products)) + ''' peças da linha DMX. Filtre por categoria, busque pelo nome e amplie cada item.</p>
+</div>
+<div class="mob-tools">
+<label class="mob-search-wrap" for="mobSearch">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input id="mobSearch" class="mob-search" type="search" placeholder="Buscar peça…" autocomplete="off" />
+</label>
+<span class="mob-readout" id="mobCount" aria-live="polite"><b>''' + str(len(mob_products)) + '''</b> peças</span>
+</div>
 </div>
 <div class="mob-filters" id="mobFilters">''' + mob_filters + '''</div>
-<p class="mob-count" id="mobCount" aria-live="polite">''' + str(len(mob_products)) + ''' produtos</p>
 <div class="mob-grid" id="mobGrid">''' + ''.join(mob_cards) + '''</div>
-<p class="mob-empty" id="mobEmpty" hidden>Nenhum produto encontrado para essa busca. Limpe o filtro ou fale com a nossa equipe.</p>
-<div class="mob-cta"><p><strong>Não achou o que procura?</strong> Trabalhamos com a linha completa DMX e especificamos o projeto sob medida.</p><a class="btn btn-primary" href="contato.html">Falar com um especialista ''' + arrow + '''</a></div>
+<p class="mob-empty" id="mobEmpty" hidden>Nenhuma peça encontrada. Ajuste a busca ou fale com a nossa equipe.</p>
+<div class="mob-console-foot">
+<p>Não achou o que procura? Especificamos o projeto sob medida.</p>
+<a href="contato.html">Falar com um especialista ''' + arrow + '''</a>
 </div>
-</section>
+</div>
 <div class="mob-lightbox" id="mobLightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada do produto" hidden>
-<button class="mob-lightbox-close" type="button" aria-label="Fechar">×</button>
-<button class="mob-lightbox-nav mob-lightbox-prev" type="button" aria-label="Produto anterior">‹</button>
-<img id="mobLightboxImg" src="" alt="" />
-<button class="mob-lightbox-nav mob-lightbox-next" type="button" aria-label="Próximo produto">›</button>
-<div class="mob-lightbox-caption"><strong id="mobLightboxName"></strong><span id="mobLightboxDesc"></span></div>
+<button class="mob-lb-close" type="button" aria-label="Fechar">×</button>
+<button class="mob-lb-nav mob-lb-prev" type="button" aria-label="Produto anterior">‹</button>
+<div class="mob-lb-panel">
+<div class="mob-lb-media"><img id="mobLightboxImg" src="" alt="" /></div>
+<div class="mob-lb-body">
+<span class="mob-cat" id="mobLightboxCat"></span>
+<h3 id="mobLightboxName"></h3>
+<p id="mobLightboxDesc"></p>
+<span class="mob-lb-sizes" id="mobLightboxSizes"></span>
+<a class="btn btn-primary" href="contato.html">Solicitar orçamento ''' + arrow + '''</a>
+</div>
+</div>
+<button class="mob-lb-nav mob-lb-next" type="button" aria-label="Próximo produto">›</button>
 </div>
 '''
 
+cat = cat.replace('<!--MOB_CONSOLE-->', mob_console)
+
 mobiliario_css = '''
-  .mob-section { background: var(--soft); }
-  .mob-head { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: end; justify-content: space-between; margin-bottom: 1.6rem; }
-  .mob-head h2 { margin-top: .4rem; }
-  .mob-head .lead { max-width: 560px; margin-top: .8rem; }
-  .mob-search-label { display: grid; gap: .4rem; font-size: .8rem; font-weight: 700; color: var(--muted-strong); min-width: min(320px, 100%); }
-  .mob-search { padding: .85rem 1.05rem; border: 1px solid var(--border-soft); border-radius: 12px; font: inherit; font-size: .92rem; background: #fff; }
-  .mob-search:focus { outline: none; border-color: var(--laranja-texto); box-shadow: 0 0 0 3px rgba(232,96,12,.12); }
-  .mob-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
-  .mob-filter { border: 1px solid var(--border-soft); background: #fff; border-radius: 999px; padding: .5rem .95rem; font: inherit; font-size: .82rem; font-weight: 600; color: var(--muted-strong); cursor: pointer; transition: all .2s; }
-  .mob-filter span { opacity: .6; font-weight: 500; margin-left: .25rem; }
-  .mob-filter:hover { border-color: var(--laranja); color: var(--laranja-texto); }
-  .mob-filter[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .mob-filter[aria-pressed="true"] span { opacity: .8; }
-  .mob-count { font-size: .82rem; color: var(--muted-strong); margin: 0 0 1.2rem; }
-  .mob-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
-  .mob-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
-  .mob-card:hover { transform: translateY(-4px); box-shadow: 0 16px 38px rgba(0,0,0,.09); }
+  .mob-console { grid-column: 1 / -1; margin-top: 2.4rem; background: #0D1424; border-radius: 26px; padding: clamp(1.3rem, 3vw, 2.3rem); color: #fff; position: relative; overflow: hidden; }
+  .mob-console::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.032) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.032) 1px, transparent 1px); background-size: 46px 46px; pointer-events: none; }
+  .mob-console::after { content: ''; position: absolute; top: -45%; right: -12%; width: 560px; height: 560px; background: radial-gradient(circle, rgba(245,130,80,.2), transparent 66%); pointer-events: none; }
+  .mob-console > * { position: relative; z-index: 1; }
+  .mob-console-head { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-end; justify-content: space-between; margin-bottom: 1.3rem; }
+  .mob-kicker { display: inline-flex; align-items: center; gap: .55rem; font-family: 'Geist', sans-serif; font-size: .66rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--coral); }
+  .mob-kicker i { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 4px rgba(245,130,80,.16); animation: mobPulse 2.6s ease-in-out infinite; }
+  @keyframes mobPulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+  .mob-console h3 { font-size: clamp(1.3rem, 2.3vw, 1.85rem); margin: .55rem 0 0; color: #fff; letter-spacing: -.025em; }
+  .mob-console-sub { font-size: .84rem; color: rgba(255,255,255,.52); margin: .5rem 0 0; max-width: 520px; line-height: 1.55; }
+  .mob-tools { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+  .mob-search-wrap { display: flex; align-items: center; gap: .55rem; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: .58rem .85rem; min-width: min(260px, 100%); transition: border-color .2s, background .2s; }
+  .mob-search-wrap:focus-within { border-color: var(--coral); background: rgba(255,255,255,.085); }
+  .mob-search-wrap svg { color: rgba(255,255,255,.42); flex: none; }
+  .mob-search { background: none; border: 0; outline: none; color: #fff; font: inherit; font-size: .85rem; width: 100%; }
+  .mob-search::placeholder { color: rgba(255,255,255,.36); }
+  .mob-search::-webkit-search-cancel-button { filter: invert(1); opacity: .5; }
+  .mob-readout { font-family: 'Geist', sans-serif; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.45); white-space: nowrap; }
+  .mob-readout b { color: var(--coral); font-weight: 700; }
+  .mob-filters { display: flex; flex-wrap: wrap; gap: .38rem; margin-bottom: 1.25rem; }
+  .mob-filter { border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); border-radius: 999px; padding: .4rem .78rem; font: inherit; font-size: .74rem; font-weight: 600; color: rgba(255,255,255,.6); cursor: pointer; transition: all .18s; }
+  .mob-filter span { opacity: .45; margin-left: .3rem; font-weight: 500; }
+  .mob-filter:hover { border-color: rgba(245,130,80,.55); color: #fff; }
+  .mob-filter[aria-pressed="true"] { background: var(--coral); border-color: var(--coral); color: #1C0F06; }
+  .mob-filter[aria-pressed="true"] span { opacity: .6; }
+  .mob-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .65rem; }
+  .mob-card { background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09); border-radius: 14px; overflow: hidden; transition: border-color .2s, transform .2s, background .2s; }
+  .mob-card:hover { border-color: rgba(245,130,80,.55); background: rgba(255,255,255,.075); transform: translateY(-3px); }
   .mob-card[data-hidden="true"] { display: none; }
-  .mob-photo { display: block; width: 100%; border: 0; padding: 0; background: #fff; cursor: zoom-in; overflow: hidden; aspect-ratio: 1; }
-  .mob-photo img { width: 100%; height: 100%; object-fit: contain; transition: transform .45s; }
-  .mob-card:hover .mob-photo img { transform: scale(1.05); }
-  .mob-info { padding: 1.05rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
-  .mob-cat { font-family: 'Geist', sans-serif; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--laranja-texto); }
-  .mob-info h3 { font-size: 1.02rem; margin: 0; }
-  .mob-info p { font-size: .84rem; color: var(--muted); line-height: 1.55; margin: 0; flex: 1; }
-  .mob-sizes { font-size: .74rem; color: var(--muted-strong); background: var(--soft); border-radius: 8px; padding: .35rem .6rem; align-self: flex-start; }
-  .mob-actions { margin-top: .5rem; }
-  .mob-empty { text-align: center; color: var(--muted); padding: 2.5rem 1rem; font-size: .95rem; }
-  .mob-cta { margin-top: 2.2rem; background: var(--ink); color: #fff; border-radius: 20px; padding: 1.6rem 1.8rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
-  .mob-cta p { margin: 0; font-size: .95rem; }
-  .mob-lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(15,20,35,.92); display: flex; align-items: center; justify-content: center; padding: 2rem; }
+  .mob-photo { display: block; width: 100%; border: 0; padding: 0; background: #fff; cursor: zoom-in; position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+  .mob-photo img { width: 100%; height: 100%; object-fit: contain; padding: 5px; transition: transform .4s; }
+  .mob-card:hover .mob-photo img { transform: scale(1.07); }
+  .mob-photo-tag { position: absolute; top: 6px; left: 6px; font-family: 'Geist', sans-serif; font-size: .58rem; font-weight: 700; letter-spacing: .06em; color: #7C869C; background: rgba(255,255,255,.92); border-radius: 5px; padding: .08rem .3rem; }
+  .mob-photo-zoom { position: absolute; right: 6px; bottom: 6px; width: 22px; height: 22px; border-radius: 50%; background: rgba(13,20,36,.85); color: #fff; font-size: .9rem; line-height: 21px; text-align: center; opacity: 0; transform: scale(.75); transition: opacity .2s, transform .2s; }
+  .mob-card:hover .mob-photo-zoom { opacity: 1; transform: scale(1); }
+  .mob-info { padding: .58rem .68rem .7rem; }
+  .mob-info h4 { font-size: .76rem; line-height: 1.32; margin: 0; color: #fff; font-weight: 600; letter-spacing: -.005em; }
+  .mob-cat { display: block; font-family: 'Geist', sans-serif; font-size: .56rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(245,130,80,.82); margin-top: .32rem; }
+  .mob-empty { text-align: center; color: rgba(255,255,255,.5); padding: 2rem 1rem; font-size: .86rem; }
+  .mob-console-foot { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: space-between; margin-top: 1.4rem; padding-top: 1.15rem; border-top: 1px solid rgba(255,255,255,.1); }
+  .mob-console-foot p { margin: 0; font-size: .8rem; color: rgba(255,255,255,.5); }
+  .mob-console-foot a { font-size: .8rem; font-weight: 700; color: var(--coral); transition: color .2s; }
+  .mob-console-foot a:hover { color: #fff; }
+  .mob-lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(6,10,20,.94); display: flex; align-items: center; justify-content: center; padding: clamp(1rem, 4vw, 3rem); }
   .mob-lightbox[hidden] { display: none; }
-  .mob-lightbox img { max-width: min(78vw, 900px); max-height: 78vh; object-fit: contain; background: #fff; border-radius: 14px; padding: 1.2rem; }
-  .mob-lightbox-close { position: absolute; top: 1.2rem; right: 1.4rem; background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 1.5rem; cursor: pointer; }
-  .mob-lightbox-close:hover { background: rgba(255,255,255,.25); }
-  .mob-lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 50%; width: 48px; height: 48px; font-size: 1.8rem; cursor: pointer; line-height: 1; }
-  .mob-lightbox-nav:hover { background: rgba(255,255,255,.25); }
-  .mob-lightbox-prev { left: 1.4rem; }
-  .mob-lightbox-next { right: 1.4rem; }
-  .mob-lightbox-caption { position: absolute; bottom: 1.4rem; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,.95); border-radius: 12px; padding: .7rem 1.2rem; text-align: center; max-width: min(90vw, 560px); }
-  .mob-lightbox-caption strong { display: block; font-size: .95rem; }
-  .mob-lightbox-caption span { font-size: .8rem; color: var(--muted); }
-  @media (max-width: 1080px) { .mob-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 760px) { .mob-grid { grid-template-columns: repeat(2, 1fr); } .mob-lightbox img { max-width: 86vw; } .mob-lightbox-nav { width: 40px; height: 40px; } }
-  @media (max-width: 480px) { .mob-grid { grid-template-columns: 1fr; } }
+  .mob-lb-panel { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); background: #fff; border-radius: 20px; overflow: hidden; max-width: 1020px; width: 100%; max-height: 86vh; }
+  .mob-lb-media { background: #F4F6FA; display: flex; align-items: center; justify-content: center; padding: 1.3rem; min-height: 0; }
+  .mob-lb-media img { max-width: 100%; max-height: 72vh; object-fit: contain; }
+  .mob-lb-body { padding: clamp(1.1rem, 2.4vw, 1.9rem); display: flex; flex-direction: column; gap: .55rem; overflow: auto; }
+  .mob-lb-body .mob-cat { color: var(--laranja-texto); margin-top: 0; }
+  .mob-lb-body h3 { font-size: 1.3rem; margin: 0; }
+  .mob-lb-body p { font-size: .87rem; color: var(--muted); line-height: 1.6; margin: 0; }
+  .mob-lb-sizes { font-size: .74rem; color: var(--muted-strong); background: var(--soft); border-radius: 8px; padding: .38rem .62rem; align-self: flex-start; }
+  .mob-lb-sizes[hidden] { display: none; }
+  .mob-lb-body .btn { margin-top: auto; }
+  .mob-lb-close { position: absolute; top: 1.1rem; right: 1.2rem; background: rgba(255,255,255,.1); color: #fff; border: 0; border-radius: 50%; width: 42px; height: 42px; font-size: 1.45rem; cursor: pointer; transition: background .2s; }
+  .mob-lb-close:hover { background: rgba(255,255,255,.24); }
+  .mob-lb-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.1); color: #fff; border: 0; border-radius: 50%; width: 46px; height: 46px; font-size: 1.7rem; cursor: pointer; line-height: 1; transition: background .2s; }
+  .mob-lb-nav:hover { background: rgba(255,255,255,.24); }
+  .mob-lb-prev { left: 1.2rem; }
+  .mob-lb-next { right: 1.2rem; }
+  @media (max-width: 1180px) { .mob-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (max-width: 980px) { .mob-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .mob-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+    .mob-lb-panel { grid-template-columns: 1fr; max-height: 88vh; overflow: auto; }
+    .mob-lb-media img { max-height: 44vh; }
+    .mob-lb-nav { width: 38px; height: 38px; font-size: 1.4rem; }
+    .mob-lb-prev { left: .5rem; }
+    .mob-lb-next { right: .5rem; }
+  }
+  @media (max-width: 520px) { .mob-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mob-info h4 { font-size: .72rem; } }
 '''
 
 mobiliario_js = '''
@@ -251,7 +295,7 @@ mobiliario_js = '''
       card.dataset.hidden = String(!show);
       if (show) visible += 1;
     });
-    if (count) count.textContent = visible + (visible === 1 ? ' produto' : ' produtos');
+    if (count) count.innerHTML = '<b>' + visible + '</b> ' + (visible === 1 ? 'peça' : 'peças');
     if (empty) empty.hidden = visible !== 0;
   }
   document.querySelectorAll('.mob-filter').forEach(function (btn) {
@@ -268,6 +312,8 @@ mobiliario_js = '''
   var lbImg = document.getElementById('mobLightboxImg');
   var lbName = document.getElementById('mobLightboxName');
   var lbDesc = document.getElementById('mobLightboxDesc');
+  var lbCat = document.getElementById('mobLightboxCat');
+  var lbSizes = document.getElementById('mobLightboxSizes');
   var current = 0;
   var visibleIdx = function () { return cards.map(function (c, i) { return c.dataset.hidden === 'true' ? -1 : i; }).filter(function (i) { return i >= 0; }); };
   function show(idx) {
@@ -276,7 +322,10 @@ mobiliario_js = '''
     lbImg.src = p.img;
     lbImg.alt = p.name;
     lbName.textContent = p.name;
-    lbDesc.textContent = p.desc + (p.sizes ? ' · ' + p.sizes : '');
+    lbDesc.textContent = p.desc;
+    lbCat.textContent = p.cat;
+    if (p.sizes) { lbSizes.textContent = p.sizes; lbSizes.hidden = false; }
+    else { lbSizes.hidden = true; }
   }
   function open(idx) { show(idx); lb.hidden = false; document.body.style.overflow = 'hidden'; }
   function close() { lb.hidden = true; document.body.style.overflow = ''; }
@@ -292,9 +341,9 @@ mobiliario_js = '''
     if (btn) open(parseInt(btn.dataset.zoom, 10));
   });
   lb.addEventListener('click', function (e) {
-    if (e.target === lb || e.target.classList.contains('mob-lightbox-close')) close();
-    else if (e.target.classList.contains('mob-lightbox-prev')) step(-1);
-    else if (e.target.classList.contains('mob-lightbox-next')) step(1);
+    if (e.target === lb || e.target.classList.contains('mob-lb-close')) close();
+    else if (e.target.classList.contains('mob-lb-prev')) step(-1);
+    else if (e.target.classList.contains('mob-lb-next')) step(1);
   });
   document.addEventListener('keydown', function (e) {
     if (lb.hidden) return;
@@ -315,9 +364,7 @@ produtos_body = '''
 </div></section>
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Precisa de uma especificação personalizada?</h2><p>Nossa equipe técnica ajuda a combinar linhas e definir a configuração ideal para o seu espaço.</p></div><a class="btn btn-light" href="contato.html">Falar com um especialista ''' + arrow + '''</a></div></section>
 '''
-produtos_body = produtos_body.replace('<section class="cta-band">', mobiliario_interativo + '<section class="cta-band">')
 produtos_body = produtos_body + mobiliario_js
-extra = extra + mobiliario_css
 
 produtos_html = page("Catálogo de Produtos | Blanc'IE", "Catálogo completo Blanc'IE: mobiliário escolar e inclusivo, salas sensoriais, tecnologia assistiva, playgrounds, materiais pedagógicos, pisos, robótica e Real Touch.", 'produtos.html', produtos_body)
 produtos_html = produtos_html.replace('</style>', mobiliario_css + '\n</style>', 1)
