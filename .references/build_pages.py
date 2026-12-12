@@ -319,7 +319,9 @@ produtos_body = produtos_body.replace('<section class="cta-band">', mobiliario_i
 produtos_body = produtos_body + mobiliario_js
 extra = extra + mobiliario_css
 
-Path('produtos.html').write_text(page("Catálogo de Produtos | Blanc'IE", "Catálogo completo Blanc'IE: mobiliário escolar e inclusivo, salas sensoriais, tecnologia assistiva, playgrounds, materiais pedagógicos, pisos, robótica e Real Touch.", 'produtos.html', produtos_body))
+produtos_html = page("Catálogo de Produtos | Blanc'IE", "Catálogo completo Blanc'IE: mobiliário escolar e inclusivo, salas sensoriais, tecnologia assistiva, playgrounds, materiais pedagógicos, pisos, robótica e Real Touch.", 'produtos.html', produtos_body)
+produtos_html = produtos_html.replace('</style>', mobiliario_css + '\n</style>', 1)
+Path('produtos.html').write_text(produtos_html)
 
 sols = [
  ('Sala de aula inclusiva', 'images/mobiliario-inclusivo.webp', 'Mobiliário ergonômico, conjuntos sensoriais com Braille e recursos de comunicação alternativa para garantir participação de todos.', ['Mesas e cadeiras adaptáveis', 'Tampo tátil em alto relevo e Braille', 'Tecnologia assistiva', 'Organização e estantes']),
