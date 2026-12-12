@@ -1,0 +1,282 @@
+[
+ {
+  "id": "conjunto-sensorial",
+  "name": "Conjunto Sensorial",
+  "cat": "Conjuntos escolares",
+  "desc": "Para alunos com TEA: balanço de pés silencioso que favorece a autorregulação.",
+  "sizes": "Infantil, Juvenil e Adulto",
+  "img": "images/catalogo-mobiliario/conjunto-sensorial.webp"
+ },
+ {
+  "id": "conjunto-dmx-porta-livros",
+  "name": "Conjunto DMX com Porta-livros",
+  "cat": "Conjuntos escolares",
+  "desc": "Design moderno, maior longevidade e porta-livros em resina cinza.",
+  "sizes": "Infantil, Juvenil e Adulto",
+  "img": "images/catalogo-mobiliario/conjunto-dmx-porta-livros.webp"
+ },
+ {
+  "id": "conjunto-dmx-regulavel",
+  "name": "Conjunto DMX Regulável",
+  "cat": "Conjuntos escolares",
+  "desc": "Regulagem de altura nas colunas da mesa e da cadeira.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/conjunto-dmx-regulavel.webp"
+ },
+ {
+  "id": "conjunto-dmx-hibrido",
+  "name": "Conjunto DMX Híbrido",
+  "cat": "Conjuntos escolares",
+  "desc": "Design moderno e maior longevidade, com cadeiras empilháveis.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/conjunto-dmx-hibrido.webp"
+ },
+ {
+  "id": "conjunto-estudantil-hibrido",
+  "name": "Conjunto Estudantil Híbrido",
+  "cat": "Conjuntos escolares",
+  "desc": "Mesa fixa e cadeiras empilháveis, com ponteiras e sapatas na cor cinza.",
+  "sizes": "Infantil, Juvenil e Adulto",
+  "img": "images/catalogo-mobiliario/conjunto-estudantil-hibrido.webp"
+ },
+ {
+  "id": "conjunto-estudantil-plus",
+  "name": "Conjunto Estudantil Plus",
+  "cat": "Conjuntos escolares",
+  "desc": "Mesa do Conjunto Estudantil com cadeiras DMX e sapatas cinza.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/conjunto-estudantil-plus.webp"
+ },
+ {
+  "id": "conjunto-estudantil-empilhavel",
+  "name": "Conjunto Estudantil Empilhável",
+  "cat": "Conjuntos escolares",
+  "desc": "Mesa e cadeiras empilháveis, com ponteiras e sapatas na cor cinza.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/conjunto-estudantil-empilhavel.webp"
+ },
+ {
+  "id": "conjunto-dmx-pentagono",
+  "name": "Conjunto DMX Pentágono",
+  "cat": "Conjuntos escolares",
+  "desc": "Sapatas 100% protegidas por carenagens coloridas em PP.",
+  "sizes": "Infantil, Juvenil e Adulto (azul-céu somente infantil)",
+  "img": "images/catalogo-mobiliario/conjunto-dmx-pentagono.webp"
+ },
+ {
+  "id": "conjunto-pentagono-hibrido",
+  "name": "Conjunto Pentágono Híbrido",
+  "cat": "Conjuntos escolares",
+  "desc": "Cadeiras empilháveis e sapatas protegidas por carenagens.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/conjunto-pentagono-hibrido.webp"
+ },
+ {
+  "id": "circulo-pentagono-fixo",
+  "name": "Círculo Pentágono Fixo",
+  "cat": "Mesas e poltronas",
+  "desc": "Mesa fixa sobre 5 pés com 5 cadeiras empilháveis.",
+  "sizes": "Infantil, Juvenil e Adulto",
+  "img": "images/catalogo-mobiliario/circulo-pentagono-fixo.webp"
+ },
+ {
+  "id": "poltrona-monobloco",
+  "name": "Poltrona Monobloco",
+  "cat": "Mesas e poltronas",
+  "desc": "Mesa fixada na lateral, com regulagem em duas posições.",
+  "sizes": "Juvenil e Adulto",
+  "img": "images/catalogo-mobiliario/poltrona-monobloco.webp"
+ },
+ {
+  "id": "poltrona-monobloco-4-pes",
+  "name": "Poltrona Monobloco 4 Pés",
+  "cat": "Mesas e poltronas",
+  "desc": "Mesa regulável em duas posições e assento sobre 4 pés.",
+  "sizes": "Juvenil e Adulto",
+  "img": "images/catalogo-mobiliario/poltrona-monobloco-4-pes.webp"
+ },
+ {
+  "id": "identificacao-aluno",
+  "name": "Identificação do Aluno",
+  "cat": "Acessórios",
+  "desc": "Painel frontal em PP para adesivar a identificação do aluno.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/identificacao-aluno.webp"
+ },
+ {
+  "id": "porta-livros",
+  "name": "Porta-livros em Resina ou Metálico",
+  "cat": "Acessórios",
+  "desc": "Fixados abaixo do tampo das linhas DMX, Escolar, Estudantil e Pentágono.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/porta-livros.webp"
+ },
+ {
+  "id": "porta-objetos-resina",
+  "name": "Porta-objetos em Resina",
+  "cat": "Acessórios",
+  "desc": "Em resina cinza, fixado à base sob o assento do monobloco.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/porta-objetos-resina.webp"
+ },
+ {
+  "id": "porta-objetos-metalico",
+  "name": "Porta-objetos Metálico",
+  "cat": "Acessórios",
+  "desc": "Integrado à estrutura, abaixo do assento do monobloco.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/porta-objetos-metalico.webp"
+ },
+ {
+  "id": "refeitorio-slim",
+  "name": "Conjunto Refeitório Slim",
+  "cat": "Refeitório",
+  "desc": "Tampo Slim em placas ABS com cantos arredondados e cadeiras DMX.",
+  "sizes": "Infantil, Juvenil e Adulto",
+  "img": "images/catalogo-mobiliario/refeitorio-slim.webp"
+ },
+ {
+  "id": "refeitorio-slim-empilhavel",
+  "name": "Conjunto Refeitório Slim Empilhável",
+  "cat": "Refeitório",
+  "desc": "Mesa e cadeiras empilháveis com tampo Slim em placas ABS.",
+  "sizes": "Infantil, Juvenil e Adulto",
+  "img": "images/catalogo-mobiliario/refeitorio-slim-empilhavel.webp"
+ },
+ {
+  "id": "refeitorio-bancos",
+  "name": "Conjunto Refeitório com Bancos",
+  "cat": "Refeitório",
+  "desc": "Bancos, tampo e assento em placas ABS com cantos arredondados. Estrutura com proteção nas sapatas ou pés em aço tubular.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/refeitorio-bancos.webp"
+ },
+ {
+  "id": "babyfood",
+  "name": "Babyfood — Mesa de Alimentação",
+  "cat": "Refeitório",
+  "desc": "De 1 a 5 lugares, cadeiras em PU macio com proteção e cinto.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/babyfood.webp"
+ },
+ {
+  "id": "estante-chest",
+  "name": "Estante Chest",
+  "cat": "Estantes e armários",
+  "desc": "Estreita, com rodízios, caixas em diagonal e baú superior.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/estante-chest.webp"
+ },
+ {
+  "id": "estante-chest-plus",
+  "name": "Estante Chest Plus",
+  "cat": "Estantes e armários",
+  "desc": "Larga, com rodízios, caixas em diagonal e baú de duas portas.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/estante-chest-plus.webp"
+ },
+ {
+  "id": "estante-smart",
+  "name": "Estante Smart",
+  "cat": "Estantes e armários",
+  "desc": "Aberta e larga, com rodízios e prateleiras em ABS colorido.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/estante-smart.webp"
+ },
+ {
+  "id": "bau-modular",
+  "name": "Baú Modular",
+  "cat": "Estantes e armários",
+  "desc": "Dois tampos independentes, interior compartilhado e rodízios.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/bau-modular.webp"
+ },
+ {
+  "id": "armario-elgo-alto",
+  "name": "Armário Elgo Alto",
+  "cat": "Estantes e armários",
+  "desc": "Alto, duas portas, estrutura em aço e placas de ABS.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/armario-elgo-alto.webp"
+ },
+ {
+  "id": "armario-elgo-medio",
+  "name": "Armário Elgo Médio",
+  "cat": "Estantes e armários",
+  "desc": "Médio, duas portas, estrutura em aço e placas de ABS.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/armario-elgo-medio.webp"
+ },
+ {
+  "id": "armario-one",
+  "name": "Armário One",
+  "cat": "Estantes e armários",
+  "desc": "Médio e estreito, uma porta, estrutura em aço e ABS.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/armario-one.webp"
+ },
+ {
+  "id": "armario-baixo",
+  "name": "Armário Baixo",
+  "cat": "Estantes e armários",
+  "desc": "Três portas horizontais, estrutura em aço e placas de ABS.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/armario-baixo.webp"
+ },
+ {
+  "id": "conjunto-professor",
+  "name": "Conjunto Professor",
+  "cat": "Professores e biblioteca",
+  "desc": "Tampo e saia em ABS; gaveteiro opcional com 1 ou 2 gavetas. Cadeira DMX fixa, empilhável, com rodízio ou apoio de braços.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/conjunto-professor.webp"
+ },
+ {
+  "id": "conjunto-mesa-dupla",
+  "name": "Conjunto Mesa Dupla",
+  "cat": "Professores e biblioteca",
+  "desc": "Uma mesa e duas cadeiras, com tampo Slim em placas ABS.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/conjunto-mesa-dupla.webp"
+ },
+ {
+  "id": "estante-library",
+  "name": "Estante Library",
+  "cat": "Professores e biblioteca",
+  "desc": "Aberta, com rodízios e prateleiras em ABS colorido.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/estante-library.webp"
+ },
+ {
+  "id": "cadeira-higuia",
+  "name": "Cadeira HiguiA",
+  "cat": "Professores e biblioteca",
+  "desc": "Assento e encosto em concha única de poliuretano (30 mm). Opcionais: apoio de braços, base giratória, fixa ou longarina.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/cadeira-higuia.webp"
+ },
+ {
+  "id": "cadeira-dmx-corporativo",
+  "name": "Cadeira DMX Corporativo",
+  "cat": "Corporativo",
+  "desc": "Couro ecológico, base giratória com rodízios e regulagem de altura.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/cadeira-dmx-corporativo.webp"
+ },
+ {
+  "id": "mesa-modular",
+  "name": "Mesa Modular",
+  "cat": "Corporativo",
+  "desc": "Módulos de 800 mm, tampo em MDF e estrutura em aço carbono.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/mesa-modular.webp"
+ },
+ {
+  "id": "mesa-reuniao",
+  "name": "Mesa de Reunião",
+  "cat": "Corporativo",
+  "desc": "2400 x 800 mm, tampo em MDF e estrutura em aço carbono. Tampo em 3 cores.",
+  "sizes": "",
+  "img": "images/catalogo-mobiliario/mesa-reuniao.webp"
+ }
+]

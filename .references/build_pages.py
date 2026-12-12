@@ -126,6 +126,186 @@ for i in items:
     )
 cat = ''.join(cat_parts)
 
+
+def esc(value):
+    return html_lib.escape(str(value), quote=True)
+
+# ---- Catálogo interativo de Mobiliário Escolar (DMX) ----
+mob_products = json.loads(Path('.references/mobiliario-products.json').read_text())
+mob_cats = []
+for p in mob_products:
+    if p['cat'] not in mob_cats:
+        mob_cats.append(p['cat'])
+mob_cards = []
+for idx, p in enumerate(mob_products):
+    sizes = ('<span class="mob-sizes">' + esc(p['sizes']) + '</span>') if p['sizes'] else ''
+    mob_cards.append(
+        '<article class="mob-card reveal" data-cat="' + esc(p['cat']) + '" data-name="' + esc(p['name'].lower()) + ' ' + esc(p['desc'].lower()) + '">'
+        '<button class="mob-photo" type="button" data-zoom="' + str(idx) + '" aria-label="Ampliar ' + esc(p['name']) + '">'
+        '<img src="' + p['img'] + '" alt="' + esc(p['name']) + '" loading="lazy" width="848" height="848" />'
+        '</button>'
+        '<div class="mob-info"><span class="mob-cat">' + esc(p['cat']) + '</span>'
+        '<h3>' + esc(p['name']) + '</h3>'
+        '<p>' + esc(p['desc']) + '</p>' + sizes +
+        '<div class="mob-actions"><a class="product-link" href="contato.html">Solicitar orçamento ' + arrow + '</a></div>'
+        '</div></article>'
+    )
+mob_filters = '<button class="mob-filter" type="button" data-cat="todos" aria-pressed="true">Todos <span>' + str(len(mob_products)) + '</span></button>' + ''.join(
+    '<button class="mob-filter" type="button" data-cat="' + esc(c) + '" aria-pressed="false">' + esc(c) + ' <span>' + str(sum(1 for p in mob_products if p['cat'] == c)) + '</span></button>'
+    for c in mob_cats
+)
+mob_zoom_data = json.dumps(mob_products, ensure_ascii=False).replace('</', '<\\\\/')
+
+mobiliario_interativo = '''
+<section class="section mob-section" id="catalogo-mobiliario">
+<div class="wrap">
+<div class="mob-head">
+<div><span class="product-index">CATÁLOGO INTERATIVO · DMX MÓVEIS</span>
+<h2>Mobiliário Escolar, peça por peça.</h2>
+<p class="lead">Explore a linha completa DMX: filtre por categoria, amplie cada peça e solicite o orçamento do que a sua escola precisa.</p></div>
+<label class="mob-search-label" for="mobSearch">Busque por produto
+<input id="mobSearch" type="search" class="mob-search" placeholder="Ex.: pentágono, refeitório, armário…" /></label>
+</div>
+<div class="mob-filters" id="mobFilters">''' + mob_filters + '''</div>
+<p class="mob-count" id="mobCount" aria-live="polite">''' + str(len(mob_products)) + ''' produtos</p>
+<div class="mob-grid" id="mobGrid">''' + ''.join(mob_cards) + '''</div>
+<p class="mob-empty" id="mobEmpty" hidden>Nenhum produto encontrado para essa busca. Limpe o filtro ou fale com a nossa equipe.</p>
+<div class="mob-cta"><p><strong>Não achou o que procura?</strong> Trabalhamos com a linha completa DMX e especificamos o projeto sob medida.</p><a class="btn btn-primary" href="contato.html">Falar com um especialista ''' + arrow + '''</a></div>
+</div>
+</section>
+<div class="mob-lightbox" id="mobLightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada do produto" hidden>
+<button class="mob-lightbox-close" type="button" aria-label="Fechar">×</button>
+<button class="mob-lightbox-nav mob-lightbox-prev" type="button" aria-label="Produto anterior">‹</button>
+<img id="mobLightboxImg" src="" alt="" />
+<button class="mob-lightbox-nav mob-lightbox-next" type="button" aria-label="Próximo produto">›</button>
+<div class="mob-lightbox-caption"><strong id="mobLightboxName"></strong><span id="mobLightboxDesc"></span></div>
+</div>
+'''
+
+mobiliario_css = '''
+  .mob-section { background: var(--soft); }
+  .mob-head { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: end; justify-content: space-between; margin-bottom: 1.6rem; }
+  .mob-head h2 { margin-top: .4rem; }
+  .mob-head .lead { max-width: 560px; margin-top: .8rem; }
+  .mob-search-label { display: grid; gap: .4rem; font-size: .8rem; font-weight: 700; color: var(--muted-strong); min-width: min(320px, 100%); }
+  .mob-search { padding: .85rem 1.05rem; border: 1px solid var(--border-soft); border-radius: 12px; font: inherit; font-size: .92rem; background: #fff; }
+  .mob-search:focus { outline: none; border-color: var(--laranja-texto); box-shadow: 0 0 0 3px rgba(232,96,12,.12); }
+  .mob-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
+  .mob-filter { border: 1px solid var(--border-soft); background: #fff; border-radius: 999px; padding: .5rem .95rem; font: inherit; font-size: .82rem; font-weight: 600; color: var(--muted-strong); cursor: pointer; transition: all .2s; }
+  .mob-filter span { opacity: .6; font-weight: 500; margin-left: .25rem; }
+  .mob-filter:hover { border-color: var(--laranja); color: var(--laranja-texto); }
+  .mob-filter[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .mob-filter[aria-pressed="true"] span { opacity: .8; }
+  .mob-count { font-size: .82rem; color: var(--muted-strong); margin: 0 0 1.2rem; }
+  .mob-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+  .mob-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
+  .mob-card:hover { transform: translateY(-4px); box-shadow: 0 16px 38px rgba(0,0,0,.09); }
+  .mob-card[data-hidden="true"] { display: none; }
+  .mob-photo { display: block; width: 100%; border: 0; padding: 0; background: #fff; cursor: zoom-in; overflow: hidden; aspect-ratio: 1; }
+  .mob-photo img { width: 100%; height: 100%; object-fit: contain; transition: transform .45s; }
+  .mob-card:hover .mob-photo img { transform: scale(1.05); }
+  .mob-info { padding: 1.05rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+  .mob-cat { font-family: 'Geist', sans-serif; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--laranja-texto); }
+  .mob-info h3 { font-size: 1.02rem; margin: 0; }
+  .mob-info p { font-size: .84rem; color: var(--muted); line-height: 1.55; margin: 0; flex: 1; }
+  .mob-sizes { font-size: .74rem; color: var(--muted-strong); background: var(--soft); border-radius: 8px; padding: .35rem .6rem; align-self: flex-start; }
+  .mob-actions { margin-top: .5rem; }
+  .mob-empty { text-align: center; color: var(--muted); padding: 2.5rem 1rem; font-size: .95rem; }
+  .mob-cta { margin-top: 2.2rem; background: var(--ink); color: #fff; border-radius: 20px; padding: 1.6rem 1.8rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+  .mob-cta p { margin: 0; font-size: .95rem; }
+  .mob-lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(15,20,35,.92); display: flex; align-items: center; justify-content: center; padding: 2rem; }
+  .mob-lightbox[hidden] { display: none; }
+  .mob-lightbox img { max-width: min(78vw, 900px); max-height: 78vh; object-fit: contain; background: #fff; border-radius: 14px; padding: 1.2rem; }
+  .mob-lightbox-close { position: absolute; top: 1.2rem; right: 1.4rem; background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 1.5rem; cursor: pointer; }
+  .mob-lightbox-close:hover { background: rgba(255,255,255,.25); }
+  .mob-lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 50%; width: 48px; height: 48px; font-size: 1.8rem; cursor: pointer; line-height: 1; }
+  .mob-lightbox-nav:hover { background: rgba(255,255,255,.25); }
+  .mob-lightbox-prev { left: 1.4rem; }
+  .mob-lightbox-next { right: 1.4rem; }
+  .mob-lightbox-caption { position: absolute; bottom: 1.4rem; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,.95); border-radius: 12px; padding: .7rem 1.2rem; text-align: center; max-width: min(90vw, 560px); }
+  .mob-lightbox-caption strong { display: block; font-size: .95rem; }
+  .mob-lightbox-caption span { font-size: .8rem; color: var(--muted); }
+  @media (max-width: 1080px) { .mob-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) { .mob-grid { grid-template-columns: repeat(2, 1fr); } .mob-lightbox img { max-width: 86vw; } .mob-lightbox-nav { width: 40px; height: 40px; } }
+  @media (max-width: 480px) { .mob-grid { grid-template-columns: 1fr; } }
+'''
+
+mobiliario_js = '''
+<script>
+(function () {
+  var grid = document.getElementById('mobGrid');
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.mob-card'));
+  var search = document.getElementById('mobSearch');
+  var count = document.getElementById('mobCount');
+  var empty = document.getElementById('mobEmpty');
+  var activeCat = 'todos';
+  function normalize(v) { return String(v).toLowerCase().normalize('NFD').replace(/[\\\\u0300-\\\\u036f]/g, ''); }
+  function apply() {
+    var term = search ? normalize(search.value.trim()) : '';
+    var visible = 0;
+    cards.forEach(function (card) {
+      var okCat = activeCat === 'todos' || card.dataset.cat === activeCat;
+      var okTerm = !term || normalize(card.dataset.name).indexOf(term) !== -1;
+      var show = okCat && okTerm;
+      card.dataset.hidden = String(!show);
+      if (show) visible += 1;
+    });
+    if (count) count.textContent = visible + (visible === 1 ? ' produto' : ' produtos');
+    if (empty) empty.hidden = visible !== 0;
+  }
+  document.querySelectorAll('.mob-filter').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeCat = btn.dataset.cat;
+      document.querySelectorAll('.mob-filter').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      apply();
+    });
+  });
+  if (search) search.addEventListener('input', apply);
+
+  var products = ''' + mob_zoom_data + ''';
+  var lb = document.getElementById('mobLightbox');
+  var lbImg = document.getElementById('mobLightboxImg');
+  var lbName = document.getElementById('mobLightboxName');
+  var lbDesc = document.getElementById('mobLightboxDesc');
+  var current = 0;
+  var visibleIdx = function () { return cards.map(function (c, i) { return c.dataset.hidden === 'true' ? -1 : i; }).filter(function (i) { return i >= 0; }); };
+  function show(idx) {
+    current = idx;
+    var p = products[idx];
+    lbImg.src = p.img;
+    lbImg.alt = p.name;
+    lbName.textContent = p.name;
+    lbDesc.textContent = p.desc + (p.sizes ? ' · ' + p.sizes : '');
+  }
+  function open(idx) { show(idx); lb.hidden = false; document.body.style.overflow = 'hidden'; }
+  function close() { lb.hidden = true; document.body.style.overflow = ''; }
+  function step(dir) {
+    var vis = visibleIdx();
+    if (!vis.length) return;
+    var pos = vis.indexOf(current);
+    var next = vis[(pos + dir + vis.length) % vis.length];
+    show(next);
+  }
+  grid.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-zoom]');
+    if (btn) open(parseInt(btn.dataset.zoom, 10));
+  });
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb || e.target.classList.contains('mob-lightbox-close')) close();
+    else if (e.target.classList.contains('mob-lightbox-prev')) step(-1);
+    else if (e.target.classList.contains('mob-lightbox-next')) step(1);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+  });
+})();
+</script>
+'''
+
 produtos_body = '''
 <main>
 <section class="page-hero"><div class="wrap page-hero-inner"><h1>Oito linhas para equipar cada ambiente de aprendizagem.</h1><p class="lead">Esta página resume as famílias de soluções. Para nomes de produtos, marcas e fichas técnicas, acesse as <a href="catalogos.html">fichas dos catálogos</a>.</p><div class="crumbs"><a href="index.html">Início</a> / Produtos</div></div></section>
@@ -135,6 +315,10 @@ produtos_body = '''
 </div></section>
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Precisa de uma especificação personalizada?</h2><p>Nossa equipe técnica ajuda a combinar linhas e definir a configuração ideal para o seu espaço.</p></div><a class="btn btn-light" href="contato.html">Falar com um especialista ''' + arrow + '''</a></div></section>
 '''
+produtos_body = produtos_body.replace('<section class="cta-band">', mobiliario_interativo + '<section class="cta-band">')
+produtos_body = produtos_body + mobiliario_js
+extra = extra + mobiliario_css
+
 Path('produtos.html').write_text(page("Catálogo de Produtos | Blanc'IE", "Catálogo completo Blanc'IE: mobiliário escolar e inclusivo, salas sensoriais, tecnologia assistiva, playgrounds, materiais pedagógicos, pisos, robótica e Real Touch.", 'produtos.html', produtos_body))
 
 sols = [
@@ -240,9 +424,6 @@ for part in ('a', 'b', 'c'):
     source = Path('.references/catalog-' + part + '.json')
     if source.exists():
         catalog_data.update(json.loads(source.read_text()))
-
-def esc(value):
-    return html_lib.escape(str(value), quote=True)
 
 def norm(value):
     return ' '.join(str(value).split()).casefold()
