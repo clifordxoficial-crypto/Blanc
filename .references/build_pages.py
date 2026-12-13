@@ -567,6 +567,7 @@ showcase_css = """
   @media (max-width: 760px) {
     .showcase-grid, .guidance-grid, .detail-sections { grid-template-columns: 1fr; }
     .detail-metrics { grid-template-columns: 1fr; }
+    .showcase-search { min-width: 0; font-size: 1rem; }
   }
   @media (max-width: 480px) {
     .showcase-visual { grid-template-columns: 1fr; }
