@@ -269,7 +269,7 @@ PG_LIGHTBOX = (
     '<div class="pg-lightbox__backdrop" data-pg-close></div>'
     '<figure class="pg-lightbox__figure" role="dialog" aria-modal="true" aria-label="Foto ampliada do produto">'
     '<button class="pg-lightbox__close" type="button" data-pg-close aria-label="Fechar">&#215;</button>'
-    '<div class="pg-lightbox__media"><img data-pg-lb-img src="" alt="" /></div>'
+    '<div class="pg-lightbox__media"><img data-pg-lb-img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" /></div>'
     '<button class="pg-lightbox__nav pg-lightbox__nav--prev" type="button" data-pg-prev aria-label="Modelo anterior">&#8249;</button>'
     '<button class="pg-lightbox__nav pg-lightbox__nav--next" type="button" data-pg-next aria-label="Próximo modelo">&#8250;</button>'
     '<figcaption><span class="pg-lightbox__group" data-pg-lb-group></span>'
@@ -438,7 +438,7 @@ showcase_css = """
   .showcase-aside { position: sticky; top: 100px; }
   .showcase-aside h2 { font-family: 'Geist', sans-serif; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted-strong); margin-bottom: .9rem; }
   .showcase-aside nav { display: grid; gap: .15rem; }
-  .showcase-aside button { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; border-radius: 9px; padding: .65rem .8rem; background: transparent; color: var(--muted-strong); font: inherit; font-size: .85rem; font-weight: 600; text-align: left; cursor: pointer; }
+  .showcase-aside button { display: flex; align-items: center; justify-content: space-between; gap: .4rem; width: 100%; border: 0; border-radius: 9px; padding: .65rem .8rem; background: transparent; color: var(--muted-strong); font: inherit; font-size: .85rem; font-weight: 600; text-align: left; cursor: pointer; }
   .showcase-aside button:hover { background: var(--soft); color: var(--ink); }
   .showcase-aside button[aria-pressed='true'] { background: var(--laranja-texto); color: #fff; }
   .showcase-aside button span { font-size: .72rem; opacity: .75; }
@@ -595,7 +595,7 @@ lib_body = """
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Não encontrou o que procurava?</h2><p>Descreva o ambiente e o objetivo. A Blanc’IE cruza as linhas certas e monta uma proposta consultiva para o seu projeto.</p></div><a class="btn btn-light" href="contato.html">Falar com a Blanc’IE """ + arrow + """</a></div></section>
 """
 lib_html = page("Catálogos | Blanc'IE — Explore por linha e solicite o PDF", "Explore os 11 catálogos Blanc'IE por linha e produto. Veja fichas completas e solicite o PDF pelo formulário.", 'catalogos.html', lib_body)
-lib_html = lib_html.replace('</style>', '\n' + showcase_css + '\n</style>', 1)
+lib_html = lib_html.replace(extra, '\n' + showcase_css + '\n' + extra, 1)
 lib_script = """
 <script>
   const showcaseSearch = document.getElementById('showcaseSearch');
