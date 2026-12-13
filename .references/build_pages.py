@@ -115,9 +115,14 @@ for i in items:
     catalogo_link = ('<a class="btn btn-primary" href="catalogos.html#catalogo-' + catalogo + '">Ver ficha no catálogo</a> ' if catalogo else '')
     full_cls = ' catalog-thumb--full' if i[0] in FULL_FIT_KEYS else ''
     img_h = '800' if i[0] in FULL_FIT_KEYS else '1200'
+    thumb_img_w, thumb_img_h = '1200', img_h
+    thumb_alt = i[2]
+    if i[0] == 'mobiliario':
+        thumb_img_w, thumb_img_h = '1412', '1114'
+        thumb_alt = 'Sala de aula com mesas e cadeiras verdes e estantes de livros'
     cat_parts.append(
         '<article class="catalog-item reveal" id="' + i[0] + '">'
-        '<div class="catalog-thumb' + full_cls + '"><img src="' + i[3] + '" alt="' + i[2] + '" loading="lazy" width="1200" height="' + img_h + '" /></div>'
+        '<div class="catalog-thumb' + full_cls + '"><img src="' + i[3] + '" alt="' + thumb_alt + '" loading="lazy" width="' + thumb_img_w + '" height="' + thumb_img_h + '" /></div>'
         '<div class="catalog-copy"><span class="product-index">' + i[1] + '</span>'
         '<h2>' + i[2] + '</h2><p>' + i[4] + '</p>'
         '<div class="chip-row">' + chips + '</div>'
@@ -422,12 +427,67 @@ catalog_photos = {
     'robotica': 'images/vitrine-robotica.webp',
 }
 detail_photos = {'mobiliario': 'images/mobiliario-dmx-produtos.webp', 'playgrounds': 'images/playgrounds-freso-linha.webp'}
+detail_alts = {'mobiliario': 'Linha completa de mobiliário escolar DMX', 'playgrounds': 'Linha completa de playgrounds e brinquedos Freso'}
 detail_sizes = {'mobiliario': ('1254', '1254'), 'playgrounds': ('1080', '1080')}
 catalog_data = {}
 for part in ('a', 'b', 'c'):
     source = Path('.references/catalog-' + part + '.json')
     if source.exists():
         catalog_data.update(json.loads(source.read_text()))
+
+gallery_manifest = None
+gallery_source = Path('.references/playgrounds-gallery.json')
+if gallery_source.exists():
+    gallery_manifest = json.loads(gallery_source.read_text())
+
+PG_LIGHTBOX = (
+    '<div class="pg-lightbox" data-pg-lightbox hidden>'
+    '<div class="pg-lightbox__backdrop" data-pg-close></div>'
+    '<figure class="pg-lightbox__figure" role="dialog" aria-modal="true" aria-label="Foto ampliada do produto">'
+    '<button class="pg-lightbox__close" type="button" data-pg-close aria-label="Fechar">&#215;</button>'
+    '<div class="pg-lightbox__media"><img data-pg-lb-img src="" alt="" /></div>'
+    '<button class="pg-lightbox__nav pg-lightbox__nav--prev" type="button" data-pg-prev aria-label="Modelo anterior">&#8249;</button>'
+    '<button class="pg-lightbox__nav pg-lightbox__nav--next" type="button" data-pg-next aria-label="Próximo modelo">&#8250;</button>'
+    '<figcaption><span class="pg-lightbox__group" data-pg-lb-group></span>'
+    '<strong class="pg-lightbox__name" data-pg-lb-name></strong>'
+    '<span class="pg-lightbox__count" data-pg-lb-count></span></figcaption>'
+    '</figure></div>'
+)
+
+
+def build_gallery_html(manifest):
+    tabs = []
+    panels = []
+    total = 0
+    for index, group in enumerate(manifest['groups']):
+        key = group['key']
+        name = group['name']
+        items = group['items']
+        total += len(items)
+        active = ' is-active' if index == 0 else ''
+        tabs.append(
+            '<button class="pg-tab' + active + '" id="pg-tab-' + key + '" type="button" role="tab"'
+            ' aria-selected="' + ('true' if index == 0 else 'false') + '"'
+            ' aria-controls="pg-panel-' + key + '" data-pg-tab="' + key + '">'
+            + esc(name) + '<small>' + str(len(items)) + '</small></button>')
+        cards = []
+        for item in items:
+            cards.append(
+                '<button class="pg-card" type="button" data-pg-open'
+                ' data-name="' + esc(item['name']) + '" data-img="' + item['img'] + '"'
+                ' data-group="' + esc(name) + '">'
+                '<span class="pg-card__media"><img src="' + item['img'] + '" alt="' + esc(item['name'])
+                + '" loading="lazy" width="' + str(item.get('w', 640)) + '" height="' + str(item.get('h', 600)) + '" /></span>'
+                '<span class="pg-card__name">' + esc(item['name']) + '</span></button>')
+        panels.append(
+            '<div class="pg-panel' + active + '" id="pg-panel-' + key + '" role="tabpanel"'
+            ' aria-labelledby="pg-tab-' + key + '" data-pg-panel="' + key + '">'
+            '<div class="pg-grid">' + ''.join(cards) + '</div></div>')
+    html = ('<div class="pg-gallery" data-pg-gallery><div class="pg-tabs" role="tablist"'
+            ' aria-label="Categorias de brinquedos">' + ''.join(tabs) + '</div>'
+            '<p class="pg-hint">Escolha uma categoria e toque em um modelo para ver a foto ampliada.</p>'
+            '<div class="pg-panels">' + ''.join(panels) + '</div></div>' + PG_LIGHTBOX)
+    return html, total
 
 def norm(value):
     return ' '.join(str(value).split()).casefold()
@@ -495,20 +555,29 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
         total_items += len(items)
         tag_html = ' '.join('<span>' + esc(item) + '</span>' for item in items)
         section_parts.append('<div class="detail-section"><h3>' + esc(name) + '</h3><div class="item-tags">' + tag_html + '</div></div>')
+    gallery_html, gallery_total = ('', 0)
+    if key == 'playgrounds' and gallery_manifest:
+        gallery_html, gallery_total = build_gallery_html(gallery_manifest)
+    metrics_groups = len(gallery_manifest['groups']) if gallery_html else len(section_parts)
+    metrics_items = gallery_total if gallery_html else total_items
+    note_text = ('Fotos e nomes direto do catálogo Freso. Toque em um modelo para ampliar e conhecer cada brinquedo.'
+                 if gallery_html else
+                 'A relação abaixo é um recorte do conteúdo original. A equipe Blanc’IE envia o catálogo completo e especifica os itens conforme o seu projeto.')
+    body_sections = gallery_html if gallery_html else '<div class="detail-sections">' + ''.join(section_parts) + '</div>'
     detail_parts.append(
         '<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"><div class="wrap">'
         '<div class="crumbs"><a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div>'
-        '<div class="detail-hero' + (' detail-hero--wide' if key == 'playgrounds' else '') + '"><div class="detail-cover"><img src="' + detail_photos.get(key, catalog_photos[key]) + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + detail_sizes.get(key, ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024", "1024"))[0] + '" height="' + detail_sizes.get(key, ("1024", "1024"))[1] + '" /></div>'
+        '<div class="detail-hero' + (' detail-hero--wide' if key == 'playgrounds' else '') + '"><div class="detail-cover"><img src="' + detail_photos.get(key, catalog_photos[key]) + '" alt="' + (detail_alts.get(key) or ('Aplicação da linha ' + esc(title))) + '" loading="lazy" width="' + detail_sizes.get(key, ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024", "1024"))[0] + '" height="' + detail_sizes.get(key, ("1024", "1024"))[1] + '" /></div>'
         '<div class="detail-body"><h2>' + esc(title) + '</h2>'
         '<p>' + esc(data.get('headline') or desc) + '</p>'
-        '<div class="detail-metrics"><div><strong>' + str(len(section_parts)) + '</strong><span>grupos de solução</span></div><div><strong>' + str(total_items) + '</strong><span>itens catalogados</span></div><div><strong>' + esc(catalog_families[index]) + '</strong><span>família principal</span></div></div>'
+        '<div class="detail-metrics"><div><strong>' + str(metrics_groups) + '</strong><span>grupos de solução</span></div><div><strong>' + str(metrics_items) + '</strong><span>itens catalogados</span></div><div><strong>' + esc(catalog_families[index]) + '</strong><span>família principal</span></div></div>'
         '<div class="chip-row">' + ' '.join('<span class="chip">' + esc(t) + '</span>' for t in tags) + '</div>'
-        '<p class="detail-note">A relação abaixo é um recorte do conteúdo original. A equipe Blanc’IE envia o catálogo completo e especifica os itens conforme o seu projeto.</p>'
+        '<p class="detail-note">' + esc(note_text) + '</p>'
         '<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento ' + arrow + '</a>'
         ''
         '<button class="product-link" type="button" data-close>Voltar aos catálogos</button></div>'
         '</div></div>'
-        '<div class="detail-sections">' + ''.join(section_parts) + '</div>'
+        + body_sections +
         '<div class="detail-foot"><p><strong>Quer o catálogo na mão?</strong> Receba a publicação completa e uma especificação alinhada ao seu espaço.</p>'
         '<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento</a>'
         '</div></div>'
@@ -603,6 +672,50 @@ showcase_css = """
   .detail-foot p { margin: 0; max-width: 560px; font-size: .94rem; line-height: 1.6; }
   .detail-foot .btn-outline { border-color: rgba(255,255,255,.4); color: #fff; background: transparent; }
   .detail-foot .detail-actions { margin-top: 0; }
+  .pg-gallery { margin-top: 2.4rem; }
+  .pg-tabs { display: flex; gap: .3rem; overflow-x: auto; padding: .35rem; background: var(--soft); border: 1px solid var(--line); border-radius: 14px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .pg-tab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: .5rem; border: 0; background: transparent; color: var(--muted-strong); font: inherit; font-weight: 700; font-size: .9rem; padding: .72rem 1rem; border-radius: 10px; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s, box-shadow .2s; }
+  .pg-tab small { font-size: .7rem; font-weight: 750; padding: .12rem .45rem; border-radius: 999px; background: rgba(0,0,0,.07); color: inherit; }
+  .pg-tab:hover { background: #fff; color: var(--ink); }
+  .pg-tab.is-active { background: var(--ink); color: #fff; box-shadow: 0 10px 22px rgba(0,0,0,.18); }
+  .pg-tab.is-active small { background: var(--laranja-texto); color: #fff; }
+  .pg-hint { font-size: .82rem; color: var(--muted); margin: 1.1rem 0 1.2rem; }
+  .pg-panel { display: none; }
+  .pg-panel.is-active { display: block; }
+  .pg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
+  .pg-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 0; overflow: hidden; text-align: left; font: inherit; color: inherit; cursor: pointer; transition: transform .25s, box-shadow .25s, border-color .25s; }
+  .pg-card:hover { transform: translateY(-3px); border-color: rgba(232,96,12,.4); box-shadow: 0 18px 34px rgba(0,0,0,.1); }
+  .pg-card:focus-visible { outline: 3px solid rgba(232,96,12,.45); outline-offset: 2px; }
+  .pg-card__media { display: grid; place-items: center; aspect-ratio: 1 / 1; background: #fff; padding: .45rem; border-bottom: 1px solid var(--border-soft); }
+  .pg-card__media img { width: 100%; height: 100%; object-fit: contain; }
+  .pg-card__name { display: block; padding: .72rem .8rem .82rem; font-size: .8rem; font-weight: 700; line-height: 1.35; color: var(--ink); }
+  .pg-lightbox { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: clamp(.75rem, 3vw, 2rem); }
+  .pg-lightbox[hidden] { display: none; }
+  .pg-lightbox__backdrop { position: absolute; inset: 0; background: rgba(10,10,12,.86); }
+  .pg-lightbox__figure { position: relative; z-index: 1; width: min(660px, 100%); max-height: calc(100vh - 1.5rem); display: flex; flex-direction: column; margin: 0; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.5); }
+  .pg-lightbox__media { flex: 1; min-height: 0; display: grid; place-items: center; background: #fff; padding: clamp(.8rem, 2.4vw, 1.5rem); }
+  .pg-lightbox__media img { max-width: 100%; max-height: min(60vh, 480px); object-fit: contain; }
+  .pg-lightbox figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .7rem; padding: 1rem 1.35rem 1.2rem; border-top: 1px solid var(--border-soft); }
+  .pg-lightbox__group { width: 100%; font-size: .68rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; color: var(--laranja-texto); }
+  .pg-lightbox__name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.22rem; letter-spacing: -.02em; }
+  .pg-lightbox__count { margin-left: auto; font-size: .78rem; color: var(--muted); }
+  .pg-lightbox__close { position: absolute; top: .7rem; right: .7rem; z-index: 3; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(0,0,0,.07); color: var(--ink); font-size: 1.4rem; line-height: 1; display: grid; place-items: center; cursor: pointer; }
+  .pg-lightbox__close:hover { background: var(--laranja-texto); color: #fff; }
+  .pg-lightbox__nav { position: absolute; top: 42%; z-index: 3; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.94); color: var(--ink); font-size: 1.7rem; line-height: 1; display: grid; place-items: center; cursor: pointer; box-shadow: 0 10px 22px rgba(0,0,0,.18); transition: background .2s, color .2s; }
+  .pg-lightbox__nav:hover { background: var(--laranja-texto); color: #fff; }
+  .pg-lightbox__nav--prev { left: .7rem; }
+  .pg-lightbox__nav--next { right: .7rem; }
+  @media (max-width: 1100px) { .pg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .pg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+    .pg-tab { font-size: .82rem; padding: .62rem .85rem; }
+    .pg-card__name { font-size: .76rem; padding: .62rem .65rem .7rem; }
+    .pg-lightbox__figure { border-radius: 16px; }
+    .pg-lightbox__media img { max-height: 50vh; }
+    .pg-lightbox figcaption { padding: .85rem 1.1rem 1rem; }
+    .pg-lightbox__name { font-size: 1.05rem; }
+    .pg-lightbox__nav { width: 36px; height: 36px; font-size: 1.4rem; top: 38%; }
+  }
   .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .showcase-visual:focus-visible, .showcase-aside button:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(255,200,69,.55); outline-offset: 3px; }
   @media (max-width: 960px) {
     .catalog-hero-inner { grid-template-columns: 1fr; }
@@ -705,6 +818,99 @@ lib_script = """
     const closer = event.target.closest('[data-close]');
     if (closer) { event.preventDefault(); closeCatalog(); }
   });
+  (function() {
+    const gallery = document.querySelector('[data-pg-gallery]');
+    const lightbox = document.querySelector('[data-pg-lightbox]');
+    if (!gallery || !lightbox) return;
+    const tabs = Array.from(gallery.querySelectorAll('[data-pg-tab]'));
+    const panels = Array.from(gallery.querySelectorAll('[data-pg-panel]'));
+    const lbImg = lightbox.querySelector('[data-pg-lb-img]');
+    const lbName = lightbox.querySelector('[data-pg-lb-name]');
+    const lbGroup = lightbox.querySelector('[data-pg-lb-group]');
+    const lbCount = lightbox.querySelector('[data-pg-lb-count]');
+    let currentCards = [];
+    let currentIndex = 0;
+    let lastFocus = null;
+    let closeTimer = null;
+
+    function activePanel() { return gallery.querySelector('.pg-panel.is-active'); }
+    function refreshCards() { currentCards = Array.from(activePanel().querySelectorAll('[data-pg-open]')); }
+
+    function activateTab(key, focusTab) {
+      tabs.forEach(function(tab) {
+        const on = tab.dataset.pgTab === key;
+        tab.classList.toggle('is-active', on);
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        if (on && focusTab) tab.focus();
+      });
+      panels.forEach(function(panel) { panel.classList.toggle('is-active', panel.dataset.pgPanel === key); });
+      refreshCards();
+    }
+
+    tabs.forEach(function(tab, index) {
+      tab.addEventListener('click', function() { activateTab(tab.dataset.pgTab, false); });
+      tab.addEventListener('keydown', function(event) {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        activateTab(tabs[next].dataset.pgTab, true);
+      });
+    });
+
+    function render() {
+      const card = currentCards[currentIndex];
+      if (!card) return;
+      lbImg.src = card.dataset.img;
+      lbImg.alt = card.dataset.name;
+      lbName.textContent = card.dataset.name;
+      lbGroup.textContent = card.dataset.group;
+      lbCount.textContent = (currentIndex + 1) + ' / ' + currentCards.length;
+    }
+
+    function openLightbox(card) {
+      refreshCards();
+      currentIndex = currentCards.indexOf(card);
+      lastFocus = card;
+      render();
+      clearTimeout(closeTimer);
+      lightbox.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      lightbox.querySelector('.pg-lightbox__close').focus();
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.documentElement.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    }
+
+    function step(dir) {
+      if (!currentCards.length) return;
+      currentIndex = (currentIndex + dir + currentCards.length) % currentCards.length;
+      render();
+    }
+
+    gallery.addEventListener('click', function(event) {
+      const card = event.target.closest('[data-pg-open]');
+      if (card && gallery.contains(card)) { event.preventDefault(); openLightbox(card); return; }
+      if (event.target.classList.contains('pg-lightbox__backdrop')) { closeLightbox(); return; }
+      const action = event.target.closest('[data-pg-close], [data-pg-prev], [data-pg-next]');
+      if (!action) return;
+      if (action.hasAttribute('data-pg-close')) { closeLightbox(); return; }
+      step(action.hasAttribute('data-pg-next') ? 1 : -1);
+    });
+
+    document.addEventListener('keydown', function(event) {
+      if (lightbox.hidden) return;
+      if (event.key === 'Escape') { event.preventDefault(); closeLightbox(); }
+      else if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
+      else if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
+    });
+
+    tabs.forEach(function(tab) { tab.tabIndex = tab.classList.contains('is-active') ? 0 : -1; });
+    refreshCards();
+  })();
 </script>
 """
 lib_html = lib_html.replace('<script>\n  const menuBtn', lib_script + '<script>\n  const menuBtn', 1)
