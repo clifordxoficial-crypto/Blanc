@@ -724,12 +724,12 @@
       render();
     }
 
-    gallery.addEventListener('click', function(event) {
+    document.addEventListener('click', function(event) {
       const card = event.target.closest('[data-pg-open]');
       if (card && gallery.contains(card)) { event.preventDefault(); openLightbox(card); return; }
-      if (event.target.classList.contains('pg-lightbox__backdrop')) { closeLightbox(); return; }
       const action = event.target.closest('[data-pg-close], [data-pg-prev], [data-pg-next]');
       if (!action) return;
+      event.preventDefault();
       if (action.hasAttribute('data-pg-close')) { closeLightbox(); return; }
       step(action.hasAttribute('data-pg-next') ? 1 : -1);
     });
