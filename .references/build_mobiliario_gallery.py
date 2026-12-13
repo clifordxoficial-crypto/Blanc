@@ -1,8 +1,9 @@
 """Crop every product photo from the DMX school-furniture catalog pages.
 
 Same pipeline as the playground gallery: white tiles inside the light-gray
-cards are detected on 200dpi PGM renders and cropped from 400dpi PNG renders,
-then flood-filled white to remove the rounded card border. The product names
+cards are detected on 200dpi PGM renders and cropped from 600dpi PNG renders,
+then flood-filled white to remove the rounded card border, downscaled, and given
+a mild saturation/contrast/sharpness lift. The product names
 come from the PDF text layer (extract_pdf_text.py). Output: images/mobiliario/*
 plus .references/mobiliario-gallery.json.
 """
@@ -14,8 +15,8 @@ from pathlib import Path
 ROOT = Path('/opt/dgvibe-data/projects/site-como-catalogo-kam9')
 OUT = ROOT / 'images' / 'mobiliario'
 OUT.mkdir(parents=True, exist_ok=True)
-RENDER = Path('/tmp/dmxpdf/x2')
-SCALE = 2  # 200dpi boxes -> 400dpi renders
+RENDER = Path('/tmp/dmx600')
+SCALE = 3  # 200dpi boxes -> 600dpi renders
 
 PAGES = {
     3: ['Conjunto Sensorial', 'Conjunto DMX com Porta-livros', 'Conjunto DMX Regulável',
@@ -65,7 +66,7 @@ def slugify(name):
 
 
 def detect(page):
-    pgm = '/tmp/dmxpdf/h%02d.pgm' % (page - 2)
+    pgm = '/tmp/dmx200/p%d.pgm' % page
     out = subprocess.run(['python3', '-I', str(ROOT / '.references/detect_tiles.py'), pgm],
                          capture_output=True, text=True, check=True).stdout
     boxes = []
@@ -93,10 +94,11 @@ def main():
             slug = slugify(name)
             dest = OUT / (slug + '.webp')
             subprocess.run([
-                'convert', str(RENDER / ('p%d.png' % page)),
+                'convert', str(RENDER / ('p%d.png' % (page - 2))),
                 '-crop', '%dx%d+%d+%d' % (w * SCALE, h * SCALE, x * SCALE, y * SCALE),
                 '+repage', '-fuzz', '7%', '-fill', 'white', '-draw', 'color 0,0 floodfill',
-                '-resize', '900x', '-quality', '82', str(dest)], check=True)
+                '-resize', '1200x', '-modulate', '100,108,100', '-brightness-contrast', '0x4',
+                '-unsharp', '0x0.75+0.6+0.01', '-strip', '-quality', '84', str(dest)], check=True)
             dims = subprocess.run(['identify', '-format', '%w %h', str(dest)],
                                   capture_output=True, text=True, check=True).stdout.split()
             items[name] = {'name': name, 'img': 'images/mobiliario/' + slug + '.webp',

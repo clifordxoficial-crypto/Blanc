@@ -13,8 +13,8 @@ from pathlib import Path
 ROOT = Path('/opt/dgvibe-data/projects/site-como-catalogo-kam9')
 OUT = ROOT / 'images' / 'playgrounds'
 OUT.mkdir(parents=True, exist_ok=True)
-RENDER = Path('/tmp/pgpdf/x2')
-SCALE = 2  # 200dpi boxes -> 400dpi renders
+RENDER = Path('/tmp/pg600')
+SCALE = 3  # 200dpi boxes -> 600dpi renders
 
 # Page -> product names in catalog (row-major) order.
 PAGES = {
@@ -80,7 +80,7 @@ def slugify(name):
 
 
 def detect(page):
-    pgm = '/tmp/pgpdf/h%02d.pgm' % (page - 2)
+    pgm = '/tmp/pg200/p%d.pgm' % page
     out = subprocess.run(['python3', '-I', str(ROOT / '.references/detect_tiles.py'), pgm],
                          capture_output=True, text=True, check=True).stdout
     boxes = {}
@@ -113,10 +113,11 @@ def main():
             # Flood-fill the tile's rounded gray border from the corner with
             # white so the card photo has no frame artifact when enlarged.
             subprocess.run([
-                'convert', str(RENDER / ('p%d.png' % page)),
+                'convert', str(RENDER / ('p%d.png' % (page - 2))),
                 '-crop', '%dx%d+%d+%d' % (w * SCALE, h * SCALE, x * SCALE, y * SCALE),
                 '+repage', '-fuzz', '7%', '-fill', 'white', '-draw', 'color 0,0 floodfill',
-                '-resize', '640x', '-quality', '82', str(dest)], check=True)
+                '-resize', '900x', '-modulate', '100,108,100', '-brightness-contrast', '0x4',
+                '-unsharp', '0x0.75+0.6+0.01', '-strip', '-quality', '84', str(dest)], check=True)
             dims = subprocess.run(['identify', '-format', '%w %h', str(dest)],
                                   capture_output=True, text=True, check=True).stdout.split()
             items[name] = {'name': name, 'img': 'images/playgrounds/' + slug + '.webp',
