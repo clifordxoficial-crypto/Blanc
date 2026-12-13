@@ -8,190 +8,190 @@
      "name": "Castelo Spring",
      "img": "images/playgrounds/castelo-spring.webp",
      "page": 3,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Aqua Spring",
      "img": "images/playgrounds/aqua-spring.webp",
      "page": 3,
-     "w": 640,
-     "h": 611
+     "w": 900,
+     "h": 859
     },
     {
      "name": "Blue Spring com Telhadinho",
      "img": "images/playgrounds/blue-spring-com-telhadinho.webp",
      "page": 3,
-     "w": 640,
-     "h": 570
+     "w": 900,
+     "h": 801
     },
     {
      "name": "Blue Spring",
      "img": "images/playgrounds/blue-spring.webp",
      "page": 3,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Casa da Árvore Dinoplay com Balanço Bebê",
      "img": "images/playgrounds/casa-da-arvore-dinoplay-com-balanco-bebe.webp",
      "page": 3,
-     "w": 640,
-     "h": 564
+     "w": 900,
+     "h": 793
     },
     {
      "name": "Dinoplay",
      "img": "images/playgrounds/dinoplay.webp",
      "page": 3,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Dinoplay Tubo",
      "img": "images/playgrounds/dinoplay-tubo.webp",
      "page": 3,
-     "w": 640,
-     "h": 614
+     "w": 900,
+     "h": 863
     },
     {
      "name": "Baby Dinoplay",
      "img": "images/playgrounds/baby-dinoplay.webp",
      "page": 3,
-     "w": 640,
-     "h": 609
+     "w": 900,
+     "h": 857
     },
     {
      "name": "Play Infinity",
      "img": "images/playgrounds/play-infinity.webp",
      "page": 3,
-     "w": 640,
-     "h": 614
+     "w": 900,
+     "h": 863
     },
     {
      "name": "Play Infinity com Tubo",
      "img": "images/playgrounds/play-infinity-com-tubo.webp",
      "page": 4,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Play Infinity Plus",
      "img": "images/playgrounds/play-infinity-plus.webp",
      "page": 4,
-     "w": 640,
-     "h": 611
+     "w": 900,
+     "h": 859
     },
     {
      "name": "Play Arcade Júnior",
      "img": "images/playgrounds/play-arcade-junior.webp",
      "page": 4,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Play Arcade Tower",
      "img": "images/playgrounds/play-arcade-tower.webp",
      "page": 4,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Play Arcade",
      "img": "images/playgrounds/play-arcade.webp",
      "page": 4,
-     "w": 640,
-     "h": 611
+     "w": 900,
+     "h": 859
     },
     {
      "name": "Baby Play com Balanço Bebê",
      "img": "images/playgrounds/baby-play-com-balanco-bebe.webp",
      "page": 4,
-     "w": 640,
-     "h": 568
+     "w": 900,
+     "h": 799
     },
     {
      "name": "Baby Play Plus Duplo",
      "img": "images/playgrounds/baby-play-plus-duplo.webp",
      "page": 4,
-     "w": 640,
-     "h": 614
+     "w": 900,
+     "h": 863
     },
     {
      "name": "Mini Play com Escalada",
      "img": "images/playgrounds/mini-play-com-escalada.webp",
      "page": 4,
-     "w": 640,
-     "h": 609
+     "w": 900,
+     "h": 857
     },
     {
      "name": "Mini Play Fly",
      "img": "images/playgrounds/mini-play-fly.webp",
      "page": 4,
-     "w": 640,
-     "h": 614
+     "w": 900,
+     "h": 863
     },
     {
      "name": "Mini Play Petit",
      "img": "images/playgrounds/mini-play-petit.webp",
      "page": 5,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Petit Play Standard",
      "img": "images/playgrounds/petit-play-standard.webp",
      "page": 5,
-     "w": 640,
-     "h": 611
+     "w": 900,
+     "h": 859
     },
     {
      "name": "Petit Play com Balanço",
      "img": "images/playgrounds/petit-play-com-balanco.webp",
      "page": 5,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Petit Play Plus",
      "img": "images/playgrounds/petit-play-plus.webp",
      "page": 5,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Playground Adventure Frog com Escorregador",
      "img": "images/playgrounds/playground-adventure-frog-com-escorregador.webp",
      "page": 5,
-     "w": 640,
-     "h": 564
+     "w": 900,
+     "h": 793
     },
     {
      "name": "Aquarius Petit com Telhadinho",
      "img": "images/playgrounds/aquarius-petit-com-telhadinho.webp",
      "page": 5,
-     "w": 640,
-     "h": 568
+     "w": 900,
+     "h": 799
     },
     {
      "name": "Aquarius",
      "img": "images/playgrounds/aquarius.webp",
      "page": 5,
-     "w": 640,
-     "h": 614
+     "w": 900,
+     "h": 863
     },
     {
      "name": "Aquarius Top",
      "img": "images/playgrounds/aquarius-top.webp",
      "page": 5,
-     "w": 640,
-     "h": 609
+     "w": 900,
+     "h": 857
     },
     {
      "name": "Aquarius Top Petit",
      "img": "images/playgrounds/aquarius-top-petit.webp",
      "page": 5,
-     "w": 640,
-     "h": 614
+     "w": 900,
+     "h": 863
     }
    ]
   },
@@ -203,148 +203,148 @@
      "name": "Multiplay com Escalada",
      "img": "images/playgrounds/multiplay-com-escalada.webp",
      "page": 6,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Multiplay Fly",
      "img": "images/playgrounds/multiplay-fly.webp",
      "page": 6,
-     "w": 640,
-     "h": 611
+     "w": 900,
+     "h": 859
     },
     {
      "name": "Multiplay Top",
      "img": "images/playgrounds/multiplay-top.webp",
      "page": 6,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Multiplay Petit",
      "img": "images/playgrounds/multiplay-petit.webp",
      "page": 6,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Royal Play",
      "img": "images/playgrounds/royal-play.webp",
      "page": 6,
-     "w": 640,
-     "h": 611
+     "w": 900,
+     "h": 859
     },
     {
      "name": "Royal Play House",
      "img": "images/playgrounds/royal-play-house.webp",
      "page": 6,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Royal Play Top",
      "img": "images/playgrounds/royal-play-top.webp",
      "page": 6,
-     "w": 640,
-     "h": 614
+     "w": 900,
+     "h": 863
     },
     {
      "name": "Royal Play Fly",
      "img": "images/playgrounds/royal-play-fly.webp",
      "page": 6,
-     "w": 640,
-     "h": 609
+     "w": 900,
+     "h": 857
     },
     {
      "name": "Premium Prata",
      "img": "images/playgrounds/premium-prata.webp",
      "page": 6,
-     "w": 640,
-     "h": 614
+     "w": 900,
+     "h": 863
     },
     {
      "name": "Premium Ouro",
      "img": "images/playgrounds/premium-ouro.webp",
      "page": 7,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Supremo",
      "img": "images/playgrounds/supremo.webp",
      "page": 7,
-     "w": 640,
-     "h": 611
+     "w": 900,
+     "h": 859
     },
     {
      "name": "Supremo Plus 2 Tubos",
      "img": "images/playgrounds/supremo-plus-2-tubos.webp",
      "page": 7,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Polaris",
      "img": "images/playgrounds/polaris.webp",
      "page": 7,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Calypso",
      "img": "images/playgrounds/calypso.webp",
      "page": 7,
-     "w": 640,
-     "h": 611
+     "w": 900,
+     "h": 859
     },
     {
      "name": "Casa da Árvore Ecoplay com Balanço",
      "img": "images/playgrounds/casa-da-arvore-ecoplay-com-balanco.webp",
      "page": 7,
-     "w": 640,
-     "h": 568
+     "w": 900,
+     "h": 799
     },
     {
      "name": "Centro de Atividade Duplo Prata",
      "img": "images/playgrounds/centro-de-atividade-duplo-prata.webp",
      "page": 7,
-     "w": 640,
-     "h": 568
+     "w": 900,
+     "h": 799
     },
     {
      "name": "Torre do Castelo com Balanço",
      "img": "images/playgrounds/torre-do-castelo-com-balanco.webp",
      "page": 7,
-     "w": 640,
-     "h": 564
+     "w": 900,
+     "h": 793
     },
     {
      "name": "Torre do Castelo",
      "img": "images/playgrounds/torre-do-castelo.webp",
      "page": 7,
-     "w": 640,
-     "h": 614
+     "w": 900,
+     "h": 863
     },
     {
      "name": "Vila Medieval",
      "img": "images/playgrounds/vila-medieval.webp",
      "page": 8,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Splendor",
      "img": "images/playgrounds/splendor.webp",
      "page": 8,
-     "w": 640,
-     "h": 611
+     "w": 900,
+     "h": 859
     },
     {
      "name": "Global Play",
      "img": "images/playgrounds/global-play.webp",
      "page": 8,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     }
    ]
   },
@@ -356,99 +356,99 @@
      "name": "Casinha Dino",
      "img": "images/playgrounds/casinha-dino.webp",
      "page": 8,
-     "w": 640,
-     "h": 610
+     "w": 900,
+     "h": 858
     },
     {
      "name": "Chalé Infinity",
      "img": "images/playgrounds/chale-infinity.webp",
      "page": 8,
-     "w": 640,
-     "h": 606
+     "w": 900,
+     "h": 852
     },
     {
      "name": "Casinha sem Cerquinha",
      "img": "images/playgrounds/casinha-sem-cerquinha.webp",
      "page": 8,
-     "w": 640,
-     "h": 610
+     "w": 900,
+     "h": 858
     },
     {
      "name": "Casinha com Cerquinha",
      "img": "images/playgrounds/casinha-com-cerquinha.webp",
      "page": 8,
-     "w": 640,
-     "h": 612
+     "w": 900,
+     "h": 861
     },
     {
      "name": "Casinha Petit Standard",
      "img": "images/playgrounds/casinha-petit-standard.webp",
      "page": 8,
-     "w": 640,
-     "h": 608
+     "w": 900,
+     "h": 854
     },
     {
      "name": "Casinha Petit com Banco e Mesinha",
      "img": "images/playgrounds/casinha-petit-com-banco-e-mesinha.webp",
      "page": 8,
-     "w": 640,
-     "h": 567
+     "w": 900,
+     "h": 797
     },
     {
      "name": "Casinha de Campo com Cerquinha",
      "img": "images/playgrounds/casinha-de-campo-com-cerquinha.webp",
      "page": 9,
-     "w": 640,
-     "h": 570
+     "w": 900,
+     "h": 801
     },
     {
      "name": "Casinha de Campo com Kit Fly",
      "img": "images/playgrounds/casinha-de-campo-com-kit-fly.webp",
      "page": 9,
-     "w": 640,
-     "h": 566
+     "w": 900,
+     "h": 796
     },
     {
      "name": "Casinha de Campo Standard",
      "img": "images/playgrounds/casinha-de-campo-standard.webp",
      "page": 9,
-     "w": 640,
-     "h": 570
+     "w": 900,
+     "h": 801
     },
     {
      "name": "Casinha Recanto",
      "img": "images/playgrounds/casinha-recanto.webp",
      "page": 9,
-     "w": 640,
-     "h": 615
+     "w": 900,
+     "h": 865
     },
     {
      "name": "Chalé Floresta",
      "img": "images/playgrounds/chale-floresta.webp",
      "page": 9,
-     "w": 640,
-     "h": 611
+     "w": 900,
+     "h": 859
     },
     {
      "name": "Chalé Royale Gold sem Cerquinha",
      "img": "images/playgrounds/chale-royale-gold-sem-cerquinha.webp",
      "page": 9,
-     "w": 640,
-     "h": 568
+     "w": 900,
+     "h": 799
     },
     {
      "name": "Chalé Royale Silver",
      "img": "images/playgrounds/chale-royale-silver.webp",
      "page": 9,
-     "w": 640,
-     "h": 614
+     "w": 900,
+     "h": 863
     },
     {
      "name": "Gran Chalé",
      "img": "images/playgrounds/gran-chale.webp",
      "page": 9,
-     "w": 640,
-     "h": 609
+     "w": 900,
+     "h": 857
     }
    ]
   },
@@ -460,50 +460,50 @@
      "name": "Balanço Bebê",
      "img": "images/playgrounds/balanco-bebe.webp",
      "page": 10,
-     "w": 640,
-     "h": 556
+     "w": 900,
+     "h": 782
     },
     {
      "name": "Balanço Jet Colorido",
      "img": "images/playgrounds/balanco-jet-colorido.webp",
      "page": 10,
-     "w": 640,
-     "h": 552
+     "w": 900,
+     "h": 776
     },
     {
      "name": "Balanço Criança com Suporte",
      "img": "images/playgrounds/balanco-crianca-com-suporte.webp",
      "page": 10,
-     "w": 640,
-     "h": 511
+     "w": 900,
+     "h": 718
     },
     {
      "name": "Balanço Lado a Lado",
      "img": "images/playgrounds/balanco-lado-a-lado.webp",
      "page": 10,
-     "w": 640,
-     "h": 556
+     "w": 900,
+     "h": 782
     },
     {
      "name": "Balanço Bebê com Suporte",
      "img": "images/playgrounds/balanco-bebe-com-suporte.webp",
      "page": 10,
-     "w": 640,
-     "h": 552
+     "w": 900,
+     "h": 776
     },
     {
      "name": "Balanço Jet Duplo",
      "img": "images/playgrounds/balanco-jet-duplo.webp",
      "page": 10,
-     "w": 640,
-     "h": 556
+     "w": 900,
+     "h": 782
     },
     {
      "name": "Balanço Viking 4 Lugares",
      "img": "images/playgrounds/balanco-viking-4-lugares.webp",
      "page": 10,
-     "w": 640,
-     "h": 556
+     "w": 900,
+     "h": 782
     }
    ]
   },
@@ -515,99 +515,99 @@
      "name": "Escorregador Reto Gummy",
      "img": "images/playgrounds/escorregador-reto-gummy.webp",
      "page": 11,
-     "w": 640,
-     "h": 517
+     "w": 900,
+     "h": 727
     },
     {
      "name": "Escorregador Reto Lollypop",
      "img": "images/playgrounds/escorregador-reto-lollypop.webp",
      "page": 11,
-     "w": 640,
-     "h": 468
+     "w": 900,
+     "h": 659
     },
     {
      "name": "Escorregador Reto",
      "img": "images/playgrounds/escorregador-reto.webp",
      "page": 11,
-     "w": 640,
-     "h": 517
+     "w": 900,
+     "h": 727
     },
     {
      "name": "Escorregador Curvo",
      "img": "images/playgrounds/escorregador-curvo.webp",
      "page": 11,
-     "w": 640,
-     "h": 517
+     "w": 900,
+     "h": 727
     },
     {
      "name": "Cavalo Marinho Baby Dream",
      "img": "images/playgrounds/cavalo-marinho-baby-dream.webp",
      "page": 11,
-     "w": 640,
-     "h": 507
+     "w": 900,
+     "h": 713
     },
     {
      "name": "Cavalo Marinho Gangorra",
      "img": "images/playgrounds/cavalo-marinho-gangorra.webp",
      "page": 11,
-     "w": 640,
-     "h": 517
+     "w": 900,
+     "h": 727
     },
     {
      "name": "Gangorra Peixinho Individual",
      "img": "images/playgrounds/gangorra-peixinho-individual.webp",
      "page": 11,
-     "w": 640,
-     "h": 511
+     "w": 900,
+     "h": 718
     },
     {
      "name": "Gangorra Patinho Individual",
      "img": "images/playgrounds/gangorra-patinho-individual.webp",
      "page": 11,
-     "w": 640,
-     "h": 507
+     "w": 900,
+     "h": 713
     },
     {
      "name": "Gangorra Patinho Dupla",
      "img": "images/playgrounds/gangorra-patinho-dupla.webp",
      "page": 11,
-     "w": 640,
-     "h": 556
+     "w": 900,
+     "h": 782
     },
     {
      "name": "Gangorra 3 Lugares",
      "img": "images/playgrounds/gangorra-3-lugares.webp",
      "page": 12,
-     "w": 640,
-     "h": 557
+     "w": 900,
+     "h": 784
     },
     {
      "name": "Gangorra Camelinho",
      "img": "images/playgrounds/gangorra-camelinho.webp",
      "page": 12,
-     "w": 640,
-     "h": 553
+     "w": 900,
+     "h": 778
     },
     {
      "name": "Gangorra Viking",
      "img": "images/playgrounds/gangorra-viking.webp",
      "page": 12,
-     "w": 640,
-     "h": 557
+     "w": 900,
+     "h": 784
     },
     {
      "name": "Gira 3 Lugares",
      "img": "images/playgrounds/gira-3-lugares.webp",
      "page": 12,
-     "w": 640,
-     "h": 556
+     "w": 900,
+     "h": 782
     },
     {
      "name": "Gira Freso",
      "img": "images/playgrounds/gira-freso.webp",
      "page": 12,
-     "w": 640,
-     "h": 552
+     "w": 900,
+     "h": 776
     }
    ]
   }
