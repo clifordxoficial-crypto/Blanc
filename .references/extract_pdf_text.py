@@ -7,11 +7,13 @@ Usage: python3 -I .references/extract_pdf_text.py <page-index> [<page-index> ...
 Page index is 0-based over the /Type /Page objects in object order.
 """
 import glob
+import os
 import re
 import sys
 import zlib
 
-PDF = glob.glob('/opt/dgvibe-data/projects/site-como-catalogo-kam9/*Playgrounds*.pdf')[0]
+PDF = os.environ.get('CATALOG_PDF') or glob.glob(
+    '/opt/dgvibe-data/projects/site-como-catalogo-kam9/*Playgrounds*.pdf')[0]
 DATA = open(PDF, 'rb').read()
 
 OBJS = {}
@@ -41,12 +43,19 @@ def sub_dict(body, key):
     return out
 
 
+def uni(h):
+    raw = bytes.fromhex(h)
+    if len(raw) % 2:
+        raw = b'\x00' + raw
+    return raw.decode('utf-16-be', 'ignore')
+
+
 def parse_cmap(d):
     s = d.decode('latin1')
     mp = {}
     for blk in re.findall(r'beginbfchar(.*?)endbfchar', s, re.S):
         for a, b in re.findall(r'<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>', blk):
-            mp[int(a, 16)] = chr(int(b, 16))
+            mp[int(a, 16)] = uni(b)
     for blk in re.findall(r'beginbfrange(.*?)endbfrange', s, re.S):
         for a, b, c in re.findall(r'<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>', blk):
             lo, hi, st = int(a, 16), int(b, 16), int(c, 16)

@@ -255,10 +255,13 @@ for part in ('a', 'b', 'c'):
     if source.exists():
         catalog_data.update(json.loads(source.read_text()))
 
-gallery_manifest = None
-gallery_source = Path('.references/playgrounds-gallery.json')
-if gallery_source.exists():
-    gallery_manifest = json.loads(gallery_source.read_text())
+gallery_manifests = {}
+for gallery_key, gallery_file in (
+        ('playgrounds', '.references/playgrounds-gallery.json'),
+        ('mobiliario', '.references/mobiliario-gallery.json')):
+    gallery_path = Path(gallery_file)
+    if gallery_path.exists():
+        gallery_manifests[gallery_key] = json.loads(gallery_path.read_text())
 
 PG_LIGHTBOX = (
     '<div class="pg-lightbox" data-pg-lightbox hidden>'
@@ -275,7 +278,7 @@ PG_LIGHTBOX = (
 )
 
 
-def build_gallery_html(manifest):
+def build_gallery_html(manifest, prefix, aria_label, wide=False):
     tabs = []
     panels = []
     total = 0
@@ -286,9 +289,9 @@ def build_gallery_html(manifest):
         total += len(items)
         active = ' is-active' if index == 0 else ''
         tabs.append(
-            '<button class="pg-tab' + active + '" id="pg-tab-' + key + '" type="button" role="tab"'
+            '<button class="pg-tab' + active + '" id="pg-tab-' + prefix + '-' + key + '" type="button" role="tab"'
             ' aria-selected="' + ('true' if index == 0 else 'false') + '"'
-            ' aria-controls="pg-panel-' + key + '" data-pg-tab="' + key + '">'
+            ' aria-controls="pg-panel-' + prefix + '-' + key + '" data-pg-tab="' + key + '">'
             + esc(name) + '<small>' + str(len(items)) + '</small></button>')
         cards = []
         for item in items:
@@ -300,13 +303,13 @@ def build_gallery_html(manifest):
                 + '" loading="lazy" width="' + str(item.get('w', 640)) + '" height="' + str(item.get('h', 600)) + '" /></span>'
                 '<span class="pg-card__name">' + esc(item['name']) + '</span></button>')
         panels.append(
-            '<div class="pg-panel' + active + '" id="pg-panel-' + key + '" role="tabpanel"'
-            ' aria-labelledby="pg-tab-' + key + '" data-pg-panel="' + key + '">'
+            '<div class="pg-panel' + active + '" id="pg-panel-' + prefix + '-' + key + '" role="tabpanel"'
+            ' aria-labelledby="pg-tab-' + prefix + '-' + key + '" data-pg-panel="' + key + '">'
             '<div class="pg-grid">' + ''.join(cards) + '</div></div>')
-    html = ('<div class="pg-gallery" data-pg-gallery><div class="pg-tabs" role="tablist"'
-            ' aria-label="Categorias de brinquedos">' + ''.join(tabs) + '</div>'
+    html = ('<div class="pg-gallery' + (' pg-gallery--wide' if wide else '') + '" data-pg-gallery>'
+            '<div class="pg-tabs" role="tablist" aria-label="' + esc(aria_label) + '">' + ''.join(tabs) + '</div>'
             '<p class="pg-hint">Escolha uma categoria e toque em um modelo para ver a foto ampliada.</p>'
-            '<div class="pg-panels">' + ''.join(panels) + '</div></div>' + PG_LIGHTBOX)
+            '<div class="pg-panels">' + ''.join(panels) + '</div></div>')
     return html, total
 
 def norm(value):
@@ -376,13 +379,20 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
         tag_html = ' '.join('<span>' + esc(item) + '</span>' for item in items)
         section_parts.append('<div class="detail-section"><h3>' + esc(name) + '</h3><div class="item-tags">' + tag_html + '</div></div>')
     gallery_html, gallery_total = ('', 0)
-    if key == 'playgrounds' and gallery_manifest:
-        gallery_html, gallery_total = build_gallery_html(gallery_manifest)
+    gallery_manifest = gallery_manifests.get(key)
+    if gallery_manifest:
+        gallery_html, gallery_total = build_gallery_html(
+            gallery_manifest, key,
+            'Categorias de mobiliário' if key == 'mobiliario' else 'Categorias de brinquedos',
+            wide=(key == 'mobiliario'))
     metrics_groups = len(gallery_manifest['groups']) if gallery_html else len(section_parts)
     metrics_items = gallery_total if gallery_html else total_items
-    note_text = ('Fotos e nomes direto do catálogo Freso. Toque em um modelo para ampliar e conhecer cada brinquedo.'
-                 if gallery_html else
-                 'A relação abaixo é um recorte do conteúdo original. A equipe Blanc’IE envia o catálogo completo e especifica os itens conforme o seu projeto.')
+    if gallery_html:
+        note_text = ('Fotos e nomes direto do catálogo Freso. Toque em um modelo para ampliar e conhecer cada brinquedo.'
+                     if key == 'playgrounds' else
+                     'Fotos e nomes direto do catálogo DMX. Toque em um modelo para ampliar e conhecer cada item.')
+    else:
+        note_text = 'A relação abaixo é um recorte do conteúdo original. A equipe Blanc’IE envia o catálogo completo e especifica os itens conforme o seu projeto.'
     body_sections = gallery_html if gallery_html else '<div class="detail-sections">' + ''.join(section_parts) + '</div>'
     detail_parts.append(
         '<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"><div class="wrap">'
@@ -449,8 +459,8 @@ showcase_css = """
   .showcase-highlights { list-style: none; padding: 0; margin: .1rem 0 0; display: grid; gap: .45rem; }
   .showcase-highlights li { position: relative; padding-left: 1rem; font-size: .8rem; color: var(--muted-strong); line-height: 1.45; }
   .showcase-highlights li::before { content: ''; position: absolute; left: 0; top: .55rem; width: 5px; height: 5px; border-radius: 50%; background: var(--laranja-texto); }
-  .showcase-body .chip-row { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
-  .showcase-body .chip { display: inline-block; font-size: .75rem; line-height: 1.3; padding: .32rem .6rem; border: 1px solid var(--border-soft); background: var(--soft); border-radius: 8px; color: var(--muted-strong); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+  .chip { display: inline-block; font-size: .75rem; line-height: 1.3; padding: .32rem .6rem; border: 1px solid var(--border-soft); background: var(--soft); border-radius: 8px; color: var(--muted-strong); }
   .showcase-actions { display: flex; align-items: center; justify-content: space-between; gap: .7rem; flex-wrap: wrap; margin-top: .35rem; }
   .showcase-actions .product-link { border: 0; background: none; padding: 0; }
   .showcase-actions .btn { font-size: .77rem; padding: .65rem .95rem; }
@@ -508,6 +518,7 @@ showcase_css = """
   .pg-card:focus-visible { outline: 3px solid rgba(232,96,12,.45); outline-offset: 2px; }
   .pg-card__media { display: grid; place-items: center; aspect-ratio: 1 / 1; background: #fff; padding: .45rem; border-bottom: 1px solid var(--border-soft); }
   .pg-card__media img { width: 100%; height: 100%; object-fit: contain; }
+  .pg-gallery--wide .pg-card__media { aspect-ratio: 16 / 10; }
   .pg-card__name { display: block; padding: .72rem .8rem .82rem; font-size: .8rem; font-weight: 700; line-height: 1.35; color: var(--ink); }
   .pg-lightbox { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: clamp(.75rem, 3vw, 2rem); }
   .pg-lightbox[hidden] { display: none; }
@@ -569,7 +580,7 @@ lib_body = """
 <div class="showcase-empty" id="showcaseEmpty"><p>Nenhum catálogo corresponde a essa busca. Tente outro termo ou selecione “Todas”.</p></div>
 <div class="showcase-guidance"><h2>Como funciona na prática</h2><p>Você não precisa baixar todos os PDFs para entender o que fazemos. Cada ficha resume a publicação, mostra os grupos de produtos e oferece dois caminhos diretos para receber o material completo e a especificação certa para a sua instituição.</p><div class="guidance-grid"><div class="guidance-card reveal"><h3>Filtre e compare</h3><p>Escolha uma família ou busque pelo nome do produto. As capas e fotos mostram onde cada linha se aplica.</p></div><div class="guidance-card reveal"><h3>Abra a ficha</h3><p>Veja os grupos de solução, os itens catalogados e a linguagem original de cada publicação.</p></div><div class="guidance-card reveal"><h3>Peça o catálogo</h3><p>Preencha o formulário para gerar seu pedido em PDF. Nossa equipe envia o catálogo e ajuda na especificação.</p></div></div></div>
 </div></div></section>
-""" + ''.join(detail_parts) + """
+""" + ''.join(detail_parts) + PG_LIGHTBOX + """
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Não encontrou o que procurava?</h2><p>Descreva o ambiente e o objetivo. A Blanc’IE cruza as linhas certas e monta uma proposta consultiva para o seu projeto.</p></div><a class="btn btn-light" href="contato.html">Falar com a Blanc’IE """ + arrow + """</a></div></section>
 """
 lib_html = page("Catálogos | Blanc'IE — Explore por linha e solicite o PDF", "Explore os 11 catálogos Blanc'IE por linha e produto. Veja fichas completas e solicite o PDF pelo formulário.", 'catalogos.html', lib_body)
@@ -639,11 +650,9 @@ lib_script = """
     if (closer) { event.preventDefault(); closeCatalog(); }
   });
   (function() {
-    const gallery = document.querySelector('[data-pg-gallery]');
     const lightbox = document.querySelector('[data-pg-lightbox]');
-    if (!gallery || !lightbox) return;
-    const tabs = Array.from(gallery.querySelectorAll('[data-pg-tab]'));
-    const panels = Array.from(gallery.querySelectorAll('[data-pg-panel]'));
+    const galleries = Array.from(document.querySelectorAll('[data-pg-gallery]'));
+    if (!galleries.length || !lightbox) return;
     const lbImg = lightbox.querySelector('[data-pg-lb-img]');
     const lbName = lightbox.querySelector('[data-pg-lb-name]');
     const lbGroup = lightbox.querySelector('[data-pg-lb-group]');
@@ -651,32 +660,38 @@ lib_script = """
     let currentCards = [];
     let currentIndex = 0;
     let lastFocus = null;
-    let closeTimer = null;
 
-    function activePanel() { return gallery.querySelector('.pg-panel.is-active'); }
-    function refreshCards() { currentCards = Array.from(activePanel().querySelectorAll('[data-pg-open]')); }
+    galleries.forEach(function(gallery) {
+      const tabs = Array.from(gallery.querySelectorAll('[data-pg-tab]'));
+      const panels = Array.from(gallery.querySelectorAll('[data-pg-panel]'));
 
-    function activateTab(key, focusTab) {
-      tabs.forEach(function(tab) {
-        const on = tab.dataset.pgTab === key;
-        tab.classList.toggle('is-active', on);
-        tab.setAttribute('aria-selected', String(on));
-        tab.tabIndex = on ? 0 : -1;
-        if (on && focusTab) tab.focus();
-      });
-      panels.forEach(function(panel) { panel.classList.toggle('is-active', panel.dataset.pgPanel === key); });
-      refreshCards();
-    }
+      function activateTab(key, focusTab) {
+        tabs.forEach(function(tab) {
+          const on = tab.dataset.pgTab === key;
+          tab.classList.toggle('is-active', on);
+          tab.setAttribute('aria-selected', String(on));
+          tab.tabIndex = on ? 0 : -1;
+          if (on && focusTab) tab.focus();
+        });
+        panels.forEach(function(panel) { panel.classList.toggle('is-active', panel.dataset.pgPanel === key); });
+      }
 
-    tabs.forEach(function(tab, index) {
-      tab.addEventListener('click', function() { activateTab(tab.dataset.pgTab, false); });
-      tab.addEventListener('keydown', function(event) {
-        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-        event.preventDefault();
-        const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-        activateTab(tabs[next].dataset.pgTab, true);
+      tabs.forEach(function(tab, index) {
+        tab.addEventListener('click', function() { activateTab(tab.dataset.pgTab, false); });
+        tab.addEventListener('keydown', function(event) {
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+          event.preventDefault();
+          const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          activateTab(tabs[next].dataset.pgTab, true);
+        });
+        tab.tabIndex = tab.classList.contains('is-active') ? 0 : -1;
       });
     });
+
+    function refreshCards(card) {
+      const panel = card.closest('[data-pg-gallery]').querySelector('.pg-panel.is-active');
+      currentCards = Array.from(panel.querySelectorAll('[data-pg-open]'));
+    }
 
     function render() {
       const card = currentCards[currentIndex];
@@ -689,11 +704,10 @@ lib_script = """
     }
 
     function openLightbox(card) {
-      refreshCards();
+      refreshCards(card);
       currentIndex = currentCards.indexOf(card);
       lastFocus = card;
       render();
-      clearTimeout(closeTimer);
       lightbox.hidden = false;
       document.documentElement.style.overflow = 'hidden';
       lightbox.querySelector('.pg-lightbox__close').focus();
@@ -713,7 +727,7 @@ lib_script = """
 
     document.addEventListener('click', function(event) {
       const card = event.target.closest('[data-pg-open]');
-      if (card && gallery.contains(card)) { event.preventDefault(); openLightbox(card); return; }
+      if (card) { event.preventDefault(); openLightbox(card); return; }
       const action = event.target.closest('[data-pg-close], [data-pg-prev], [data-pg-next]');
       if (!action) return;
       event.preventDefault();
@@ -727,9 +741,6 @@ lib_script = """
       else if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
       else if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
     });
-
-    tabs.forEach(function(tab) { tab.tabIndex = tab.classList.contains('is-active') ? 0 : -1; });
-    refreshCards();
   })();
 </script>
 """
