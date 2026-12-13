@@ -33,36 +33,36 @@
      "h": 615
     },
     {
-     "name": "Casa da Árvore com Balanço",
-     "img": "images/playgrounds/casa-da-arvore-com-balanco.webp",
+     "name": "Casa da Árvore Dinoplay com Balanço Bebê",
+     "img": "images/playgrounds/casa-da-arvore-dinoplay-com-balanco-bebe.webp",
      "page": 3,
      "w": 640,
      "h": 564
-    },
-    {
-     "name": "Dinoplay Bebê",
-     "img": "images/playgrounds/dinoplay-bebe.webp",
-     "page": 3,
-     "w": 640,
-     "h": 615
     },
     {
      "name": "Dinoplay",
      "img": "images/playgrounds/dinoplay.webp",
      "page": 3,
      "w": 640,
-     "h": 614
+     "h": 615
     },
     {
      "name": "Dinoplay Tubo",
      "img": "images/playgrounds/dinoplay-tubo.webp",
      "page": 3,
      "w": 640,
-     "h": 609
+     "h": 614
     },
     {
      "name": "Baby Dinoplay",
      "img": "images/playgrounds/baby-dinoplay.webp",
+     "page": 3,
+     "w": 640,
+     "h": 609
+    },
+    {
+     "name": "Play Infinity",
+     "img": "images/playgrounds/play-infinity.webp",
      "page": 3,
      "w": 640,
      "h": 614
@@ -159,36 +159,36 @@
      "h": 615
     },
     {
-     "name": "Playground Adventure",
-     "img": "images/playgrounds/playground-adventure.webp",
+     "name": "Playground Adventure Frog com Escorregador",
+     "img": "images/playgrounds/playground-adventure-frog-com-escorregador.webp",
      "page": 5,
      "w": 640,
      "h": 564
-    },
-    {
-     "name": "Frog com Escorregador",
-     "img": "images/playgrounds/frog-com-escorregador.webp",
-     "page": 5,
-     "w": 640,
-     "h": 568
     },
     {
      "name": "Aquarius Petit com Telhadinho",
      "img": "images/playgrounds/aquarius-petit-com-telhadinho.webp",
      "page": 5,
      "w": 640,
-     "h": 614
+     "h": 568
     },
     {
      "name": "Aquarius",
      "img": "images/playgrounds/aquarius.webp",
      "page": 5,
      "w": 640,
-     "h": 609
+     "h": 614
     },
     {
      "name": "Aquarius Top",
      "img": "images/playgrounds/aquarius-top.webp",
+     "page": 5,
+     "w": 640,
+     "h": 609
+    },
+    {
+     "name": "Aquarius Top Petit",
+     "img": "images/playgrounds/aquarius-top-petit.webp",
      "page": 5,
      "w": 640,
      "h": 614

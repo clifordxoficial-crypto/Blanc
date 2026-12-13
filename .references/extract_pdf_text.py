@@ -61,8 +61,33 @@ for n, b in OBJS.items():
     if d and b'begincmap' in d:
         CMAPS[n] = parse_cmap(d)
 
-PAGES = sorted((n, b) for n, b in OBJS.items()
-               if re.search(rb'/Type\s*/Page\b', b) and b'/Contents' in b)
+def page_order():
+    root = None
+    for n, b in OBJS.items():
+        if re.search(rb'/Type\s*/Pages\b', b) and b'/Parent' not in b:
+            root = n
+            break
+    out = []
+
+    def walk(num):
+        body = OBJS.get(num, b'')
+        kids = re.search(rb'/Kids\s*\[(.*?)\]', body, re.S)
+        if kids:
+            for k in re.findall(rb'(\d+)\s+0\s+R', kids.group(1)):
+                walk(int(k))
+        elif re.search(rb'/Type\s*/Page\b', body):
+            out.append(num)
+
+    if root is not None:
+        walk(root)
+    if not out:
+        out = [n for n, b in sorted(OBJS.items())
+               if re.search(rb'/Type\s*/Page\b', b) and b'/Contents' in b]
+    return out
+
+
+PAGES = [(n, OBJS[n]) for n in page_order()
+         if b'/Contents' in OBJS[n]]
 
 
 def content_bytes(objnum):
@@ -102,13 +127,21 @@ def page_text(idx):
 
     cur = None
     x = y = 0.0
+    sx = sy = 0.0
     lines = []
     buf = []
 
     def flush():
         if buf:
-            lines.append((round(y, 1), round(x, 1), ''.join(buf)))
+            lines.append((round(sy, 1), round(sx, 1), ''.join(buf)))
             buf.clear()
+
+    def start():
+        # Coordinates belong to the text object that is about to be drawn,
+        # not the one after it; capture them when the buffer opens.
+        nonlocal sx, sy
+        if not buf:
+            sx, sy = x, y
 
     for t in TOKEN.findall(cs):
         if t[0]:
@@ -116,12 +149,16 @@ def page_text(idx):
         elif t[2]:
             x += float(t[2])
             y += float(t[3])
+            start()
         elif t[4]:
-            x, y = float(t[8]), float(t[9])
             flush()
+            x, y = float(t[8]), float(t[9])
+            start()
         elif t[10]:
+            start()
             buf.append(decode(t[10].decode()))
         elif t[11] is not None:
+            start()
             for hx in re.findall(rb'<([0-9A-Fa-f]+)>', t[11]):
                 buf.append(decode(hx.decode()))
     flush()
