@@ -1,0 +1,140 @@
+{
+ "groups": [
+  {
+   "key": "visuais",
+   "name": "Estimulação visual",
+   "items": [
+    {
+     "name": "Coluna de Bolhas",
+     "img": "images/sensorial/coluna-de-bolhas.webp",
+     "page": 8,
+     "w": 900,
+     "h": 1008
+    },
+    {
+     "name": "Painel de Bolhas",
+     "img": "images/sensorial/painel-de-bolhas.webp",
+     "page": 8,
+     "w": 900,
+     "h": 1008
+    },
+    {
+     "name": "Fibras Ópticas",
+     "img": "images/sensorial/fibras-opticas.webp",
+     "page": 8,
+     "w": 900,
+     "h": 1008
+    },
+    {
+     "name": "Céu Estrelado",
+     "img": "images/sensorial/ceu-estrelado.webp",
+     "page": 8,
+     "w": 900,
+     "h": 1008
+    }
+   ]
+  },
+  {
+   "key": "tatil",
+   "name": "Estimulação tátil e corporal",
+   "items": [
+    {
+     "name": "Tapete Sensorial",
+     "img": "images/sensorial/tapete-sensorial.webp",
+     "page": 9,
+     "w": 900,
+     "h": 1008
+    },
+    {
+     "name": "Piscina Terapêutica com LED",
+     "img": "images/sensorial/piscina-terapeutica-com-led.webp",
+     "page": 9,
+     "w": 900,
+     "h": 1008
+    },
+    {
+     "name": "Pufe Cubo Iluminado",
+     "img": "images/sensorial/pufe-cubo-iluminado.webp",
+     "page": 9,
+     "w": 900,
+     "h": 1008
+    },
+    {
+     "name": "Espelho Infinito",
+     "img": "images/sensorial/espelho-infinito.webp",
+     "page": 9,
+     "w": 900,
+     "h": 1008
+    }
+   ]
+  },
+  {
+   "key": "interacao",
+   "name": "Interação e tecnologia",
+   "items": [
+    {
+     "name": "Cubo Falante",
+     "img": "images/sensorial/cubo-falante.webp",
+     "page": 10,
+     "w": 900,
+     "h": 1008
+    },
+    {
+     "name": "Painel de Cores",
+     "img": "images/sensorial/painel-de-cores.webp",
+     "page": 10,
+     "w": 900,
+     "h": 1008
+    },
+    {
+     "name": "Piso Interativo",
+     "img": "images/sensorial/piso-interativo.webp",
+     "page": 10,
+     "w": 900,
+     "h": 1008
+    },
+    {
+     "name": "Display Terapêutico Interativo",
+     "img": "images/sensorial/display-terapeutico-interativo.webp",
+     "page": 10,
+     "w": 900,
+     "h": 1008
+    }
+   ]
+  },
+  {
+   "key": "luz-som",
+   "name": "Luz e som",
+   "items": [
+    {
+     "name": "Nuvem de LED",
+     "img": "images/sensorial/nuvem-de-led.webp",
+     "page": 11,
+     "w": 900,
+     "h": 1008
+    },
+    {
+     "name": "Globo Espelhado",
+     "img": "images/sensorial/globo-espelhado.webp",
+     "page": 11,
+     "w": 900,
+     "h": 1008
+    },
+    {
+     "name": "Ocean Drum",
+     "img": "images/sensorial/ocean-drum.webp",
+     "page": 11,
+     "w": 900,
+     "h": 1008
+    },
+    {
+     "name": "Pau de Chuva",
+     "img": "images/sensorial/pau-de-chuva.webp",
+     "page": 11,
+     "w": 900,
+     "h": 1008
+    }
+   ]
+  }
+ ]
+}

@@ -258,7 +258,8 @@ for part in ('a', 'b', 'c'):
 gallery_manifests = {}
 for gallery_key, gallery_file in (
         ('playgrounds', '.references/playgrounds-gallery.json'),
-        ('mobiliario', '.references/mobiliario-gallery.json')):
+        ('mobiliario', '.references/mobiliario-gallery.json'),
+        ('sala-sensorial', '.references/sensorial-gallery.json')):
     gallery_path = Path(gallery_file)
     if gallery_path.exists():
         gallery_manifests[gallery_key] = json.loads(gallery_path.read_text())
@@ -383,7 +384,9 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     if gallery_manifest:
         gallery_html, gallery_total = build_gallery_html(
             gallery_manifest, key,
-            'Categorias de mobiliário' if key == 'mobiliario' else 'Categorias de brinquedos',
+            {'mobiliario': 'Categorias de mobiliário',
+             'playgrounds': 'Categorias de brinquedos',
+             'sala-sensorial': 'Categorias de soluções sensoriais'}[key],
             wide=(key == 'mobiliario'))
     metrics_groups = len(gallery_manifest['groups']) if gallery_html else len(section_parts)
     metrics_items = gallery_total if gallery_html else total_items
