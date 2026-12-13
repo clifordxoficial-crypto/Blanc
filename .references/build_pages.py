@@ -387,30 +387,32 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
             wide=(key == 'mobiliario'))
     metrics_groups = len(gallery_manifest['groups']) if gallery_html else len(section_parts)
     metrics_items = gallery_total if gallery_html else total_items
-    if gallery_html:
-        note_text = ('Fotos e nomes direto do catálogo Freso. Toque em um modelo para ampliar e conhecer cada brinquedo.'
-                     if key == 'playgrounds' else
-                     'Fotos e nomes direto do catálogo DMX. Toque em um modelo para ampliar e conhecer cada item.')
-    else:
-        note_text = 'A relação abaixo é um recorte do conteúdo original. A equipe Blanc’IE envia o catálogo completo e especifica os itens conforme o seu projeto.'
+    note_text = 'A relação abaixo é um recorte do conteúdo original. A equipe Blanc’IE envia o catálogo completo e especifica os itens conforme o seu projeto.'
     body_sections = gallery_html if gallery_html else '<div class="detail-sections">' + ''.join(section_parts) + '</div>'
+    actions_html = ('<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento ' + arrow + '</a>'
+                    '<button class="product-link" type="button" data-close>Voltar aos catálogos</button></div>')
+    if gallery_html:
+        hero_html = ('<div class="detail-hero detail-hero--solo"><div class="detail-body">'
+                     '<h2>' + esc(title) + '</h2>'
+                     '<p>' + esc(data.get('headline') or desc) + '</p></div>'
+                     + actions_html + '</div>')
+        foot_html = ''
+    else:
+        hero_html = (
+            '<div class="detail-hero"><div class="detail-cover"><img src="' + detail_photos.get(key, catalog_photos[key]) + '" alt="' + (detail_alts.get(key) or ('Aplicação da linha ' + esc(title))) + '" loading="lazy" width="' + detail_sizes.get(key, ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024", "1024"))[0] + '" height="' + detail_sizes.get(key, ("1024", "1024"))[1] + '" /></div>'
+            '<div class="detail-body"><h2>' + esc(title) + '</h2>'
+            '<p>' + esc(data.get('headline') or desc) + '</p>'
+            '<div class="detail-metrics"><div><strong>' + str(metrics_groups) + '</strong><span>grupos de solução</span></div><div><strong>' + str(metrics_items) + '</strong><span>itens catalogados</span></div><div><strong>' + esc(catalog_families[index]) + '</strong><span>família principal</span></div></div>'
+            '<div class="chip-row">' + ' '.join('<span class="chip">' + esc(t) + '</span>' for t in tags) + '</div>'
+            '<p class="detail-note">' + esc(note_text) + '</p>'
+            + actions_html + '</div></div>')
+        foot_html = ('<div class="detail-foot"><p><strong>Quer o catálogo na mão?</strong> Receba a publicação completa e uma especificação alinhada ao seu espaço.</p>'
+                     '<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento</a>'
+                     '</div></div>')
     detail_parts.append(
         '<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"><div class="wrap">'
         '<div class="crumbs"><a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div>'
-        '<div class="detail-hero' + (' detail-hero--wide' if key == 'playgrounds' else '') + '"><div class="detail-cover"><img src="' + detail_photos.get(key, catalog_photos[key]) + '" alt="' + (detail_alts.get(key) or ('Aplicação da linha ' + esc(title))) + '" loading="lazy" width="' + detail_sizes.get(key, ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024", "1024"))[0] + '" height="' + detail_sizes.get(key, ("1024", "1024"))[1] + '" /></div>'
-        '<div class="detail-body"><h2>' + esc(title) + '</h2>'
-        '<p>' + esc(data.get('headline') or desc) + '</p>'
-        '<div class="detail-metrics"><div><strong>' + str(metrics_groups) + '</strong><span>grupos de solução</span></div><div><strong>' + str(metrics_items) + '</strong><span>itens catalogados</span></div><div><strong>' + esc(catalog_families[index]) + '</strong><span>família principal</span></div></div>'
-        '<div class="chip-row">' + ' '.join('<span class="chip">' + esc(t) + '</span>' for t in tags) + '</div>'
-        '<p class="detail-note">' + esc(note_text) + '</p>'
-        '<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento ' + arrow + '</a>'
-        ''
-        '<button class="product-link" type="button" data-close>Voltar aos catálogos</button></div>'
-        '</div></div>'
-        + body_sections +
-        '<div class="detail-foot"><p><strong>Quer o catálogo na mão?</strong> Receba a publicação completa e uma especificação alinhada ao seu espaço.</p>'
-        '<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento</a>'
-        '</div></div>'
+        + hero_html + body_sections + foot_html +
         '</div></section>')
 
 showcase_css = """
@@ -481,6 +483,9 @@ showcase_css = """
   .detail-cover { border-radius: 16px; overflow: hidden; aspect-ratio: 1/1; box-shadow: 0 18px 40px rgba(0,0,0,.15); background: #fff; display: grid; place-items: center; }
   .detail-cover img { width: 100%; height: 100%; object-fit: cover; }
   .detail-hero.detail-hero--wide { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+  .detail-hero--solo { grid-template-columns: minmax(0, 1fr) auto; }
+  .detail-hero--solo .detail-body > p { margin-bottom: 0; }
+  .detail-hero--solo .detail-actions { margin: 0; }
   .detail-cover.detail-cover--full { aspect-ratio: 16/9; }
   .detail-cover.detail-cover--full img { object-fit: contain; }
   .detail-body h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); margin: .5rem 0 0; }
@@ -551,6 +556,7 @@ showcase_css = """
   @media (max-width: 960px) {
     .catalog-hero-inner { grid-template-columns: 1fr; }
     .showcase-layout, .detail-hero, .detail-hero.detail-hero--wide { grid-template-columns: 1fr; }
+    .detail-hero--solo .detail-actions { margin-top: 1.2rem; }
     .showcase-aside { position: static; }
     .showcase-aside nav { display: flex; flex-wrap: wrap; }
     .showcase-aside button { width: auto; }
