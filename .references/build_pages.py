@@ -303,11 +303,20 @@ PG_LIGHTBOX = (
 )
 
 
-def build_gallery_html(manifest, prefix, aria_label, wide=False, photo=False):
+def build_gallery_html(manifest, prefix, aria_label, wide=False, photo=False, show_tabs=True):
     tabs = []
     panels = []
     total = 0
-    for index, group in enumerate(manifest['groups']):
+    groups = manifest['groups']
+    if not show_tabs:
+        merged = []
+        for group in groups:
+            for item in group['items']:
+                merged_item = dict(item)
+                merged_item['_group'] = group['name']
+                merged.append(merged_item)
+        groups = [{'key': 'todos', 'name': 'Todos', 'items': merged}]
+    for index, group in enumerate(groups):
         key = group['key']
         name = group['name']
         items = group['items']
@@ -323,15 +332,17 @@ def build_gallery_html(manifest, prefix, aria_label, wide=False, photo=False):
             cards.append(
                 '<button class="pg-card" type="button" data-pg-open'
                 ' data-name="' + esc(item['name']) + '" data-img="' + item['img'] + '"'
-                ' data-group="' + esc(name) + '">'
+                ' data-group="' + esc(item.get('_group') or name) + '">'
                 '<span class="pg-card__media"' + (' style="--pg-bg:url(\'' + item['img'] + '\')"' if photo and not item.get('plain') else '') + '><img src="' + item['img'] + '" alt="' + esc(item['name'])
                 + '" loading="lazy" width="' + str(item.get('w', 640)) + '" height="' + str(item.get('h', 600)) + '" /></span>'
                 '<span class="pg-card__name">' + esc(item['name']) + '</span></button>')
+        panel_attrs = (' role="tabpanel" aria-labelledby="pg-tab-' + prefix + '-' + key + '"'
+                       if show_tabs else ' role="region" aria-label="' + esc(aria_label) + '"')
         panels.append(
-            '<div class="pg-panel' + active + (' pg-panel--trio' if len(items) == 3 else '') + '" id="pg-panel-' + prefix + '-' + key + '" role="tabpanel"'
-            ' aria-labelledby="pg-tab-' + prefix + '-' + key + '" data-pg-panel="' + key + '">'
+            '<div class="pg-panel' + active + (' pg-panel--trio' if len(items) == 3 else '') + '" id="pg-panel-' + prefix + '-' + key + '"' + panel_attrs +
+            ' data-pg-panel="' + key + '">'
             '<div class="pg-grid">' + ''.join(cards) + '</div></div>')
-    multiple_groups = len(manifest['groups']) > 1
+    multiple_groups = len(groups) > 1
     compact = ' pg-gallery--compact' if (not multiple_groups and total <= 3) else ''
     tabs_html = ('<div class="pg-tabs" role="tablist" aria-label="' + esc(aria_label) + '">' + ''.join(tabs) + '</div>') if multiple_groups else ''
     hint = ('Escolha uma categoria e toque em um modelo para ver a foto ampliada.'
@@ -424,7 +435,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
              'colibri': 'Produtos de Tecnologia Assistiva',
              'ecostore': 'Produtos personalizados para a escola',
              'mozzer': 'Categorias de apoio pedagógico'}[key],
-            wide=(key == 'mobiliario'), photo=(key == 'real-touch'))
+            wide=(key == 'mobiliario'), photo=(key == 'real-touch'), show_tabs=(key != 'real-touch'))
     metrics_groups = len(gallery_manifest['groups']) if gallery_html else len(section_parts)
     metrics_items = gallery_total if gallery_html else total_items
     note_text = "A relação abaixo é um recorte do conteúdo original. A equipe Blanc'IE envia o catálogo completo e especifica os itens conforme o seu projeto."
