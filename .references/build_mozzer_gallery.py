@@ -82,10 +82,12 @@ PRODUCTS = [
     ('escolares', 'Cavalete Tripé para Quadros', 28, (70, 748, 935, 1195)),
     ('escolares', 'Quadro Verde', 28, (940, 220, 1820, 972)),
     ('escolares', 'Quadro Branco', 29, (72, 215, 946, 965)),
+    ('escolares', 'Quadro Negro (fora de linha)', 29, (956, 215, 1820, 965)),
 
     # ---------------- Jogos de Tabuleiro e Cartas ----------------
     ('tabuleiros', 'Rummi Game', 30, FULL),
     ('tabuleiros', 'Cruza Palavras 2 em 1', 31, (70, 155, 946, 1230)),
+    ('tabuleiros', 'Cruzadinha (fora de linha)', 31, 'RT'),
     ('tabuleiros', 'Crosswords', 31, 'RB'),
     ('tabuleiros', 'Jogo Xadrez e Damas Escolar', 32, 'LT'),
     ('tabuleiros', 'Xadrez Oficial', 32, 'R'),
@@ -97,17 +99,24 @@ PRODUCTS = [
     ('tabuleiros', 'Jogo 6 em 1', 34, (70, 185, 1820, 1222)),
     ('tabuleiros', 'Jogo de Damas e Trilha', 35, 'LT'),
     ('tabuleiros', 'Jogo de Damas e Ludo', 35, 'RT'),
+    ('tabuleiros', 'Jogo 3 em 1 (fora de linha)', 35, 'RB'),
     ('tabuleiros', 'Jogo 4 em 1', 35, 'LB'),
 
     # ---------------- Jogos de Construção e Estratégia ----------------
     ('construcao', 'Pega Varetas', 36, 'LT'),
     ('construcao', 'Tangram Colors', 36, 'R'),
     ('construcao', 'Tangram Desafio', 36, 'LB'),
-    ('construcao', 'Blocos Coloridos · 40, 70 e 100 peças', 37, (70, 165, 1820, 1175)),
+    ('construcao', 'Blocos Coloridos · 40 peças', 37, (1495, 160, 1812, 420)),
+    ('construcao', 'Blocos Coloridos · 70 peças', 37, (1450, 445, 1800, 742)),
+    ('construcao', 'Blocos Coloridos · 100 peças', 37, (1410, 785, 1812, 1160)),
     ('construcao', 'Plaquetas Desafio', 38, 'L'),
     ('construcao', 'Plaquetas Colors', 38, 'R'),
-    ('construcao', 'Plaquetas de Montar · 40, 80 e 120 peças', 39, (70, 190, 1820, 1222)),
-    ('construcao', 'Construtor · 40, 80 e 120 peças', 40, (70, 186, 1820, 1210)),
+    ('construcao', 'Plaquetas de Montar · 40 peças', 39, (80, 200, 400, 470)),
+    ('construcao', 'Plaquetas de Montar · 80 peças', 39, (90, 480, 440, 765)),
+    ('construcao', 'Plaquetas de Montar · 120 peças', 39, (85, 790, 465, 1160)),
+    ('construcao', 'Construtor · 40 peças', 40, (85, 190, 425, 440)),
+    ('construcao', 'Construtor · 80 peças', 40, (80, 455, 455, 765)),
+    ('construcao', 'Construtor · 120 peças', 40, (75, 780, 510, 1170)),
     ('construcao', 'Construtor Colorir e Brincar', 41, FULL),
     ('construcao', 'Torre Lúdica · Animais', 42, 'L'),
     ('construcao', 'Torre Lúdica · Clássica', 42, 'R'),
@@ -118,9 +127,11 @@ PRODUCTS = [
     ('construcao', 'Torre Equilíbrio Pro · 54 peças', 45, FULL),
 
     # ---------------- Lazer e Desenvolvimento ----------------
+    ('lazer', 'Balanço Infantil (fora de linha)', 46, 'LT'),
     ('lazer', 'Balanço Grande', 46, 'LB'),
     ('lazer', 'Balanço Cavalinho', 46, 'R'),
     ('lazer', 'Balanço Bebê · Rosa', 47, 'L'),
+    ('lazer', 'Balanço Bebê · Vermelho (fora de linha)', 47, 'R'),
 
     # ---------------- Esportes e Recreativos ----------------
     ('esportes', 'Jogo Gol a Gol', 48, (70, 142, 940, 638)),
@@ -134,6 +145,7 @@ PRODUCTS = [
     ('esportes', 'Kit Ping-Pong', 51, (70, 170, 940, 625)),
     ('esportes', 'Jogo Ping-Pong', 51, (950, 170, 1820, 625)),
     ('esportes', 'Kit de Tacos / Bets · Sport Time', 52, 'L'),
+    ('esportes', 'Raquete de Beach Tennis (fora de linha)', 52, 'RT'),
     ('esportes', 'Jogo de Frescobol · Sport Time', 52, 'RB'),
 
     # ---------------- Dominós e Memórias ----------------
@@ -145,6 +157,12 @@ PRODUCTS = [
     ('dominos', 'Dominó Dinos', 54, 'G1B'),
     ('dominos', 'Dominó Alfabeto A ao Z', 54, 'G2B'),
     ('dominos', 'Dominó Frutas e Cores', 54, 'G3B'),
+    ('dominos', 'Dominó Desenho e Escrita (estojo)', 55, 'G1T'),
+    ('dominos', 'Dominó Animais (estojo)', 55, 'G2T'),
+    ('dominos', 'Dominó Animais · Em Inglês (estojo)', 55, 'G3T'),
+    ('dominos', 'Dominó Dinos (estojo)', 55, 'G1B'),
+    ('dominos', 'Dominó Alfabeto A ao Z (estojo)', 55, 'G2B'),
+    ('dominos', 'Dominó Frutas e Cores (estojo)', 55, 'G3B'),
     ('dominos', 'Memória Baby · Cores e Emoções', 56, 'L'),
     ('dominos', 'Memória Baby · Carinhas de Animais', 56, 'RT'),
     ('dominos', 'Memória Baby · Natureza Encantada', 56, 'RB'),
@@ -157,6 +175,12 @@ PRODUCTS = [
     ('dominos', 'Memória Animais', 58, 'G1B'),
     ('dominos', 'Memória Fazendinha', 58, 'G2B'),
     ('dominos', 'Memória Frutas', 58, 'G3B'),
+    ('dominos', 'Memória Dinos (estojo)', 59, 'G1T'),
+    ('dominos', 'Memória Cores · Trilíngue (estojo)', 59, 'G2T'),
+    ('dominos', 'Memória Animais · Em Inglês (estojo)', 59, 'G3T'),
+    ('dominos', 'Memória Animais (estojo)', 59, 'G1B'),
+    ('dominos', 'Memória Fazendinha (estojo)', 59, 'G2B'),
+    ('dominos', 'Memória Frutas (estojo)', 59, 'G3B'),
 
     # ---------------- Quebra-Cabeças ----------------
     ('quebra-cabecas', 'Meu 1º Quebra-Cabeça', 60, 'L'),
@@ -168,6 +192,12 @@ PRODUCTS = [
     ('quebra-cabecas', 'Q.C. Cinderela', 62, 'G1B'),
     ('quebra-cabecas', 'Q.C. Branca de Neve', 62, 'G2B'),
     ('quebra-cabecas', 'Q.C. Os Três Porquinhos', 62, 'G3B'),
+    ('quebra-cabecas', 'Q.C. Dinos (estojo)', 63, 'G1T'),
+    ('quebra-cabecas', 'Q.C. Cuidando da Natureza (estojo)', 63, 'G2T'),
+    ('quebra-cabecas', 'Q.C. Estações do Ano (estojo)', 63, 'G3T'),
+    ('quebra-cabecas', 'Q.C. Cinderela (estojo)', 63, 'G1B'),
+    ('quebra-cabecas', 'Q.C. Branca de Neve (estojo)', 63, 'G2B'),
+    ('quebra-cabecas', 'Q.C. Os Três Porquinhos (estojo)', 63, 'G3B'),
     ('quebra-cabecas', 'Q.C. em Blocos · Fazenda', 64, FULL),
     ('quebra-cabecas', 'Quebra-Cabeça em Blocos · Fundo do Mar', 65, (70, 161, 946, 1216)),
     ('quebra-cabecas', 'Quebra-Cabeça em Blocos · Dinos', 65, 'RT'),
@@ -178,6 +208,9 @@ PRODUCTS = [
     ('faz-de-conta', 'Casinha · Yellow House', 67, FULL),
     ('faz-de-conta', 'Fogão Super Chef · Rosa', 68, 'L'),
     ('faz-de-conta', 'Geladeira Super Lux · Rosa', 68, 'R'),
+    ('faz-de-conta', 'Geladeira Super Lux · Vermelha (fora de linha)', 69, (1490, 50, 1820, 490)),
+    ('faz-de-conta', 'Pia Super Clean · Vermelha (fora de linha)', 69, (1495, 490, 1825, 900)),
+    ('faz-de-conta', 'Fogão Super Chef · Vermelho (fora de linha)', 69, (1490, 895, 1825, 1225)),
 
     # ---------------- Playsets e Carrinhos ----------------
     ('playsets', 'Car Service · Postinho e Garagem', 70, FULL),
@@ -199,9 +232,12 @@ PRODUCTS = [
     ('primeira-infancia', 'Cubo Didático · Formas Geométricas', 77, (956, 200, 1820, 596)),
     ('primeira-infancia', 'Cubo Didático · Letras', 77, (70, 790, 946, 1216)),
     ('primeira-infancia', 'Cubo Didático · Números', 77, (956, 790, 1820, 1216)),
+    ('primeira-infancia', 'Animais Didáticos · Mix (Caixa Mista) (fora de linha)', 78, 'L'),
     ('primeira-infancia', 'Animais Didáticos · Elefante', 78, 'RT'),
+    ('primeira-infancia', 'Animais Didáticos · Cão (fora de linha)', 78, 'RB'),
     ('primeira-infancia', 'Animais Didáticos · Tartaruga', 79, 'LT'),
     ('primeira-infancia', 'Animais Didáticos · Girafa', 79, 'RT'),
+    ('primeira-infancia', 'Animais Didáticos · Dino (fora de linha)', 79, 'LB'),
     ('primeira-infancia', 'Animais Didáticos · Porquinho', 79, 'RB'),
     ('primeira-infancia', 'Xilofone Infantil', 80, 'LT'),
     ('primeira-infancia', 'Xilofone Little Cat', 80, (956, 184, 1820, 1208)),
@@ -240,6 +276,9 @@ GRID_ROWS = {
     54: {'T': (130, 582), 'B': (742, 1212)},
     58: {'T': (130, 582), 'B': (743, 1216)},
     62: {'T': (103, 582), 'B': (780, 1175)},
+    55: {'T': (130, 582), 'B': (742, 1212)},
+    59: {'T': (130, 582), 'B': (743, 1216)},
+    63: {'T': (103, 582), 'B': (780, 1175)},
 }
 COL = {'L': (72, 946), 'R': (956, 1820)}
 BOTTOM_OVERRIDE = {79: {'L': 684}}

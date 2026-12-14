@@ -5,56 +5,44 @@
    "name": "Planejamento pedagógico",
    "items": [
     {
-     "name": "Diário Docente 2026",
-     "img": "images/ecostore/diario-docente-2026.webp",
+     "name": "Fichário inteligente para planejamento pedagógico",
+     "img": "images/ecostore/fichario-inteligente-para-planejamento-pedagogico.webp",
      "w": 900,
      "h": 900
     },
     {
-     "name": "Planejamento 2026",
-     "img": "images/ecostore/planejamento-2026.webp",
+     "name": "Fichário inteligente · Miolo funcional",
+     "img": "images/ecostore/fichario-inteligente-miolo-funcional.webp",
      "w": 900,
      "h": 900
     },
     {
-     "name": "Diário do Professor 2026",
-     "img": "images/ecostore/diario-do-professor-2026.webp",
+     "name": "Fichário inteligente · Bloco de post-its (acompanha)",
+     "img": "images/ecostore/fichario-inteligente-bloco-de-post-its-acompanha.webp",
      "w": 900,
      "h": 900
     },
     {
-     "name": "Diário da Professora 2026",
-     "img": "images/ecostore/diario-da-professora-2026.webp",
+     "name": "Pasta para armazenamento de atividades pedagógicas",
+     "img": "images/ecostore/pasta-para-armazenamento-de-atividades-pedagogicas.webp",
      "w": 900,
      "h": 900
     },
     {
-     "name": "Aprendizado Pedagógico 2026",
-     "img": "images/ecostore/aprendizado-pedagogico-2026.webp",
+     "name": "Agenda personalizada para coordenação e administrativo",
+     "img": "images/ecostore/agenda-personalizada-para-coordenacao-e-administrativo.webp",
      "w": 900,
      "h": 900
     },
     {
-     "name": "Caderno de Planejamento 2026",
-     "img": "images/ecostore/caderno-de-planejamento-2026.webp",
+     "name": "Planejamento de aulas / planner",
+     "img": "images/ecostore/planejamento-de-aulas-planner.webp",
      "w": 900,
      "h": 900
     },
     {
-     "name": "Agenda do Professor 2026",
-     "img": "images/ecostore/agenda-do-professor-2026.webp",
-     "w": 900,
-     "h": 900
-    },
-    {
-     "name": "Agenda 2026 · Educação",
-     "img": "images/ecostore/agenda-2026-educacao.webp",
-     "w": 900,
-     "h": 900
-    },
-    {
-     "name": "Bloco de post-its personalizado",
-     "img": "images/ecostore/bloco-de-post-its-personalizado.webp",
+     "name": "Planejamento de aulas / planner · Opções de layout interno",
+     "img": "images/ecostore/planejamento-de-aulas-planner-opcoes-de-layout-interno.webp",
      "w": 900,
      "h": 900
     }
@@ -65,14 +53,8 @@
    "name": "Higiene bucal",
    "items": [
     {
-     "name": "Necessaire de higiene bucal",
-     "img": "images/ecostore/necessaire-de-higiene-bucal.webp",
-     "w": 900,
-     "h": 900
-    },
-    {
-     "name": "Necessaire + kit bucal",
-     "img": "images/ecostore/necessaire-kit-bucal.webp",
+     "name": "Necessaire personalizada · 15 x 21 cm",
+     "img": "images/ecostore/necessaire-personalizada-15-x-21-cm.webp",
      "w": 900,
      "h": 900
     },
@@ -89,32 +71,14 @@
    "name": "Necessaires e estojos de mão",
    "items": [
     {
-     "name": "Necessaire personalizada · Amor",
-     "img": "images/ecostore/necessaire-personalizada-amor.webp",
-     "w": 900,
-     "h": 900
-    },
-    {
-     "name": "Necessaire personalizada · Cuide-se",
-     "img": "images/ecostore/necessaire-personalizada-cuide-se.webp",
-     "w": 900,
-     "h": 900
-    },
-    {
-     "name": "Necessaire + kit bucal + toalha",
-     "img": "images/ecostore/necessaire-kit-bucal-toalha.webp",
+     "name": "Necessaire personalizada + toalha lavabinho",
+     "img": "images/ecostore/necessaire-personalizada-toalha-lavabinho.webp",
      "w": 900,
      "h": 900
     },
     {
      "name": "Estojo de mão · couro ecológico",
      "img": "images/ecostore/estojo-de-mao-couro-ecologico.webp",
-     "w": 900,
-     "h": 900
-    },
-    {
-     "name": "Estojo de mão · couro ecológico · marrom",
-     "img": "images/ecostore/estojo-de-mao-couro-ecologico-marrom.webp",
      "w": 900,
      "h": 900
     },
@@ -185,12 +149,6 @@
      "h": 900
     },
     {
-     "name": "Bolsa horizontal personalizada",
-     "img": "images/ecostore/bolsa-horizontal-personalizada.webp",
-     "w": 900,
-     "h": 900
-    },
-    {
      "name": "Bolsa horizontal · matelassê",
      "img": "images/ecostore/bolsa-horizontal-matelasse.webp",
      "w": 900,
@@ -203,8 +161,8 @@
      "h": 900
     },
     {
-     "name": "Mochilinha · couro ecológico",
-     "img": "images/ecostore/mochilinha-couro-ecologico.webp",
+     "name": "Mochilinha em couro ecológico",
+     "img": "images/ecostore/mochilinha-em-couro-ecologico.webp",
      "w": 900,
      "h": 900
     }
@@ -215,8 +173,8 @@
    "name": "Frasqueiras e ecobags",
    "items": [
     {
-     "name": "Ecobag personalizada",
-     "img": "images/ecostore/ecobag-personalizada.webp",
+     "name": "Ecobags personalizadas",
+     "img": "images/ecostore/ecobags-personalizadas.webp",
      "w": 900,
      "h": 900
     },
@@ -233,13 +191,13 @@
      "h": 900
     },
     {
-     "name": "Frasqueira · xadrez",
+     "name": "Frasqueira xadrez",
      "img": "images/ecostore/frasqueira-xadrez.webp",
      "w": 900,
      "h": 900
     },
     {
-     "name": "Frasqueira · matelassê",
+     "name": "Frasqueira matelassê",
      "img": "images/ecostore/frasqueira-matelasse.webp",
      "w": 900,
      "h": 900
@@ -299,14 +257,14 @@
    "name": "Recursos pedagógicos",
    "items": [
     {
-     "name": "Mala lúdica para contação de histórias",
-     "img": "images/ecostore/mala-ludica-para-contacao-de-historias.webp",
+     "name": "Jogo de fantoches grandes",
+     "img": "images/ecostore/jogo-de-fantoches-grandes.webp",
      "w": 900,
      "h": 900
     },
     {
-     "name": "Jogo de fantoches grandes",
-     "img": "images/ecostore/jogo-de-fantoches-grandes.webp",
+     "name": "Mala lúdica para contação de histórias",
+     "img": "images/ecostore/mala-ludica-para-contacao-de-historias.webp",
      "w": 900,
      "h": 900
     },
@@ -353,6 +311,12 @@
      "h": 900
     },
     {
+     "name": "Maleta em PP ecológico e cadernos em capa dura",
+     "img": "images/ecostore/maleta-em-pp-ecologico-e-cadernos-em-capa-dura.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
      "name": "Cadernos em capa forte",
      "img": "images/ecostore/cadernos-em-capa-forte.webp",
      "w": 900,
@@ -373,12 +337,6 @@
     {
      "name": "Cadernos em capa PP ecológica",
      "img": "images/ecostore/cadernos-em-capa-pp-ecologica.webp",
-     "w": 900,
-     "h": 900
-    },
-    {
-     "name": "Agenda escolar",
-     "img": "images/ecostore/agenda-escolar.webp",
      "w": 900,
      "h": 900
     }

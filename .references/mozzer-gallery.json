@@ -401,6 +401,13 @@
      "w": 900,
      "h": 900,
      "page": 29
+    },
+    {
+     "name": "Quadro Negro (fora de linha)",
+     "img": "images/mozzer/quadro-negro-fora-de-linha.webp",
+     "w": 900,
+     "h": 900,
+     "page": 29
     }
    ]
   },
@@ -418,6 +425,13 @@
     {
      "name": "Cruza Palavras 2 em 1",
      "img": "images/mozzer/cruza-palavras-2-em-1.webp",
+     "w": 900,
+     "h": 900,
+     "page": 31
+    },
+    {
+     "name": "Cruzadinha (fora de linha)",
+     "img": "images/mozzer/cruzadinha-fora-de-linha.webp",
      "w": 900,
      "h": 900,
      "page": 31
@@ -500,6 +514,13 @@
      "page": 35
     },
     {
+     "name": "Jogo 3 em 1 (fora de linha)",
+     "img": "images/mozzer/jogo-3-em-1-fora-de-linha.webp",
+     "w": 900,
+     "h": 900,
+     "page": 35
+    },
+    {
      "name": "Jogo 4 em 1",
      "img": "images/mozzer/jogo-4-em-1.webp",
      "w": 900,
@@ -534,8 +555,22 @@
      "page": 36
     },
     {
-     "name": "Blocos Coloridos · 40, 70 e 100 peças",
-     "img": "images/mozzer/blocos-coloridos-40-70-e-100-pecas.webp",
+     "name": "Blocos Coloridos · 40 peças",
+     "img": "images/mozzer/blocos-coloridos-40-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 37
+    },
+    {
+     "name": "Blocos Coloridos · 70 peças",
+     "img": "images/mozzer/blocos-coloridos-70-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 37
+    },
+    {
+     "name": "Blocos Coloridos · 100 peças",
+     "img": "images/mozzer/blocos-coloridos-100-pecas.webp",
      "w": 900,
      "h": 900,
      "page": 37
@@ -555,15 +590,43 @@
      "page": 38
     },
     {
-     "name": "Plaquetas de Montar · 40, 80 e 120 peças",
-     "img": "images/mozzer/plaquetas-de-montar-40-80-e-120-pecas.webp",
+     "name": "Plaquetas de Montar · 40 peças",
+     "img": "images/mozzer/plaquetas-de-montar-40-pecas.webp",
      "w": 900,
      "h": 900,
      "page": 39
     },
     {
-     "name": "Construtor · 40, 80 e 120 peças",
-     "img": "images/mozzer/construtor-40-80-e-120-pecas.webp",
+     "name": "Plaquetas de Montar · 80 peças",
+     "img": "images/mozzer/plaquetas-de-montar-80-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 39
+    },
+    {
+     "name": "Plaquetas de Montar · 120 peças",
+     "img": "images/mozzer/plaquetas-de-montar-120-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 39
+    },
+    {
+     "name": "Construtor · 40 peças",
+     "img": "images/mozzer/construtor-40-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 40
+    },
+    {
+     "name": "Construtor · 80 peças",
+     "img": "images/mozzer/construtor-80-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 40
+    },
+    {
+     "name": "Construtor · 120 peças",
+     "img": "images/mozzer/construtor-120-pecas.webp",
      "w": 900,
      "h": 900,
      "page": 40
@@ -631,6 +694,13 @@
    "name": "Lazer e Desenvolvimento",
    "items": [
     {
+     "name": "Balanço Infantil (fora de linha)",
+     "img": "images/mozzer/balanco-infantil-fora-de-linha.webp",
+     "w": 900,
+     "h": 900,
+     "page": 46
+    },
+    {
      "name": "Balanço Grande",
      "img": "images/mozzer/balanco-grande.webp",
      "w": 900,
@@ -647,6 +717,13 @@
     {
      "name": "Balanço Bebê · Rosa",
      "img": "images/mozzer/balanco-bebe-rosa.webp",
+     "w": 900,
+     "h": 900,
+     "page": 47
+    },
+    {
+     "name": "Balanço Bebê · Vermelho (fora de linha)",
+     "img": "images/mozzer/balanco-bebe-vermelho-fora-de-linha.webp",
      "w": 900,
      "h": 900,
      "page": 47
@@ -735,6 +812,13 @@
      "page": 52
     },
     {
+     "name": "Raquete de Beach Tennis (fora de linha)",
+     "img": "images/mozzer/raquete-de-beach-tennis-fora-de-linha.webp",
+     "w": 900,
+     "h": 900,
+     "page": 52
+    },
+    {
      "name": "Jogo de Frescobol · Sport Time",
      "img": "images/mozzer/jogo-de-frescobol-sport-time.webp",
      "w": 900,
@@ -802,6 +886,48 @@
      "w": 900,
      "h": 900,
      "page": 54
+    },
+    {
+     "name": "Dominó Desenho e Escrita (estojo)",
+     "img": "images/mozzer/domino-desenho-e-escrita-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 55
+    },
+    {
+     "name": "Dominó Animais (estojo)",
+     "img": "images/mozzer/domino-animais-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 55
+    },
+    {
+     "name": "Dominó Animais · Em Inglês (estojo)",
+     "img": "images/mozzer/domino-animais-em-ingles-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 55
+    },
+    {
+     "name": "Dominó Dinos (estojo)",
+     "img": "images/mozzer/domino-dinos-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 55
+    },
+    {
+     "name": "Dominó Alfabeto A ao Z (estojo)",
+     "img": "images/mozzer/domino-alfabeto-a-ao-z-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 55
+    },
+    {
+     "name": "Dominó Frutas e Cores (estojo)",
+     "img": "images/mozzer/domino-frutas-e-cores-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 55
     },
     {
      "name": "Memória Baby · Cores e Emoções",
@@ -886,6 +1012,48 @@
      "w": 900,
      "h": 900,
      "page": 58
+    },
+    {
+     "name": "Memória Dinos (estojo)",
+     "img": "images/mozzer/memoria-dinos-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 59
+    },
+    {
+     "name": "Memória Cores · Trilíngue (estojo)",
+     "img": "images/mozzer/memoria-cores-trilingue-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 59
+    },
+    {
+     "name": "Memória Animais · Em Inglês (estojo)",
+     "img": "images/mozzer/memoria-animais-em-ingles-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 59
+    },
+    {
+     "name": "Memória Animais (estojo)",
+     "img": "images/mozzer/memoria-animais-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 59
+    },
+    {
+     "name": "Memória Fazendinha (estojo)",
+     "img": "images/mozzer/memoria-fazendinha-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 59
+    },
+    {
+     "name": "Memória Frutas (estojo)",
+     "img": "images/mozzer/memoria-frutas-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 59
     }
    ]
   },
@@ -957,6 +1125,48 @@
      "page": 62
     },
     {
+     "name": "Q.C. Dinos (estojo)",
+     "img": "images/mozzer/q-c-dinos-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 63
+    },
+    {
+     "name": "Q.C. Cuidando da Natureza (estojo)",
+     "img": "images/mozzer/q-c-cuidando-da-natureza-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 63
+    },
+    {
+     "name": "Q.C. Estações do Ano (estojo)",
+     "img": "images/mozzer/q-c-estacoes-do-ano-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 63
+    },
+    {
+     "name": "Q.C. Cinderela (estojo)",
+     "img": "images/mozzer/q-c-cinderela-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 63
+    },
+    {
+     "name": "Q.C. Branca de Neve (estojo)",
+     "img": "images/mozzer/q-c-branca-de-neve-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 63
+    },
+    {
+     "name": "Q.C. Os Três Porquinhos (estojo)",
+     "img": "images/mozzer/q-c-os-tres-porquinhos-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 63
+    },
+    {
      "name": "Q.C. em Blocos · Fazenda",
      "img": "images/mozzer/q-c-em-blocos-fazenda.webp",
      "w": 900,
@@ -1017,6 +1227,27 @@
      "w": 900,
      "h": 900,
      "page": 68
+    },
+    {
+     "name": "Geladeira Super Lux · Vermelha (fora de linha)",
+     "img": "images/mozzer/geladeira-super-lux-vermelha-fora-de-linha.webp",
+     "w": 900,
+     "h": 900,
+     "page": 69
+    },
+    {
+     "name": "Pia Super Clean · Vermelha (fora de linha)",
+     "img": "images/mozzer/pia-super-clean-vermelha-fora-de-linha.webp",
+     "w": 900,
+     "h": 900,
+     "page": 69
+    },
+    {
+     "name": "Fogão Super Chef · Vermelho (fora de linha)",
+     "img": "images/mozzer/fogao-super-chef-vermelho-fora-de-linha.webp",
+     "w": 900,
+     "h": 900,
+     "page": 69
     }
    ]
   },
@@ -1150,8 +1381,22 @@
      "page": 77
     },
     {
+     "name": "Animais Didáticos · Mix (Caixa Mista) (fora de linha)",
+     "img": "images/mozzer/animais-didaticos-mix-caixa-mista-fora-de-linha.webp",
+     "w": 900,
+     "h": 900,
+     "page": 78
+    },
+    {
      "name": "Animais Didáticos · Elefante",
      "img": "images/mozzer/animais-didaticos-elefante.webp",
+     "w": 900,
+     "h": 900,
+     "page": 78
+    },
+    {
+     "name": "Animais Didáticos · Cão (fora de linha)",
+     "img": "images/mozzer/animais-didaticos-cao-fora-de-linha.webp",
      "w": 900,
      "h": 900,
      "page": 78
@@ -1166,6 +1411,13 @@
     {
      "name": "Animais Didáticos · Girafa",
      "img": "images/mozzer/animais-didaticos-girafa.webp",
+     "w": 900,
+     "h": 900,
+     "page": 79
+    },
+    {
+     "name": "Animais Didáticos · Dino (fora de linha)",
+     "img": "images/mozzer/animais-didaticos-dino-fora-de-linha.webp",
      "w": 900,
      "h": 900,
      "page": 79
