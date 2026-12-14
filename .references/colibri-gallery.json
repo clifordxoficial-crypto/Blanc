@@ -1,0 +1,34 @@
+{
+ "groups": [
+  {
+   "key": "produtos",
+   "name": "Tecnologia assistiva",
+   "items": [
+    {
+     "name": "Colibri",
+     "img": "images/colibri/colibri.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Conversia",
+     "img": "images/colibri/conversia.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Conversia Link",
+     "img": "images/colibri/conversia-link.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Expressia",
+     "img": "images/colibri/expressia.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  }
+ ]
+}
