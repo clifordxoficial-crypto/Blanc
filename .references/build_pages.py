@@ -267,7 +267,8 @@ gallery_manifests = {}
 for gallery_key, gallery_file in (
         ('playgrounds', '.references/playgrounds-gallery.json'),
         ('mobiliario', '.references/mobiliario-gallery.json'),
-        ('sala-sensorial', '.references/sensorial-gallery.json')):
+        ('sala-sensorial', '.references/sensorial-gallery.json'),
+        ('real-touch', '.references/real-touch-gallery.json')):
     gallery_path = Path(gallery_file)
     if gallery_path.exists():
         gallery_manifests[gallery_key] = json.loads(gallery_path.read_text())
@@ -287,7 +288,7 @@ PG_LIGHTBOX = (
 )
 
 
-def build_gallery_html(manifest, prefix, aria_label, wide=False):
+def build_gallery_html(manifest, prefix, aria_label, wide=False, photo=False):
     tabs = []
     panels = []
     total = 0
@@ -308,16 +309,21 @@ def build_gallery_html(manifest, prefix, aria_label, wide=False):
                 '<button class="pg-card" type="button" data-pg-open'
                 ' data-name="' + esc(item['name']) + '" data-img="' + item['img'] + '"'
                 ' data-group="' + esc(name) + '">'
-                '<span class="pg-card__media"><img src="' + item['img'] + '" alt="' + esc(item['name'])
+                '<span class="pg-card__media"' + (' style="--pg-bg:url(\'' + item['img'] + '\')"' if photo else '') + '><img src="' + item['img'] + '" alt="' + esc(item['name'])
                 + '" loading="lazy" width="' + str(item.get('w', 640)) + '" height="' + str(item.get('h', 600)) + '" /></span>'
                 '<span class="pg-card__name">' + esc(item['name']) + '</span></button>')
         panels.append(
             '<div class="pg-panel' + active + '" id="pg-panel-' + prefix + '-' + key + '" role="tabpanel"'
             ' aria-labelledby="pg-tab-' + prefix + '-' + key + '" data-pg-panel="' + key + '">'
             '<div class="pg-grid">' + ''.join(cards) + '</div></div>')
-    html = ('<div class="pg-gallery' + (' pg-gallery--wide' if wide else '') + '" data-pg-gallery>'
-            '<div class="pg-tabs" role="tablist" aria-label="' + esc(aria_label) + '">' + ''.join(tabs) + '</div>'
-            '<p class="pg-hint">Escolha uma categoria e toque em um modelo para ver a foto ampliada.</p>'
+    multiple_groups = len(manifest['groups']) > 1
+    compact = ' pg-gallery--compact' if (not multiple_groups and total <= 3) else ''
+    tabs_html = ('<div class="pg-tabs" role="tablist" aria-label="' + esc(aria_label) + '">' + ''.join(tabs) + '</div>') if multiple_groups else ''
+    hint = ('Escolha uma categoria e toque em um modelo para ver a foto ampliada.'
+            if multiple_groups else 'Toque em uma foto para ver a imagem ampliada.')
+    html = ('<div class="pg-gallery' + (' pg-gallery--wide' if wide else '') + compact + (' pg-gallery--photo' if photo else '') + '" data-pg-gallery>'
+            + tabs_html
+            + '<p class="pg-hint">' + hint + '</p>'
             '<div class="pg-panels">' + ''.join(panels) + '</div></div>')
     return html, total
 
@@ -394,8 +400,9 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
             gallery_manifest, key,
             {'mobiliario': 'Categorias de mobiliário',
              'playgrounds': 'Categorias de brinquedos',
-             'sala-sensorial': 'Categorias de soluções sensoriais'}[key],
-            wide=(key == 'mobiliario'))
+             'sala-sensorial': 'Categorias de soluções sensoriais',
+             'real-touch': 'Categorias de Tecnologia Interativa'}[key],
+            wide=(key == 'mobiliario'), photo=(key == 'real-touch'))
     metrics_groups = len(gallery_manifest['groups']) if gallery_html else len(section_parts)
     metrics_items = gallery_total if gallery_html else total_items
     note_text = 'A relação abaixo é um recorte do conteúdo original. A equipe Blanc’IE envia o catálogo completo e especifica os itens conforme o seu projeto.'
@@ -530,11 +537,15 @@ showcase_css = """
   .pg-panel { display: none; }
   .pg-panel.is-active { display: block; }
   .pg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; width: 100%; min-width: 0; max-width: 100%; }
+  @media (min-width: 1101px) { .pg-gallery--compact .pg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .pg-card { display: flex; flex-direction: column; min-width: 0; max-width: 100%; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 0; overflow: hidden; text-align: left; font: inherit; color: inherit; cursor: pointer; transition: transform .25s, box-shadow .25s, border-color .25s; }
   .pg-card:hover { transform: translateY(-3px); border-color: rgba(232,96,12,.4); box-shadow: 0 18px 34px rgba(0,0,0,.1); }
   .pg-card:focus-visible { outline: 3px solid rgba(232,96,12,.45); outline-offset: 2px; }
   .pg-card__media { display: grid; place-items: center; aspect-ratio: 1 / 1; background: #fff; padding: .45rem; border-bottom: 1px solid var(--border-soft); width: 100%; min-width: 0; }
   .pg-card__media img { width: 100%; height: 100%; object-fit: contain; }
+  .pg-gallery--photo .pg-card__media { position: relative; overflow: hidden; }
+  .pg-gallery--photo .pg-card__media::before { content: ''; position: absolute; inset: -12%; background-image: var(--pg-bg); background-size: cover; background-position: center; filter: blur(26px) saturate(1.08); opacity: .3; transform: scale(1.06); }
+  .pg-gallery--photo .pg-card__media img { position: relative; z-index: 1; }
   .pg-gallery--wide .pg-card__media { aspect-ratio: 16 / 10; }
   .pg-card__name { display: block; padding: .72rem .8rem .82rem; font-size: .8rem; font-weight: 700; line-height: 1.35; color: var(--ink); }
   .pg-lightbox { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: clamp(.75rem, 3vw, 2rem); }

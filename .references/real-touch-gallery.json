@@ -1,0 +1,28 @@
+{
+ "groups": [
+  {
+   "key": "aplicacoes",
+   "name": "Real Touch em uso",
+   "items": [
+    {
+     "name": "Atividade interativa na parede",
+     "img": "images/real-touch/atividade.webp",
+     "w": 1024,
+     "h": 1024
+    },
+    {
+     "name": "Escrita e alfabetização na projeção",
+     "img": "images/real-touch/escrita.webp",
+     "w": 1400,
+     "h": 820
+    },
+    {
+     "name": "Interação por toque na projeção",
+     "img": "images/real-touch/projecao.webp",
+     "w": 1400,
+     "h": 1050
+    }
+   ]
+  }
+ ]
+}
