@@ -93,7 +93,7 @@ items = [
  ('pedagogicos', 'PEDAGÓGICO', 'Materiais Escolares e Apoio Pedagógico', 'images/materiais-escolares.webp', 'Agendas, diários, fichários, cadernos ecológicos, brinquedoteca e recursos para contação de histórias. Personalização para a identidade de cada instituição.', ['Agendas e diários', 'Fichários docentes', 'Brinquedoteca', 'Recursos de contação de histórias']),
  ('pisos', 'ESPORTE', 'Pisos Esportivos e Emborrachados', 'images/pisos-esportivos.webp', 'Pisos modulares para quadras e pisos de absorção de impacto para playgrounds. Uma base segura para o esporte, a recreação e o brincar com tranquilidade.', ['Pisos modulares para quadras', 'Absorção de impacto', 'Áreas de playground', 'Instalação acompanhada']),
  ('robotica', 'TECH & BRINCAR', 'Brinquedos Pedagógicos e Robótica', 'images/robotica-brinquedos.webp', 'Jogos, brinquedos educativos em madeira e kits Modelix que unem brincar, experimentar e aprender — da educação infantil ao ensino médio.', ['Jogos e brinquedos em madeira', 'Kits Modelix', 'AVA Modelix', 'Aprendizagem pela prática']),
- ('real-touch', 'INTERATIVIDADE', 'Real Touch', 'images/real-touch.webp', 'Dispositivo que transforma a projeção em qualquer superfície, como parede ou chão, e também a própria TV em um ambiente interativo sensível ao toque — sem depender da compra de uma tela interativa pronta.', ['Projeção interativa', 'Parede e chão', 'TV sensível ao toque', 'Sem tela interativa dedicada']),
+ ('real-touch', 'INTERATIVIDADE', 'Real Touch', 'images/real-touch-holografia.webp', 'Dispositivo que transforma a projeção em qualquer superfície, como parede ou chão, e também a própria TV em um ambiente interativo sensível ao toque — sem depender da compra de uma tela interativa pronta.', ['Projeção interativa', 'Parede e chão', 'TV sensível ao toque', 'Sem tela interativa dedicada']),
 ]
 
 nav = ''.join('<a href="#' + i[0] + '">' + i[2].split(' — ')[0][:32] + '</a>' for i in items)
@@ -125,6 +125,9 @@ for i in items:
     if i[0] == 'sensorial':
         thumb_img_w, thumb_img_h = '1122', '1402'
         thumb_alt = 'Crianças explorando uma sala sensorial Snoezelen'
+    if i[0] == 'real-touch':
+        thumb_img_w, thumb_img_h = '1448', '1086'
+        thumb_alt = 'Estudante interagindo com projeção interativa sensível ao toque'
     cat_parts.append(
         '<article class="catalog-item reveal" id="' + i[0] + '">'
         '<div class="catalog-thumb' + full_cls + natural_cls + '"><img src="' + i[3] + '" alt="' + thumb_alt + '" loading="lazy" width="' + thumb_img_w + '" height="' + thumb_img_h + '" /></div>'
