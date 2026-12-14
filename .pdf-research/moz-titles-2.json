@@ -1,0 +1,200 @@
+[
+  {
+    "page": "p025",
+    "count": 3,
+    "items": [
+      {"title": "LETRAS E NÚMEROS - 80 PEÇAS", "col": "L", "row": "T"},
+      {"title": "BINGO LETRAS", "col": "R", "row": "full"},
+      {"title": "NÚMEROS - 40 PEÇAS", "col": "L", "row": "B"}
+    ]
+  },
+  {
+    "page": "p026",
+    "count": 3,
+    "items": [
+      {"title": "KIT DE PINTURA - BRANCA DE NEVE", "col": "L", "row": "full"},
+      {"title": "KIT DE PINTURA - A PEQUENA SEREIA", "col": "R", "row": "T"},
+      {"title": "KIT DE PINTURA - DINOS", "col": "R", "row": "B"}
+    ],
+    "note": "Lower-left area is a full-bleed lifestyle photo belonging to the left product"
+  },
+  {
+    "page": "p027",
+    "count": 5,
+    "items": [
+      {"title": "APAGADOR SIMPLES", "col": "L", "row": "T", "variant": true},
+      {"title": "APAGADOR P/ QUADRO", "col": "L", "row": "T", "variant": true},
+      {"title": "APAGADOR P/ QUADRO COM PORTA GIZ", "col": "L", "row": "T", "variant": true},
+      {"title": "CAVALETE TRIPÉ P/ QUADROS", "col": "L", "row": "B"},
+      {"title": "QUADRO VERDE", "col": "R", "row": "full"}
+    ],
+    "note": "Three stacked title bars for variants of the apagador product at top-left; each has its own spec row"
+  },
+  {
+    "page": "p028",
+    "count": 3,
+    "items": [
+      {"title": "LOUSA RISQUE E RABISQUE - BRANCA DE NEVE", "col": "L", "row": "T"},
+      {"title": "LOUSA RISQUE E RABISQUE - DINOSSAUROS", "col": "R", "row": "full"},
+      {"title": "LOUSA RISQUE E RABISQUE - OS TRÊS PORQUINHOS", "col": "L", "row": "B"}
+    ],
+    "note": "Lower-right area is a full-bleed lifestyle photo belonging to the DINOSSAUROS product"
+  },
+  {
+    "page": "p029",
+    "count": 2,
+    "items": [
+      {"title": "QUADRO BRANCO", "col": "L", "row": "full"},
+      {"title": "QUADRO NEGRO", "col": "R", "row": "full"}
+    ],
+    "note": "Right product image is faded with diagonal red stamp PRODUTO FORA DE LINHA"
+  },
+  {
+    "page": "p030",
+    "count": 1,
+    "items": [
+      {"title": "RUMMI GAME", "col": "full", "row": "full"}
+    ],
+    "note": "Single product page; title bar at top-right over full-bleed photo"
+  },
+  {
+    "page": "p031",
+    "count": 3,
+    "items": [
+      {"title": "CRUZA PALAVRAS 2 EM 1", "col": "L", "row": "full"},
+      {"title": "CRUZADINHA", "col": "R", "row": "T"},
+      {"title": "CROSSWORDS", "col": "R", "row": "B"}
+    ],
+    "note": "Lower-left area is a full-bleed lifestyle photo belonging to the left product; CRUZADINHA is faded with diagonal red stamp PRODUTO FORA DE LINHA"
+  },
+  {
+    "page": "p032",
+    "count": 3,
+    "items": [
+      {"title": "JOGO XADREZ E DAMAS ESCOLAR", "col": "L", "row": "T"},
+      {"title": "XADREZ OFICIAL", "col": "R", "row": "full"},
+      {"title": "JOGO XADREZ ESCOLAR", "col": "L", "row": "B"}
+    ],
+    "note": "Lower-right area is a full-bleed lifestyle photo belonging to XADREZ OFICIAL"
+  },
+  {
+    "page": "p033",
+    "count": 4,
+    "items": [
+      {"title": "JOGO DA TRILHA - SACOLA", "col": "L", "row": "T"},
+      {"title": "JOGO DE LUDO - SACOLA", "col": "R", "row": "T"},
+      {"title": "JOGO DE DAMAS - SACOLA", "col": "L", "row": "B"},
+      {"title": "JOGO DE XADREZ - SACOLA", "col": "R", "row": "B"}
+    ]
+  },
+  {
+    "page": "p034",
+    "count": 4,
+    "items": [
+      {"title": "JOGO DE DAMAS E TRILHA", "col": "L", "row": "T"},
+      {"title": "JOGO DE DAMAS E LUDO", "col": "R", "row": "T"},
+      {"title": "JOGO 4 EM 1", "col": "L", "row": "B"},
+      {"title": "JOGO 3 EM 1", "col": "R", "row": "B"}
+    ],
+    "note": "JOGO 3 EM 1 is faded with diagonal red stamp PRODUTO FORA DE LINHA"
+  },
+  {
+    "page": "p035",
+    "count": 3,
+    "items": [
+      {"title": "PEGA VARETAS", "col": "L", "row": "T"},
+      {"title": "TANGRAM COLORS", "col": "R", "row": "full"},
+      {"title": "TANGRAM DESAFIO", "col": "L", "row": "B"}
+    ],
+    "note": "Lower-right area is a full-bleed lifestyle photo belonging to TANGRAM COLORS"
+  },
+  {
+    "page": "p036",
+    "count": 1,
+    "items": [
+      {"title": "JOGO 6 EM 1", "col": "full", "row": "full"}
+    ],
+    "note": "Single product page; title bar top-left with full-bleed lifestyle photo"
+  },
+  {
+    "page": "p037",
+    "count": 3,
+    "items": [
+      {"title": "BLOCOS COLORIDOS - 40 PEÇAS", "col": "L", "row": "T", "variant": true},
+      {"title": "BLOCOS COLORIDOS- 70 PEÇAS", "col": "full", "row": "T", "variant": true},
+      {"title": "BLOCOS COLORIDOS - 100 PEÇAS", "col": "R", "row": "T", "variant": true}
+    ],
+    "note": "Three variant title bars side by side across top over a single full-bleed lifestyle photo; middle bar prints without space before hyphen"
+  },
+  {
+    "page": "p038",
+    "count": 3,
+    "items": [
+      {"title": "PLAQUETAS DE MONTAR - 40 PEÇAS", "col": "L", "row": "T", "variant": true},
+      {"title": "PLAQUETAS DE MONTAR- 80 PEÇAS", "col": "full", "row": "T", "variant": true},
+      {"title": "PLAQUETAS DE MONTAR - 120 PEÇAS", "col": "R", "row": "T", "variant": true}
+    ],
+    "note": "Three variant title bars side by side across top over a single full-bleed lifestyle photo; middle bar prints without space before hyphen"
+  },
+  {
+    "page": "p039",
+    "count": 2,
+    "items": [
+      {"title": "PLAQUETAS DESAFIO", "col": "L", "row": "full"},
+      {"title": "PLAQUETAS COLORS", "col": "R", "row": "full"}
+    ],
+    "note": "Each column has its own product image on top and lifestyle photo below"
+  },
+  {
+    "page": "p040",
+    "count": 3,
+    "items": [
+      {"title": "CONSTRUTOR - 40 PEÇAS", "col": "L", "row": "T", "variant": true},
+      {"title": "CONSTRUTOR - 80 PEÇAS", "col": "full", "row": "T", "variant": true},
+      {"title": "CONSTRUTOR - 120 PEÇAS", "col": "R", "row": "T", "variant": true}
+    ],
+    "note": "Three variant title bars side by side across top over a single full-bleed lifestyle photo"
+  },
+  {
+    "page": "p041",
+    "count": 1,
+    "items": [
+      {"title": "CONSTRUTOR COLORIR E BRINCAR", "col": "full", "row": "full"}
+    ],
+    "note": "Single product page; title bar top-right over full-bleed lifestyle photo"
+  },
+  {
+    "page": "p042",
+    "count": 1,
+    "items": [
+      {"title": "TORRE EQUILÍBRIO PRO - 54 PEÇAS", "col": "full", "row": "full"}
+    ],
+    "note": "Single product page; title bar top-left over full-bleed lifestyle photo"
+  },
+  {
+    "page": "p043",
+    "count": 2,
+    "items": [
+      {"title": "TORRE EQUILÍBRIO CLÁSSICA - 54 PEÇAS", "col": "L", "row": "full"},
+      {"title": "TORRE EQUILÍBRIO CORES - 69 PEÇAS", "col": "R", "row": "full"}
+    ]
+  },
+  {
+    "page": "p044",
+    "count": 2,
+    "items": [
+      {"title": "TORRE LÚDICA - ANIMAIS", "col": "L", "row": "full"},
+      {"title": "TORRE LÚDICA - CLÁSSICA", "col": "R", "row": "full"}
+    ],
+    "note": "Each column has product image on top and lifestyle photo below"
+  },
+  {
+    "page": "p045",
+    "count": 2,
+    "items": [
+      {"title": "CASTELO DAS FADAS", "col": "L", "row": "full"},
+      {"title": "CASTELO DO PRÍNCIPE", "col": "R", "row": "full"}
+    ],
+    "note": "Each column has product image on top and lifestyle photo below"
+  }
+]

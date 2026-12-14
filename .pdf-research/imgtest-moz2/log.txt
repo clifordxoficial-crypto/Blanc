@@ -1,0 +1,9 @@
+page 4 img_p3_1 1890x1440 kind 2
+page 5 img_p4_1 1890x1440 kind 2
+page 6 img_p5_1 1890x1440 kind 2
+page 7 img_p6_1 1890x1440 kind 2
+page 8 img_p7_1 1890x1440 kind 2
+page 9 img_p8_1 1890x1440 kind 2
+page 10 img_p9_1 1890x1440 kind 2
+page 11 img_p10_1 1890x1440 kind 2
+page 12 img_p11_1 1890x1440 kind 2

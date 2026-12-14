@@ -273,7 +273,9 @@ for gallery_key, gallery_file in (
         ('mobiliario', '.references/mobiliario-gallery.json'),
         ('sala-sensorial', '.references/sensorial-gallery.json'),
         ('real-touch', '.references/real-touch-gallery.json'),
-        ('colibri', '.references/colibri-gallery.json')):
+        ('colibri', '.references/colibri-gallery.json'),
+        ('ecostore', '.references/ecostore-gallery.json'),
+        ('mozzer', '.references/mozzer-gallery.json')):
     gallery_path = Path(gallery_file)
     if gallery_path.exists():
         gallery_manifests[gallery_key] = json.loads(gallery_path.read_text())
@@ -407,7 +409,9 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
              'playgrounds': 'Categorias de brinquedos',
              'sala-sensorial': 'Categorias de soluções sensoriais',
              'real-touch': 'Categorias de Tecnologia Interativa',
-             'colibri': 'Produtos de Tecnologia Assistiva'}[key],
+             'colibri': 'Produtos de Tecnologia Assistiva',
+             'ecostore': 'Produtos personalizados para a escola',
+             'mozzer': 'Categorias de apoio pedagógico'}[key],
             wide=(key == 'mobiliario'), photo=(key == 'real-touch'))
     metrics_groups = len(gallery_manifest['groups']) if gallery_html else len(section_parts)
     metrics_items = gallery_total if gallery_html else total_items

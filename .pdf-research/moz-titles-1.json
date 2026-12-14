@@ -1,0 +1,175 @@
+[
+  {
+    "page": "p004",
+    "count": 3,
+    "items": [
+      {"title": "PAINEL MEU 1º MAPA DO MUNDO", "col": "L", "row": "T"},
+      {"title": "Q.C. BIOMAS DO BRASIL", "col": "L", "row": "B"},
+      {"title": "Q.C. MAPA-MÚNDI GIGANTE", "col": "R", "row": "full"}
+    ]
+  },
+  {
+    "page": "p005",
+    "count": 2,
+    "items": [
+      {"title": "PARTES DO CORPO HUMANO", "col": "L", "row": "full"},
+      {"title": "SISTEMAS DO CORPO HUMANO", "col": "R", "row": "full"}
+    ]
+  },
+  {
+    "page": "p006",
+    "count": 2,
+    "items": [
+      {"title": "ALFABETO CENTOPEIA", "col": "L", "row": "full"},
+      {"title": "TABULEIRO MATEMÁTICO - TABUADA DE 1 A 10", "col": "R", "row": "full"}
+    ]
+  },
+  {
+    "page": "p007",
+    "count": 3,
+    "items": [
+      {"title": "Q.C. ALFABETO EM LIBRAS", "col": "L", "row": "full"},
+      {"title": "Q.C. NÚMEROS EM LIBRAS", "col": "R", "row": "T"},
+      {"title": "Q.C. NÚMEROS ANIMADOS", "col": "R", "row": "B"}
+    ]
+  },
+  {
+    "page": "p008",
+    "count": 1,
+    "items": [
+      {"title": "BRINCANDO DE VESTIR", "col": "full", "row": "full"}
+    ],
+    "note": "Single-product page: title bar at top-left only (not spanning page width), product components laid out across full page on white background."
+  },
+  {
+    "page": "p009",
+    "count": 2,
+    "items": [
+      {"title": "RELÓGIO DIDÁTICO", "col": "L", "row": "full"},
+      {"title": "PAINEL DO SISTEMA SOLAR", "col": "R", "row": "full"}
+    ]
+  },
+  {
+    "page": "p010",
+    "count": 2,
+    "items": [
+      {"title": "Q.C. FAMÍLIAS & FILHOTES", "col": "L", "row": "full"},
+      {"title": "ALINHAVOS NATUREZA", "col": "R", "row": "full"}
+    ]
+  },
+  {
+    "page": "p011",
+    "count": 1,
+    "items": [
+      {"title": "CAVALINHO GANGORRA MONTESSORI", "col": "full", "row": "full"}
+    ],
+    "note": "Full-bleed lifestyle photo page with single product; title bar at top-left."
+  },
+  {
+    "page": "p012",
+    "count": 0,
+    "items": [],
+    "note": "Index page (sumário por linha de produtos) with technical legend; no products."
+  },
+  {
+    "page": "p013",
+    "count": 2,
+    "items": [
+      {"title": "STENCIL APRENDENDO ESCREVER", "col": "L", "row": "full"},
+      {"title": "STENCIL APRENDENDO DESENHAR", "col": "R", "row": "full"}
+    ]
+  },
+  {
+    "page": "p014",
+    "count": 1,
+    "items": [
+      {"title": "QC. MAPA DO BRASIL", "col": "full", "row": "full"}
+    ],
+    "note": "Single-product page with lifestyle photo at bottom-left; title bar at top-left."
+  },
+  {
+    "page": "p015",
+    "count": 2,
+    "items": [
+      {"title": "STENCIL RÉGUAS MONTESSORI", "col": "L", "row": "full"},
+      {"title": "QC. ALFABETO ANIMADO", "col": "R", "row": "full"}
+    ]
+  },
+  {
+    "page": "p016",
+    "count": 1,
+    "items": [
+      {"title": "DESCOBRINDO SÍLABAS", "col": "full", "row": "full"}
+    ],
+    "note": "Full-bleed lifestyle photo page with single product; title bar at top-left."
+  },
+  {
+    "page": "p017",
+    "count": 3,
+    "items": [
+      {"title": "DESCOBRINDO NÚMEROS", "col": "L", "row": "full"},
+      {"title": "DESCOBRINDO MATEMÁTICA", "col": "R", "row": "T"},
+      {"title": "DESCOBRINDO PROFISSÕES", "col": "R", "row": "B"}
+    ]
+  },
+  {
+    "page": "p018",
+    "count": 3,
+    "items": [
+      {"title": "CONHECENDO OS ANIMAIS: ONDE VIVEM", "col": "L", "row": "T"},
+      {"title": "CONHECENDO OS ANIMAIS: O QUE COMEM", "col": "L", "row": "B"},
+      {"title": "CONHECENDO OS ANIMAIS: PAIS E FILHOTES", "col": "R", "row": "full"}
+    ]
+  },
+  {
+    "page": "p019",
+    "count": 2,
+    "items": [
+      {"title": "QC. SOMBRAS DOS BICHOS", "col": "L", "row": "full"},
+      {"title": "QC. JOGO DOS OPOSTOS", "col": "R", "row": "full"}
+    ]
+  },
+  {
+    "page": "p020",
+    "count": 2,
+    "items": [
+      {"title": "QC. CORES & ASSOCIAÇÕES", "col": "L", "row": "full"},
+      {"title": "QC. CONTA & MONTA NÚMEROS", "col": "R", "row": "full"}
+    ]
+  },
+  {
+    "page": "p021",
+    "count": 3,
+    "items": [
+      {"title": "QUEBRA-CABEÇA SOLETRAR - SÍTIO", "col": "L", "row": "full"},
+      {"title": "QUEBRA-CABEÇA SOLETRAR - BICHINHOS", "col": "R", "row": "T"},
+      {"title": "QUEBRA-CABEÇA SOLETRAR - FRUTAS", "col": "R", "row": "B"}
+    ]
+  },
+  {
+    "page": "p022",
+    "count": 3,
+    "items": [
+      {"title": "LETRAS - 40 PEÇAS", "col": "L", "row": "full"},
+      {"title": "LETRAS - 80 PEÇAS", "col": "R", "row": "T"},
+      {"title": "LETRAS - 160 PEÇAS", "col": "R", "row": "B"}
+    ]
+  },
+  {
+    "page": "p023",
+    "count": 1,
+    "items": [
+      {"title": "QC. BRINCA & MONTA VOGAIS", "col": "full", "row": "full"}
+    ],
+    "note": "Full-bleed lifestyle photo page with single product; title bar at top-left."
+  },
+  {
+    "page": "p024",
+    "count": 3,
+    "items": [
+      {"title": "KIT COLORIR E BRINCAR - ANIMAIS", "col": "L", "row": "full"},
+      {"title": "KIT COLORIR E BRINCAR - DINOS", "col": "R", "row": "T"},
+      {"title": "KIT COLORIR E BRINCAR - MEIOS DE TRANSPORTE", "col": "R", "row": "B"}
+    ]
+  }
+]

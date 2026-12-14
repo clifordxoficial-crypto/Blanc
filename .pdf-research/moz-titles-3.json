@@ -1,0 +1,219 @@
+[
+  {
+    "page": "p046",
+    "count": 3,
+    "items": [
+      {"title": "BALANÇO INFANTIL", "col": "L", "row": "T"},
+      {"title": "BALANÇO GRANDE", "col": "L", "row": "B"},
+      {"title": "BALANÇO CAVALINHO", "col": "R", "row": "full"}
+    ],
+    "note": "Printed page 38. Right column is a full-height lifestyle photo."
+  },
+  {
+    "page": "p047",
+    "count": 2,
+    "items": [
+      {"title": "CAMPO FUTEBOL DE BOTÃO - 40 X 60cm", "col": "full", "row": "T"},
+      {"title": "CAMPO FUTEBOL DE BOTÃO - 60 X 90cm", "col": "full", "row": "B"}
+    ],
+    "note": "Printed page 41. Two full-width title bars stacked."
+  },
+  {
+    "page": "p048",
+    "count": 2,
+    "items": [
+      {"title": "BALANÇO BEBÊ - ROSA", "col": "L", "row": "full"},
+      {"title": "BALANÇO BEBÊ - VERMELHO", "col": "R", "row": "full"}
+    ],
+    "note": "Printed page 39. Both products are full-height lifestyle photos; VERMELHO is stamped PRODUTO FORA DE LINHA."
+  },
+  {
+    "page": "p049",
+    "count": 2,
+    "items": [
+      {"title": "TABELA DE BASQUETE", "col": "L", "row": "full"},
+      {"title": "TABELA DE BASQUETE - FREE STYLE", "col": "R", "row": "full"}
+    ],
+    "note": "Printed page 42. Shared product photo spanning both columns; title bars at top."
+  },
+  {
+    "page": "p050",
+    "count": 4,
+    "items": [
+      {"title": "JOGO GOL A GOL", "col": "L", "row": "T"},
+      {"title": "JOGO DEDOBOL / PETELECO", "col": "R", "row": "T"},
+      {"title": "JOGO DE BOTÃO - solapa com 1 time", "col": "L", "row": "B"},
+      {"title": "JOGO DE BOTÃO - caixa com 2 times", "col": "R", "row": "B"}
+    ],
+    "note": "Printed page 40."
+  },
+  {
+    "page": "p051",
+    "count": 2,
+    "items": [
+      {"title": "KIT PING-PONG", "col": "L", "row": "T"},
+      {"title": "JOGO PING-PONG", "col": "R", "row": "T"}
+    ],
+    "note": "Printed page 43. Two products on top band; bottom half is a full-width lifestyle photo."
+  },
+  {
+    "page": "p052",
+    "count": 6,
+    "items": [
+      {"title": "DOMINÓ DESENHO E ESCRITA", "col": "L", "row": "T"},
+      {"title": "DOMINÓ ANIMAIS", "col": "M", "row": "T"},
+      {"title": "DOMINÓ ANIMAIS - EM INGLÊS", "col": "R", "row": "T"},
+      {"title": "DOMINÓ DINOS", "col": "L", "row": "B"},
+      {"title": "DOMINÓ ALFABETO A AO Z", "col": "M", "row": "B"},
+      {"title": "DOMINÓ FRUTAS E CORES", "col": "R", "row": "B"}
+    ],
+    "note": "Printed page 46. 3-column x 2-row grid."
+  },
+  {
+    "page": "p053",
+    "count": 2,
+    "items": [
+      {"title": "DOMINÓ TRADICIONAL - PLÁSTICO (estojo)", "col": "L", "row": "full"},
+      {"title": "DOMINÓ TRADICIONAL - MADEIRA (estojo)", "col": "R", "row": "full"}
+    ],
+    "note": "Printed page 45."
+  },
+  {
+    "page": "p054",
+    "count": 3,
+    "items": [
+      {"title": "KIT DE TACOS / BETS - SPORT TIME", "col": "L", "row": "full"},
+      {"title": "RAQUETE DE BEACH TENNIS", "col": "R", "row": "T"},
+      {"title": "JOGO DE FRESCOBOL - SPORT TIME", "col": "R", "row": "B"}
+    ],
+    "note": "Printed page 44. RAQUETE DE BEACH TENNIS is stamped PRODUTO FORA DE LINHA."
+  },
+  {
+    "page": "p055",
+    "count": 6,
+    "items": [
+      {"title": "DOMINÓ DESENHO E ESCRITA (estojo)", "col": "L", "row": "T"},
+      {"title": "DOMINÓ ANIMAIS (estojo)", "col": "M", "row": "T"},
+      {"title": "DOMINÓ ANIMAIS EM INGLÊS (estojo)", "col": "R", "row": "T"},
+      {"title": "DOMINÓ DINOS (estojo)", "col": "L", "row": "B"},
+      {"title": "DOMINÓ ALFABETO A AO Z (estojo)", "col": "M", "row": "B"},
+      {"title": "DOMINÓ FRUTAS E CORES (estojo)", "col": "R", "row": "B"}
+    ],
+    "note": "Printed page 47. 3-column x 2-row grid."
+  },
+  {
+    "page": "p056",
+    "count": 3,
+    "items": [
+      {"title": "MEMÓRIA BABY - CORES E EMOÇÕES", "col": "L", "row": "full"},
+      {"title": "MEMÓRIA BABY - CARINHAS DE ANIMAIS", "col": "R", "row": "T"},
+      {"title": "MEMÓRIA BABY - NATUREZA ENCANTADA", "col": "R", "row": "B"}
+    ],
+    "note": "Printed page 48. Left column includes a lifestyle photo."
+  },
+  {
+    "page": "p057",
+    "count": 6,
+    "items": [
+      {"title": "MEMÓRIA DINOS", "col": "L", "row": "T"},
+      {"title": "MEMÓRIA CORES - TRILÍNGUE", "col": "M", "row": "T"},
+      {"title": "MEMÓRIA ANIMAIS - TRILÍNGUE", "col": "R", "row": "T"},
+      {"title": "MEMÓRIA ANIMAIS", "col": "L", "row": "B"},
+      {"title": "MEMÓRIA FAZENDINHA", "col": "M", "row": "B"},
+      {"title": "MEMÓRIA FRUTAS", "col": "R", "row": "B"}
+    ],
+    "note": "Printed page 50. 3-column x 2-row grid."
+  },
+  {
+    "page": "p058",
+    "count": 6,
+    "items": [
+      {"title": "MEMÓRIA DINOS (estojo)", "col": "L", "row": "T"},
+      {"title": "MEMÓRIA CORES - TRILÍNGUE (estojo)", "col": "M", "row": "T"},
+      {"title": "MEMÓRIA ANIMAIS - EM INGLÊS (estojo)", "col": "R", "row": "T"},
+      {"title": "MEMÓRIA ANIMAIS (estojo)", "col": "L", "row": "B"},
+      {"title": "MEMÓRIA FAZENDINHA (estojo)", "col": "M", "row": "B"},
+      {"title": "MEMÓRIA FRUTAS (estojo)", "col": "R", "row": "B"}
+    ],
+    "note": "Printed page 51. 3-column x 2-row grid."
+  },
+  {
+    "page": "p059",
+    "count": 3,
+    "items": [
+      {"title": "MEMÓRIA EM BLOCOS - BABY FARM", "col": "L", "row": "full"},
+      {"title": "MEMÓRIA EM BLOCOS - BABY PETS", "col": "R", "row": "T"},
+      {"title": "MEMÓRIA EM BLOCOS - BABY ZOO", "col": "R", "row": "B"}
+    ],
+    "note": "Printed page 49. Left column includes a lifestyle photo."
+  },
+  {
+    "page": "p060",
+    "count": 2,
+    "items": [
+      {"title": "MEU 1º QUEBRA-CABEÇA", "col": "L", "row": "full"},
+      {"title": "QC. ANIMAIS & SONS DA FAZENDA", "col": "R", "row": "full"}
+    ],
+    "note": "Printed page 52."
+  },
+  {
+    "page": "p061",
+    "count": 1,
+    "items": [
+      {"title": "QC. MONTA BICHOS", "col": "full", "row": "full"}
+    ],
+    "note": "Printed page 53. Full-bleed lifestyle photo with single title bar at top-left."
+  },
+  {
+    "page": "p062",
+    "count": 6,
+    "items": [
+      {"title": "QC. DINOS", "col": "L", "row": "T"},
+      {"title": "QC. CUIDANDO DA NATUREZA", "col": "M", "row": "T"},
+      {"title": "QC. ESTAÇÕES DO ANO", "col": "R", "row": "T"},
+      {"title": "QC. CINDERELA", "col": "L", "row": "B"},
+      {"title": "QC. BRANCA DE NEVE", "col": "M", "row": "B"},
+      {"title": "QC. OS TRÊS PORQUINHOS", "col": "R", "row": "B"}
+    ],
+    "note": "Printed page 54. 3-column x 2-row grid."
+  },
+  {
+    "page": "p063",
+    "count": 6,
+    "items": [
+      {"title": "QC. DINOS (estojo)", "col": "L", "row": "T"},
+      {"title": "QC. CUIDANDO DA NATUREZA (estojo)", "col": "M", "row": "T"},
+      {"title": "QC. ESTAÇÕES DO ANO (estojo)", "col": "R", "row": "T"},
+      {"title": "QC. CINDERELA (estojo)", "col": "L", "row": "B"},
+      {"title": "QC. BRANCA DE NEVE (estojo)", "col": "M", "row": "B"},
+      {"title": "QC. OS TRÊS PORQUINHOS (estojo)", "col": "R", "row": "B"}
+    ],
+    "note": "Printed page 55. 3-column x 2-row grid."
+  },
+  {
+    "page": "p064",
+    "count": 3,
+    "items": [
+      {"title": "QUEBRA-CABEÇA EM BLOCOS - FUNDO DO MAR", "col": "L", "row": "full"},
+      {"title": "QUEBRA-CABEÇA EM BLOCOS - DINOS", "col": "R", "row": "T"},
+      {"title": "QUEBRA-CABEÇA EM BLOCOS - PETS", "col": "R", "row": "B"}
+    ],
+    "note": "Printed page 57."
+  },
+  {
+    "page": "p065",
+    "count": 1,
+    "items": [
+      {"title": "QC. EM BLOCOS - FAZENDA", "col": "full", "row": "full"}
+    ],
+    "note": "Printed page 56. Full-bleed lifestyle photo with single title bar at top-left."
+  },
+  {
+    "page": "p066",
+    "count": 1,
+    "items": [
+      {"title": "CASINHA DE BONECAS - SWEET HOME", "col": "full", "row": "full"}
+    ],
+    "note": "Printed page 58. Full-bleed lifestyle photo with single title bar at top-left."
+  }
+]

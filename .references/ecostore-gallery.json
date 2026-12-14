@@ -1,0 +1,388 @@
+{
+ "groups": [
+  {
+   "key": "planejamento",
+   "name": "Planejamento pedagógico",
+   "items": [
+    {
+     "name": "Diário Docente 2026",
+     "img": "images/ecostore/diario-docente-2026.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Planejamento 2026",
+     "img": "images/ecostore/planejamento-2026.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Diário do Professor 2026",
+     "img": "images/ecostore/diario-do-professor-2026.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Diário da Professora 2026",
+     "img": "images/ecostore/diario-da-professora-2026.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Aprendizado Pedagógico 2026",
+     "img": "images/ecostore/aprendizado-pedagogico-2026.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Caderno de Planejamento 2026",
+     "img": "images/ecostore/caderno-de-planejamento-2026.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Agenda do Professor 2026",
+     "img": "images/ecostore/agenda-do-professor-2026.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Agenda 2026 · Educação",
+     "img": "images/ecostore/agenda-2026-educacao.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Bloco de post-its personalizado",
+     "img": "images/ecostore/bloco-de-post-its-personalizado.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  {
+   "key": "higiene",
+   "name": "Higiene bucal",
+   "items": [
+    {
+     "name": "Necessaire de higiene bucal",
+     "img": "images/ecostore/necessaire-de-higiene-bucal.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Necessaire + kit bucal",
+     "img": "images/ecostore/necessaire-kit-bucal.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Kit de higiene bucal",
+     "img": "images/ecostore/kit-de-higiene-bucal.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  {
+   "key": "necessaires",
+   "name": "Necessaires e estojos de mão",
+   "items": [
+    {
+     "name": "Necessaire personalizada · Amor",
+     "img": "images/ecostore/necessaire-personalizada-amor.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Necessaire personalizada · Cuide-se",
+     "img": "images/ecostore/necessaire-personalizada-cuide-se.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Necessaire + kit bucal + toalha",
+     "img": "images/ecostore/necessaire-kit-bucal-toalha.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Estojo de mão · couro ecológico",
+     "img": "images/ecostore/estojo-de-mao-couro-ecologico.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Estojo de mão · couro ecológico · marrom",
+     "img": "images/ecostore/estojo-de-mao-couro-ecologico-marrom.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Estojo de mão · xadrez",
+     "img": "images/ecostore/estojo-de-mao-xadrez.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Bolsa de ombro · couro ecológico",
+     "img": "images/ecostore/bolsa-de-ombro-couro-ecologico.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  {
+   "key": "estojos",
+   "name": "Estojos",
+   "items": [
+    {
+     "name": "Estojo grande · couro ecológico",
+     "img": "images/ecostore/estojo-grande-couro-ecologico.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Estojo grande · xadrez",
+     "img": "images/ecostore/estojo-grande-xadrez.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Estojo canoa · couro ecológico",
+     "img": "images/ecostore/estojo-canoa-couro-ecologico.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Estojo canoa · matelassê",
+     "img": "images/ecostore/estojo-canoa-matelasse.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  {
+   "key": "bolsas",
+   "name": "Bolsas e mochilas",
+   "items": [
+    {
+     "name": "Bolsa vertical · matelassê",
+     "img": "images/ecostore/bolsa-vertical-matelasse.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Bolsa vertical · couro ecológico",
+     "img": "images/ecostore/bolsa-vertical-couro-ecologico.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Bolsa horizontal · couro ecológico",
+     "img": "images/ecostore/bolsa-horizontal-couro-ecologico.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Bolsa horizontal personalizada",
+     "img": "images/ecostore/bolsa-horizontal-personalizada.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Bolsa horizontal · matelassê",
+     "img": "images/ecostore/bolsa-horizontal-matelasse.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Mochila executiva · couro ecológico",
+     "img": "images/ecostore/mochila-executiva-couro-ecologico.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Mochilinha · couro ecológico",
+     "img": "images/ecostore/mochilinha-couro-ecologico.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  {
+   "key": "frasqueiras",
+   "name": "Frasqueiras e ecobags",
+   "items": [
+    {
+     "name": "Ecobag personalizada",
+     "img": "images/ecostore/ecobag-personalizada.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Frasqueira personalizada cristal",
+     "img": "images/ecostore/frasqueira-personalizada-cristal.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Frasqueira · couro ecológico",
+     "img": "images/ecostore/frasqueira-couro-ecologico.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Frasqueira · xadrez",
+     "img": "images/ecostore/frasqueira-xadrez.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Frasqueira · matelassê",
+     "img": "images/ecostore/frasqueira-matelasse.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Frasqueira grande arredondada · matelassê",
+     "img": "images/ecostore/frasqueira-grande-arredondada-matelasse.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Frasqueira grande arredondada · couro ecológico",
+     "img": "images/ecostore/frasqueira-grande-arredondada-couro-ecologico.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Frasqueira grande arredondada · xadrez",
+     "img": "images/ecostore/frasqueira-grande-arredondada-xadrez.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  {
+   "key": "porta-pratos",
+   "name": "Porta pratos e bag de mão",
+   "items": [
+    {
+     "name": "Porta pratos · matelassê",
+     "img": "images/ecostore/porta-pratos-matelasse.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Porta pratos · couro ecológico",
+     "img": "images/ecostore/porta-pratos-couro-ecologico.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Porta pratos · xadrez",
+     "img": "images/ecostore/porta-pratos-xadrez.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Bag de mão · couro ecológico",
+     "img": "images/ecostore/bag-de-mao-couro-ecologico.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  {
+   "key": "recursos",
+   "name": "Recursos pedagógicos",
+   "items": [
+    {
+     "name": "Mala lúdica para contação de histórias",
+     "img": "images/ecostore/mala-ludica-para-contacao-de-historias.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Jogo de fantoches grandes",
+     "img": "images/ecostore/jogo-de-fantoches-grandes.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Luvas pedagógicas",
+     "img": "images/ecostore/luvas-pedagogicas.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Dedoches · animais",
+     "img": "images/ecostore/dedoches-animais.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Dedoches · famílias",
+     "img": "images/ecostore/dedoches-familias.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Avental pedagógico",
+     "img": "images/ecostore/avental-pedagogico.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Saia literária gigante",
+     "img": "images/ecostore/saia-literaria-gigante.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  },
+  {
+   "key": "alunos",
+   "name": "Materiais para alunos",
+   "items": [
+    {
+     "name": "Kit do aluno personalizado com o município",
+     "img": "images/ecostore/kit-do-aluno-personalizado-com-o-municipio.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Cadernos em capa forte",
+     "img": "images/ecostore/cadernos-em-capa-forte.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Pasta ecológica completa",
+     "img": "images/ecostore/pasta-ecologica-completa.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Pasta polionda em PP ecológico",
+     "img": "images/ecostore/pasta-polionda-em-pp-ecologico.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Cadernos em capa PP ecológica",
+     "img": "images/ecostore/cadernos-em-capa-pp-ecologica.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "name": "Agenda escolar",
+     "img": "images/ecostore/agenda-escolar.webp",
+     "w": 900,
+     "h": 900
+    }
+   ]
+  }
+ ]
+}

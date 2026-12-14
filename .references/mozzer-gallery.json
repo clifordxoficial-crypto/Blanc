@@ -1,0 +1,1280 @@
+{
+ "groups": [
+  {
+   "key": "educativos",
+   "name": "Educativos e Alfabetização",
+   "items": [
+    {
+     "name": "Painel Meu 1º Mapa do Mundo",
+     "img": "images/mozzer/painel-meu-1o-mapa-do-mundo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 4
+    },
+    {
+     "name": "Q.C. Mapa-Múndi Gigante",
+     "img": "images/mozzer/q-c-mapa-mundi-gigante.webp",
+     "w": 900,
+     "h": 900,
+     "page": 4
+    },
+    {
+     "name": "Q.C. Biomas do Brasil",
+     "img": "images/mozzer/q-c-biomas-do-brasil.webp",
+     "w": 900,
+     "h": 900,
+     "page": 4
+    },
+    {
+     "name": "Alfabeto Centopeia",
+     "img": "images/mozzer/alfabeto-centopeia.webp",
+     "w": 900,
+     "h": 900,
+     "page": 5
+    },
+    {
+     "name": "Tabuleiro Matemático · Tabuada de 1 a 10",
+     "img": "images/mozzer/tabuleiro-matematico-tabuada-de-1-a-10.webp",
+     "w": 900,
+     "h": 900,
+     "page": 5
+    },
+    {
+     "name": "Q.C. Alfabeto em Libras",
+     "img": "images/mozzer/q-c-alfabeto-em-libras.webp",
+     "w": 900,
+     "h": 900,
+     "page": 6
+    },
+    {
+     "name": "Q.C. Números em Libras",
+     "img": "images/mozzer/q-c-numeros-em-libras.webp",
+     "w": 900,
+     "h": 900,
+     "page": 6
+    },
+    {
+     "name": "Q.C. Números Animados",
+     "img": "images/mozzer/q-c-numeros-animados.webp",
+     "w": 900,
+     "h": 900,
+     "page": 6
+    },
+    {
+     "name": "Partes do Corpo Humano",
+     "img": "images/mozzer/partes-do-corpo-humano.webp",
+     "w": 900,
+     "h": 900,
+     "page": 7
+    },
+    {
+     "name": "Sistemas do Corpo Humano",
+     "img": "images/mozzer/sistemas-do-corpo-humano.webp",
+     "w": 900,
+     "h": 900,
+     "page": 7
+    },
+    {
+     "name": "Brincando de Vestir",
+     "img": "images/mozzer/brincando-de-vestir.webp",
+     "w": 900,
+     "h": 900,
+     "page": 8
+    },
+    {
+     "name": "Relógio Didático",
+     "img": "images/mozzer/relogio-didatico.webp",
+     "w": 900,
+     "h": 900,
+     "page": 9
+    },
+    {
+     "name": "Painel do Sistema Solar",
+     "img": "images/mozzer/painel-do-sistema-solar.webp",
+     "w": 900,
+     "h": 900,
+     "page": 9
+    },
+    {
+     "name": "Q.C. Famílias & Filhotes",
+     "img": "images/mozzer/q-c-familias-filhotes.webp",
+     "w": 900,
+     "h": 900,
+     "page": 11
+    },
+    {
+     "name": "Alinhavos Natureza",
+     "img": "images/mozzer/alinhavos-natureza.webp",
+     "w": 900,
+     "h": 900,
+     "page": 11
+    },
+    {
+     "name": "Q.C. Mapa do Brasil",
+     "img": "images/mozzer/q-c-mapa-do-brasil.webp",
+     "w": 900,
+     "h": 900,
+     "page": 13
+    },
+    {
+     "name": "Stencil Aprendendo Escrever",
+     "img": "images/mozzer/stencil-aprendendo-escrever.webp",
+     "w": 900,
+     "h": 900,
+     "page": 14
+    },
+    {
+     "name": "Stencil Aprendendo Desenhar",
+     "img": "images/mozzer/stencil-aprendendo-desenhar.webp",
+     "w": 900,
+     "h": 900,
+     "page": 14
+    },
+    {
+     "name": "Stencil Réguas Montessori",
+     "img": "images/mozzer/stencil-reguas-montessori.webp",
+     "w": 900,
+     "h": 900,
+     "page": 15
+    },
+    {
+     "name": "Q.C. Alfabeto Animado",
+     "img": "images/mozzer/q-c-alfabeto-animado.webp",
+     "w": 900,
+     "h": 900,
+     "page": 15
+    },
+    {
+     "name": "Descobrindo Sílabas",
+     "img": "images/mozzer/descobrindo-silabas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 16
+    },
+    {
+     "name": "Descobrindo Números",
+     "img": "images/mozzer/descobrindo-numeros.webp",
+     "w": 900,
+     "h": 900,
+     "page": 17
+    },
+    {
+     "name": "Descobrindo Matemática",
+     "img": "images/mozzer/descobrindo-matematica.webp",
+     "w": 900,
+     "h": 900,
+     "page": 17
+    },
+    {
+     "name": "Descobrindo Profissões",
+     "img": "images/mozzer/descobrindo-profissoes.webp",
+     "w": 900,
+     "h": 900,
+     "page": 17
+    },
+    {
+     "name": "Conhecendo os Animais · Onde Vivem",
+     "img": "images/mozzer/conhecendo-os-animais-onde-vivem.webp",
+     "w": 900,
+     "h": 900,
+     "page": 18
+    },
+    {
+     "name": "Conhecendo os Animais · O Que Comem",
+     "img": "images/mozzer/conhecendo-os-animais-o-que-comem.webp",
+     "w": 900,
+     "h": 900,
+     "page": 18
+    },
+    {
+     "name": "Conhecendo os Animais · Pais e Filhotes",
+     "img": "images/mozzer/conhecendo-os-animais-pais-e-filhotes.webp",
+     "w": 900,
+     "h": 900,
+     "page": 18
+    },
+    {
+     "name": "Q.C. Sombras dos Bichos",
+     "img": "images/mozzer/q-c-sombras-dos-bichos.webp",
+     "w": 900,
+     "h": 900,
+     "page": 19
+    },
+    {
+     "name": "Q.C. Jogo dos Opostos",
+     "img": "images/mozzer/q-c-jogo-dos-opostos.webp",
+     "w": 900,
+     "h": 900,
+     "page": 19
+    },
+    {
+     "name": "Q.C. Cores & Associações",
+     "img": "images/mozzer/q-c-cores-associacoes.webp",
+     "w": 900,
+     "h": 900,
+     "page": 20
+    },
+    {
+     "name": "Q.C. Conta & Monta Números",
+     "img": "images/mozzer/q-c-conta-monta-numeros.webp",
+     "w": 900,
+     "h": 900,
+     "page": 20
+    },
+    {
+     "name": "Q.C. Brinca & Monta Vogais",
+     "img": "images/mozzer/q-c-brinca-monta-vogais.webp",
+     "w": 900,
+     "h": 900,
+     "page": 21
+    },
+    {
+     "name": "Kit Colorir e Brincar · Animais",
+     "img": "images/mozzer/kit-colorir-e-brincar-animais.webp",
+     "w": 900,
+     "h": 900,
+     "page": 22
+    },
+    {
+     "name": "Kit Colorir e Brincar · Dinos",
+     "img": "images/mozzer/kit-colorir-e-brincar-dinos.webp",
+     "w": 900,
+     "h": 900,
+     "page": 22
+    },
+    {
+     "name": "Kit Colorir e Brincar · Meios de Transporte",
+     "img": "images/mozzer/kit-colorir-e-brincar-meios-de-transporte.webp",
+     "w": 900,
+     "h": 900,
+     "page": 22
+    },
+    {
+     "name": "Quebra-Cabeça Soletrar · Sítio",
+     "img": "images/mozzer/quebra-cabeca-soletrar-sitio.webp",
+     "w": 900,
+     "h": 900,
+     "page": 23
+    },
+    {
+     "name": "Quebra-Cabeça Soletrar · Bichinhos",
+     "img": "images/mozzer/quebra-cabeca-soletrar-bichinhos.webp",
+     "w": 900,
+     "h": 900,
+     "page": 23
+    },
+    {
+     "name": "Quebra-Cabeça Soletrar · Frutas",
+     "img": "images/mozzer/quebra-cabeca-soletrar-frutas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 23
+    },
+    {
+     "name": "Letras · 40 peças",
+     "img": "images/mozzer/letras-40-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 24
+    },
+    {
+     "name": "Letras · 80 peças",
+     "img": "images/mozzer/letras-80-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 24
+    },
+    {
+     "name": "Letras · 160 peças",
+     "img": "images/mozzer/letras-160-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 24
+    },
+    {
+     "name": "Letras e Números · 80 peças",
+     "img": "images/mozzer/letras-e-numeros-80-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 25
+    },
+    {
+     "name": "Bingo Letras",
+     "img": "images/mozzer/bingo-letras.webp",
+     "w": 900,
+     "h": 900,
+     "page": 25
+    },
+    {
+     "name": "Números · 40 peças",
+     "img": "images/mozzer/numeros-40-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 25
+    }
+   ]
+  },
+  {
+   "key": "escolares",
+   "name": "Escolares, Louças e Quadros",
+   "items": [
+    {
+     "name": "Lousa Risque e Rabisque · Branca de Neve",
+     "img": "images/mozzer/lousa-risque-e-rabisque-branca-de-neve.webp",
+     "w": 900,
+     "h": 900,
+     "page": 26
+    },
+    {
+     "name": "Lousa Risque e Rabisque · Os Três Porquinhos",
+     "img": "images/mozzer/lousa-risque-e-rabisque-os-tres-porquinhos.webp",
+     "w": 900,
+     "h": 900,
+     "page": 26
+    },
+    {
+     "name": "Lousa Risque e Rabisque · Dinossauros",
+     "img": "images/mozzer/lousa-risque-e-rabisque-dinossauros.webp",
+     "w": 900,
+     "h": 900,
+     "page": 26
+    },
+    {
+     "name": "Kit de Pintura · Branca de Neve",
+     "img": "images/mozzer/kit-de-pintura-branca-de-neve.webp",
+     "w": 900,
+     "h": 900,
+     "page": 27
+    },
+    {
+     "name": "Kit de Pintura · A Pequena Sereia",
+     "img": "images/mozzer/kit-de-pintura-a-pequena-sereia.webp",
+     "w": 900,
+     "h": 900,
+     "page": 27
+    },
+    {
+     "name": "Kit de Pintura · Dinos",
+     "img": "images/mozzer/kit-de-pintura-dinos.webp",
+     "w": 900,
+     "h": 900,
+     "page": 27
+    },
+    {
+     "name": "Apagador Simples",
+     "img": "images/mozzer/apagador-simples.webp",
+     "w": 900,
+     "h": 900,
+     "page": 28
+    },
+    {
+     "name": "Apagador para Quadro",
+     "img": "images/mozzer/apagador-para-quadro.webp",
+     "w": 900,
+     "h": 900,
+     "page": 28
+    },
+    {
+     "name": "Apagador para Quadro com Porta Giz",
+     "img": "images/mozzer/apagador-para-quadro-com-porta-giz.webp",
+     "w": 900,
+     "h": 900,
+     "page": 28
+    },
+    {
+     "name": "Cavalete Tripé para Quadros",
+     "img": "images/mozzer/cavalete-tripe-para-quadros.webp",
+     "w": 900,
+     "h": 900,
+     "page": 28
+    },
+    {
+     "name": "Quadro Verde",
+     "img": "images/mozzer/quadro-verde.webp",
+     "w": 900,
+     "h": 900,
+     "page": 28
+    },
+    {
+     "name": "Quadro Branco",
+     "img": "images/mozzer/quadro-branco.webp",
+     "w": 900,
+     "h": 900,
+     "page": 29
+    }
+   ]
+  },
+  {
+   "key": "tabuleiros",
+   "name": "Jogos de Tabuleiro e Cartas",
+   "items": [
+    {
+     "name": "Rummi Game",
+     "img": "images/mozzer/rummi-game.webp",
+     "w": 900,
+     "h": 900,
+     "page": 30
+    },
+    {
+     "name": "Cruza Palavras 2 em 1",
+     "img": "images/mozzer/cruza-palavras-2-em-1.webp",
+     "w": 900,
+     "h": 900,
+     "page": 31
+    },
+    {
+     "name": "Crosswords",
+     "img": "images/mozzer/crosswords.webp",
+     "w": 900,
+     "h": 900,
+     "page": 31
+    },
+    {
+     "name": "Jogo Xadrez e Damas Escolar",
+     "img": "images/mozzer/jogo-xadrez-e-damas-escolar.webp",
+     "w": 900,
+     "h": 900,
+     "page": 32
+    },
+    {
+     "name": "Xadrez Oficial",
+     "img": "images/mozzer/xadrez-oficial.webp",
+     "w": 900,
+     "h": 900,
+     "page": 32
+    },
+    {
+     "name": "Jogo Xadrez Escolar",
+     "img": "images/mozzer/jogo-xadrez-escolar.webp",
+     "w": 900,
+     "h": 900,
+     "page": 32
+    },
+    {
+     "name": "Jogo da Trilha · Sacola",
+     "img": "images/mozzer/jogo-da-trilha-sacola.webp",
+     "w": 900,
+     "h": 900,
+     "page": 33
+    },
+    {
+     "name": "Jogo de Ludo · Sacola",
+     "img": "images/mozzer/jogo-de-ludo-sacola.webp",
+     "w": 900,
+     "h": 900,
+     "page": 33
+    },
+    {
+     "name": "Jogo de Damas · Sacola",
+     "img": "images/mozzer/jogo-de-damas-sacola.webp",
+     "w": 900,
+     "h": 900,
+     "page": 33
+    },
+    {
+     "name": "Jogo de Xadrez · Sacola",
+     "img": "images/mozzer/jogo-de-xadrez-sacola.webp",
+     "w": 900,
+     "h": 900,
+     "page": 33
+    },
+    {
+     "name": "Jogo 6 em 1",
+     "img": "images/mozzer/jogo-6-em-1.webp",
+     "w": 900,
+     "h": 900,
+     "page": 34
+    },
+    {
+     "name": "Jogo de Damas e Trilha",
+     "img": "images/mozzer/jogo-de-damas-e-trilha.webp",
+     "w": 900,
+     "h": 900,
+     "page": 35
+    },
+    {
+     "name": "Jogo de Damas e Ludo",
+     "img": "images/mozzer/jogo-de-damas-e-ludo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 35
+    },
+    {
+     "name": "Jogo 4 em 1",
+     "img": "images/mozzer/jogo-4-em-1.webp",
+     "w": 900,
+     "h": 900,
+     "page": 35
+    }
+   ]
+  },
+  {
+   "key": "construcao",
+   "name": "Jogos de Construção e Estratégia",
+   "items": [
+    {
+     "name": "Pega Varetas",
+     "img": "images/mozzer/pega-varetas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 36
+    },
+    {
+     "name": "Tangram Colors",
+     "img": "images/mozzer/tangram-colors.webp",
+     "w": 900,
+     "h": 900,
+     "page": 36
+    },
+    {
+     "name": "Tangram Desafio",
+     "img": "images/mozzer/tangram-desafio.webp",
+     "w": 900,
+     "h": 900,
+     "page": 36
+    },
+    {
+     "name": "Blocos Coloridos · 40, 70 e 100 peças",
+     "img": "images/mozzer/blocos-coloridos-40-70-e-100-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 37
+    },
+    {
+     "name": "Plaquetas Desafio",
+     "img": "images/mozzer/plaquetas-desafio.webp",
+     "w": 900,
+     "h": 900,
+     "page": 38
+    },
+    {
+     "name": "Plaquetas Colors",
+     "img": "images/mozzer/plaquetas-colors.webp",
+     "w": 900,
+     "h": 900,
+     "page": 38
+    },
+    {
+     "name": "Plaquetas de Montar · 40, 80 e 120 peças",
+     "img": "images/mozzer/plaquetas-de-montar-40-80-e-120-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 39
+    },
+    {
+     "name": "Construtor · 40, 80 e 120 peças",
+     "img": "images/mozzer/construtor-40-80-e-120-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 40
+    },
+    {
+     "name": "Construtor Colorir e Brincar",
+     "img": "images/mozzer/construtor-colorir-e-brincar.webp",
+     "w": 900,
+     "h": 900,
+     "page": 41
+    },
+    {
+     "name": "Torre Lúdica · Animais",
+     "img": "images/mozzer/torre-ludica-animais.webp",
+     "w": 900,
+     "h": 900,
+     "page": 42
+    },
+    {
+     "name": "Torre Lúdica · Clássica",
+     "img": "images/mozzer/torre-ludica-classica.webp",
+     "w": 900,
+     "h": 900,
+     "page": 42
+    },
+    {
+     "name": "Castelo das Fadas",
+     "img": "images/mozzer/castelo-das-fadas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 43
+    },
+    {
+     "name": "Castelo do Príncipe",
+     "img": "images/mozzer/castelo-do-principe.webp",
+     "w": 900,
+     "h": 900,
+     "page": 43
+    },
+    {
+     "name": "Torre Equilíbrio Clássica · 54 peças",
+     "img": "images/mozzer/torre-equilibrio-classica-54-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 44
+    },
+    {
+     "name": "Torre Equilíbrio Cores · 69 peças",
+     "img": "images/mozzer/torre-equilibrio-cores-69-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 44
+    },
+    {
+     "name": "Torre Equilíbrio Pro · 54 peças",
+     "img": "images/mozzer/torre-equilibrio-pro-54-pecas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 45
+    }
+   ]
+  },
+  {
+   "key": "lazer",
+   "name": "Lazer e Desenvolvimento",
+   "items": [
+    {
+     "name": "Balanço Grande",
+     "img": "images/mozzer/balanco-grande.webp",
+     "w": 900,
+     "h": 900,
+     "page": 46
+    },
+    {
+     "name": "Balanço Cavalinho",
+     "img": "images/mozzer/balanco-cavalinho.webp",
+     "w": 900,
+     "h": 900,
+     "page": 46
+    },
+    {
+     "name": "Balanço Bebê · Rosa",
+     "img": "images/mozzer/balanco-bebe-rosa.webp",
+     "w": 900,
+     "h": 900,
+     "page": 47
+    }
+   ]
+  },
+  {
+   "key": "esportes",
+   "name": "Esportes e Recreativos",
+   "items": [
+    {
+     "name": "Jogo Gol a Gol",
+     "img": "images/mozzer/jogo-gol-a-gol.webp",
+     "w": 900,
+     "h": 900,
+     "page": 48
+    },
+    {
+     "name": "Jogo Dedobol / Peleteco",
+     "img": "images/mozzer/jogo-dedobol-peleteco.webp",
+     "w": 900,
+     "h": 900,
+     "page": 48
+    },
+    {
+     "name": "Jogo de Botão · Solapa com 1 Time",
+     "img": "images/mozzer/jogo-de-botao-solapa-com-1-time.webp",
+     "w": 900,
+     "h": 900,
+     "page": 48
+    },
+    {
+     "name": "Jogo de Botão · Caixa com 2 Times",
+     "img": "images/mozzer/jogo-de-botao-caixa-com-2-times.webp",
+     "w": 900,
+     "h": 900,
+     "page": 48
+    },
+    {
+     "name": "Campo Futebol de Botão · 40 × 60 cm",
+     "img": "images/mozzer/campo-futebol-de-botao-40-60-cm.webp",
+     "w": 900,
+     "h": 900,
+     "page": 49
+    },
+    {
+     "name": "Campo Futebol de Botão · 60 × 90 cm",
+     "img": "images/mozzer/campo-futebol-de-botao-60-90-cm.webp",
+     "w": 900,
+     "h": 900,
+     "page": 49
+    },
+    {
+     "name": "Tabela de Basquete",
+     "img": "images/mozzer/tabela-de-basquete.webp",
+     "w": 900,
+     "h": 900,
+     "page": 50
+    },
+    {
+     "name": "Tabela de Basquete · Free Style",
+     "img": "images/mozzer/tabela-de-basquete-free-style.webp",
+     "w": 900,
+     "h": 900,
+     "page": 50
+    },
+    {
+     "name": "Kit Ping-Pong",
+     "img": "images/mozzer/kit-ping-pong.webp",
+     "w": 900,
+     "h": 900,
+     "page": 51
+    },
+    {
+     "name": "Jogo Ping-Pong",
+     "img": "images/mozzer/jogo-ping-pong.webp",
+     "w": 900,
+     "h": 900,
+     "page": 51
+    },
+    {
+     "name": "Kit de Tacos / Bets · Sport Time",
+     "img": "images/mozzer/kit-de-tacos-bets-sport-time.webp",
+     "w": 900,
+     "h": 900,
+     "page": 52
+    },
+    {
+     "name": "Jogo de Frescobol · Sport Time",
+     "img": "images/mozzer/jogo-de-frescobol-sport-time.webp",
+     "w": 900,
+     "h": 900,
+     "page": 52
+    }
+   ]
+  },
+  {
+   "key": "dominos",
+   "name": "Dominós e Memórias",
+   "items": [
+    {
+     "name": "Dominó Tradicional · Plástico (estojo)",
+     "img": "images/mozzer/domino-tradicional-plastico-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 53
+    },
+    {
+     "name": "Dominó Tradicional · Madeira (estojo)",
+     "img": "images/mozzer/domino-tradicional-madeira-estojo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 53
+    },
+    {
+     "name": "Dominó Desenho e Escrita",
+     "img": "images/mozzer/domino-desenho-e-escrita.webp",
+     "w": 900,
+     "h": 900,
+     "page": 54
+    },
+    {
+     "name": "Dominó Animais",
+     "img": "images/mozzer/domino-animais.webp",
+     "w": 900,
+     "h": 900,
+     "page": 54
+    },
+    {
+     "name": "Dominó Animais · Em Inglês",
+     "img": "images/mozzer/domino-animais-em-ingles.webp",
+     "w": 900,
+     "h": 900,
+     "page": 54
+    },
+    {
+     "name": "Dominó Dinos",
+     "img": "images/mozzer/domino-dinos.webp",
+     "w": 900,
+     "h": 900,
+     "page": 54
+    },
+    {
+     "name": "Dominó Alfabeto A ao Z",
+     "img": "images/mozzer/domino-alfabeto-a-ao-z.webp",
+     "w": 900,
+     "h": 900,
+     "page": 54
+    },
+    {
+     "name": "Dominó Frutas e Cores",
+     "img": "images/mozzer/domino-frutas-e-cores.webp",
+     "w": 900,
+     "h": 900,
+     "page": 54
+    },
+    {
+     "name": "Memória Baby · Cores e Emoções",
+     "img": "images/mozzer/memoria-baby-cores-e-emocoes.webp",
+     "w": 900,
+     "h": 900,
+     "page": 56
+    },
+    {
+     "name": "Memória Baby · Carinhas de Animais",
+     "img": "images/mozzer/memoria-baby-carinhas-de-animais.webp",
+     "w": 900,
+     "h": 900,
+     "page": 56
+    },
+    {
+     "name": "Memória Baby · Natureza Encantada",
+     "img": "images/mozzer/memoria-baby-natureza-encantada.webp",
+     "w": 900,
+     "h": 900,
+     "page": 56
+    },
+    {
+     "name": "Memória em Blocos · Baby Farm",
+     "img": "images/mozzer/memoria-em-blocos-baby-farm.webp",
+     "w": 900,
+     "h": 900,
+     "page": 57
+    },
+    {
+     "name": "Memória em Blocos · Baby Pets",
+     "img": "images/mozzer/memoria-em-blocos-baby-pets.webp",
+     "w": 900,
+     "h": 900,
+     "page": 57
+    },
+    {
+     "name": "Memória em Blocos · Baby Zoo",
+     "img": "images/mozzer/memoria-em-blocos-baby-zoo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 57
+    },
+    {
+     "name": "Memória Dinos",
+     "img": "images/mozzer/memoria-dinos.webp",
+     "w": 900,
+     "h": 900,
+     "page": 58
+    },
+    {
+     "name": "Memória Cores · Trilíngue",
+     "img": "images/mozzer/memoria-cores-trilingue.webp",
+     "w": 900,
+     "h": 900,
+     "page": 58
+    },
+    {
+     "name": "Memória Animais · Trilíngue",
+     "img": "images/mozzer/memoria-animais-trilingue.webp",
+     "w": 900,
+     "h": 900,
+     "page": 58
+    },
+    {
+     "name": "Memória Animais",
+     "img": "images/mozzer/memoria-animais.webp",
+     "w": 900,
+     "h": 900,
+     "page": 58
+    },
+    {
+     "name": "Memória Fazendinha",
+     "img": "images/mozzer/memoria-fazendinha.webp",
+     "w": 900,
+     "h": 900,
+     "page": 58
+    },
+    {
+     "name": "Memória Frutas",
+     "img": "images/mozzer/memoria-frutas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 58
+    }
+   ]
+  },
+  {
+   "key": "quebra-cabecas",
+   "name": "Quebra-Cabeças",
+   "items": [
+    {
+     "name": "Meu 1º Quebra-Cabeça",
+     "img": "images/mozzer/meu-1o-quebra-cabeca.webp",
+     "w": 900,
+     "h": 900,
+     "page": 60
+    },
+    {
+     "name": "Q.C. Animais & Sons da Fazenda",
+     "img": "images/mozzer/q-c-animais-sons-da-fazenda.webp",
+     "w": 900,
+     "h": 900,
+     "page": 60
+    },
+    {
+     "name": "Q.C. Monta Bichos",
+     "img": "images/mozzer/q-c-monta-bichos.webp",
+     "w": 900,
+     "h": 900,
+     "page": 61
+    },
+    {
+     "name": "Q.C. Dinos",
+     "img": "images/mozzer/q-c-dinos.webp",
+     "w": 900,
+     "h": 900,
+     "page": 62
+    },
+    {
+     "name": "Q.C. Cuidando da Natureza",
+     "img": "images/mozzer/q-c-cuidando-da-natureza.webp",
+     "w": 900,
+     "h": 900,
+     "page": 62
+    },
+    {
+     "name": "Q.C. Estações do Ano",
+     "img": "images/mozzer/q-c-estacoes-do-ano.webp",
+     "w": 900,
+     "h": 900,
+     "page": 62
+    },
+    {
+     "name": "Q.C. Cinderela",
+     "img": "images/mozzer/q-c-cinderela.webp",
+     "w": 900,
+     "h": 900,
+     "page": 62
+    },
+    {
+     "name": "Q.C. Branca de Neve",
+     "img": "images/mozzer/q-c-branca-de-neve.webp",
+     "w": 900,
+     "h": 900,
+     "page": 62
+    },
+    {
+     "name": "Q.C. Os Três Porquinhos",
+     "img": "images/mozzer/q-c-os-tres-porquinhos.webp",
+     "w": 900,
+     "h": 900,
+     "page": 62
+    },
+    {
+     "name": "Q.C. em Blocos · Fazenda",
+     "img": "images/mozzer/q-c-em-blocos-fazenda.webp",
+     "w": 900,
+     "h": 900,
+     "page": 64
+    },
+    {
+     "name": "Quebra-Cabeça em Blocos · Fundo do Mar",
+     "img": "images/mozzer/quebra-cabeca-em-blocos-fundo-do-mar.webp",
+     "w": 900,
+     "h": 900,
+     "page": 65
+    },
+    {
+     "name": "Quebra-Cabeça em Blocos · Dinos",
+     "img": "images/mozzer/quebra-cabeca-em-blocos-dinos.webp",
+     "w": 900,
+     "h": 900,
+     "page": 65
+    },
+    {
+     "name": "Quebra-Cabeça em Blocos · Pets",
+     "img": "images/mozzer/quebra-cabeca-em-blocos-pets.webp",
+     "w": 900,
+     "h": 900,
+     "page": 65
+    }
+   ]
+  },
+  {
+   "key": "faz-de-conta",
+   "name": "Faz de Conta e Casinhas",
+   "items": [
+    {
+     "name": "Casinha de Bonecas · Sweet Home",
+     "img": "images/mozzer/casinha-de-bonecas-sweet-home.webp",
+     "w": 900,
+     "h": 900,
+     "page": 66
+    },
+    {
+     "name": "Casinha · Yellow House",
+     "img": "images/mozzer/casinha-yellow-house.webp",
+     "w": 900,
+     "h": 900,
+     "page": 67
+    },
+    {
+     "name": "Fogão Super Chef · Rosa",
+     "img": "images/mozzer/fogao-super-chef-rosa.webp",
+     "w": 900,
+     "h": 900,
+     "page": 68
+    },
+    {
+     "name": "Geladeira Super Lux · Rosa",
+     "img": "images/mozzer/geladeira-super-lux-rosa.webp",
+     "w": 900,
+     "h": 900,
+     "page": 68
+    }
+   ]
+  },
+  {
+   "key": "playsets",
+   "name": "Playsets e Carrinhos",
+   "items": [
+    {
+     "name": "Car Service · Postinho e Garagem",
+     "img": "images/mozzer/car-service-postinho-e-garagem.webp",
+     "w": 900,
+     "h": 900,
+     "page": 70
+    },
+    {
+     "name": "Painel Expositor · 20 Carrinhos",
+     "img": "images/mozzer/painel-expositor-20-carrinhos.webp",
+     "w": 900,
+     "h": 900,
+     "page": 71
+    },
+    {
+     "name": "Painel Expositor · 35 Carrinhos",
+     "img": "images/mozzer/painel-expositor-35-carrinhos.webp",
+     "w": 900,
+     "h": 900,
+     "page": 71
+    },
+    {
+     "name": "Fazendinha · Mix (Caixa Mista)",
+     "img": "images/mozzer/fazendinha-mix-caixa-mista.webp",
+     "w": 900,
+     "h": 900,
+     "page": 72
+    },
+    {
+     "name": "Fazendinha · Celeiro",
+     "img": "images/mozzer/fazendinha-celeiro.webp",
+     "w": 900,
+     "h": 900,
+     "page": 73
+    },
+    {
+     "name": "Fazendinha · Casa e Moinho",
+     "img": "images/mozzer/fazendinha-casa-e-moinho.webp",
+     "w": 900,
+     "h": 900,
+     "page": 73
+    },
+    {
+     "name": "Fazendinha · Estábulo",
+     "img": "images/mozzer/fazendinha-estabulo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 73
+    },
+    {
+     "name": "Playset · Sítio Feliz",
+     "img": "images/mozzer/playset-sitio-feliz.webp",
+     "w": 900,
+     "h": 900,
+     "page": 74
+    },
+    {
+     "name": "Playset · Zoo",
+     "img": "images/mozzer/playset-zoo.webp",
+     "w": 900,
+     "h": 900,
+     "page": 74
+    },
+    {
+     "name": "Playset · Dinos Park",
+     "img": "images/mozzer/playset-dinos-park.webp",
+     "w": 900,
+     "h": 900,
+     "page": 75
+    },
+    {
+     "name": "Playset · Reino Animal",
+     "img": "images/mozzer/playset-reino-animal.webp",
+     "w": 900,
+     "h": 900,
+     "page": 75
+    },
+    {
+     "name": "Casinha Didática",
+     "img": "images/mozzer/casinha-didatica.webp",
+     "w": 900,
+     "h": 900,
+     "page": 76
+    },
+    {
+     "name": "Super Cubo Didático",
+     "img": "images/mozzer/super-cubo-didatico.webp",
+     "w": 900,
+     "h": 900,
+     "page": 76
+    }
+   ]
+  },
+  {
+   "key": "primeira-infancia",
+   "name": "Primeira Infância e Musical",
+   "items": [
+    {
+     "name": "Cubo Didático · Mix (Caixa Mista)",
+     "img": "images/mozzer/cubo-didatico-mix-caixa-mista.webp",
+     "w": 900,
+     "h": 900,
+     "page": 77
+    },
+    {
+     "name": "Cubo Didático · Formas Geométricas",
+     "img": "images/mozzer/cubo-didatico-formas-geometricas.webp",
+     "w": 900,
+     "h": 900,
+     "page": 77
+    },
+    {
+     "name": "Cubo Didático · Letras",
+     "img": "images/mozzer/cubo-didatico-letras.webp",
+     "w": 900,
+     "h": 900,
+     "page": 77
+    },
+    {
+     "name": "Cubo Didático · Números",
+     "img": "images/mozzer/cubo-didatico-numeros.webp",
+     "w": 900,
+     "h": 900,
+     "page": 77
+    },
+    {
+     "name": "Animais Didáticos · Elefante",
+     "img": "images/mozzer/animais-didaticos-elefante.webp",
+     "w": 900,
+     "h": 900,
+     "page": 78
+    },
+    {
+     "name": "Animais Didáticos · Tartaruga",
+     "img": "images/mozzer/animais-didaticos-tartaruga.webp",
+     "w": 900,
+     "h": 900,
+     "page": 79
+    },
+    {
+     "name": "Animais Didáticos · Girafa",
+     "img": "images/mozzer/animais-didaticos-girafa.webp",
+     "w": 900,
+     "h": 900,
+     "page": 79
+    },
+    {
+     "name": "Animais Didáticos · Porquinho",
+     "img": "images/mozzer/animais-didaticos-porquinho.webp",
+     "w": 900,
+     "h": 900,
+     "page": 79
+    },
+    {
+     "name": "Xilofone Infantil",
+     "img": "images/mozzer/xilofone-infantil.webp",
+     "w": 900,
+     "h": 900,
+     "page": 80
+    },
+    {
+     "name": "Xilofone Little Cat",
+     "img": "images/mozzer/xilofone-little-cat.webp",
+     "w": 900,
+     "h": 900,
+     "page": 80
+    },
+    {
+     "name": "Xilofone Little Lion",
+     "img": "images/mozzer/xilofone-little-lion.webp",
+     "w": 900,
+     "h": 900,
+     "page": 80
+    },
+    {
+     "name": "Mesinha Didática 2 em 1",
+     "img": "images/mozzer/mesinha-didatica-2-em-1.webp",
+     "w": 900,
+     "h": 900,
+     "page": 81
+    }
+   ]
+  },
+  {
+   "key": "moveis",
+   "name": "Móveis Infantis e Montessori",
+   "items": [
+    {
+     "name": "Cavalinho Gangorra Montessori",
+     "img": "images/mozzer/cavalinho-gangorra-montessori.webp",
+     "w": 900,
+     "h": 900,
+     "page": 10
+    },
+    {
+     "name": "Escorregador Montessori",
+     "img": "images/mozzer/escorregador-montessori.webp",
+     "w": 900,
+     "h": 900,
+     "page": 82
+    },
+    {
+     "name": "Conjunto Mesa e Cadeira Cubo Montessori",
+     "img": "images/mozzer/conjunto-mesa-e-cadeira-cubo-montessori.webp",
+     "w": 900,
+     "h": 900,
+     "page": 86
+    },
+    {
+     "name": "Gangorra Pikler",
+     "img": "images/mozzer/gangorra-pikler.webp",
+     "w": 900,
+     "h": 900,
+     "page": 84
+    },
+    {
+     "name": "Torre de Aprendizagem Montessori",
+     "img": "images/mozzer/torre-de-aprendizagem-montessori.webp",
+     "w": 900,
+     "h": 900,
+     "page": 85
+    },
+    {
+     "name": "Régua de Crescimento · Girafa",
+     "img": "images/mozzer/regua-de-crescimento-girafa.webp",
+     "w": 900,
+     "h": 900,
+     "page": 83
+    },
+    {
+     "name": "Régua de Crescimento · Dino",
+     "img": "images/mozzer/regua-de-crescimento-dino.webp",
+     "w": 900,
+     "h": 900,
+     "page": 83
+    },
+    {
+     "name": "Cadeira Cubo Montessori",
+     "img": "images/mozzer/cadeira-cubo-montessori.webp",
+     "w": 900,
+     "h": 900,
+     "page": 87
+    },
+    {
+     "name": "Escadinha Montessori",
+     "img": "images/mozzer/escadinha-montessori.webp",
+     "w": 900,
+     "h": 900,
+     "page": 87
+    }
+   ]
+  }
+ ]
+}
