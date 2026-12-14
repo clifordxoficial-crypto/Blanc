@@ -376,13 +376,15 @@
      "Fichário inteligente para planejamento pedagógico",
      "Pasta de atividades e agenda administrativa",
      "Agenda personalizada para coordenação e administrativo",
-     "Planejamento de aulas / planner"
+     "Planejamento de aulas / planner",
+     "Vários blocos de layout de páginas internas"
     ]
    },
    {
     "name": "Higiene bucal",
     "page": "5",
     "items": [
+     "Necessaire personalizada · 15 × 21 cm",
      "Necessaire de higiene bucal",
      "Kit de higiene bucal avulso",
      "Necessaire + kit bucal",
@@ -396,7 +398,12 @@
      "Estojo de mão · couro ecológico",
      "Bolsa de ombro · couro ecológico",
      "Estojo grande · couro ecológico",
-     "Estojo canoa · couro ecológico"
+     "Estojo canoa · couro ecológico",
+     "Estojo de mão · matelassê",
+     "Bolsa de ombro · matelassê",
+     "Estojo grande · matelassê",
+     "Estojo canoa · matelassê",
+     "Estojos personalizados"
     ]
    },
    {
@@ -406,7 +413,9 @@
      "Bolsa vertical · matelassê",
      "Bolsa horizontal · couro ecológico",
      "Mochila executiva · couro ecológico",
-     "Mochilinha em couro ecológico"
+     "Mochilinha em couro ecológico",
+     "Bolsa vertical · couro ecológico",
+     "Bolsa horizontal · matelassê"
     ]
    },
    {
@@ -415,7 +424,19 @@
     "items": [
      "Frasqueira personalizada cristal",
      "Frasqueira · couro ecológico",
-     "Ecobags personalizadas"
+     "Ecobags personalizadas",
+     "Frasqueira · nubre",
+     "Frasqueira · matelassê"
+    ]
+   },
+   {
+    "name": "Porta pratos e bag de mão",
+    "page": "95",
+    "items": [
+     "Porta pratos · matelassê",
+     "Porta pratos · couro ecológico",
+     "Porta pratos · nubre",
+     "Bag de mão · couro ecológico"
     ]
    },
    {
@@ -426,7 +447,8 @@
      "Jogo de fantoches grandes",
      "Luvas pedagógicas",
      "Dedoches · animais",
-     "Avental pedagógico"
+     "Avental pedagógico",
+     "Sacola literária gigante"
     ]
    },
    {
@@ -438,7 +460,8 @@
      "Cartografia",
      "Linguagem",
      "Caligrafia",
-     "Agenda do aluno"
+     "Agenda do aluno",
+     "Cadernos em capa PP ecológica"
     ]
    }
   ],

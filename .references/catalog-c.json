@@ -86,23 +86,250 @@
     ]
   },
   "mozzer": {
-    "headline": "Catálogo de apoio pedagógico Grupo Mozzer com brinquedos de madeira que unem aprendizado, cuidado com o meio ambiente e desenvolvimento infantil.",
+    "headline": "Catálogo de apoio pedagógico Grupo Mozzer: brinquedos educativos de madeira e MDF que unem aprendizado, cuidado com o meio ambiente e desenvolvimento infantil — de alfabetização e jogos de tabuleiro a quebra-cabeças, faz de conta, esportes recreativos e móveis Montessori.",
     "sections": [
       {
-        "name": "Mapas e painéis",
-        "page": "4",
+        "name": "Educativos e Alfabetização",
+        "page": "05",
         "items": [
-          "PAINEL MEU 1º MAPA DO MUNDO",
-          "Q.C. MAPA-MUNDI GIGANTE",
-          "Q.C. BIOMAS DO BRASIL"
+          "Painel Meu 1º Mapa do Mundo",
+          "Q.C. Mapa-Múndi Gigante",
+          "Q.C. Biomas do Brasil",
+          "Q.C. Mapa do Brasil",
+          "Alfabeto Centopeia",
+          "Tabuleiro Matemático — Tabuada de 1 a 10",
+          "Q.C. Alfabeto em Libras",
+          "Q.C. Números em Libras",
+          "Q.C. Números Animados",
+          "Partes do Corpo Humano",
+          "Sistemas do Corpo Humano",
+          "Brincando de Vestir",
+          "Relógio Didático",
+          "Painel do Sistema Solar",
+          "Q.C. Famílias & Filhotes",
+          "Alinhavos Natureza",
+          "Stencil Aprendendo Escrever",
+          "Stencil Aprendendo Desenhar",
+          "Stencil Réguas Montessori",
+          "Q.C. Alfabeto Animado",
+          "Descobrindo Sílabas",
+          "Descobrindo Números",
+          "Descobrindo Matemática",
+          "Descobrindo Profissões",
+          "Conhecendo os Animais: Onde Vivem",
+          "Conhecendo os Animais: O Que Comem",
+          "Conhecendo os Animais: Pais e Filhotes",
+          "Q.C. Sombras dos Bichos",
+          "Q.C. Jogo dos Opostos",
+          "Q.C. Cores & Associações",
+          "Q.C. Conta & Monta Números",
+          "Q.C. Brinca & Monta Vogais",
+          "Kit Colorir e Brincar · Animais",
+          "Kit Colorir e Brincar · Dinos",
+          "Kit Colorir e Brincar · Meios de Transporte",
+          "Quebra-Cabeça Soletrar · Sítio",
+          "Quebra-Cabeça Soletrar · Bichinhos",
+          "Quebra-Cabeça Soletrar · Frutas",
+          "Letras · 40 peças",
+          "Letras · 80 peças",
+          "Letras · 160 peças",
+          "Letras e Números · 80 peças",
+          "Números · 40 peças",
+          "Bingo Letras"
         ]
       },
       {
-        "name": "Alfabetização e matemática",
-        "page": "5",
+        "name": "Escolares, Louças e Quadros",
+        "page": "18",
         "items": [
-          "ALFABETO CENTOPEIA",
-          "TABULEIRO MATEMÁTICO - TABUADA DE 1 A 10"
+          "Lousa Risque e Rabisque · Branca de Neve",
+          "Lousa Risque e Rabisque · Dinossauros",
+          "Lousa Risque e Rabisque · Os Três Porquinhos",
+          "Kit de Pintura · Branca de Neve",
+          "Kit de Pintura · A Pequena Sereia",
+          "Kit de Pintura · Dinos",
+          "Apagador Simples",
+          "Apagador para Quadro",
+          "Apagador para Quadro com Porta Giz",
+          "Cavalete Tripé para Quadros",
+          "Quadro Verde",
+          "Quadro Branco"
+        ]
+      },
+      {
+        "name": "Jogos de Tabuleiros e Cartas",
+        "page": "22",
+        "items": [
+          "Rumii Game",
+          "Cruza Palavras 2 em 1",
+          "Crosswords",
+          "Jogo Xadrez e Damas Escolar",
+          "Jogo Xadrez Escolar",
+          "Xadrez Oficial",
+          "Jogo da Trilha · Sacola",
+          "Jogo de Ludo · Sacola",
+          "Jogo de Damas · Sacola",
+          "Jogo de Xadrez · Sacola",
+          "Jogo 6 em 1",
+          "Jogo de Damas e Trilha",
+          "Jogo de Damas e Ludo",
+          "Jogo 4 em 1"
+        ]
+      },
+      {
+        "name": "Jogos de Construção e Estratégia",
+        "page": "28",
+        "items": [
+          "Blocos Coloridos · 40 peças",
+          "Blocos Coloridos · 70 peças",
+          "Blocos Coloridos · 100 peças",
+          "Plaquetas Desafio",
+          "Plaquetas Cores",
+          "Plaquetas de Montar · 40 peças",
+          "Plaquetas de Montar · 80 peças",
+          "Plaquetas de Montar · 120 peças",
+          "Construtor · 40 peças",
+          "Construtor · 80 peças",
+          "Construtor · 120 peças",
+          "Construtor Colorir e Brincar",
+          "Torre Lúdica · Animais",
+          "Torre Lúdica · Clássica",
+          "Castelo das Fadas",
+          "Castelo do Príncipe",
+          "Torre Equilíbrio Clássica · 54 peças",
+          "Torre Equilíbrio Cores · 69 peças",
+          "Torre Equilíbrio Pro · 54 peças"
+        ]
+      },
+      {
+        "name": "Lazer e Desenvolvimento",
+        "page": "38",
+        "items": [
+          "Balanço Grande",
+          "Balanço Cavalinho",
+          "Balanço Bebê · Rosa"
+        ]
+      },
+      {
+        "name": "Esportes e Recreativos",
+        "page": "40",
+        "items": [
+          "Jogo Gol a Gol",
+          "Jogo Debodol / Peleteco",
+          "Jogo de Botão · Sacola com 1 Time",
+          "Jogo de Botão · Caixa com 2 Times",
+          "Campo Futebol de Botão · 40 × 60 cm",
+          "Campo Futebol de Botão · 60 × 90 cm",
+          "Tabela de Basquete",
+          "Tabela de Basquete · Free Style",
+          "Kit Ping-Pong",
+          "Jogo Ping-Pong",
+          "Kit de Tacos / Bets · Sport Time",
+          "Jogo de Frescobol · Sport Time"
+        ]
+      },
+      {
+        "name": "Dominós e Memórias",
+        "page": "45",
+        "items": [
+          "Dominó Tradicional · Plástico (estojo)",
+          "Dominó Tradicional · Madeira (estojo)",
+          "Dominó Desenho e Escrita",
+          "Dominó Animais",
+          "Dominó Animais · Em Inglês",
+          "Dominó Dinos",
+          "Dominó Alfabeto A ao Z",
+          "Dominó Frutas e Cores",
+          "Memória Baby · Cores e Emoções",
+          "Memória Baby · Carinhas de Animais",
+          "Memória Baby · Natureza Encantada",
+          "Memória em Blocos · Baby Farm",
+          "Memória em Blocos · Baby Pets",
+          "Memória em Blocos · Baby Zoo",
+          "Memória Dinos",
+          "Memória Cores · Trilíngue",
+          "Memória Animais · Trilíngue",
+          "Memória Animais",
+          "Memória Fazendinha",
+          "Memória Frutas"
+        ]
+      },
+      {
+        "name": "Quebra-Cabeças",
+        "page": "52",
+        "items": [
+          "Meu 1º Quebra-Cabeça",
+          "Q.C. Animais & Sons da Fazenda",
+          "Q.C. Monta Bichos",
+          "Q.C. Dinos",
+          "Q.C. Cuidando da Natureza",
+          "Q.C. Estações do Ano",
+          "Q.C. Cinderela",
+          "Q.C. Branca de Neve",
+          "Q.C. Os Três Porquinhos",
+          "Q.C. em Blocos · Fazenda",
+          "Quebra-Cabeça em Blocos · Fundo do Mar",
+          "Quebra-Cabeça em Blocos · Dinos",
+          "Quebra-Cabeça em Blocos · Pets"
+        ]
+      },
+      {
+        "name": "Faz de Conta e Casinhas",
+        "page": "58",
+        "items": [
+          "Casinha de Bonecas · Sweet Home",
+          "Casinha · Yellow House",
+          "Fogão Super Chef · Rosa",
+          "Geladeira Super Lux · Rosa"
+        ]
+      },
+      {
+        "name": "Playsets e Carrinhos",
+        "page": "62",
+        "items": [
+          "Car Service · Postinho e Garagem",
+          "Painel Expositor · 20 Carrinhos",
+          "Painel Expositor · 35 Carrinhos",
+          "Fazendinha · Mix (Caixa Mista)",
+          "Fazendinha · Celeiro",
+          "Fazendinha · Casa e Moinho",
+          "Fazendinha · Estábulo",
+          "Playset · Sítio Feliz",
+          "Playset · Zoo",
+          "Playset · Dinos Park",
+          "Playset · Reino Animal",
+          "Casinha Didática",
+          "Super Cubo Didático"
+        ]
+      },
+      {
+        "name": "Primeira Infância e Musical",
+        "page": "68",
+        "items": [
+          "Cubo Didático · Mix (Caixa Mista)",
+          "Cubo Didático · Formas Geométricas",
+          "Cubo Didático · Letras",
+          "Cubo Didático · Números",
+          "Animais Didáticos · Elefante",
+          "Animais Didáticos · Tartaruga",
+          "Animais Didáticos · Girafa",
+          "Animais Didáticos · Porquinho",
+          "Xilofone Infantil",
+          "Xilofone Little Cat",
+          "Xilofone Little Lion",
+          "Mesinha Didática 2 em 1"
+        ]
+      },
+      {
+        "name": "Móveis Infantis e Montessori",
+        "page": "74",
+        "items": [
+          "Escorregador Montessori",
+          "Régua de Crescimento · Girafa",
+          "Régua de Crescimento · Dino",
+          "Gangorra Pikler",
+          "Torre de Aprendizagem Montessori",
+          "Cavalinho Gangorra Montessori"
         ]
       }
     ],

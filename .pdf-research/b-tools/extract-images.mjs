@@ -9,7 +9,9 @@ const data = new Uint8Array(fs.readFileSync(pdfPath));
 const doc = await pdfjs.getDocument({ data, useSystemFonts: true, isEvalSupported: false }).promise;
 const OPS = pdfjs.OPS;
 
-for (let p = 1; p <= doc.numPages; p++) {
+const startPage = Number(process.argv[4] || 1);
+const endPage = Number(process.argv[5] || doc.numPages);
+for (let p = startPage; p <= Math.min(endPage, doc.numPages); p++) {
   const page = await doc.getPage(p);
   const opList = await page.getOperatorList();
   const ids = new Set();
