@@ -9,84 +9,84 @@
      "img": "images/mobiliario/conjunto-sensorial.webp",
      "page": 3,
      "w": 1200,
-     "h": 540
+     "h": 750
     },
     {
      "name": "Conjunto DMX com Porta-livros",
      "img": "images/mobiliario/conjunto-dmx-com-porta-livros.webp",
      "page": 3,
      "w": 1200,
-     "h": 541
+     "h": 750
     },
     {
      "name": "Conjunto DMX Regulável",
      "img": "images/mobiliario/conjunto-dmx-regulavel.webp",
      "page": 3,
      "w": 1200,
-     "h": 671
+     "h": 750
     },
     {
      "name": "Conjunto DMX Híbrido",
      "img": "images/mobiliario/conjunto-dmx-hibrido.webp",
      "page": 3,
      "w": 1200,
-     "h": 613
+     "h": 750
     },
     {
      "name": "Conjunto Estudantil Híbrido",
      "img": "images/mobiliario/conjunto-estudantil-hibrido.webp",
      "page": 3,
      "w": 1200,
-     "h": 542
+     "h": 750
     },
     {
      "name": "Conjunto Estudantil Plus",
      "img": "images/mobiliario/conjunto-estudantil-plus.webp",
      "page": 3,
      "w": 1200,
-     "h": 613
+     "h": 750
     },
     {
      "name": "Conjunto Estudantil Empilhável",
      "img": "images/mobiliario/conjunto-estudantil-empilhavel.webp",
      "page": 4,
      "w": 1200,
-     "h": 610
+     "h": 750
     },
     {
      "name": "Conjunto DMX Pentágono",
      "img": "images/mobiliario/conjunto-dmx-pentagono.webp",
      "page": 4,
      "w": 1200,
-     "h": 486
+     "h": 750
     },
     {
      "name": "Conjunto Pentágono Híbrido",
      "img": "images/mobiliario/conjunto-pentagono-hibrido.webp",
      "page": 4,
      "w": 1200,
-     "h": 612
+     "h": 750
     },
     {
      "name": "Círculo Pentágono Fixo",
      "img": "images/mobiliario/circulo-pentagono-fixo.webp",
      "page": 4,
      "w": 1200,
-     "h": 596
+     "h": 750
     },
     {
      "name": "Poltrona Monobloco",
      "img": "images/mobiliario/poltrona-monobloco.webp",
      "page": 4,
      "w": 1200,
-     "h": 542
+     "h": 750
     },
     {
      "name": "Poltrona Monobloco 4 Pés",
      "img": "images/mobiliario/poltrona-monobloco-4-pes.webp",
      "page": 4,
      "w": 1200,
-     "h": 598
+     "h": 750
     }
    ]
   },
@@ -99,28 +99,28 @@
      "img": "images/mobiliario/identificacao-do-aluno.webp",
      "page": 5,
      "w": 1200,
-     "h": 610
+     "h": 750
     },
     {
      "name": "Porta-livros em Resina ou Metálico",
      "img": "images/mobiliario/porta-livros-em-resina-ou-metalico.webp",
      "page": 5,
      "w": 1200,
-     "h": 545
+     "h": 750
     },
     {
      "name": "Porta-objetos em Resina",
      "img": "images/mobiliario/porta-objetos-em-resina.webp",
      "page": 5,
      "w": 1200,
-     "h": 612
+     "h": 750
     },
     {
      "name": "Porta-objetos Metálico",
      "img": "images/mobiliario/porta-objetos-metalico.webp",
      "page": 5,
      "w": 1200,
-     "h": 672
+     "h": 750
     }
    ]
   },
@@ -133,28 +133,28 @@
      "img": "images/mobiliario/conjunto-refeitorio-slim.webp",
      "page": 5,
      "w": 1200,
-     "h": 540
+     "h": 750
     },
     {
      "name": "Conjunto Refeitório Slim Empilhável",
      "img": "images/mobiliario/conjunto-refeitorio-slim-empilhavel.webp",
      "page": 5,
      "w": 1200,
-     "h": 475
+     "h": 750
     },
     {
      "name": "Conjunto Refeitório com Bancos",
      "img": "images/mobiliario/conjunto-refeitorio-com-bancos.webp",
      "page": 6,
      "w": 1200,
-     "h": 486
+     "h": 750
     },
     {
      "name": "Babyfood — Mesa de Alimentação",
      "img": "images/mobiliario/babyfood-mesa-de-alimentacao.webp",
      "page": 6,
      "w": 1200,
-     "h": 611
+     "h": 750
     }
    ]
   },
@@ -167,56 +167,56 @@
      "img": "images/mobiliario/estante-chest.webp",
      "page": 6,
      "w": 1200,
-     "h": 671
+     "h": 750
     },
     {
      "name": "Estante Chest Plus",
      "img": "images/mobiliario/estante-chest-plus.webp",
      "page": 6,
      "w": 1200,
-     "h": 611
+     "h": 750
     },
     {
      "name": "Estante Smart",
      "img": "images/mobiliario/estante-smart.webp",
      "page": 6,
      "w": 1200,
-     "h": 612
+     "h": 750
     },
     {
      "name": "Baú Modular",
      "img": "images/mobiliario/bau-modular.webp",
      "page": 6,
      "w": 1200,
-     "h": 613
+     "h": 750
     },
     {
      "name": "Armário Elgo Alto",
      "img": "images/mobiliario/armario-elgo-alto.webp",
      "page": 7,
      "w": 1200,
-     "h": 671
+     "h": 750
     },
     {
      "name": "Armário Elgo Médio",
      "img": "images/mobiliario/armario-elgo-medio.webp",
      "page": 7,
      "w": 1200,
-     "h": 672
+     "h": 750
     },
     {
      "name": "Armário One",
      "img": "images/mobiliario/armario-one.webp",
      "page": 7,
      "w": 1200,
-     "h": 671
+     "h": 750
     },
     {
      "name": "Armário Baixo",
      "img": "images/mobiliario/armario-baixo.webp",
      "page": 7,
      "w": 1200,
-     "h": 613
+     "h": 750
     }
    ]
   },
@@ -229,28 +229,28 @@
      "img": "images/mobiliario/conjunto-professor.webp",
      "page": 7,
      "w": 1200,
-     "h": 489
+     "h": 750
     },
     {
      "name": "Conjunto Mesa Dupla",
      "img": "images/mobiliario/conjunto-mesa-dupla.webp",
      "page": 7,
      "w": 1200,
-     "h": 613
+     "h": 750
     },
     {
      "name": "Estante Library",
      "img": "images/mobiliario/estante-library.webp",
      "page": 8,
      "w": 1200,
-     "h": 671
+     "h": 750
     },
     {
      "name": "Cadeira HiguiA",
      "img": "images/mobiliario/cadeira-higuia.webp",
      "page": 8,
      "w": 1200,
-     "h": 486
+     "h": 750
     }
    ]
   },
@@ -263,21 +263,21 @@
      "img": "images/mobiliario/cadeira-dmx-corporativo.webp",
      "page": 8,
      "w": 1200,
-     "h": 612
+     "h": 750
     },
     {
      "name": "Mesa Modular",
      "img": "images/mobiliario/mesa-modular.webp",
      "page": 8,
      "w": 1200,
-     "h": 542
+     "h": 750
     },
     {
      "name": "Mesa de Reunião",
      "img": "images/mobiliario/mesa-de-reuniao.webp",
      "page": 8,
      "w": 1200,
-     "h": 541
+     "h": 750
     }
    ]
   }
