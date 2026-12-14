@@ -128,9 +128,13 @@ for i in items:
     if i[0] == 'real-touch':
         thumb_img_w, thumb_img_h = '1448', '1086'
         thumb_alt = 'Estudante interagindo com projeção interativa sensível ao toque'
+    img_style = ''
+    if i[0] == 'assistiva':
+        thumb_img_w, thumb_img_h = '1600', '625'
+        img_style = ' style="object-position:62% 50%"'
     cat_parts.append(
         '<article class="catalog-item reveal" id="' + i[0] + '">'
-        '<div class="catalog-thumb' + full_cls + natural_cls + '"><img src="' + i[3] + '" alt="' + thumb_alt + '" loading="lazy" width="' + thumb_img_w + '" height="' + thumb_img_h + '" /></div>'
+        '<div class="catalog-thumb' + full_cls + natural_cls + '"><img src="' + i[3] + '" alt="' + thumb_alt + '" loading="lazy" width="' + thumb_img_w + '" height="' + thumb_img_h + '"' + img_style + ' /></div>'
         '<div class="catalog-copy"><span class="product-index">' + i[1] + '</span>'
         '<h2>' + i[2] + '</h2><p>' + i[4] + '</p>'
         '<div class="chip-row">' + chips + '</div>'
