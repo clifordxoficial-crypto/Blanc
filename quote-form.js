@@ -1,6 +1,7 @@
 const quoteForm = document.getElementById("quoteForm");
 if (quoteForm) {
   const requiredFields = ["nome", "instituicao", "cnpj", "email", "telefone", "interesse", "mensagem"];
+  const WHATSAPP_NUMBER = "5541999347879";
 
   function validarCNPJ(value) {
     const digits = String(value).replace(/\D/g, "");
@@ -45,8 +46,17 @@ if (quoteForm) {
   const cnpjField = document.getElementById("cnpj");
   if (cnpjField) {
     cnpjField.addEventListener("input", function () {
-      const pos = cnpjField.selectionStart;
-      cnpjField.value = maskCNPJ(cnpjField.value);
+      const raw = cnpjField.value;
+      const pos = cnpjField.selectionStart == null ? raw.length : cnpjField.selectionStart;
+      const digitsBefore = raw.slice(0, pos).replace(/\D/g, "").length;
+      const masked = maskCNPJ(raw);
+      cnpjField.value = masked;
+      let caret = 0, seen = 0;
+      while (caret < masked.length && seen < digitsBefore) {
+        if (/\d/.test(masked[caret])) seen += 1;
+        caret += 1;
+      }
+      try { cnpjField.setSelectionRange(caret, caret); } catch (err) {}
       if (cnpjField.getAttribute("aria-invalid") === "true") validateField(cnpjField);
     });
   }
@@ -78,6 +88,13 @@ if (quoteForm) {
       .split("\n").join("<br />");
   }
 
+  function escAttr(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;");
+  }
+
   function latin(value) {
     return String(value == null ? "" : value)
       .replace(/[—–]/g, "-")
@@ -90,30 +107,30 @@ if (quoteForm) {
     try {
       if (!window.jspdf || !window.jspdf.jsPDF) return false;
       const doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
-      doc.setFillColor(18, 26, 46);
+      doc.setFillColor(0, 0, 0);
       doc.rect(0, 0, 210, 34, "F");
       doc.setTextColor(255, 255, 255);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(16);
-      doc.text("PEDIDO DE ORCAMENTO", 14, 15);
+      doc.text("PEDIDO DE ORÇAMENTO", 14, 15);
       doc.setFont("helvetica", "normal");
       doc.setFontSize(11);
-      doc.text("Blanc'IE - Inovacoes Educacionais", 14, 23);
+      doc.text(latin("Blanc'IE — Inovações Educacionais"), 14, 23);
       doc.setFontSize(9);
-      doc.setTextColor(200, 205, 220);
+      doc.setTextColor(210, 210, 210);
       doc.text("Gerado pelo site em " + new Date().toLocaleString("pt-BR"), 14, 29);
       doc.setTextColor(30, 30, 30);
       doc.setFontSize(11);
       let y = 46;
       const rows = [
         ["Nome", data.nome],
-        ["Instituicao", data.instituicao],
+        ["Instituição", data.instituicao],
         ["CNPJ", data.cnpj],
         ["E-mail", data.email],
         ["Telefone", data.telefone],
-        ["O que voce precisa", data.interesse]
+        ["O que você precisa", data.interesse]
       ];
-      if (data.catalogo) rows.push(["Catalogo", data.catalogo]);
+      if (data.catalogo) rows.push(["Catálogo", data.catalogo]);
       rows.push(["Sobre o projeto", data.mensagem]);
       rows.forEach(function (row) {
         doc.setFont("helvetica", "bold");
@@ -136,21 +153,47 @@ if (quoteForm) {
     if (!w) return;
     const rows = [
       ["Nome", data.nome],
-      ["Instituicao", data.instituicao],
+      ["Instituição", data.instituicao],
       ["CNPJ", data.cnpj],
       ["E-mail", data.email],
       ["Telefone", data.telefone],
-      ["O que voce precisa", data.interesse]
+      ["O que você precisa", data.interesse]
     ];
-    if (data.catalogo) rows.push(["Catalogo", data.catalogo]);
+    if (data.catalogo) rows.push(["Catálogo", data.catalogo]);
     rows.push(["Sobre o projeto", data.mensagem]);
-    w.document.write("<html><head><title>Pedido de Orcamento - Blanc'IE</title></head><body style=\"font-family:Arial,sans-serif;padding:32px\"><h1>Pedido de Orcamento - Blanc'IE</h1><p>Gerado em " + escHtml(new Date().toLocaleString("pt-BR")) + "</p><hr />" + rows.map(function (r) { return "<p><strong>" + escHtml(r[0]) + ":</strong><br />" + escHtml(r[1]) + "</p>"; }).join("") + "</body></html>");
+    w.document.write("<html><head><title>Pedido de Orçamento - Blanc'IE</title></head><body style=\"font-family:Arial,sans-serif;padding:32px\"><h1>Pedido de Orçamento — Blanc'IE</h1><p>Gerado em " + escHtml(new Date().toLocaleString("pt-BR")) + "</p><hr />" + rows.map(function (r) { return "<p><strong>" + escHtml(r[0]) + ":</strong><br />" + escHtml(r[1]) + "</p>"; }).join("") + "</body></html>");
     w.document.close();
     w.focus();
     w.print();
   }
 
-  quoteForm.addEventListener("submit", function (e) {
+  function saveLead(data) {
+    try {
+      const key = window.ENV_SUPABASE_ANON_KEY;
+      if (!key || !window.fetch) return Promise.resolve(false);
+      return fetch("https://yxylsiihvdcujdlsoufc.supabase.co/rest/v1/orcamentos", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": key,
+          "Authorization": "Bearer " + key,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          nome: data.nome,
+          instituicao: data.instituicao,
+          cnpj: data.cnpj,
+          email: data.email,
+          telefone: data.telefone,
+          interesse: data.interesse,
+          mensagem: data.mensagem,
+          catalogo: data.catalogo || null
+        })
+      }).then(function (response) { return response.ok; }).catch(function () { return false; });
+    } catch (error) { return Promise.resolve(false); }
+  }
+
+  quoteForm.addEventListener("submit", async function (e) {
     e.preventDefault();
     const valid = requiredFields.map(function (id) { return validateField(document.getElementById(id)); }).every(Boolean);
     if (!valid) return;
@@ -167,49 +210,44 @@ if (quoteForm) {
     };
 
     const lines = [
-      "*PEDIDO DE ORCAMENTO - BLANC'IE*",
+      "*PEDIDO DE ORÇAMENTO - BLANC'IE*",
       "",
       "*Nome:* " + data.nome,
-      "*Instituicao:* " + data.instituicao,
+      "*Instituição:* " + data.instituicao,
       "*CNPJ:* " + data.cnpj,
       "*E-mail:* " + data.email,
       "*Telefone:* " + data.telefone,
-      "*O que voce precisa:* " + data.interesse
+      "*O que você precisa:* " + data.interesse
     ];
-    if (data.catalogo) lines.push("*Catalogo:* " + data.catalogo);
+    if (data.catalogo) lines.push("*Catálogo:* " + data.catalogo);
     lines.push("", "*Sobre o projeto:*", data.mensagem, "", "Enviado pelo site Blanc'IE");
-    const waUrl = "https://wa.me/5541999347879?text=" + encodeURIComponent(lines.join("\n"));
+    const waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
 
-    try {
-      fetch("https://yxylsiihvdcujdlsoufc.supabase.co/rest/v1/orcamentos", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": window.ENV_SUPABASE_ANON_KEY,
-          "Authorization": "Bearer " + window.ENV_SUPABASE_ANON_KEY,
-          "Prefer": "return=minimal"
-        },
-        body: JSON.stringify({
-          nome: data.nome,
-          instituicao: data.instituicao,
-          cnpj: data.cnpj,
-          email: data.email,
-          telefone: data.telefone,
-          interesse: data.interesse,
-          mensagem: data.mensagem,
-          catalogo: data.catalogo || null
-        })
-      }).catch(function () {});
-    } catch (error) {}
+    const savePromise = saveLead(data);
 
     submitButton.disabled = true;
-    submitButton.innerHTML = "Gerando PDF...";
+    submitButton.innerHTML = "Preparando pedido...";
     if (!downloadPdf(data)) fallbackPrint(data);
     window.open(waUrl, "_blank", "noopener");
+
+    const saved = await Promise.race([
+      savePromise,
+      new Promise(function (resolve) { setTimeout(function () { resolve(false); }, 4000); })
+    ]);
+
     quoteForm.style.display = "none";
     const success = document.getElementById("formSuccess");
-    success.innerHTML = "<strong>Pedido enviado com sucesso!</strong><br />O PDF do seu pedido foi baixado. Nossa equipe retornara em breve.<br /><button class=\"btn btn-outline\" type=\"button\" id=\"pdfAgain\" style=\"margin-top:.9rem\">Baixar PDF novamente</button>";
+    const message = saved
+      ? "<strong>Solicitação enviada com sucesso!</strong><br />O PDF do seu pedido foi gerado para download. Se a janela do WhatsApp não abrir automaticamente, use o botão abaixo. Nossa equipe retornará em breve."
+      : "<strong>Seu pedido está pronto!</strong><br />O PDF do seu pedido foi gerado. Se o download não iniciou, use o botão abaixo. Para concluir o envio, use o botão do WhatsApp. Nossa equipe retornará em breve.";
+    success.innerHTML = message +
+      '<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem">' +
+      '<a class="btn btn-primary" href="' + escAttr(waUrl) + '" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>' +
+      '<button class="btn btn-outline" type="button" id="pdfAgain">Baixar PDF novamente</button>' +
+      '</div>';
     success.classList.add("show");
-    document.getElementById("pdfAgain").addEventListener("click", function () { downloadPdf(data); });
+    document.getElementById("pdfAgain").addEventListener("click", function () {
+      if (!downloadPdf(data)) fallbackPrint(data);
+    });
   });
 }

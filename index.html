@@ -24,24 +24,22 @@
 <link href="assets/css2_62759cd015bd.css" rel="stylesheet" />
 <style>
   :root {
-    --vermelho: #EF3B42;
-    --azul: #2563C4;
-    --amarelo: #FFC845;
-    --coral: #F58250;
+    --amarelo: #FF8C00;
+    --coral: #E8600C;
     --laranja: var(--coral);
     --laranja-texto: #B5501F;
     --amber: var(--amarelo);
-    --amber-texto: #B7791F;
-    --black: #121A2E;
+    --amber-texto: #B5501F;
+    --black: #000000;
     --gray: #BABABA;
     --white: #FFFFFF;
-    --ink: #16203A;
-    --soft: #F7F8FC;
-    --line: #E2E6F0;
-    --muted: #6B7285;
-    --muted-strong: #4B556B;
+    --ink: #0A0A0A;
+    --soft: #F7F7F7;
+    --line: #E8E4E0;
+    --muted: #666666;
+    --muted-strong: #444444;
     --surface-tint: #FFF3E8;
-    --border-soft: #DCE2EE;
+    --border-soft: #DDD8D3;
     --orange-deep: #B5501F;
   }
   ::selection { background: var(--amber); color: var(--black); }
@@ -107,8 +105,8 @@
   .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(4rem, 7vw, 6.5rem) 0 clamp(4rem, 7vw, 6rem); position: relative; }
   .hero-copy { max-width: 640px; }
   .hero h1 { margin-top: 1.4rem; }
-  .hero h1 em { font-style: normal; color: #D32F36; }
-  .hero h1 .title-blue { color: var(--azul); }
+  .hero h1 em { font-style: normal; color: var(--laranja); }
+  .hero h1 .title-blue { color: var(--laranja-texto); }
   .hero .lead { margin-top: 1.5rem; max-width: 540px; }
   .hero-cta { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
   .hero-proof { display: flex; flex-wrap: wrap; gap: 1.6rem 2.4rem; margin-top: 3.2rem; padding-top: 1.7rem; border-top: 1px solid #E2E6F0; }
@@ -153,7 +151,7 @@
   .product-card:hover .product-link svg { transform: translateX(4px); }
   /* why / differential */
   .why { background: var(--black); color: #fff; position: relative; overflow: hidden; }
-  .why::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 84% 14%, rgba(37,99,196,.28), transparent 38%); pointer-events: none; }
+  .why::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 84% 14%, rgba(232,96,12,.28), transparent 38%); pointer-events: none; }
   .why-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(2rem, 6vw, 6rem); position: relative; }
   .why h2 { margin-top: 0; }
   .why .lead { color: #C5CAD8; margin-top: 1.4rem; }
@@ -176,12 +174,13 @@
   .step p { font-size: .88rem; color: #6B7285; margin: 0; }
   /* audience */
   .audience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .audience-item { padding: 1.6rem; border: 1px solid var(--line); border-radius: 16px; display: flex; align-items: center; gap: 1rem; background: #fff; transition: box-shadow .25s, border-color .25s; }
-  .audience-item:hover { box-shadow: 0 10px 30px rgba(0,0,0,.06); border-color: #D9DFEB; }
+  .audience-item { padding: 1.6rem; border: 1px solid var(--line); border-radius: 16px; display: flex; align-items: flex-start; gap: 1rem; background: #fff; transition: box-shadow .25s, border-color .25s; }
+  .audience-item:hover { box-shadow: 0 10px 30px rgba(0,0,0,.06); border-color: var(--border-soft); }
   .audience-icon { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 11px; background: var(--surface-tint); color: var(--laranja-texto); }
-  .audience-item strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: .95rem; }
+  .audience-item strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: .98rem; }
+  .audience-item p { margin: .35rem 0 0; font-size: .85rem; color: var(--muted); line-height: 1.55; }
   /* cta band */
-  .cta-band { background: linear-gradient(115deg, #C2352F, #B5501F 55%, #A8431C); color: #fff; position: relative; overflow: hidden; }
+  .cta-band { background: linear-gradient(115deg, #E8600C, #C24E0A 55%, #A8431C); color: #fff; position: relative; overflow: hidden; }
   .cta-band::after { content: ''; position: absolute; width: 380px; height: 380px; border: 1px solid rgba(255,255,255,.23); border-radius: 50%; right: -90px; top: -130px; box-shadow: 0 0 0 70px rgba(255,255,255,.055), 0 0 0 140px rgba(255,255,255,.04); }
   .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; position: relative; z-index: 1; padding: clamp(3.5rem, 6vw, 5rem) 0; }
   .cta-inner h2 { max-width: 680px; font-size: clamp(1.9rem, 3.4vw, 3rem); }
@@ -282,12 +281,12 @@
       <a href="sobre.html">Sobre</a>
       <a href="produtos.html">Produtos</a>
       <a href="catalogos.html">Catálogos</a>
-      <a href="solucoes.html">Soluções</a>
+      <a href="solucoes.html">Ambientes</a>
       <a href="contato.html">Contato</a>
     </nav>
     <div class="header-actions">
       <a class="btn btn-primary" href="contato.html">Solicitar orçamento <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg class="svg-i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
@@ -298,7 +297,7 @@
       <a href="sobre.html">Sobre a Blanc'IE</a>
       <a href="produtos.html">Produtos</a>
       <a href="catalogos.html">Catálogos</a>
-      <a href="solucoes.html">Soluções por ambiente</a>
+      <a href="solucoes.html">Ambientes e soluções</a>
       <a href="contato.html">Contato e orçamento</a>
     </div>
   </nav>
@@ -348,7 +347,7 @@
       <div class="product-grid">
         <a class="product-card reveal" href="produtos.html#mobiliario">
           <div class="product-img"><img src="images/mobiliario-escolar.webp" alt="Sala de aula equipada com conjuntos escolares azuis" loading="lazy" width="1200" height="675" /></div>
-          <div class="product-body"><span class="product-index">MOBILIÁRIO</span><h3>Escolar, corporativo e inclusivo</h3><p>Mesas, cadeiras, refeitórios, bibliotecas armários e conjuntos sensoriais com Braille.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="product-body"><span class="product-index">MOBILIÁRIO</span><h3>Escolar, corporativo e inclusivo</h3><p>Mesas, cadeiras, refeitórios, bibliotecas, armários e conjuntos sensoriais com Braille.</p><span class="product-link">Conhecer linha <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </a>
         <a class="product-card reveal" href="produtos.html#sensorial">
           <div class="product-img product-img--natural"><img src="images/sala-sensorial-snoezelen-wide.webp" alt="Sala sensorial Snoezelen com colunas de bolhas, fibras ópticas e cama de luz" loading="lazy" width="1544" height="1018" /></div>
@@ -412,7 +411,7 @@
 
   <section class="section section-compact">
     <div class="wrap">
-      <div class="head-row reveal"><div><h2>Precisa localizar um produto específico?</h2><p class="lead">Explore as publicações Blanc’IE por família e veja os produtos de cada linha antes de pedir o PDF. Do tampo tátil em Braille ao playground modular, a informação está organizada para você decidir com segurança.</p></div><a class="btn btn-dark" href="catalogos.html">Explorar catálogos <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="head-row reveal"><div><h2>Precisa localizar um produto específico?</h2><p class="lead">Explore as publicações Blanc'IE por família e veja os produtos de cada linha antes de pedir o PDF. Do tampo tátil em Braille ao playground modular, a informação está organizada para você decidir com segurança.</p></div><a class="btn btn-dark" href="catalogos.html">Explorar catálogos <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
   </section>
 
@@ -420,12 +419,9 @@
     <div class="wrap">
       <div class="head-row reveal"><div><h2>Quem confia na Blanc'IE</h2><p class="lead">Atendemos instituições públicas e privadas que acreditam que o ambiente também educa.</p></div></div>
       <div class="audience-grid">
-        <div class="audience-item reveal"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3zM9 20v-6h6v6"/></svg></div><strong>Escolas públicas</strong></div>
-        <div class="audience-item reveal"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.4 7.6-8 9-4.6-1.4-8-4-8-9V7z"/></svg></div><strong>Escolas privadas</strong></div>
-        <div class="audience-item reveal"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-5h6v5"/></svg></div><strong>Prefeituras</strong></div>
-        <div class="audience-item reveal"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><path d="M4 5h16v5H4zM4 14h16v5H4zM8 8h.01M8 17h.01"/></svg></div><strong>Secretarias de Educação</strong></div>
-        <div class="audience-item reveal"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/></svg></div><strong>APAEs</strong></div>
-        <div class="audience-item reveal"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></div><strong>Instituições em todo o Brasil</strong></div>
+        <div class="audience-item reveal"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-5h6v5"/></svg></div><div><strong>Redes públicas</strong><p>Prefeituras e secretarias de educação: especificação técnica, compras por etapas e acompanhamento em todo o Brasil.</p></div></div>
+        <div class="audience-item reveal"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3zM9 20v-6h6v6"/></svg></div><div><strong>Escolas privadas</strong><p>Da educação infantil ao ensino médio: ambientes completos com a identidade de cada instituição.</p></div></div>
+        <div class="audience-item reveal"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/></svg></div><div><strong>APAEs e instituições inclusivas</strong><p>Acessibilidade, salas sensoriais e comunicação alternativa com suporte consultivo do projeto à entrega.</p></div></div>
       </div>
     </div>
   </section>
@@ -441,9 +437,9 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div><a class="brand" href="index.html" aria-label="Blanc Inovações Educacionais — página inicial"><img class="brand-logo" src="images/logo-blanc-hd.webp" alt="Blanc Inovações Educacionais" /></a><p class="footer-about">Transformamos espaços de aprendizagem, inclusão e convivência. Do projeto à entrega final, em todo o Brasil.</p></div>
-    <div class="footer-col"><h4>Navegação</h4><a href="index.html">Início</a> <a href="sobre.html">Sobre</a> <a href="produtos.html">Produtos</a> <a href="catalogos.html">Catálogos</a> <a href="solucoes.html">Soluções</a> <a href="contato.html">Contato</a></div>
-    <div class="footer-col"><h4>Linhas</h4><a href="produtos.html#mobiliario">Mobiliário</a> <a href="produtos.html#sensorial">Salas sensoriais</a> <a href="produtos.html#assistiva">Tecnologia assistiva</a> <a href="produtos.html#real-touch">Real Touch</a></div>
-    <div class="footer-col"><h4>Fale com a gente</h4><p>Atendimento consultivo para escolas, prefeituras e instituições em todo o Brasil.</p><a class="btn btn-primary" href="contato.html">Solicitar orçamento</a></div>
+    <div class="footer-col"><h4>Navegação</h4><a href="index.html">Início</a> <a href="sobre.html">Sobre</a> <a href="produtos.html">Produtos</a> <a href="catalogos.html">Catálogos</a> <a href="solucoes.html">Ambientes</a> <a href="contato.html">Contato</a></div>
+    <div class="footer-col"><h4>Linhas</h4><a href="produtos.html#mobiliario">Mobiliário</a> <a href="produtos.html#sensorial">Salas sensoriais</a> <a href="produtos.html#assistiva">Tecnologia assistiva</a> <a href="produtos.html#playgrounds">Playgrounds</a> <a href="produtos.html#pedagogicos">Materiais pedagógicos</a> <a href="produtos.html#pisos">Pisos esportivos</a> <a href="produtos.html#robotica">Brinquedos e robótica</a> <a href="produtos.html#real-touch">Real Touch</a></div>
+    <div class="footer-col"><h4>Fale com a gente</h4><p>Atendimento consultivo para escolas, prefeituras e instituições em todo o Brasil.</p><a href="https://wa.me/5541999347879?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20a%20Blanc%27IE%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp: (41) 99934-7879</a><a class="btn btn-primary" href="contato.html">Solicitar orçamento</a></div>
   </div>
   <div class="wrap footer-bottom"><span>© Blanc Inovações Educacionais. Todos os direitos reservados.</span> <span>Feito para transformar a aprendizagem.</span></div>
 </footer>
@@ -454,6 +450,7 @@
   menuBtn.addEventListener('click', () => {
     const open = mobileMenu.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   });
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });

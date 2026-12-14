@@ -25,7 +25,7 @@
   .catalog-layout { display: grid; grid-template-columns: 250px 1fr; gap: 3rem; align-items: start; }
   .catalog-aside { position: sticky; top: 100px; }
   .catalog-aside h2 { font-family: 'Geist', sans-serif; font-size: .86rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-strong); margin-bottom: 1rem; }
-  .catalog-aside nav a { display: flex; align-items: center; justify-content: space-between; padding: .68rem .85rem; border-radius: 9px; font-size: .83rem; font-weight: 600; color: var(--muted-strong); transition: background .2s, color .2s; }
+  .catalog-aside nav a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .68rem .85rem; border-radius: 9px; font-size: .83rem; font-weight: 600; line-height: 1.35; color: var(--muted-strong); transition: background .2s, color .2s; }
   .catalog-aside nav a:hover, .catalog-aside nav a:focus-visible { background: #EADFD5; color: #7A3202; }
   .catalog-aside .btn { margin-top: 1.4rem; width: 100%; }
   .catalog-item { display: grid; grid-template-columns: 320px 1fr; gap: 2rem; padding: 2.5rem 0; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
@@ -44,7 +44,12 @@
   .catalog-item ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
   .catalog-item li { font-size: .85rem; color: var(--muted-strong); display: flex; gap: .55rem; align-items: baseline; }
   .catalog-item li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--laranja); flex: 0 0 auto; }
+  .catalog-item .chip-row { margin: .2rem 0 0; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+  .chip { display: inline-block; font-size: .75rem; line-height: 1.3; padding: .32rem .6rem; border: 1px solid var(--border-soft); background: var(--soft); border-radius: 8px; color: var(--muted-strong); }
   .solutions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+  .solutions-grid--values { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 1100px) { .solutions-grid--values { grid-template-columns: repeat(2, 1fr); } }
   .solution-card { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: #fff; display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; }
   .solution-card:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(0,0,0,.08); }
   .solution-card > img { width: 100%; height: 230px; object-fit: cover; }
@@ -62,6 +67,8 @@
   .contact-point .audience-icon { flex: none; }
   .contact-point strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: .92rem; }
   .contact-point span { display: block; font-size: .84rem; color: var(--muted); margin-top: .25rem; line-height: 1.5; }
+  .contact-point span a { color: var(--laranja-texto); font-weight: 650; }
+  .contact-point span a:hover { text-decoration: underline; }
   .form-card { border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: 0 20px 55px rgba(0,0,0,.07); background: #fff; }
   .form-card h3 { font-size: 1.35rem; margin-bottom: .5rem; }
   .form-card > p { font-size: .88rem; color: var(--muted); margin: 0 0 1.6rem; }
@@ -88,13 +95,14 @@
   .field-error.show { display: block; }
   @media (max-width: 960px) {
     .catalog-layout { grid-template-columns: 1fr; }
-    .catalog-aside { position: static; }
-    .catalog-aside nav { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .catalog-aside { position: static; margin-bottom: .5rem; }
+    .catalog-aside nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+    .catalog-aside nav a { min-height: 44px; padding: .55rem .7rem; background: #fff; border: 1px solid var(--line); font-size: .8rem; }
     .catalog-aside .btn { width: auto; }
     .contact-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
-    .split, .solutions-grid, .stats-grid, .path-grid { grid-template-columns: 1fr; }
+    .split, .solutions-grid, .solutions-grid--values, .stats-grid, .path-grid { grid-template-columns: 1fr; }
     .catalog-item { grid-template-columns: 1fr; gap: 1.3rem; padding: 2rem 0; }
     .field-row { grid-template-columns: 1fr; }
   }

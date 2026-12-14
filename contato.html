@@ -17,24 +17,22 @@
 <link href="assets/css2_62759cd015bd.css" rel="stylesheet" />
 <style>
   :root {
-    --vermelho: #EF3B42;
-    --azul: #2563C4;
-    --amarelo: #FFC845;
-    --coral: #F58250;
+    --amarelo: #FF8C00;
+    --coral: #E8600C;
     --laranja: var(--coral);
     --laranja-texto: #B5501F;
     --amber: var(--amarelo);
-    --amber-texto: #B7791F;
-    --black: #121A2E;
+    --amber-texto: #B5501F;
+    --black: #000000;
     --gray: #BABABA;
     --white: #FFFFFF;
-    --ink: #16203A;
-    --soft: #F7F8FC;
-    --line: #E2E6F0;
-    --muted: #6B7285;
-    --muted-strong: #4B556B;
+    --ink: #0A0A0A;
+    --soft: #F7F7F7;
+    --line: #E8E4E0;
+    --muted: #666666;
+    --muted-strong: #444444;
     --surface-tint: #FFF3E8;
-    --border-soft: #DCE2EE;
+    --border-soft: #DDD8D3;
     --orange-deep: #B5501F;
   }
   ::selection { background: var(--amber); color: var(--black); }
@@ -100,8 +98,8 @@
   .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(4rem, 7vw, 6.5rem) 0 clamp(4rem, 7vw, 6rem); position: relative; }
   .hero-copy { max-width: 640px; }
   .hero h1 { margin-top: 1.4rem; }
-  .hero h1 em { font-style: normal; color: #D32F36; }
-  .hero h1 .title-blue { color: var(--azul); }
+  .hero h1 em { font-style: normal; color: var(--laranja); }
+  .hero h1 .title-blue { color: var(--laranja-texto); }
   .hero .lead { margin-top: 1.5rem; max-width: 540px; }
   .hero-cta { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
   .hero-proof { display: flex; flex-wrap: wrap; gap: 1.6rem 2.4rem; margin-top: 3.2rem; padding-top: 1.7rem; border-top: 1px solid #E2E6F0; }
@@ -146,7 +144,7 @@
   .product-card:hover .product-link svg { transform: translateX(4px); }
   /* why / differential */
   .why { background: var(--black); color: #fff; position: relative; overflow: hidden; }
-  .why::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 84% 14%, rgba(37,99,196,.28), transparent 38%); pointer-events: none; }
+  .why::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 84% 14%, rgba(232,96,12,.28), transparent 38%); pointer-events: none; }
   .why-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(2rem, 6vw, 6rem); position: relative; }
   .why h2 { margin-top: 0; }
   .why .lead { color: #C5CAD8; margin-top: 1.4rem; }
@@ -169,12 +167,13 @@
   .step p { font-size: .88rem; color: #6B7285; margin: 0; }
   /* audience */
   .audience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .audience-item { padding: 1.6rem; border: 1px solid var(--line); border-radius: 16px; display: flex; align-items: center; gap: 1rem; background: #fff; transition: box-shadow .25s, border-color .25s; }
-  .audience-item:hover { box-shadow: 0 10px 30px rgba(0,0,0,.06); border-color: #D9DFEB; }
+  .audience-item { padding: 1.6rem; border: 1px solid var(--line); border-radius: 16px; display: flex; align-items: flex-start; gap: 1rem; background: #fff; transition: box-shadow .25s, border-color .25s; }
+  .audience-item:hover { box-shadow: 0 10px 30px rgba(0,0,0,.06); border-color: var(--border-soft); }
   .audience-icon { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 11px; background: var(--surface-tint); color: var(--laranja-texto); }
-  .audience-item strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: .95rem; }
+  .audience-item strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: .98rem; }
+  .audience-item p { margin: .35rem 0 0; font-size: .85rem; color: var(--muted); line-height: 1.55; }
   /* cta band */
-  .cta-band { background: linear-gradient(115deg, #C2352F, #B5501F 55%, #A8431C); color: #fff; position: relative; overflow: hidden; }
+  .cta-band { background: linear-gradient(115deg, #E8600C, #C24E0A 55%, #A8431C); color: #fff; position: relative; overflow: hidden; }
   .cta-band::after { content: ''; position: absolute; width: 380px; height: 380px; border: 1px solid rgba(255,255,255,.23); border-radius: 50%; right: -90px; top: -130px; box-shadow: 0 0 0 70px rgba(255,255,255,.055), 0 0 0 140px rgba(255,255,255,.04); }
   .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; position: relative; z-index: 1; padding: clamp(3.5rem, 6vw, 5rem) 0; }
   .cta-inner h2 { max-width: 680px; font-size: clamp(1.9rem, 3.4vw, 3rem); }
@@ -288,7 +287,7 @@
   .catalog-layout { display: grid; grid-template-columns: 250px 1fr; gap: 3rem; align-items: start; }
   .catalog-aside { position: sticky; top: 100px; }
   .catalog-aside h2 { font-family: 'Geist', sans-serif; font-size: .86rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-strong); margin-bottom: 1rem; }
-  .catalog-aside nav a { display: flex; align-items: center; justify-content: space-between; padding: .68rem .85rem; border-radius: 9px; font-size: .83rem; font-weight: 600; color: var(--muted-strong); transition: background .2s, color .2s; }
+  .catalog-aside nav a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .68rem .85rem; border-radius: 9px; font-size: .83rem; font-weight: 600; line-height: 1.35; color: var(--muted-strong); transition: background .2s, color .2s; }
   .catalog-aside nav a:hover, .catalog-aside nav a:focus-visible { background: #EADFD5; color: #7A3202; }
   .catalog-aside .btn { margin-top: 1.4rem; width: 100%; }
   .catalog-item { display: grid; grid-template-columns: 320px 1fr; gap: 2rem; padding: 2.5rem 0; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
@@ -307,7 +306,12 @@
   .catalog-item ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
   .catalog-item li { font-size: .85rem; color: var(--muted-strong); display: flex; gap: .55rem; align-items: baseline; }
   .catalog-item li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--laranja); flex: 0 0 auto; }
+  .catalog-item .chip-row { margin: .2rem 0 0; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+  .chip { display: inline-block; font-size: .75rem; line-height: 1.3; padding: .32rem .6rem; border: 1px solid var(--border-soft); background: var(--soft); border-radius: 8px; color: var(--muted-strong); }
   .solutions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+  .solutions-grid--values { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 1100px) { .solutions-grid--values { grid-template-columns: repeat(2, 1fr); } }
   .solution-card { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: #fff; display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; }
   .solution-card:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(0,0,0,.08); }
   .solution-card > img { width: 100%; height: 230px; object-fit: cover; }
@@ -325,6 +329,8 @@
   .contact-point .audience-icon { flex: none; }
   .contact-point strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: .92rem; }
   .contact-point span { display: block; font-size: .84rem; color: var(--muted); margin-top: .25rem; line-height: 1.5; }
+  .contact-point span a { color: var(--laranja-texto); font-weight: 650; }
+  .contact-point span a:hover { text-decoration: underline; }
   .form-card { border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: 0 20px 55px rgba(0,0,0,.07); background: #fff; }
   .form-card h3 { font-size: 1.35rem; margin-bottom: .5rem; }
   .form-card > p { font-size: .88rem; color: var(--muted); margin: 0 0 1.6rem; }
@@ -351,13 +357,14 @@
   .field-error.show { display: block; }
   @media (max-width: 960px) {
     .catalog-layout { grid-template-columns: 1fr; }
-    .catalog-aside { position: static; }
-    .catalog-aside nav { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .catalog-aside { position: static; margin-bottom: .5rem; }
+    .catalog-aside nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+    .catalog-aside nav a { min-height: 44px; padding: .55rem .7rem; background: #fff; border: 1px solid var(--line); font-size: .8rem; }
     .catalog-aside .btn { width: auto; }
     .contact-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
-    .split, .solutions-grid, .stats-grid, .path-grid { grid-template-columns: 1fr; }
+    .split, .solutions-grid, .solutions-grid--values, .stats-grid, .path-grid { grid-template-columns: 1fr; }
     .catalog-item { grid-template-columns: 1fr; gap: 1.3rem; padding: 2rem 0; }
     .field-row { grid-template-columns: 1fr; }
   }
@@ -410,12 +417,12 @@
       <a href="sobre.html">Sobre</a>
       <a href="produtos.html">Produtos</a>
       <a href="catalogos.html">Catálogos</a>
-      <a href="solucoes.html">Soluções</a>
+      <a href="solucoes.html">Ambientes</a>
       <a href="contato.html" class="active" aria-current="page">Contato</a>
     </nav>
     <div class="header-actions">
       <a class="btn btn-primary" href="contato.html">Solicitar orçamento <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg class="svg-i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
@@ -426,7 +433,7 @@
       <a href="sobre.html">Sobre a Blanc'IE</a>
       <a href="produtos.html">Produtos</a>
       <a href="catalogos.html">Catálogos</a>
-      <a href="solucoes.html">Soluções por ambiente</a>
+      <a href="solucoes.html">Ambientes e soluções</a>
       <a href="contato.html">Contato e orçamento</a>
     </div>
   </nav>
@@ -441,6 +448,7 @@
 <div class="contact-point"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg></div><div><strong>Orçamentos e especificações</strong><span>Envie a lista de itens, medidas do espaço e prazo desejado. Retornamos com uma proposta consultiva.</span></div></div>
 <div class="contact-point"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div><div><strong>Atendimento em todo o Brasil</strong><span>Planejamento, entrega e acompanhamento para instituições de todas as regiões do país.</span></div></div>
 <div class="contact-point"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.4 7.6-8 9-4.6-1.4-8-4-8-9V7zM9 12l2 2 4-4"/></svg></div><div><strong>Preço direto de fábrica</strong><span>Na maior parte das linhas, você compra sem intermediários e conta com suporte técnico da nossa equipe.</span></div></div>
+<div class="contact-point"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div><div><strong>WhatsApp</strong><span><a href="https://wa.me/5541999347879?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20a%20Blanc%27IE%20sobre%20um%20projeto." target="_blank" rel="noopener">(41) 99934-7879</a> — atendimento direto com nossa equipe.</span></div></div>
 </div>
 <p style="margin-top:2rem"><a class="btn btn-outline" href="catalogos.html">Ver catálogo antes de solicitar <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
 </div>
@@ -469,9 +477,9 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div><a class="brand" href="index.html" aria-label="Blanc Inovações Educacionais — página inicial"><img class="brand-logo" src="images/logo-blanc-hd.webp" alt="Blanc Inovações Educacionais" /></a><p class="footer-about">Transformamos espaços de aprendizagem, inclusão e convivência. Do projeto à entrega final, em todo o Brasil.</p></div>
-    <div class="footer-col"><h4>Navegação</h4><a href="index.html">Início</a> <a href="sobre.html">Sobre</a> <a href="produtos.html">Produtos</a> <a href="catalogos.html">Catálogos</a> <a href="solucoes.html">Soluções</a> <a href="contato.html">Contato</a></div>
-    <div class="footer-col"><h4>Linhas</h4><a href="produtos.html#mobiliario">Mobiliário</a> <a href="produtos.html#sensorial">Salas sensoriais</a> <a href="produtos.html#assistiva">Tecnologia assistiva</a> <a href="produtos.html#real-touch">Real Touch</a></div>
-    <div class="footer-col"><h4>Fale com a gente</h4><p>Atendimento consultivo para escolas, prefeituras e instituições em todo o Brasil.</p><a class="btn btn-primary" href="contato.html">Solicitar orçamento</a></div>
+    <div class="footer-col"><h4>Navegação</h4><a href="index.html">Início</a> <a href="sobre.html">Sobre</a> <a href="produtos.html">Produtos</a> <a href="catalogos.html">Catálogos</a> <a href="solucoes.html">Ambientes</a> <a href="contato.html">Contato</a></div>
+    <div class="footer-col"><h4>Linhas</h4><a href="produtos.html#mobiliario">Mobiliário</a> <a href="produtos.html#sensorial">Salas sensoriais</a> <a href="produtos.html#assistiva">Tecnologia assistiva</a> <a href="produtos.html#playgrounds">Playgrounds</a> <a href="produtos.html#pedagogicos">Materiais pedagógicos</a> <a href="produtos.html#pisos">Pisos esportivos</a> <a href="produtos.html#robotica">Brinquedos e robótica</a> <a href="produtos.html#real-touch">Real Touch</a></div>
+    <div class="footer-col"><h4>Fale com a gente</h4><p>Atendimento consultivo para escolas, prefeituras e instituições em todo o Brasil.</p><a href="https://wa.me/5541999347879?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20a%20Blanc%27IE%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp: (41) 99934-7879</a><a class="btn btn-primary" href="contato.html">Solicitar orçamento</a></div>
   </div>
   <div class="wrap footer-bottom"><span>© Blanc Inovações Educacionais. Todos os direitos reservados.</span> <span>Feito para transformar a aprendizagem.</span></div>
 </footer>
@@ -482,6 +490,7 @@
   menuBtn.addEventListener('click', () => {
     const open = mobileMenu.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   });
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });

@@ -68,7 +68,7 @@ sobre_body = '''
 </div>
 </section>
 <section class="section process"><div class="wrap"><div class="head-row reveal"><div><h2>O que nos guia todos os dias</h2></div></div>
-<div class="solutions-grid">
+<div class="solutions-grid solutions-grid--values">
   <div class="solution-card reveal"><div class="solution-body"><h3>Acessibilidade de verdade</h3><p>Não tratamos inclusão como acessório. Do tampo tátil em Braille à comunicação por olhar, buscamos autonomia para cada estudante.</p></div></div>
   <div class="solution-card reveal"><div class="solution-body"><h3>Qualidade que permanece</h3><p>Produtos pensados para o uso intensivo da rotina escolar: resistência, segurança e manutenção simples.</p></div></div>
   <div class="solution-card reveal"><div class="solution-body"><h3>Relação de confiança</h3><p>Acompanhamos gestores e educadores antes, durante e depois da entrega. Cada espaço é um relacionamento de longo prazo.</p></div></div>
@@ -96,7 +96,7 @@ items = [
  ('real-touch', 'INTERATIVIDADE', 'Real Touch', 'images/real-touch-holografia.webp', 'Dispositivo que transforma a projeção em qualquer superfície, como parede ou chão, e também a própria TV em um ambiente interativo sensível ao toque — sem depender da compra de uma tela interativa pronta.', ['Projeção interativa', 'Parede e chão', 'TV sensível ao toque', 'Sem tela interativa dedicada']),
 ]
 
-nav = ''.join('<a href="#' + i[0] + '">' + i[2].split(' — ')[0][:32] + '</a>' for i in items)
+nav = ''.join('<a href="#' + i[0] + '">' + i[2].split(' — ')[0] + '</a>' for i in items)
 CAT_BY_KEY = {
     'mobiliario': 'mobiliario',
     'sensorial': 'sala-sensorial',
@@ -113,7 +113,13 @@ cat_parts = []
 for i in items:
     chips = ' '.join('<span class="chip">' + c + '</span>' for c in i[5])
     catalogo = CAT_BY_KEY.get(i[0], '')
-    catalogo_link = ('<a class="btn btn-primary" href="catalogos.html#catalogo-' + catalogo + '">Ver ficha no catálogo</a> ' if catalogo else '')
+    if i[0] == 'pedagogicos':
+        cat_links = [('Ver catálogo Eco Store', 'ecostore'), ('Ver catálogo Grupo Mozzer', 'mozzer')]
+    elif catalogo:
+        cat_links = [('Ver ficha no catálogo', catalogo)]
+    else:
+        cat_links = []
+    catalogo_link = ''.join('<a class="btn ' + ('btn-primary' if idx == 0 else 'btn-outline') + '" href="catalogos.html#catalogo-' + key + '">' + label + '</a> ' for idx, (label, key) in enumerate(cat_links))
     full_cls = ' catalog-thumb--full' if i[0] in FULL_FIT_KEYS else ''
     natural_cls = ' catalog-thumb--natural' if i[0] in NATURAL_FIT_KEYS else ''
     img_h = '800' if i[0] in FULL_FIT_KEYS else '1200'
@@ -182,7 +188,7 @@ solcards = ''.join(solparts)
 
 solucoes_body = '''
 <main>
-<section class="page-hero"><div class="wrap page-hero-inner"><h1>Do projeto à entrega: o espaço inteiro pensado como uma experiência.</h1><p class="lead">Mais do que fornecer produtos, combinamos linhas, atendimento técnico e especificação para que cada ambiente cumpra seu papel pedagógico.</p><div class="crumbs"><a href="index.html">Início</a> / Soluções</div></div></section>
+<section class="page-hero"><div class="wrap page-hero-inner"><h1>Do projeto à entrega: o espaço inteiro pensado como uma experiência.</h1><p class="lead">Mais do que fornecer produtos, combinamos linhas, atendimento técnico e especificação para que cada ambiente cumpra seu papel pedagógico.</p><div class="crumbs"><a href="index.html">Início</a> / Ambientes</div></div></section>
 <section class="section"><div class="wrap"><div class="head-row reveal"><div><h2>Escolha o desafio. Nós ajudamos a desenhar a resposta.</h2></div><p class="lead">Cada solução pode ser adaptada à realidade da instituição, ao público atendido e ao investimento disponível.</p></div><div class="solutions-grid">''' + solcards + '''</div></div></section>
 <section class="section process"><div class="wrap split"><div class="reveal"><h2>Um projeto integrado, com um único interlocutor</h2><p class="lead">Você não precisa coordenar diversos fornecedores. A Blanc'IE acompanha diagnóstico, especificação, fabricação, entrega e implantação em cada uma das soluções.</p><ul class="feature-list"><li>''' + check + '''<span>Diagnóstico do espaço e das necessidades reais da equipe pedagógica.</span></li><li>''' + check + '''<span>Combinação de produtos das nossas oito linhas conforme o objetivo do ambiente.</span></li><li>''' + check + '''<span>Preço direto de fábrica na maior parte das linhas, com transparência desde o início.</span></li><li>''' + check + '''<span>Acompanhamento técnico na entrega e nas etapas seguintes.</span></li></ul></div><div class="image-card reveal"><img src="images/sala-sensorial-snoezelen.webp" alt="Sala sensorial Snoezelen implantada pela Blanc'IE" loading="lazy" /></div></div></section>
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Tem um espaço para transformar?</h2><p>Conte sua ideia. Devolvemos uma proposta consultiva com as melhores opções para a sua instituição.</p></div><a class="btn btn-light" href="contato.html">Iniciar um projeto ''' + arrow + '''</a></div></section>
@@ -198,6 +204,7 @@ contato_body = '''
 <div class="contact-point"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg></div><div><strong>Orçamentos e especificações</strong><span>Envie a lista de itens, medidas do espaço e prazo desejado. Retornamos com uma proposta consultiva.</span></div></div>
 <div class="contact-point"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div><div><strong>Atendimento em todo o Brasil</strong><span>Planejamento, entrega e acompanhamento para instituições de todas as regiões do país.</span></div></div>
 <div class="contact-point"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.4 7.6-8 9-4.6-1.4-8-4-8-9V7zM9 12l2 2 4-4"/></svg></div><div><strong>Preço direto de fábrica</strong><span>Na maior parte das linhas, você compra sem intermediários e conta com suporte técnico da nossa equipe.</span></div></div>
+<div class="contact-point"><div class="audience-icon"><svg class="svg-i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div><div><strong>WhatsApp</strong><span><a href="https://wa.me/5541999347879?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20a%20Blanc%27IE%20sobre%20um%20projeto." target="_blank" rel="noopener">(41) 99934-7879</a> — atendimento direto com nossa equipe.</span></div></div>
 </div>
 <p style="margin-top:2rem"><a class="btn btn-outline" href="catalogos.html">Ver catálogo antes de solicitar ''' + arrow + '''</a></p>
 </div>
@@ -258,6 +265,7 @@ catalog_photos = {
     'pisos': 'images/pisos-esportivos.webp',
     'robotica': 'images/vitrine-robotica.webp',
 }
+catalog_photo_sizes = {'mobiliario': ('1412', '1114'), 'playgrounds': ('1024', '576'), 'pisos': ('1200', '1200')}
 detail_photos = {'mobiliario': 'images/mobiliario-dmx-produtos.webp', 'playgrounds': 'images/playgrounds-freso-linha.webp'}
 detail_alts = {'mobiliario': 'Linha completa de mobiliário escolar DMX', 'playgrounds': 'Linha completa de playgrounds e brinquedos Freso'}
 detail_sizes = {'mobiliario': ('1254', '1254'), 'playgrounds': ('1080', '1080')}
@@ -362,16 +370,20 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     for section in sections:
         terms.append(section.get('name', ''))
         terms.extend(str(i) for i in section.get('items', []) if '@' not in str(i))
+    preview_keys = {norm(p) for p in previews[:3]}
+    card_tags = [t for t in tags if norm(t) not in preview_keys]
+    card_chips = ('<div class="chip-row">' + ' '.join('<span class="chip">' + esc(t) + '</span>' for t in card_tags[:3]) + '</div>') if card_tags else ''
+    photo_w, photo_h = catalog_photo_sizes.get(key, ('1024', '1024'))
     lib_cards.append(
         '<article class="showcase-card reveal" data-hidden="false" data-catalog="' + key + '" data-family="' + esc(family) + '" data-search="' + esc(' '.join(terms).casefold()) + '">'
         '<button class="showcase-visual" type="button" data-open="' + key + '" aria-label="Ver detalhes de ' + esc(title) + '">'
-        '<span class="showcase-photo' + (' showcase-photo--full' if key == 'playgrounds' else '') + '"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + ("1200" if catalog_photos[key].endswith("pisos-esportivos.webp") else "1024") + '" height="' + ("576" if catalog_photos[key].endswith("vitrine-playgrounds.webp") else "1024") + '" /></span>'
+        '<span class="showcase-photo' + (' showcase-photo--full' if key == 'playgrounds' else '') + '"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + photo_w + '" height="' + photo_h + '" /></span>'
         '<span class="showcase-family">' + esc(family) + '</span></button>'
         '<div class="showcase-body"><span class="product-index">CATÁLOGO COMERCIAL</span>'
         '<h2 class="showcase-title">' + esc(title) + '</h2>'
         '<p class="showcase-desc">' + esc(data.get('headline') or desc) + '</p>'
         '<ul class="showcase-highlights">' + ''.join('<li>' + esc(item) + '</li>' for item in previews[:3]) + '</ul>'
-        '<div class="chip-row">' + ' '.join('<span class="chip">' + esc(t) + '</span>' for t in tags[:3]) + '</div>'
+        + card_chips +
         '<div class="showcase-actions"><button class="product-link" type="button" data-open="' + key + '">Ver detalhes ' + arrow + '</button>'
         '<a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento</a></div>'
         '</div></article>')
@@ -415,7 +427,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
             wide=(key == 'mobiliario'), photo=(key == 'real-touch'))
     metrics_groups = len(gallery_manifest['groups']) if gallery_html else len(section_parts)
     metrics_items = gallery_total if gallery_html else total_items
-    note_text = 'A relação abaixo é um recorte do conteúdo original. A equipe Blanc’IE envia o catálogo completo e especifica os itens conforme o seu projeto.'
+    note_text = "A relação abaixo é um recorte do conteúdo original. A equipe Blanc'IE envia o catálogo completo e especifica os itens conforme o seu projeto."
     body_sections = gallery_html if gallery_html else '<div class="detail-sections">' + ''.join(section_parts) + '</div>'
     actions_html = ('<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento ' + arrow + '</a>'
                     '<button class="product-link" type="button" data-close>Voltar aos catálogos</button></div>')
@@ -447,7 +459,7 @@ showcase_css = """
   .catalog-hero { background: var(--black); color: #fff; border-bottom: 1px solid rgba(255,255,255,.12); overflow: hidden; }
   .catalog-hero-inner { padding: clamp(3.5rem, 7vw, 6rem) 1.25rem clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
   .catalog-hero h1 { font-size: clamp(2.4rem, 4.8vw, 4.1rem); }
-  .catalog-hero .title-blue { color: #7BA9FF; }
+  .catalog-hero .title-blue { color: #FF9A4D; }
   .catalog-hero .lead { color: #C5CAD8; margin-top: 1.3rem; max-width: 620px; }
   .catalog-hero .crumbs { color: #B7C0D4; }
   .catalog-hero .crumbs a:hover { color: #FFD67A; }
@@ -470,7 +482,7 @@ showcase_css = """
   .showcase-main { min-width: 0; }
   .showcase-toolbar { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; justify-content: space-between; margin-bottom: .4rem; }
   .showcase-search-label { font-size: .78rem; font-weight: 700; color: var(--muted-strong); }
-  .showcase-search { flex: 1 1 320px; min-width: 240px; padding: .95rem 1.1rem; border: 1px solid var(--border-soft); border-radius: 12px; font: inherit; font-size: .92rem; color: var(--ink); background: #fff; }
+  .showcase-search { display: block; width: 100%; min-width: 0; padding: .95rem 1.1rem; border: 1px solid var(--border-soft); border-radius: 12px; font: inherit; font-size: .92rem; color: var(--ink); background: #fff; }
   .showcase-search:focus { outline: none; border-color: var(--laranja-texto); box-shadow: 0 0 0 3px rgba(232,96,12,.12); }
   .showcase-count { font-size: .86rem; color: var(--muted-strong); }
   .showcase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
@@ -505,7 +517,7 @@ showcase_css = """
   .guidance-card .product-index { margin-bottom: .7rem; }
   .guidance-card h3 { font-size: 1.05rem; }
   .guidance-card p { font-size: .86rem; color: var(--muted); line-height: 1.6; margin: .7rem 0 0; }
-  .catalog-detail { display: none; }
+  .catalog-detail { display: none; scroll-margin-top: 92px; }
   .catalog-detail.open, .catalog-detail:target { display: block; }
   .detail-hero { background: var(--soft); border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: 260px 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
   .detail-cover { border-radius: 16px; overflow: hidden; aspect-ratio: 1/1; box-shadow: 0 18px 40px rgba(0,0,0,.15); background: #fff; display: grid; place-items: center; }
@@ -622,7 +634,7 @@ lib_body = """
 <div class="showcase-guidance"><h2>Como funciona na prática</h2><p>Você não precisa baixar todos os PDFs para entender o que fazemos. Cada ficha resume a publicação, mostra os grupos de produtos e oferece dois caminhos diretos para receber o material completo e a especificação certa para a sua instituição.</p><div class="guidance-grid"><div class="guidance-card reveal"><h3>Filtre e compare</h3><p>Escolha uma família ou busque pelo nome do produto. As capas e fotos mostram onde cada linha se aplica.</p></div><div class="guidance-card reveal"><h3>Abra a ficha</h3><p>Veja os grupos de solução, os itens catalogados e a linguagem original de cada publicação.</p></div><div class="guidance-card reveal"><h3>Peça o catálogo</h3><p>Preencha o formulário para gerar seu pedido em PDF. Nossa equipe envia o catálogo e ajuda na especificação.</p></div></div></div>
 </div></div></section>
 """ + ''.join(detail_parts) + PG_LIGHTBOX + """
-<section class="cta-band"><div class="wrap cta-inner"><div><h2>Não encontrou o que procurava?</h2><p>Descreva o ambiente e o objetivo. A Blanc’IE cruza as linhas certas e monta uma proposta consultiva para o seu projeto.</p></div><a class="btn btn-light" href="contato.html">Falar com a Blanc’IE """ + arrow + """</a></div></section>
+<section class="cta-band"><div class="wrap cta-inner"><div><h2>Não encontrou o que procurava?</h2><p>Descreva o ambiente e o objetivo. A Blanc'IE cruza as linhas certas e monta uma proposta consultiva para o seu projeto.</p></div><a class="btn btn-light" href="contato.html">Falar com a Blanc'IE """ + arrow + """</a></div></section>
 """
 lib_html = page("Catálogos | Blanc'IE — Explore por linha e solicite o PDF", "Explore os 11 catálogos Blanc'IE por linha e produto. Veja fichas completas e solicite o PDF pelo formulário.", 'catalogos.html', lib_body)
 lib_html = lib_html.replace(extra, '\n' + showcase_css + '\n' + extra, 1)
@@ -668,22 +680,39 @@ lib_script = """
     showcaseEmpty.classList.toggle('show', visible === 0);
   }
   showcaseSearch.addEventListener('input', applyFilters);
+  function showDetail(key) {
+    detailViews.forEach(function(view) { view.classList.toggle('open', view.dataset.detail === key); });
+  }
   function openCatalog(key) {
     window.location.hash = 'catalogo-' + key;
-    detailViews.forEach(function(view) { view.classList.toggle('open', view.dataset.detail === key); });
+    showDetail(key);
     const section = document.querySelector('[data-detail="' + key + '"]');
     if (section && !matchMedia('(prefers-reduced-motion: reduce)').matches) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function closeCatalog() {
-    window.location.hash = 'catalogLibrary';
-    detailViews.forEach(function(view) { view.classList.remove('open'); });
+    if (window.location.hash !== '#catalogLibrary') history.replaceState(null, '', '#catalogLibrary');
+    showDetail(null);
     const library = document.getElementById('catalogLibrary');
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) library.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  if (window.location.hash.indexOf('#catalogo-') === 0) {
-    const initialDetail = window.location.hash.replace('#catalogo-', '');
-    detailViews.forEach(function(view) { view.classList.toggle('open', view.dataset.detail === initialDetail); });
+  function syncFromHash() {
+    const hash = window.location.hash || '';
+    if (hash.indexOf('#catalogo-') === 0 && document.querySelector('[data-detail="' + hash.replace('#catalogo-', '') + '"]')) {
+      showDetail(hash.replace('#catalogo-', ''));
+      return;
+    }
+    if (hash.indexOf('#catalogo-') === 0) history.replaceState(null, '', '#catalogLibrary');
+    showDetail(null);
   }
+  syncFromHash();
+  if (window.location.hash.indexOf('#catalogo-') === 0) {
+    const initialKey = window.location.hash.replace('#catalogo-', '');
+    const initialSection = document.querySelector('[data-detail="' + initialKey + '"]');
+    if (initialSection) requestAnimationFrame(function() {
+      requestAnimationFrame(function() { initialSection.scrollIntoView({ block: 'start', behavior: 'auto' }); });
+    });
+  }
+  window.addEventListener('hashchange', syncFromHash);
   document.addEventListener('click', function(event) {
     const opener = event.target.closest('[data-open]');
     if (opener) { event.preventDefault(); openCatalog(opener.dataset.open); return; }
