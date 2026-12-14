@@ -309,11 +309,11 @@ def build_gallery_html(manifest, prefix, aria_label, wide=False, photo=False):
                 '<button class="pg-card" type="button" data-pg-open'
                 ' data-name="' + esc(item['name']) + '" data-img="' + item['img'] + '"'
                 ' data-group="' + esc(name) + '">'
-                '<span class="pg-card__media"' + (' style="--pg-bg:url(\'' + item['img'] + '\')"' if photo else '') + '><img src="' + item['img'] + '" alt="' + esc(item['name'])
+                '<span class="pg-card__media"' + (' style="--pg-bg:url(\'' + item['img'] + '\')"' if photo and not item.get('plain') else '') + '><img src="' + item['img'] + '" alt="' + esc(item['name'])
                 + '" loading="lazy" width="' + str(item.get('w', 640)) + '" height="' + str(item.get('h', 600)) + '" /></span>'
                 '<span class="pg-card__name">' + esc(item['name']) + '</span></button>')
         panels.append(
-            '<div class="pg-panel' + active + '" id="pg-panel-' + prefix + '-' + key + '" role="tabpanel"'
+            '<div class="pg-panel' + active + (' pg-panel--trio' if len(items) == 3 else '') + '" id="pg-panel-' + prefix + '-' + key + '" role="tabpanel"'
             ' aria-labelledby="pg-tab-' + prefix + '-' + key + '" data-pg-panel="' + key + '">'
             '<div class="pg-grid">' + ''.join(cards) + '</div></div>')
     multiple_groups = len(manifest['groups']) > 1
@@ -538,6 +538,7 @@ showcase_css = """
   .pg-panel.is-active { display: block; }
   .pg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; width: 100%; min-width: 0; max-width: 100%; }
   @media (min-width: 1101px) { .pg-gallery--compact .pg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1101px) { .pg-gallery--photo .pg-panel--trio .pg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .pg-card { display: flex; flex-direction: column; min-width: 0; max-width: 100%; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 0; overflow: hidden; text-align: left; font: inherit; color: inherit; cursor: pointer; transition: transform .25s, box-shadow .25s, border-color .25s; }
   .pg-card:hover { transform: translateY(-3px); border-color: rgba(232,96,12,.4); box-shadow: 0 18px 34px rgba(0,0,0,.1); }
   .pg-card:focus-visible { outline: 3px solid rgba(232,96,12,.45); outline-offset: 2px; }

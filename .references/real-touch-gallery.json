@@ -1,6 +1,40 @@
 {
  "groups": [
   {
+   "key": "produtos",
+   "name": "Principais produtos",
+   "items": [
+    {
+     "name": "RT-10: projeção vira touch",
+     "img": "images/real-touch/produto-rt10.webp",
+     "w": 900,
+     "h": 900,
+     "plain": true
+    },
+    {
+     "name": "Kit Real Touch + projetor",
+     "img": "images/real-touch/produto-kit-projetor.webp",
+     "w": 900,
+     "h": 900,
+     "plain": true
+    },
+    {
+     "name": "Kit Real Touch + projetor + notebook",
+     "img": "images/real-touch/produto-kit-notebook.webp",
+     "w": 900,
+     "h": 900,
+     "plain": true
+    },
+    {
+     "name": "Canetas e acessórios",
+     "img": "images/real-touch/produto-canetas.webp",
+     "w": 900,
+     "h": 900,
+     "plain": true
+    }
+   ]
+  },
+  {
    "key": "aplicacoes",
    "name": "Real Touch em uso",
    "items": [
