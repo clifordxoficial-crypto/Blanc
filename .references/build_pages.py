@@ -134,6 +134,8 @@ for i in items:
     if i[0] == 'real-touch':
         thumb_img_w, thumb_img_h = '1448', '1086'
         thumb_alt = 'Estudante interagindo com projeção interativa sensível ao toque'
+    if i[0] == 'pedagogicos':
+        thumb_img_w, thumb_img_h = '1600', '1200'
     img_style = ''
     if i[0] == 'assistiva':
         thumb_img_w, thumb_img_h = '1448', '1086'
@@ -178,9 +180,10 @@ solparts = []
 for so in sols:
     lis = ''.join('<li>' + x + '</li>' for x in so[3])
     full_cls = ' solution-card--full' if so[0] == 'Áreas externas e recreação' else ''
+    img_w = '1600' if so[1].endswith('materiais-escolares.webp') else '1200'
     img_h = '800' if so[0] == 'Áreas externas e recreação' else '1200'
     solparts.append(
-        '<article class="solution-card' + full_cls + ' reveal"><img src="' + so[1] + '" alt="' + so[0] + '" loading="lazy" width="1200" height="' + img_h + '" />'
+        '<article class="solution-card' + full_cls + ' reveal"><img src="' + so[1] + '" alt="' + so[0] + '" loading="lazy" width="' + img_w + '" height="' + img_h + '" />'
         '<div class="solution-body"><h3>' + so[0] + '</h3><p>' + so[2] + '</p><ul>' + lis + '</ul>'
         '<a class="product-link" style="margin-top:1.2rem" href="contato.html">Planejar este ambiente ' + arrow + '</a></div></article>'
     )
