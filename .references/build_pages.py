@@ -86,7 +86,7 @@ sobre_body = '''
 Path('sobre.html').write_text(page("Sobre a Blanc'IE | Inovações Educacionais em todo o Brasil", 'Conheça a Blanc Inovações Educacionais, que transforma espaços de aprendizagem e inclusão em escolas, prefeituras e APAEs em todo o Brasil.', 'sobre.html', sobre_body))
 
 items = [
- ('mobiliario', 'MOBILIÁRIO', 'Mobiliário Escolar, Corporativo e Inclusivo', 'images/mobiliario-sala-leitura.webp', 'Mesas e cadeiras para salas de aula, refeitórios e bibliotecas, conjuntos do professor, armários, estantes e soluções completas de organização. Também desenvolvemos o conjunto sensorial com tampo tátil que traz o alfabeto completo e os números de 0 a 9 em alto relevo e em Braille, permitindo o aprendizado pelo toque.', ['Conjuntos escolares', 'Refeitórios e bibliotecas', 'Armários e estantes', 'Tampo tátil e Braille']),
+ ('mobiliario', 'MOBILIÁRIO', 'Mobiliário Escolar, Corporativo e Inclusivo', 'images/mobiliario-escolar.webp', 'Mesas e cadeiras para salas de aula, refeitórios e bibliotecas, conjuntos do professor, armários, estantes e soluções completas de organização. Também desenvolvemos o conjunto sensorial com tampo tátil que traz o alfabeto completo e os números de 0 a 9 em alto relevo e em Braille, permitindo o aprendizado pelo toque.', ['Conjuntos escolares', 'Refeitórios e bibliotecas', 'Armários e estantes', 'Tampo tátil e Braille']),
  ('sensorial', 'INCLUSÃO', 'Salas Sensoriais — Método Snoezelen', 'images/sala-sensorial-snoezelen-wide.webp', 'Projetos completos voltados para inclusão, neurodivergência e regulação sensorial. Planejamos cada elemento do ambiente para acolher, estimular e acalmar, respeitando o ritmo e as necessidades de cada estudante.', ['Projeto completo', 'Estimulação multisensorial', 'Regulação sensorial', 'Acessibilidade e segurança']),
  ('assistiva', 'ACESSIBILIDADE', 'Tecnologia Assistiva e Comunicação Alternativa', 'images/tecnologia-assistiva.webp', 'Soluções de acessibilidade e comunicação por movimentos da cabeça, gestos faciais e olhar. Contamos ainda com aplicativos de comunicação alternativa e atividades adaptadas para inclusão e aprendizagem.', ['Comunicação por olhar', 'Gestos faciais e cabeça', 'Apps de comunicação alternativa', 'Atividades adaptadas']),
  ('playgrounds', 'RECREAÇÃO', 'Playgrounds, Recreação e Áreas Externas', 'images/playground-modular.webp', 'Linha completa para crianças a partir de 2 anos, com playgrounds modulares que permitem ao cliente comprar um modelo inicial e expandir a estrutura ao longo do tempo. Também oferecemos casinhas, bancos de jardim e diversos itens recreativos.', ['Playgrounds modulares', 'Expansão por etapas', 'Casinhas e bancos', 'Áreas externas']),
@@ -126,8 +126,8 @@ for i in items:
     thumb_img_w, thumb_img_h = '1200', img_h
     thumb_alt = i[2]
     if i[0] == 'mobiliario':
-        thumb_img_w, thumb_img_h = '1412', '1114'
-        thumb_alt = 'Sala de aula com mesas e cadeiras verdes e estantes de livros'
+        thumb_img_w, thumb_img_h = '1600', '1200'
+        thumb_alt = 'Sala de aula com conjuntos escolares azuis, mobiliário colorido e conjunto sensorial com tampo em Braille'
     if i[0] == 'sensorial':
         thumb_img_w, thumb_img_h = '1600', '1200'
         thumb_alt = 'Capa Salas Sensoriais Snoezelen: colunas de bolhas, fibras ópticas e cama de luz'
@@ -173,7 +173,7 @@ produtos_html = page("Catálogo de Produtos | Blanc'IE", "Catálogo completo Bla
 Path('produtos.html').write_text(produtos_html)
 
 sols = [
- ('Sala de aula inclusiva', 'images/mobiliario-inclusivo.webp', 'Mobiliário ergonômico, conjuntos sensoriais com Braille e recursos de comunicação alternativa para garantir participação de todos.', ['Mesas e cadeiras adaptáveis', 'Tampo tátil em alto relevo e Braille', 'Tecnologia assistiva', 'Organização e estantes']),
+ ('Sala de aula inclusiva', 'images/mobiliario-escolar.webp', 'Mobiliário ergonômico, conjuntos sensoriais com Braille e recursos de comunicação alternativa para garantir participação de todos.', ['Mesas e cadeiras adaptáveis', 'Tampo tátil em alto relevo e Braille', 'Tecnologia assistiva', 'Organização e estantes']),
  ('Sala sensorial e acolhimento', 'images/sala-sensorial-snoezelen-wide.webp', 'Ambientes Snoezelen completos para regulação sensorial, com projeto, elementos e instalação acompanhada.', ['Método Snoezelen', 'Estimulação visual, tátil e auditiva', 'Segurança e acolhimento', 'Projeto sob medida']),
  ('Áreas externas e recreação', 'images/playground-modular.webp', 'Playgrounds modulares que crescem com o tempo, pisos de absorção de impacto e mobiliário de jardim.', ['Playgrounds a partir de 2 anos', 'Expansão modular', 'Bancos e casinhas', 'Pisos emborrachados']),
  ('Quadras e esporte', 'images/pisos-esportivos.webp', 'Pisos modulares e emborrachados para quadras seguras, com durabilidade para uso escolar intensivo.', ['Pisos modulares', 'Alta absorção de impacto', 'Demarcações esportivas', 'Suporte na especificação']),
@@ -184,7 +184,7 @@ solparts = []
 for so in sols:
     lis = ''.join('<li>' + x + '</li>' for x in so[3])
     full_cls = ' solution-card--full' if so[0] == 'Áreas externas e recreação' else ''
-    cover16 = so[1].endswith(('materiais-escolares.webp', 'pisos-esportivos.webp', 'playground-modular.webp', 'sala-sensorial-snoezelen-wide.webp'))
+    cover16 = so[1].endswith(('materiais-escolares.webp', 'pisos-esportivos.webp', 'playground-modular.webp', 'sala-sensorial-snoezelen-wide.webp', 'mobiliario-escolar.webp'))
     img_w = '1600' if cover16 else '1200'
     img_h = '1200' if cover16 else ('800' if so[0] == 'Áreas externas e recreação' else '1200')
     solparts.append(
