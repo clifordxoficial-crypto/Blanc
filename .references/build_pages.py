@@ -271,6 +271,7 @@ EDITORIAL_COVERS = {
     'real-touch': 'images/real-touch-interativo.webp',
     'pisos': 'images/pisos-esportivos.webp',
     'robotica': 'images/robotica-brinquedos.webp',
+    'ecostore': 'images/vitrine-ecostore.webp',
 }
 catalog_photos = {
     'mobiliario': EDITORIAL_COVERS['mobiliario'],
@@ -280,7 +281,7 @@ catalog_photos = {
     'sala-sensorial': EDITORIAL_COVERS['sala-sensorial'],
     'real-touch': EDITORIAL_COVERS['real-touch'],
     'clifordx': 'images/vitrine-clifordx.webp',
-    'ecostore': 'images/vitrine-ecostore.webp',
+    'ecostore': EDITORIAL_COVERS['ecostore'],
     'mozzer': 'images/vitrine-mozzer.webp',
     'pisos': EDITORIAL_COVERS['pisos'],
     'robotica': EDITORIAL_COVERS['robotica'],
@@ -295,6 +296,7 @@ detail_alts = {
     'real-touch': 'Capa Real Touch: atividade projetada na parede com participação dos alunos',
     'pisos': 'Capa Pisos Esportivos: piso modular colorido em quadra',
     'robotica': 'Capa Robótica Educacional Modelix: kits de robótica, projetos montados com as peças e formações do Infantil ao Ensino Médio',
+    'ecostore': 'Capa Eco Store: bolsas, mochilas, ecobags e agendas personalizadas com a identidade da escola',
 }
 detail_sizes = {key: ('1600', '1200') for key in EDITORIAL_COVERS}
 catalog_data = {}
