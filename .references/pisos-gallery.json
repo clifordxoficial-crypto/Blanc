@@ -1,0 +1,88 @@
+{
+ "groups": [
+  {
+   "key": "principais",
+   "name": "Principais produtos",
+   "items": [
+    {
+     "name": "Placas Indoor e Outdoor",
+     "img": "images/pisos/placas-indoor-e-outdoor.webp",
+     "w": 708,
+     "h": 394
+    },
+    {
+     "name": "Quadras cobertas",
+     "img": "images/pisos/quadras-cobertas.webp",
+     "w": 683,
+     "h": 378
+    },
+    {
+     "name": "Quadras externas",
+     "img": "images/pisos/quadras-externas.webp",
+     "w": 1241,
+     "h": 724
+    }
+   ]
+  },
+  {
+   "key": "cobertas",
+   "name": "Quadras cobertas",
+   "items": [
+    {
+     "name": "Quadra coberta · piso azul e laranja",
+     "img": "images/pisos/quadra-coberta-piso-azul-e-laranja.webp",
+     "w": 621,
+     "h": 270
+    },
+    {
+     "name": "Quadra coberta · piso verde",
+     "img": "images/pisos/quadra-coberta-piso-verde.webp",
+     "w": 681,
+     "h": 378
+    }
+   ]
+  },
+  {
+   "key": "externas",
+   "name": "Quadras externas",
+   "items": [
+    {
+     "name": "Quadra externa · piso azul",
+     "img": "images/pisos/quadra-externa-piso-azul.webp",
+     "w": 613,
+     "h": 270
+    },
+    {
+     "name": "Quadra externa · piso verde e vermelho",
+     "img": "images/pisos/quadra-externa-piso-verde-e-vermelho.webp",
+     "w": 681,
+     "h": 400
+    }
+   ]
+  },
+  {
+   "key": "placas",
+   "name": "Placas e playground",
+   "items": [
+    {
+     "name": "Placas Outdoor Premium",
+     "img": "images/pisos/placas-outdoor-premium.webp",
+     "w": 708,
+     "h": 394
+    },
+    {
+     "name": "Placas para playground",
+     "img": "images/pisos/placas-para-playground.webp",
+     "w": 704,
+     "h": 564
+    },
+    {
+     "name": "Playground com piso modular",
+     "img": "images/pisos/playground-com-piso-modular.webp",
+     "w": 708,
+     "h": 564
+    }
+   ]
+  }
+ ]
+}

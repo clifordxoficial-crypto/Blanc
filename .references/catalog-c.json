@@ -353,8 +353,17 @@
     ]
   },
   "pisos": {
-    "headline": "Pisos modulares indoor, outdoor e para playground, com 10 anos de garantia para áreas internas e externas.",
+    "headline": "Pisos em placas modulares para quadras poliesportivas e áreas kids, indoor e outdoor, com instalação prática e 10 anos de garantia.",
     "sections": [
+      {
+        "name": "Principais produtos",
+        "page": "4",
+        "items": [
+          "Placas Indoor e Outdoor",
+          "Quadras cobertas",
+          "Quadras externas"
+        ]
+      },
       {
         "name": "Todos os pisos possuem",
         "page": "1",

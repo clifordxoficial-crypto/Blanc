@@ -286,7 +286,8 @@ for gallery_key, gallery_file in (
         ('real-touch', '.references/real-touch-gallery.json'),
         ('colibri', '.references/colibri-gallery.json'),
         ('ecostore', '.references/ecostore-gallery.json'),
-        ('mozzer', '.references/mozzer-gallery.json')):
+        ('mozzer', '.references/mozzer-gallery.json'),
+        ('pisos', '.references/pisos-gallery.json')):
     gallery_path = Path(gallery_file)
     if gallery_path.exists():
         gallery_manifests[gallery_key] = json.loads(gallery_path.read_text())
@@ -437,8 +438,9 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
              'real-touch': 'Categorias de Tecnologia Interativa',
              'colibri': 'Produtos de Tecnologia Assistiva',
              'ecostore': 'Produtos personalizados para a escola',
-             'mozzer': 'Categorias de apoio pedagógico'}[key],
-            wide=(key == 'mobiliario'), photo=(key == 'real-touch'), show_tabs=(key != 'real-touch'))
+             'mozzer': 'Categorias de apoio pedagógico',
+             'pisos': 'Categorias de pisos modulares'}[key],
+            wide=(key in ('mobiliario', 'pisos')), photo=(key in ('real-touch', 'pisos')), show_tabs=(key != 'real-touch'))
     metrics_groups = len(gallery_manifest['groups']) if gallery_html else len(section_parts)
     metrics_items = gallery_total if gallery_html else total_items
     note_text = "A relação abaixo é um recorte do conteúdo original. A equipe Blanc'IE envia o catálogo completo e especifica os itens conforme o seu projeto."
