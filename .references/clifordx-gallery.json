@@ -1,0 +1,154 @@
+{
+ "groups": [
+  {
+   "key": "tecnologia",
+   "name": "Tecnologia para a gestão da escola",
+   "items": [
+    {
+     "name": "Sistemas de gestão (ERP e CRM)",
+     "img": "images/clifordx/sistemas-gestao-erp-crm.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Sites e aplicativos",
+     "img": "images/clifordx/sites-e-aplicativos.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "E-commerce e páginas de conversão",
+     "img": "images/clifordx/ecommerce-e-paginas-de-conversao.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Suporte e infraestrutura de TI",
+     "img": "images/clifordx/suporte-e-infraestrutura-de-ti.webp",
+     "w": 800,
+     "h": 800
+    }
+   ]
+  },
+  {
+   "key": "atendimento",
+   "name": "Atendimento inteligente às famílias",
+   "items": [
+    {
+     "name": "Automação do WhatsApp Business",
+     "img": "images/clifordx/automacao-do-whatsapp-business.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Agentes de inteligência artificial",
+     "img": "images/clifordx/agentes-de-inteligencia-artificial.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Campanhas automatizadas no WhatsApp",
+     "img": "images/clifordx/campanhas-automatizadas-no-whatsapp.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Automação de rotinas internas",
+     "img": "images/clifordx/automacao-de-rotinas-internas.webp",
+     "w": 800,
+     "h": 800
+    }
+   ]
+  },
+  {
+   "key": "marketing",
+   "name": "Marketing para matrículas",
+   "items": [
+    {
+     "name": "Tráfego pago e publicidade digital",
+     "img": "images/clifordx/trafego-pago-e-publicidade-digital.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Gestão estratégica de redes sociais",
+     "img": "images/clifordx/gestao-estrategica-de-redes-sociais.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Consultoria em estratégias comerciais",
+     "img": "images/clifordx/consultoria-em-estrategias-comerciais.webp",
+     "w": 800,
+     "h": 800
+    }
+   ]
+  },
+  {
+   "key": "seguranca",
+   "name": "Segurança escolar",
+   "items": [
+    {
+     "name": "Videomonitoramento inteligente",
+     "img": "images/clifordx/videomonitoramento-inteligente.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Inteligência digital (OSINT)",
+     "img": "images/clifordx/inteligencia-digital-osint.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Florence: investigação estratégica",
+     "img": "images/clifordx/florence-investigacao-estrategica.webp",
+     "w": 800,
+     "h": 800
+    }
+   ]
+  },
+  {
+   "key": "imagem",
+   "name": "Imagem, registro e conteúdo",
+   "items": [
+    {
+     "name": "Vídeos profissionais e com IA",
+     "img": "images/clifordx/videos-profissionais-e-com-ia.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Fotografia profissional",
+     "img": "images/clifordx/fotografia-profissional.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Cobertura de eventos",
+     "img": "images/clifordx/cobertura-de-eventos.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Filmagens aéreas com drone",
+     "img": "images/clifordx/filmagens-aereas-com-drone.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Podcasts e canais no YouTube",
+     "img": "images/clifordx/podcasts-e-canais-no-youtube.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Educação digital e cursos on-line",
+     "img": "images/clifordx/educacao-digital-e-cursos-on-line.webp",
+     "w": 800,
+     "h": 800
+    }
+   ]
+  }
+ ]
+}

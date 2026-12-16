@@ -273,6 +273,7 @@ EDITORIAL_COVERS = {
     'robotica': 'images/robotica-brinquedos.webp',
     'ecostore': 'images/vitrine-ecostore.webp',
     'mozzer': 'images/vitrine-mozzer.webp',
+    'clifordx': 'images/vitrine-clifordx.webp',
 }
 catalog_photos = {
     'mobiliario': EDITORIAL_COVERS['mobiliario'],
@@ -281,7 +282,7 @@ catalog_photos = {
     'playgrounds': EDITORIAL_COVERS['playgrounds'],
     'sala-sensorial': EDITORIAL_COVERS['sala-sensorial'],
     'real-touch': EDITORIAL_COVERS['real-touch'],
-    'clifordx': 'images/vitrine-clifordx.webp',
+    'clifordx': EDITORIAL_COVERS['clifordx'],
     'ecostore': EDITORIAL_COVERS['ecostore'],
     'mozzer': EDITORIAL_COVERS['mozzer'],
     'pisos': EDITORIAL_COVERS['pisos'],
@@ -299,6 +300,7 @@ detail_alts = {
     'robotica': 'Capa Robótica Educacional Modelix: kits de robótica, projetos montados com as peças e formações do Infantil ao Ensino Médio',
     'ecostore': 'Capa Eco Store: bolsas, mochilas, ecobags e agendas personalizadas com a identidade da escola',
     'mozzer': 'Capa Apoio Pedagógico Grupo Mozzer: brinquedos educativos em madeira e MDF, kit Colorir e Brincar Dinós, xilofone Little Cat, casinha Sweet Home e Super Cubo Didático',
+    'clifordx': 'Capa ClifordX: sistemas de gestão, automação do WhatsApp, cobertura de eventos e vídeos com IA para escolas',
 }
 detail_sizes = {key: ('1600', '1200') for key in EDITORIAL_COVERS}
 catalog_data = {}
@@ -317,7 +319,8 @@ for gallery_key, gallery_file in (
         ('ecostore', '.references/ecostore-gallery.json'),
         ('mozzer', '.references/mozzer-gallery.json'),
         ('pisos', '.references/pisos-gallery.json'),
-        ('robotica', '.references/robotica-gallery.json')):
+        ('robotica', '.references/robotica-gallery.json'),
+        ('clifordx', '.references/clifordx-gallery.json')):
     gallery_path = Path(gallery_file)
     if gallery_path.exists():
         gallery_manifests[gallery_key] = json.loads(gallery_path.read_text())
@@ -470,7 +473,8 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
              'ecostore': 'Produtos personalizados para a escola',
              'mozzer': 'Categorias de apoio pedagógico',
              'pisos': 'Categorias de pisos modulares',
-             'robotica': 'Categorias de robótica educacional'}[key],
+             'robotica': 'Categorias de robótica educacional',
+             'clifordx': 'Soluções de tecnologia para escolas'}[key],
             wide=(key in ('mobiliario', 'pisos')), photo=(key in ('real-touch', 'pisos')), show_tabs=(key != 'real-touch'))
     metrics_groups = len(gallery_manifest['groups']) if gallery_html else len(section_parts)
     metrics_items = gallery_total if gallery_html else total_items
