@@ -180,7 +180,7 @@ solparts = []
 for so in sols:
     lis = ''.join('<li>' + x + '</li>' for x in so[3])
     full_cls = ' solution-card--full' if so[0] == 'Áreas externas e recreação' else ''
-    img_w = '1600' if so[1].endswith('materiais-escolares.webp') else '1200'
+    img_w = '1600' if so[1].endswith(('materiais-escolares.webp', 'pisos-esportivos.webp')) else '1200'
     img_h = '800' if so[0] == 'Áreas externas e recreação' else '1200'
     solparts.append(
         '<article class="solution-card' + full_cls + ' reveal"><img src="' + so[1] + '" alt="' + so[0] + '" loading="lazy" width="' + img_w + '" height="' + img_h + '" />'
@@ -268,10 +268,10 @@ catalog_photos = {
     'pisos': 'images/pisos-esportivos.webp',
     'robotica': 'images/vitrine-robotica.webp',
 }
-catalog_photo_sizes = {'mobiliario': ('1412', '1114'), 'playgrounds': ('1024', '576'), 'pisos': ('1200', '1200')}
+catalog_photo_sizes = {'mobiliario': ('1412', '1114'), 'playgrounds': ('1024', '576'), 'pisos': ('1600', '1200')}
 detail_photos = {'mobiliario': 'images/mobiliario-dmx-produtos.webp', 'playgrounds': 'images/playgrounds-freso-linha.webp'}
 detail_alts = {'mobiliario': 'Linha completa de mobiliário escolar DMX', 'playgrounds': 'Linha completa de playgrounds e brinquedos Freso'}
-detail_sizes = {'mobiliario': ('1254', '1254'), 'playgrounds': ('1080', '1080')}
+detail_sizes = {'mobiliario': ('1254', '1254'), 'playgrounds': ('1080', '1080'), 'pisos': ('1600', '1200')}
 catalog_data = {}
 for part in ('a', 'b', 'c'):
     source = Path('.references/catalog-' + part + '.json')
