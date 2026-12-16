@@ -136,6 +136,8 @@ for i in items:
         thumb_alt = 'Capa Real Touch: professora e aluna em atividade projetada na parede'
     if i[0] == 'pisos':
         thumb_img_w, thumb_img_h = '1600', '1200'
+    if i[0] == 'playgrounds':
+        thumb_img_w, thumb_img_h = '1600', '1200'
     if i[0] == 'pedagogicos':
         thumb_img_w, thumb_img_h = '1600', '1200'
     img_style = ''
@@ -182,8 +184,9 @@ solparts = []
 for so in sols:
     lis = ''.join('<li>' + x + '</li>' for x in so[3])
     full_cls = ' solution-card--full' if so[0] == 'Áreas externas e recreação' else ''
-    img_w = '1600' if so[1].endswith(('materiais-escolares.webp', 'pisos-esportivos.webp')) else '1200'
-    img_h = '800' if so[0] == 'Áreas externas e recreação' else '1200'
+    cover16 = so[1].endswith(('materiais-escolares.webp', 'pisos-esportivos.webp', 'playground-modular.webp'))
+    img_w = '1600' if cover16 else '1200'
+    img_h = '1200' if cover16 else ('800' if so[0] == 'Áreas externas e recreação' else '1200')
     solparts.append(
         '<article class="solution-card' + full_cls + ' reveal"><img src="' + so[1] + '" alt="' + so[0] + '" loading="lazy" width="' + img_w + '" height="' + img_h + '" />'
         '<div class="solution-body"><h3>' + so[0] + '</h3><p>' + so[2] + '</p><ul>' + lis + '</ul>'
