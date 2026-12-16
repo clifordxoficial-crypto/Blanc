@@ -272,6 +272,7 @@ EDITORIAL_COVERS = {
     'pisos': 'images/pisos-esportivos.webp',
     'robotica': 'images/robotica-brinquedos.webp',
     'ecostore': 'images/vitrine-ecostore.webp',
+    'mozzer': 'images/vitrine-mozzer.webp',
 }
 catalog_photos = {
     'mobiliario': EDITORIAL_COVERS['mobiliario'],
@@ -282,7 +283,7 @@ catalog_photos = {
     'real-touch': EDITORIAL_COVERS['real-touch'],
     'clifordx': 'images/vitrine-clifordx.webp',
     'ecostore': EDITORIAL_COVERS['ecostore'],
-    'mozzer': 'images/vitrine-mozzer.webp',
+    'mozzer': EDITORIAL_COVERS['mozzer'],
     'pisos': EDITORIAL_COVERS['pisos'],
     'robotica': EDITORIAL_COVERS['robotica'],
 }
@@ -297,6 +298,7 @@ detail_alts = {
     'pisos': 'Capa Pisos Esportivos: piso modular colorido em quadra',
     'robotica': 'Capa Robótica Educacional Modelix: kits de robótica, projetos montados com as peças e formações do Infantil ao Ensino Médio',
     'ecostore': 'Capa Eco Store: bolsas, mochilas, ecobags e agendas personalizadas com a identidade da escola',
+    'mozzer': 'Capa Apoio Pedagógico Grupo Mozzer: brinquedos educativos em madeira e MDF, kit Colorir e Brincar Dinós, xilofone Little Cat, casinha Sweet Home e Super Cubo Didático',
 }
 detail_sizes = {key: ('1600', '1200') for key in EDITORIAL_COVERS}
 catalog_data = {}
