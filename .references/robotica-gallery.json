@@ -1,0 +1,184 @@
+{
+ "groups": [
+  {
+   "key": "kits",
+   "name": "Kits de robótica",
+   "items": [
+    {
+     "name": "Kit de Robótica Infantil · +200 peças",
+     "img": "images/robotica/kit-infantil.webp",
+     "w": 1100,
+     "h": 694
+    },
+    {
+     "name": "Kit de Robótica Fundamental 1A · +380 peças",
+     "img": "images/robotica/kit-fundamental-1a.webp",
+     "w": 1100,
+     "h": 606
+    },
+    {
+     "name": "Kit de Robótica Fundamental 1B · +530 peças",
+     "img": "images/robotica/kit-fundamental-1b.webp",
+     "w": 1100,
+     "h": 600
+    },
+    {
+     "name": "Kit de Robótica Fundamental 2 · +540 peças",
+     "img": "images/robotica/kit-fundamental-2.webp",
+     "w": 945,
+     "h": 768
+    },
+    {
+     "name": "Kit de Robótica Ensino Médio · +750 peças",
+     "img": "images/robotica/kit-ensino-medio.webp",
+     "w": 1100,
+     "h": 642
+    }
+   ]
+  },
+  {
+   "key": "projetos",
+   "name": "Projetos montados",
+   "items": [
+    {
+     "name": "Infantil · Robô articulado",
+     "img": "images/robotica/infantil-robo-articulado.webp",
+     "w": 192,
+     "h": 228
+    },
+    {
+     "name": "Infantil · Mesa com torres e cabos",
+     "img": "images/robotica/infantil-mesa-torres-cabos.webp",
+     "w": 428,
+     "h": 386
+    },
+    {
+     "name": "Infantil · Veículo com asa",
+     "img": "images/robotica/infantil-veiculo-com-asa.webp",
+     "w": 318,
+     "h": 244
+    },
+    {
+     "name": "Infantil · Rampa com alavancas",
+     "img": "images/robotica/infantil-rampa-com-alavancas.webp",
+     "w": 456,
+     "h": 349
+    },
+    {
+     "name": "Infantil · Caminhão com reboque",
+     "img": "images/robotica/infantil-caminhao-com-reboque.webp",
+     "w": 444,
+     "h": 259
+    },
+    {
+     "name": "Fundamental 1A · Caminhão off-road",
+     "img": "images/robotica/fundamental-1a-caminhao-off-road.webp",
+     "w": 356,
+     "h": 358
+    },
+    {
+     "name": "Fundamental 1A · Avião biplano",
+     "img": "images/robotica/fundamental-1a-aviao-biplano.webp",
+     "w": 484,
+     "h": 386
+    },
+    {
+     "name": "Fundamental 1A · Caminhão basculante",
+     "img": "images/robotica/fundamental-1a-caminhao-basculante.webp",
+     "w": 468,
+     "h": 354
+    },
+    {
+     "name": "Fundamental 1A · Carreta com guindaste",
+     "img": "images/robotica/fundamental-1a-carreta-com-guindaste.webp",
+     "w": 581,
+     "h": 414
+    },
+    {
+     "name": "Fundamental 1B · Braço mecânico rotativo",
+     "img": "images/robotica/fundamental-1b-braco-mecanico-rotativo.webp",
+     "w": 380,
+     "h": 390
+    },
+    {
+     "name": "Fundamental 1B · Guindaste com cabos",
+     "img": "images/robotica/fundamental-1b-guindaste-com-cabos.webp",
+     "w": 428,
+     "h": 435
+    },
+    {
+     "name": "Fundamental 1B · Elevador com polia",
+     "img": "images/robotica/fundamental-1b-elevador-com-polia.webp",
+     "w": 364,
+     "h": 443
+    },
+    {
+     "name": "Fundamental 1B · Carrinho com sensor",
+     "img": "images/robotica/fundamental-1b-carrinho-com-sensor.webp",
+     "w": 414,
+     "h": 273
+    },
+    {
+     "name": "Fundamental 2 · Pórtico metálico com circuito",
+     "img": "images/robotica/fundamental-2-portico-metalico.webp",
+     "w": 540,
+     "h": 452
+    },
+    {
+     "name": "Fundamental 2 · Veículo metálico com rodas amarelas",
+     "img": "images/robotica/fundamental-2-veiculo-metalico.webp",
+     "w": 473,
+     "h": 418
+    },
+    {
+     "name": "Fundamental 2 · Estrutura metálica com rampas",
+     "img": "images/robotica/fundamental-2-estrutura-metalica.webp",
+     "w": 609,
+     "h": 419
+    },
+    {
+     "name": "Ensino Médio · Torre vertical de testes",
+     "img": "images/robotica/ensino-medio-torre-vertical.webp",
+     "w": 172,
+     "h": 348
+    },
+    {
+     "name": "Ensino Médio · Braço robótico com guincho",
+     "img": "images/robotica/ensino-medio-braco-robotico-guincho.webp",
+     "w": 332,
+     "h": 264
+    },
+    {
+     "name": "Ensino Médio · Robô com display LCD",
+     "img": "images/robotica/ensino-medio-robo-com-display-lcd.webp",
+     "w": 378,
+     "h": 356
+    },
+    {
+     "name": "Ensino Médio · Controle remoto com botões",
+     "img": "images/robotica/ensino-medio-controle-remoto.webp",
+     "w": 224,
+     "h": 199
+    }
+   ]
+  },
+  {
+   "key": "software",
+   "name": "Modelix System",
+   "items": [
+    {
+     "name": "Modelix System · cenários interativos",
+     "img": "images/robotica/modelix-system-cenarios.webp",
+     "w": 1200,
+     "h": 307
+    },
+    {
+     "name": "Modelix System · programação por fluxograma",
+     "img": "images/robotica/modelix-system-fluxograma.webp",
+     "w": 908,
+     "h": 1200
+    }
+   ]
+  }
+ ]
+}

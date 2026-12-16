@@ -138,6 +138,9 @@ for i in items:
         thumb_img_w, thumb_img_h = '1600', '1200'
     if i[0] == 'playgrounds':
         thumb_img_w, thumb_img_h = '1600', '1200'
+    if i[0] == 'robotica':
+        thumb_img_w, thumb_img_h = '1600', '1200'
+        thumb_alt = 'Capa Robótica Educacional Modelix: kits de robótica, projetos montados com as peças e formações do Infantil ao Ensino Médio'
     if i[0] == 'pedagogicos':
         thumb_img_w, thumb_img_h = '1600', '1200'
     img_style = ''
@@ -184,7 +187,7 @@ solparts = []
 for so in sols:
     lis = ''.join('<li>' + x + '</li>' for x in so[3])
     full_cls = ' solution-card--full' if so[0] == 'Áreas externas e recreação' else ''
-    cover16 = so[1].endswith(('materiais-escolares.webp', 'pisos-esportivos.webp', 'playground-modular.webp', 'sala-sensorial-snoezelen-wide.webp', 'mobiliario-escolar.webp'))
+    cover16 = so[1].endswith(('materiais-escolares.webp', 'pisos-esportivos.webp', 'playground-modular.webp', 'sala-sensorial-snoezelen-wide.webp', 'mobiliario-escolar.webp', 'robotica-brinquedos.webp'))
     img_w = '1600' if cover16 else '1200'
     img_h = '1200' if cover16 else ('800' if so[0] == 'Áreas externas e recreação' else '1200')
     solparts.append(
@@ -267,6 +270,7 @@ EDITORIAL_COVERS = {
     'sala-sensorial': 'images/sala-sensorial-snoezelen-wide.webp',
     'real-touch': 'images/real-touch-interativo.webp',
     'pisos': 'images/pisos-esportivos.webp',
+    'robotica': 'images/robotica-brinquedos.webp',
 }
 catalog_photos = {
     'mobiliario': EDITORIAL_COVERS['mobiliario'],
@@ -279,7 +283,7 @@ catalog_photos = {
     'ecostore': 'images/vitrine-ecostore.webp',
     'mozzer': 'images/vitrine-mozzer.webp',
     'pisos': EDITORIAL_COVERS['pisos'],
-    'robotica': 'images/vitrine-robotica.webp',
+    'robotica': EDITORIAL_COVERS['robotica'],
 }
 catalog_photo_sizes = {key: ('1600', '1200') for key in EDITORIAL_COVERS}
 detail_photos = {}
@@ -290,6 +294,7 @@ detail_alts = {
     'sala-sensorial': 'Capa Salas Sensoriais Snoezelen: colunas de bolhas, fibras ópticas e cama de luz',
     'real-touch': 'Capa Real Touch: atividade projetada na parede com participação dos alunos',
     'pisos': 'Capa Pisos Esportivos: piso modular colorido em quadra',
+    'robotica': 'Capa Robótica Educacional Modelix: kits de robótica, projetos montados com as peças e formações do Infantil ao Ensino Médio',
 }
 detail_sizes = {key: ('1600', '1200') for key in EDITORIAL_COVERS}
 catalog_data = {}
@@ -307,7 +312,8 @@ for gallery_key, gallery_file in (
         ('colibri', '.references/colibri-gallery.json'),
         ('ecostore', '.references/ecostore-gallery.json'),
         ('mozzer', '.references/mozzer-gallery.json'),
-        ('pisos', '.references/pisos-gallery.json')):
+        ('pisos', '.references/pisos-gallery.json'),
+        ('robotica', '.references/robotica-gallery.json')):
     gallery_path = Path(gallery_file)
     if gallery_path.exists():
         gallery_manifests[gallery_key] = json.loads(gallery_path.read_text())
@@ -459,7 +465,8 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
              'colibri': 'Produtos de Tecnologia Assistiva',
              'ecostore': 'Produtos personalizados para a escola',
              'mozzer': 'Categorias de apoio pedagógico',
-             'pisos': 'Categorias de pisos modulares'}[key],
+             'pisos': 'Categorias de pisos modulares',
+             'robotica': 'Categorias de robótica educacional'}[key],
             wide=(key in ('mobiliario', 'pisos')), photo=(key in ('real-touch', 'pisos')), show_tabs=(key != 'real-touch'))
     metrics_groups = len(gallery_manifest['groups']) if gallery_html else len(section_parts)
     metrics_items = gallery_total if gallery_html else total_items
