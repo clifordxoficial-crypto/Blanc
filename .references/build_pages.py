@@ -260,23 +260,38 @@ Path('contato.html').write_text(contato_html)
 
 catalog_keys = ['mobiliario', 'ecoclean', 'colibri', 'playgrounds', 'sala-sensorial', 'real-touch', 'clifordx', 'ecostore', 'mozzer', 'pisos', 'robotica']
 catalog_families = ['Mobiliário', 'Conservação', 'Inclusão', 'Recreação', 'Inclusão', 'Tecnologia', 'Tecnologia', 'Papelaria', 'Pedagogia', 'Esporte', 'Robótica']
+EDITORIAL_COVERS = {
+    'mobiliario': 'images/mobiliario-escolar.webp',
+    'colibri': 'images/tecnologia-assistiva.webp',
+    'playgrounds': 'images/playground-modular.webp',
+    'sala-sensorial': 'images/sala-sensorial-snoezelen-wide.webp',
+    'real-touch': 'images/real-touch-interativo.webp',
+    'pisos': 'images/pisos-esportivos.webp',
+}
 catalog_photos = {
-    'mobiliario': 'images/vitrine-mobiliario-escolar.webp',
+    'mobiliario': EDITORIAL_COVERS['mobiliario'],
     'ecoclean': 'images/vitrine-ecoclean.webp',
-    'colibri': 'images/vitrine-colibri-assistiva.webp',
-    'playgrounds': 'images/vitrine-playgrounds.webp',
-    'sala-sensorial': 'images/vitrine-sala-sensorial.webp',
-    'real-touch': 'images/vitrine-real-touch.webp',
+    'colibri': EDITORIAL_COVERS['colibri'],
+    'playgrounds': EDITORIAL_COVERS['playgrounds'],
+    'sala-sensorial': EDITORIAL_COVERS['sala-sensorial'],
+    'real-touch': EDITORIAL_COVERS['real-touch'],
     'clifordx': 'images/vitrine-clifordx.webp',
     'ecostore': 'images/vitrine-ecostore.webp',
     'mozzer': 'images/vitrine-mozzer.webp',
-    'pisos': 'images/pisos-esportivos.webp',
+    'pisos': EDITORIAL_COVERS['pisos'],
     'robotica': 'images/vitrine-robotica.webp',
 }
-catalog_photo_sizes = {'mobiliario': ('1412', '1114'), 'playgrounds': ('1024', '576'), 'pisos': ('1600', '1200')}
-detail_photos = {'mobiliario': 'images/mobiliario-dmx-produtos.webp', 'playgrounds': 'images/playgrounds-freso-linha.webp'}
-detail_alts = {'mobiliario': 'Linha completa de mobiliário escolar DMX', 'playgrounds': 'Linha completa de playgrounds e brinquedos Freso'}
-detail_sizes = {'mobiliario': ('1254', '1254'), 'playgrounds': ('1080', '1080'), 'pisos': ('1600', '1200')}
+catalog_photo_sizes = {key: ('1600', '1200') for key in EDITORIAL_COVERS}
+detail_photos = {}
+detail_alts = {
+    'mobiliario': 'Capa Mobiliário: sala de aula com conjuntos escolares azuis e móveis em destaque',
+    'colibri': 'Capa Tecnologia Assistiva: estudante usando óculos de rastreamento ocular',
+    'playgrounds': 'Capa Playgrounds: playground modular instalado em área externa',
+    'sala-sensorial': 'Capa Salas Sensoriais Snoezelen: colunas de bolhas, fibras ópticas e cama de luz',
+    'real-touch': 'Capa Real Touch: atividade projetada na parede com participação dos alunos',
+    'pisos': 'Capa Pisos Esportivos: piso modular colorido em quadra',
+}
+detail_sizes = {key: ('1600', '1200') for key in EDITORIAL_COVERS}
 catalog_data = {}
 for part in ('a', 'b', 'c'):
     source = Path('.references/catalog-' + part + '.json')
@@ -397,7 +412,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     lib_cards.append(
         '<article class="showcase-card reveal" data-hidden="false" data-catalog="' + key + '" data-family="' + esc(family) + '" data-search="' + esc(' '.join(terms).casefold()) + '">'
         '<button class="showcase-visual" type="button" data-open="' + key + '" aria-label="Ver detalhes de ' + esc(title) + '">'
-        '<span class="showcase-photo' + (' showcase-photo--full' if key == 'playgrounds' else '') + '"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + photo_w + '" height="' + photo_h + '" /></span>'
+        '<span class="showcase-photo"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + photo_w + '" height="' + photo_h + '" /></span>'
         '<span class="showcase-family">' + esc(family) + '</span></button>'
         '<div class="showcase-body"><span class="product-index">CATÁLOGO COMERCIAL</span>'
         '<h2 class="showcase-title">' + esc(title) + '</h2>'
