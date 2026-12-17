@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://www.oficialblanc.com.br/index.html</loc></url>
-<url><loc>https://www.oficialblanc.com.br/sobre.html</loc></url>
-<url><loc>https://www.oficialblanc.com.br/produtos.html</loc></url>
-<url><loc>https://www.oficialblanc.com.br/catalogos.html</loc></url>
-<url><loc>https://www.oficialblanc.com.br/solucoes.html</loc></url>
-<url><loc>https://www.oficialblanc.com.br/contato.html</loc></url>
+  <url><loc>https://www.oficialblanc.com.br/index.html</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/produtos.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/catalogos.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/solucoes.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/sobre.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/contato.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/catalogo-mobiliario.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/catalogo-ecoclean.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/catalogo-colibri.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/catalogo-playgrounds.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/catalogo-sala-sensorial.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/catalogo-real-touch.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/catalogo-clifordx.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/catalogo-ecostore.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/catalogo-mozzer.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/catalogo-pisos.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.oficialblanc.com.br/catalogo-robotica.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

@@ -1006,4 +1006,23 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
             search_entries.append({'n': entry['name'], 'c': key, 't': title, 'g': group['name'], 'i': entry['img']})
 Path('product-index.js').write_text('window.BLANC_PRODUCTS = ' + json.dumps(search_entries, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n')
 
+# --- Sitemap com todas as páginas, incluindo as páginas próprias de catálogo ---
+sitemap_pages = [
+    ('index.html', '1.0', 'weekly'),
+    ('produtos.html', '0.9', 'monthly'),
+    ('catalogos.html', '0.9', 'monthly'),
+    ('solucoes.html', '0.8', 'monthly'),
+    ('sobre.html', '0.7', 'monthly'),
+    ('contato.html', '0.8', 'monthly'),
+]
+for key in catalog_keys:
+    sitemap_pages.append(('catalogo-' + key + '.html', '0.8', 'monthly'))
+sitemap_urls = ''.join(
+    '  <url><loc>https://www.oficialblanc.com.br/' + name + '</loc>'
+    '<changefreq>' + freq + '</changefreq><priority>' + prio + '</priority></url>\n'
+    for name, prio, freq in sitemap_pages)
+Path('sitemap.xml').write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sitemap_urls + '</urlset>\n')
+
 print('pages written')
