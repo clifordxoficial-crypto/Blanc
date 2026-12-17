@@ -99,10 +99,22 @@
         "desc": "O Real Touch RT-10 transforma qualquer projeção em uma superfície interativa: conectado ao projetor por cabo, permite que professores e apresentadores escrevam, desenhem e interajam com o conteúdo projetado usando uma caneta eletrônica. Câmera com tecnologia infravermelha, resolução igual à do projetor ou TV utilizado e instalação via HDMI e USB, com alimentação pela porta USB.",
         "app": "Salas de aula, treinamentos e apresentações — aproveitando o projetor ou a TV que a instituição já possui.",
         "specs": [
-          ["Compatibilidade", "Windows 7, 8, 10 e 11"],
-          ["Conexão", "HDMI e USB · alimentação pela porta USB"],
-          ["Resolução", "Igual à do projetor ou TV utilizado"],
-          ["Garantia", "1 ano de fábrica"]
+          [
+            "Compatibilidade",
+            "Windows 7, 8, 10 e 11"
+          ],
+          [
+            "Conexão",
+            "HDMI e USB · alimentação pela porta USB"
+          ],
+          [
+            "Resolução",
+            "Igual à do projetor ou TV utilizado"
+          ],
+          [
+            "Garantia",
+            "1 ano de fábrica"
+          ]
         ]
       },
       "Kit Real Touch + projetor": {
@@ -110,10 +122,22 @@
         "desc": "Real Touch RT-10 acompanhado de projetor inteligente Full HD 1080p, com suporte a conteúdo 4K, brilho anunciado de 22.000 lúmens, projeção de até 300 polegadas, foco e correção de imagem automáticos, Android 12, Wi-Fi 6, Bluetooth, alto-falantes Hi-Fi e controle remoto. Inclui caneta touch, varinha mágica e suporte de parede.",
         "app": "Escolas que já têm computador disponível para a sala e querem uma solução completa de projeção interativa.",
         "specs": [
-          ["Inclui", "Real Touch RT-10, projetor, caneta touch, varinha mágica e suporte de parede"],
-          ["Projeção", "Full HD 1080p · até 300 polegadas"],
-          ["Sistema do projetor", "Android 12 · Wi-Fi 6 · Bluetooth"],
-          ["Garantia do RT-10", "1 ano de fábrica"]
+          [
+            "Inclui",
+            "Real Touch RT-10, projetor, caneta touch, varinha mágica e suporte de parede"
+          ],
+          [
+            "Projeção",
+            "Full HD 1080p · até 300 polegadas"
+          ],
+          [
+            "Sistema do projetor",
+            "Android 12 · Wi-Fi 6 · Bluetooth"
+          ],
+          [
+            "Garantia do RT-10",
+            "1 ano de fábrica"
+          ]
         ]
       },
       "Kit Real Touch + projetor + notebook": {
@@ -121,10 +145,22 @@
         "desc": "Mesmo conjunto da Opção 1 acrescido de notebook Dell com Intel Core i7 (8ª geração), 8 GB ou 16 GB de RAM, SSD de 256 GB, tela de 14 polegadas, Windows 11 e pacote Office instalados, webcam, Wi-Fi dual band, saída HDMI — entregue formatado e pronto para uso.",
         "app": "Salas que precisam de tudo o que a aula interativa exige, sem compras extras.",
         "specs": [
-          ["Inclui", "Real Touch RT-10, projetor, notebook Dell, caneta touch, varinha mágica e suporte de parede"],
-          ["Notebook", "Intel Core i7 (8ª geração) · SSD 256 GB · tela 14\""],
-          ["Sistema", "Windows 11 · pacote Office instalados"],
-          ["Projeção", "Full HD 1080p · até 300 polegadas"]
+          [
+            "Inclui",
+            "Real Touch RT-10, projetor, notebook Dell, caneta touch, varinha mágica e suporte de parede"
+          ],
+          [
+            "Notebook",
+            "Intel Core i7 (8ª geração) · SSD 256 GB · tela 14\""
+          ],
+          [
+            "Sistema",
+            "Windows 11 · pacote Office instalados"
+          ],
+          [
+            "Projeção",
+            "Full HD 1080p · até 300 polegadas"
+          ]
         ]
       },
       "Canetas e acessórios": {
@@ -144,10 +180,22 @@
         "desc": "Mouse de cabeça sem fios que permite usar celular, tablet e computador sem as mãos: o cursor é guiado pela cabeça, com clique por piscada, sorriso ou automático quando o ponteiro para. Encaixa na armação inclusa ou nos próprios óculos de grau, com ajuste individual pelo app MyColibri, conforme o movimento de cada pessoa.",
         "app": "Alunos com tetraplegia, lesão medular, atrofia muscular espinhal, ELA, paralisia cerebral, sequelas de AVC, malformações ou amputações, com bom controle voluntário dos movimentos da cabeça — para acessar computador e tablet na sala de aula e na sala de recursos.",
         "specs": [
-          ["Bateria", "30 h de bateria recarregável"],
-          ["Garantia", "3 anos na aquisição"],
-          ["Cores", "8 cores para escolher"],
-          ["Sistemas", "Windows, iOS, Android, Linux e ChromeOS"]
+          [
+            "Bateria",
+            "30 h de bateria recarregável"
+          ],
+          [
+            "Garantia",
+            "3 anos na aquisição"
+          ],
+          [
+            "Cores",
+            "8 cores para escolher"
+          ],
+          [
+            "Sistemas",
+            "Windows, iOS, Android, Linux e ChromeOS"
+          ]
         ]
       },
       "Conversia": {
@@ -155,10 +203,22 @@
         "desc": "Comunicador que transforma olhar, piscadas e gestos faciais em voz para quem não consegue falar nem se movimentar. Oferece 7 formas de acesso combináveis entre si, IA que recria a voz original do usuário, símbolos de comunicação alternativa (CAA), voz própria para discursos e apresentações, apps Android e controle de luzes e aparelhos conectados.",
         "app": "Paralisia cerebral, ELA, AME, sequelas de AVC, tetraplegia e lesão medular, traqueostomia e síndrome do encarceramento. Pensado para salas de recursos e AEE, com atividades adaptadas e supervisão remota da equipe Colibri durante os atendimentos.",
         "specs": [
-          ["Formas de acesso", "Olhar, piscadas, sobrancelhas, cabeça, lábios e boca, toque na tela e acionadores externos"],
-          ["Inteligência artificial", "Recria a voz original do usuário e adapta o aparelho a cada pessoa"],
-          ["Avaliação", "Gratuita, para indicar a melhor configuração"],
-          ["Suporte", "Remoto, com atualizações nos planos mensais"]
+          [
+            "Formas de acesso",
+            "Olhar, piscadas, sobrancelhas, cabeça, lábios e boca, toque na tela e acionadores externos"
+          ],
+          [
+            "Inteligência artificial",
+            "Recria a voz original do usuário e adapta o aparelho a cada pessoa"
+          ],
+          [
+            "Avaliação",
+            "Gratuita, para indicar a melhor configuração"
+          ],
+          [
+            "Suporte",
+            "Remoto, com atualizações nos planos mensais"
+          ]
         ]
       },
       "Conversia Link": {
@@ -166,10 +226,22 @@
         "desc": "Transforma o movimento dos olhos em texto e voz usando apenas a webcam do computador — sem instalar nada e sem equipamento especial. Em três passos: abra no navegador e autorize a câmera, calibre seguindo uma bolinha colorida com o olhar e escreva olhando as letras, completando com sugestões e tocando em falar.",
         "app": "Alunos com deficiência motora grave que já têm um computador na sala de recursos ou na escola e precisam escrever e falar pelo olhar. Foco em comunicação: não controla o computador pelos olhos e não funciona em celular.",
         "specs": [
-          ["Requisitos", "Notebook ou PC com tela de 14\" ou maior e webcam embutida ou USB"],
-          ["Sistemas", "Windows 10+, macOS 10.14+, Linux"],
-          ["Navegadores", "Chrome, Firefox, Safari ou Edge"],
-          ["Versão", "Básica gratuita, sem limite de tempo · imagem processada no próprio computador"]
+          [
+            "Requisitos",
+            "Notebook ou PC com tela de 14\" ou maior e webcam embutida ou USB"
+          ],
+          [
+            "Sistemas",
+            "Windows 10+, macOS 10.14+, Linux"
+          ],
+          [
+            "Navegadores",
+            "Chrome, Firefox, Safari ou Edge"
+          ],
+          [
+            "Versão",
+            "Básica gratuita, sem limite de tempo · imagem processada no próprio computador"
+          ]
         ]
       },
       "Expressia": {
@@ -177,10 +249,22 @@
         "desc": "Aplicativo que reúne comunicação alternativa e atividades adaptadas no mesmo lugar, para quem tem dificuldade de fala ou de aprendizagem. Traz mais de 50 mil pictogramas, cartões com fotos e sons que viram frases faladas, pranchas organizadas por tema e personalizáveis, prancha teca com dezenas de pranchas prontas e uma central de atividades para criar e adaptar atividades com fotos e a própria voz.",
         "app": "Professores e educação inclusiva, fonoaudiólogos, terapeutas ocupacionais e psicopedagogos. O professor cria a atividade, envia por link para os alunos, acompanha os resultados e compartilha materiais com a equipe.",
         "specs": [
-          ["Pictogramas", "Mais de 50 mil disponíveis"],
-          ["Plataformas", "Android, iOS e web"],
-          ["Kit Tablet Expressia", "Samsung Galaxy Tab + capa emborrachada + licença completa do app + suporte humano por WhatsApp"],
-          ["Versão", "Há versão gratuita para começar"]
+          [
+            "Pictogramas",
+            "Mais de 50 mil disponíveis"
+          ],
+          [
+            "Plataformas",
+            "Android, iOS e web"
+          ],
+          [
+            "Kit Tablet Expressia",
+            "Samsung Galaxy Tab + capa emborrachada + licença completa do app + suporte humano por WhatsApp"
+          ],
+          [
+            "Versão",
+            "Há versão gratuita para começar"
+          ]
         ]
       }
     }
@@ -197,10 +281,22 @@
         "desc": "Frasco de 500 ml com válvula spray. É só borrifar e limpar com pano úmido: remove sujeiras e riscos de caneta de carteiras, mesas e bancadas sem enxágue, com fórmula biodegradável e perfume suave.",
         "app": "Uso imediato em sala de aula — carteiras, mesas, cadeiras, armários, bancadas e demais superfícies laváveis.",
         "specs": [
-          ["Conteúdo", "500 ml com válvula spray"],
-          ["Modo de uso", "Pronto para uso · não precisa enxaguar"],
-          ["Fórmula", "Tensoativos biodegradáveis · perfume suave"],
-          ["Embalagem", "Reciclável"]
+          [
+            "Conteúdo",
+            "500 ml com válvula spray"
+          ],
+          [
+            "Modo de uso",
+            "Pronto para uso · não precisa enxaguar"
+          ],
+          [
+            "Fórmula",
+            "Tensoativos biodegradáveis · perfume suave"
+          ],
+          [
+            "Embalagem",
+            "Reciclável"
+          ]
         ]
       },
       "Eco Mobili Smart 500 ml (refil)": {
@@ -208,9 +304,18 @@
         "desc": "Refil de 500 ml com tampa rosqueável, para reabastecer o frasco spray. Reaproveita a válvula spray e gera menos plástico e mais economia na rotina de limpeza.",
         "app": "Reposição do frasco spray na rotina de conservação do mobiliário.",
         "specs": [
-          ["Conteúdo", "500 ml com tampa rosqueável"],
-          ["Rendimento", "1 refil"],
-          ["Uso", "Reabastece o frasco spray"]
+          [
+            "Conteúdo",
+            "500 ml com tampa rosqueável"
+          ],
+          [
+            "Rendimento",
+            "1 refil"
+          ],
+          [
+            "Uso",
+            "Reabastece o frasco spray"
+          ]
         ]
       },
       "Eco Mobili Pro Galão 5 L": {
@@ -218,9 +323,18 @@
         "desc": "Galão de 5 litros para equipes de limpeza e grandes volumes de mobiliário. Rende 10 frascos de 500 ml e reabastece os frascos spray, trazendo mais economia para grandes volumes.",
         "app": "Equipes de limpeza e escolas com grande volume de mobiliário.",
         "specs": [
-          ["Conteúdo", "5 litros"],
-          ["Rendimento", "10 frascos de 500 ml"],
-          ["Uso", "Reabastece os frascos spray"]
+          [
+            "Conteúdo",
+            "5 litros"
+          ],
+          [
+            "Rendimento",
+            "10 frascos de 500 ml"
+          ],
+          [
+            "Uso",
+            "Reabastece os frascos spray"
+          ]
         ]
       },
       "Kit com 3 Smart": {
@@ -228,9 +342,18 @@
         "desc": "Kit de reposição para o mês com 3 refis de 500 ml com tampa, totalizando 1,5 litro de Eco Mobili Smart.",
         "app": "Reposição para o mês.",
         "specs": [
-          ["Conteúdo", "3 refis de 500 ml com tampa"],
-          ["Total", "1,5 litro"],
-          ["Indicado para", "Reposição para o mês"]
+          [
+            "Conteúdo",
+            "3 refis de 500 ml com tampa"
+          ],
+          [
+            "Total",
+            "1,5 litro"
+          ],
+          [
+            "Indicado para",
+            "Reposição para o mês"
+          ]
         ]
       },
       "Kit com 6 Smart": {
@@ -238,9 +361,18 @@
         "desc": "Estoque da escola: 6 refis de 500 ml com tampa, totalizando 3 litros, para facilitar a reposição ao longo do ano.",
         "app": "Estoque da escola.",
         "specs": [
-          ["Conteúdo", "6 refis de 500 ml com tampa"],
-          ["Total", "3 litros"],
-          ["Indicado para", "Estoque da escola"]
+          [
+            "Conteúdo",
+            "6 refis de 500 ml com tampa"
+          ],
+          [
+            "Total",
+            "3 litros"
+          ],
+          [
+            "Indicado para",
+            "Estoque da escola"
+          ]
         ]
       },
       "Kit com 6 Spray": {
@@ -248,9 +380,18 @@
         "desc": "Um frasco para cada sala: 6 frascos de 500 ml com válvula spray, totalizando 3 litros de Eco Mobili Spray.",
         "app": "Um frasco para cada sala.",
         "specs": [
-          ["Conteúdo", "6 frascos de 500 ml com válvula"],
-          ["Total", "3 litros"],
-          ["Indicado para", "Um frasco para cada sala"]
+          [
+            "Conteúdo",
+            "6 frascos de 500 ml com válvula"
+          ],
+          [
+            "Total",
+            "3 litros"
+          ],
+          [
+            "Indicado para",
+            "Um frasco para cada sala"
+          ]
         ]
       },
       "Spray 500 ml em sala de aula": {
@@ -277,10 +418,22 @@
         "desc": "O primeiro contato da criança com a robótica, pelas mãos, pelas cores e pela imaginação. Com peças plásticas de encaixe grandes e coloridas, os pequenos montam projetos mecânicos simples — um boneco, uma gangorra, um trator — seguindo manuais passo a passo e criando as próprias invenções. Inclui maleta organizadora com bandeja, material didático, atividades lúdicas e gamificadas e suporte com especialistas Modelix.",
         "app": "Pré 1 e Pré 2 · 4 e 5 anos. Atende 1 grupo de 3 a 5 alunos; aplicação curricular e/ou extracurricular.",
         "specs": [
-          ["Faixa etária", "Pré 1 e Pré 2 · 4 e 5 anos"],
-          ["Peças", "Mais de 200 peças plásticas de encaixe"],
-          ["Atende", "1 grupo de 3 a 5 alunos"],
-          ["Foco", "Montagem de projetos mecânicos"]
+          [
+            "Faixa etária",
+            "Pré 1 e Pré 2 · 4 e 5 anos"
+          ],
+          [
+            "Peças",
+            "Mais de 200 peças plásticas de encaixe"
+          ],
+          [
+            "Atende",
+            "1 grupo de 3 a 5 alunos"
+          ],
+          [
+            "Foco",
+            "Montagem de projetos mecânicos"
+          ]
         ]
       },
       "Kit de Robótica Fundamental 1A · +380 peças": {
@@ -288,10 +441,22 @@
         "desc": "Os primeiros passos em robótica: a criança monta projetos mecânicos e os coloca em movimento com motores. Os componentes elétricos e eletrônicos chegam no sistema plug and play e ela começa a programar por fluxograma, vendo o resultado em cenários interativos na tela. Inclui 32 aulas com manuais e videoaulas passo a passo e treinamento do professor com certificado.",
         "app": "1º, 2º e 3º ano. Atende 1 grupo de 3 a 5 alunos; 32 aulas (1 ano letivo), 1x por semana, de 50 min a 1h30. Aplicação curricular e/ou extracurricular.",
         "specs": [
-          ["Faixa etária", "1º, 2º e 3º ano"],
-          ["Peças", "Mais de 380 peças plásticas de encaixe + componentes plug and play"],
-          ["Aulas", "32 aulas · 1 ano letivo"],
-          ["Software", "Modelix System — cenários interativos"]
+          [
+            "Faixa etária",
+            "1º, 2º e 3º ano"
+          ],
+          [
+            "Peças",
+            "Mais de 380 peças plásticas de encaixe + componentes plug and play"
+          ],
+          [
+            "Aulas",
+            "32 aulas · 1 ano letivo"
+          ],
+          [
+            "Software",
+            "Modelix System — cenários interativos"
+          ]
         ]
       },
       "Kit de Robótica Fundamental 1B · +530 peças": {
@@ -299,10 +464,22 @@
         "desc": "Do projeto montado ao robô que obedece: chega o microcontrolador kids, o cérebro do robô, que permite criar projetos que funcionam sozinhos. A programação continua por fluxograma, de forma didática — o aluno testa nos cenários da tela e depois vê o código agir no robô de verdade. Inclui 32 aulas com manuais e videoaulas e treinamento do professor.",
         "app": "4º e 5º ano. Atende 1 grupo de 3 a 5 alunos; 32 aulas (1 ano letivo), 1x por semana, de 50 min a 1h30. Aplicação curricular e/ou extracurricular.",
         "specs": [
-          ["Faixa etária", "4º e 5º ano"],
-          ["Peças", "Mais de 530 peças plásticas de encaixe + microcontrolador kids"],
-          ["Aulas", "32 aulas · 1 ano letivo"],
-          ["Software", "Modelix System — microcontrolador e cenários"]
+          [
+            "Faixa etária",
+            "4º e 5º ano"
+          ],
+          [
+            "Peças",
+            "Mais de 530 peças plásticas de encaixe + microcontrolador kids"
+          ],
+          [
+            "Aulas",
+            "32 aulas · 1 ano letivo"
+          ],
+          [
+            "Software",
+            "Modelix System — microcontrolador e cenários"
+          ]
         ]
       },
       "Kit de Robótica Fundamental 2 · +540 peças": {
@@ -310,10 +487,22 @@
         "desc": "Metal, parafusos e eletrônica de verdade: as estruturas passam a ser de metal e plástico fixadas com parafusos, permitindo projetos maiores e mais firmes. O microcontrolador 3.6 trabalha por pinagem, aproximando o aluno das conexões elétricas reais, com soluções aplicadas ao cotidiano.",
         "app": "6º, 7º, 8º e 9º ano. Atende 1 grupo de 3 a 5 alunos; 32 aulas (1 ano letivo), 1x por semana, de 50 min a 1h30. Aplicação curricular e/ou extracurricular.",
         "specs": [
-          ["Faixa etária", "6º ao 9º ano"],
-          ["Peças", "Mais de 540 peças de metal e plástico + ferramentas"],
-          ["Eletrônica", "Microcontrolador 3.6 e componentes avançados"],
-          ["Aulas", "32 aulas · 1 ano letivo"]
+          [
+            "Faixa etária",
+            "6º ao 9º ano"
+          ],
+          [
+            "Peças",
+            "Mais de 540 peças de metal e plástico + ferramentas"
+          ],
+          [
+            "Eletrônica",
+            "Microcontrolador 3.6 e componentes avançados"
+          ],
+          [
+            "Aulas",
+            "32 aulas · 1 ano letivo"
+          ]
         ]
       },
       "Kit de Robótica Ensino Médio · +750 peças": {
@@ -321,10 +510,22 @@
         "desc": "Uma experiência próxima de um curso técnico de mecatrônica, com a didática do passo a passo. Começa com projetos programáveis montados com componentes encapsulados Modelix e evolui para componentes puros conectados em protoboard, como em um laboratório de eletrônica. Inclui recursos avançados como Bluetooth, display LCD e controle remoto.",
         "app": "1º, 2º e 3º ano do Ensino Médio ou Ensino Superior. Atende 1 grupo de 3 a 5 alunos; 32 aulas (1 ano letivo), 1x por semana, de 50 min a 1h30.",
         "specs": [
-          ["Faixa etária", "Ensino Médio (ou Ensino Superior)"],
-          ["Peças", "Mais de 750 peças de metal e plástico, com parafusos"],
-          ["Eletrônica", "Microcontrolador 3.6, protoboard, Bluetooth, LCD e controle remoto"],
-          ["Aulas", "32 aulas · 1 ano letivo"]
+          [
+            "Faixa etária",
+            "Ensino Médio (ou Ensino Superior)"
+          ],
+          [
+            "Peças",
+            "Mais de 750 peças de metal e plástico, com parafusos"
+          ],
+          [
+            "Eletrônica",
+            "Microcontrolador 3.6, protoboard, Bluetooth, LCD e controle remoto"
+          ],
+          [
+            "Aulas",
+            "32 aulas · 1 ano letivo"
+          ]
         ]
       },
       "Modelix System · cenários interativos": {
@@ -332,8 +533,14 @@
         "desc": "Simulações na tela em cenários animados, como uma casa ou um trem: o aluno programa e vê o resultado sem precisar de componentes físicos. A programação é feita do mesmo jeito que com o microcontrolador, permitindo testar a lógica na tela e depois aplicá-la no robô de verdade.",
         "app": "Aulas de robótica curricular ou extracurricular, do Fundamental 1 ao Ensino Médio.",
         "specs": [
-          ["Formato", "Programação por blocos com fluxograma visual"],
-          ["Recursos", "Cenários interativos, variáveis, sub-rotinas, gráficos de sensores em tempo real, som e fala"]
+          [
+            "Formato",
+            "Programação por blocos com fluxograma visual"
+          ],
+          [
+            "Recursos",
+            "Cenários interativos, variáveis, sub-rotinas, gráficos de sensores em tempo real, som e fala"
+          ]
         ]
       },
       "Modelix System · programação por fluxograma": {
@@ -341,8 +548,14 @@
         "desc": "Software desenvolvido para ensinar programação de robótica sem linhas de código: o aluno monta a lógica arrastando blocos — início, se o botão estiver ligado, ligar lâmpada, aguardar 5 segundos. Com o microcontrolador, vê o programa agir sobre o projeto físico: motores girando, luzes acendendo, sensores respondendo.",
         "app": "Do 4º ano ao Ensino Médio, inclusive para quem nunca programou.",
         "specs": [
-          ["Público", "Desenvolvido para alunos a partir de 7 anos, até a universidade"],
-          ["Formação", "AVA Modelix on-line com certificado, incluída na compra dos kits (exceto Infantil)"]
+          [
+            "Público",
+            "Desenvolvido para alunos a partir de 7 anos, até a universidade"
+          ],
+          [
+            "Formação",
+            "AVA Modelix on-line com certificado, incluída na compra dos kits (exceto Infantil)"
+          ]
         ]
       }
     }
@@ -542,6 +755,1493 @@
       "casinhas": "Casinhas e chalés para brincadeiras simbólicas em áreas internas e externas.",
       "balancos": "Balanços infantis para diferentes idades e configurações.",
       "escorregadores": "Escorregadores, gangorras e gira-giras para compor a área de recreação."
+    },
+    "items": {
+      "Castelo Spring": {
+        "tag": "Tema castelo",
+        "desc": "Playground com torre em formato de castelo, escorregador e plataformas de escalada para brincadeiras de faz de conta e desafios de movimento.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Castelo"
+          ],
+          [
+            "Configuração",
+            "Torre com escorregador"
+          ]
+        ]
+      },
+      "Aqua Spring": {
+        "tag": "Tema aquático",
+        "desc": "Playground de tema aquático, com torre, escorregador e elementos inspirados no mar para estimular a imaginação e a escalada.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Aquático"
+          ],
+          [
+            "Configuração",
+            "Torre com escorregador"
+          ]
+        ]
+      },
+      "Blue Spring com Telhadinho": {
+        "tag": "Com telhadinho",
+        "desc": "Versão do Blue Spring com telhadinho sobre a plataforma, que cria um cantinho coberto de brincadeira e protege do sol.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Torre"
+          ],
+          [
+            "Configuração",
+            "Com telhadinho"
+          ]
+        ]
+      },
+      "Blue Spring": {
+        "tag": "Torre com escorregador",
+        "desc": "Playground de torre com escorregador, indicado para o primeiro contato das crianças com circuitos de escalada e deslizamento.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Torre"
+          ],
+          [
+            "Configuração",
+            "Torre com escorregador"
+          ]
+        ]
+      },
+      "Casa da Árvore Dinoplay com Balanço Bebê": {
+        "tag": "Casa na árvore",
+        "desc": "Playground com casa na árvore integrada a um balanço para bebês, reunindo faz de conta e movimento para faixas etárias diferentes.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Casa na árvore"
+          ],
+          [
+            "Configuração",
+            "Com balanço bebê"
+          ]
+        ]
+      },
+      "Dinoplay": {
+        "tag": "Tema dinossauro",
+        "desc": "Playground temático de dinossauro, com torre e escorregador que convidam a criança a explorar, escalar e criar histórias.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Dinossauro"
+          ],
+          [
+            "Configuração",
+            "Torre com escorregador"
+          ]
+        ]
+      },
+      "Dinoplay Tubo": {
+        "tag": "Com tubo",
+        "desc": "Versão do Dinoplay com túnel tubular ligando as plataformas, acrescentando desafio de passagem e percurso ao circuito.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Dinossauro"
+          ],
+          [
+            "Configuração",
+            "Com tubo"
+          ]
+        ]
+      },
+      "Baby Dinoplay": {
+        "tag": "Linha baby",
+        "desc": "Versão baby do Dinoplay, em porte menor e alturas mais baixas para crianças pequenas começarem a brincar com segurança.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Dinossauro"
+          ],
+          [
+            "Configuração",
+            "Porte baby"
+          ]
+        ]
+      },
+      "Play Infinity": {
+        "tag": "Linha Infinity",
+        "desc": "Playground multiatividades da linha Infinity, com torres, escorregador e plataformas para escalada em um circuito completo de brincadeira.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Infinity"
+          ],
+          [
+            "Configuração",
+            "Multiatividades"
+          ]
+        ]
+      },
+      "Play Infinity com Tubo": {
+        "tag": "Com tubo",
+        "desc": "Versão do Play Infinity com tubo de passagem entre as plataformas, ampliando o percurso e o desafio motor.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Infinity"
+          ],
+          [
+            "Configuração",
+            "Com tubo"
+          ]
+        ]
+      },
+      "Play Infinity Plus": {
+        "tag": "Configuração ampliada",
+        "desc": "Versão ampliada do Play Infinity, com mais plataformas e atividades para pátios que recebem turmas maiores.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Infinity"
+          ],
+          [
+            "Configuração",
+            "Plus"
+          ]
+        ]
+      },
+      "Play Arcade Júnior": {
+        "tag": "Linha Arcade",
+        "desc": "Modelo júnior da linha Arcade, com torre e escorregador em tamanho adequado para crianças menores.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Arcade"
+          ],
+          [
+            "Configuração",
+            "Júnior"
+          ]
+        ]
+      },
+      "Play Arcade Tower": {
+        "tag": "Linha Arcade",
+        "desc": "Versão torre da linha Arcade, com plataforma elevada e escorregador para brincadeiras de subir e descer.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Arcade"
+          ],
+          [
+            "Configuração",
+            "Torre"
+          ]
+        ]
+      },
+      "Play Arcade": {
+        "tag": "Linha Arcade",
+        "desc": "Playground da linha Arcade, com torre, escorregador e atividades combinadas para a área de recreação.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Arcade"
+          ],
+          [
+            "Configuração",
+            "Multiatividades"
+          ]
+        ]
+      },
+      "Baby Play com Balanço Bebê": {
+        "tag": "Linha baby",
+        "desc": "Playground baby acompanhado de balanço para bebês, pensado para os primeiros anos da educação infantil.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Baby"
+          ],
+          [
+            "Configuração",
+            "Com balanço bebê"
+          ]
+        ]
+      },
+      "Baby Play Plus Duplo": {
+        "tag": "Linha baby",
+        "desc": "Configuração dupla do Baby Play Plus, com duas torres para ampliar as possibilidades de brincadeira dos pequenos.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Baby"
+          ],
+          [
+            "Configuração",
+            "Duplo"
+          ]
+        ]
+      },
+      "Mini Play com Escalada": {
+        "tag": "Com escalada",
+        "desc": "Versão compacta do Mini Play com painel de escalada, desafiando coordenação e força dos braços e pernas.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Mini Play"
+          ],
+          [
+            "Configuração",
+            "Com escalada"
+          ]
+        ]
+      },
+      "Mini Play Fly": {
+        "tag": "Linha Mini Play",
+        "desc": "Modelo Fly do Mini Play, em formato compacto para pátios com espaço reduzido.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Mini Play"
+          ],
+          [
+            "Configuração",
+            "Fly"
+          ]
+        ]
+      },
+      "Mini Play Petit": {
+        "tag": "Porte compacto",
+        "desc": "Versão Petit do Mini Play, ainda mais compacta, para creches e cantinhos de recreação.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Mini Play"
+          ],
+          [
+            "Configuração",
+            "Petit"
+          ]
+        ]
+      },
+      "Petit Play Standard": {
+        "tag": "Porte compacto",
+        "desc": "Playground compacto da linha Petit Play, com torre e escorregador para áreas de recreação menores.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Petit Play"
+          ],
+          [
+            "Configuração",
+            "Standard"
+          ]
+        ]
+      },
+      "Petit Play com Balanço": {
+        "tag": "Porte compacto",
+        "desc": "Versão do Petit Play com balanço acoplado, unindo deslizamento e balanço em um único conjunto.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Petit Play"
+          ],
+          [
+            "Configuração",
+            "Com balanço"
+          ]
+        ]
+      },
+      "Petit Play Plus": {
+        "tag": "Porte compacto",
+        "desc": "Versão ampliada do Petit Play, com mais atividades sem ocupar muito espaço no pátio.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Petit Play"
+          ],
+          [
+            "Configuração",
+            "Plus"
+          ]
+        ]
+      },
+      "Playground Adventure Frog com Escorregador": {
+        "tag": "Tema sapo",
+        "desc": "Playground de aventura com sapo como personagem central e escorregador, estimulando a imaginação e o movimento.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Aventura / Sapo"
+          ],
+          [
+            "Configuração",
+            "Com escorregador"
+          ]
+        ]
+      },
+      "Aquarius Petit com Telhadinho": {
+        "tag": "Porte compacto",
+        "desc": "Versão compacta do Aquarius com telhadinho, que cobre a plataforma e cria um cantinho de sombra para brincar.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Aquarius"
+          ],
+          [
+            "Configuração",
+            "Petit com telhadinho"
+          ]
+        ]
+      },
+      "Aquarius": {
+        "tag": "Linha Aquarius",
+        "desc": "Playground da linha Aquarius, com torre, escorregador e plataformas para escalada em um conjunto de atividades.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Aquarius"
+          ],
+          [
+            "Configuração",
+            "Multiatividades"
+          ]
+        ]
+      },
+      "Aquarius Top": {
+        "tag": "Configuração ampliada",
+        "desc": "Configuração top da linha Aquarius, com mais atividades e plataformas para pátios de maior porte.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Aquarius"
+          ],
+          [
+            "Configuração",
+            "Top"
+          ]
+        ]
+      },
+      "Aquarius Top Petit": {
+        "tag": "Porte compacto",
+        "desc": "Versão compacta da configuração Top do Aquarius, com o conjunto de atividades em tamanho reduzido.",
+        "app": "Pátios e parquinhos de escolas, creches e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Aquarius"
+          ],
+          [
+            "Configuração",
+            "Top Petit"
+          ]
+        ]
+      },
+      "Multiplay com Escalada": {
+        "tag": "Com escalada",
+        "desc": "Playground premium Multiplay com painel de escalada, desafiando agilidade e força em um circuito completo.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Multiplay"
+          ],
+          [
+            "Configuração",
+            "Com escalada"
+          ]
+        ]
+      },
+      "Multiplay Fly": {
+        "tag": "Linha Multiplay",
+        "desc": "Versão Fly do Multiplay, com desenho leve e atividades combinadas para áreas de recreação amplas.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Multiplay"
+          ],
+          [
+            "Configuração",
+            "Fly"
+          ]
+        ]
+      },
+      "Multiplay Top": {
+        "tag": "Configuração ampliada",
+        "desc": "Configuração top do Multiplay, com mais plataformas, escorregadores e atividades para potencializar o pátio.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Multiplay"
+          ],
+          [
+            "Configuração",
+            "Top"
+          ]
+        ]
+      },
+      "Multiplay Petit": {
+        "tag": "Porte compacto",
+        "desc": "Versão compacta do Multiplay, que leva as atividades da linha premium para espaços menores.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Multiplay"
+          ],
+          [
+            "Configuração",
+            "Petit"
+          ]
+        ]
+      },
+      "Royal Play": {
+        "tag": "Linha Royal",
+        "desc": "Playground premium da linha Royal Play, com torres, escorregador e atividades que valorizam o visual do pátio.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Royal"
+          ],
+          [
+            "Configuração",
+            "Multiatividades"
+          ]
+        ]
+      },
+      "Royal Play House": {
+        "tag": "Linha Royal",
+        "desc": "Versão House do Royal Play, com casinha integrada à estrutura para ampliar o faz de conta.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Royal"
+          ],
+          [
+            "Configuração",
+            "Com casinha"
+          ]
+        ]
+      },
+      "Royal Play Top": {
+        "tag": "Configuração ampliada",
+        "desc": "Configuração top da linha Royal Play, com mais atividades e maior presença visual na área de recreação.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Royal"
+          ],
+          [
+            "Configuração",
+            "Top"
+          ]
+        ]
+      },
+      "Royal Play Fly": {
+        "tag": "Linha Royal",
+        "desc": "Versão Fly do Royal Play, com configuração equilibrada para pátios de diferentes tamanhos.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Royal"
+          ],
+          [
+            "Configuração",
+            "Fly"
+          ]
+        ]
+      },
+      "Premium Prata": {
+        "tag": "Linha Premium",
+        "desc": "Playground da linha Premium Prata, com estrutura de torres, escorregador e atividades para recreação escolar.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Linha",
+            "Premium"
+          ],
+          [
+            "Configuração",
+            "Prata"
+          ]
+        ]
+      },
+      "Premium Ouro": {
+        "tag": "Linha Premium",
+        "desc": "Versão Ouro da linha Premium, com configuração mais completa de torres e atividades.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Linha",
+            "Premium"
+          ],
+          [
+            "Configuração",
+            "Ouro"
+          ]
+        ]
+      },
+      "Supremo": {
+        "tag": "Linha Suprema",
+        "desc": "Playground Supremo, com conjunto amplo de torres, escorregadores e desafios para grandes áreas de recreação.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Supremo"
+          ],
+          [
+            "Configuração",
+            "Multiatividades"
+          ]
+        ]
+      },
+      "Supremo Plus 2 Tubos": {
+        "tag": "Com 2 tubos",
+        "desc": "Versão ampliada do Supremo com dois tubos de passagem, criando percursos fechados entre as plataformas.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Supremo"
+          ],
+          [
+            "Configuração",
+            "Plus com 2 tubos"
+          ]
+        ]
+      },
+      "Polaris": {
+        "tag": "Tema espacial",
+        "desc": "Playground de tema espacial inspirado em exploração e viagens, com torres e escorregadores para brincar de aventura.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Espacial"
+          ],
+          [
+            "Configuração",
+            "Multiatividades"
+          ]
+        ]
+      },
+      "Calypso": {
+        "tag": "Linha Calypso",
+        "desc": "Playground Calypso, com torres, escorregadores e atividades que compõem um circuito completo de brincadeira.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Calypso"
+          ],
+          [
+            "Configuração",
+            "Multiatividades"
+          ]
+        ]
+      },
+      "Casa da Árvore Ecoplay com Balanço": {
+        "tag": "Casa na árvore",
+        "desc": "Playground com casa na árvore Ecoplay e balanço integrado, unindo faz de conta e movimento em uma estrutura ampla.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Casa na árvore"
+          ],
+          [
+            "Configuração",
+            "Com balanço"
+          ]
+        ]
+      },
+      "Centro de Atividade Duplo Prata": {
+        "tag": "Configuração dupla",
+        "desc": "Centro de atividade com configuração dupla, que reúne dois conjuntos de brincadeira para turmas maiores.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Linha",
+            "Premium"
+          ],
+          [
+            "Configuração",
+            "Duplo Prata"
+          ]
+        ]
+      },
+      "Torre do Castelo com Balanço": {
+        "tag": "Tema castelo",
+        "desc": "Torre de castelo com balanço acoplado, combinando a imaginação da realeza com o movimento do balanço.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Castelo"
+          ],
+          [
+            "Configuração",
+            "Com balanço"
+          ]
+        ]
+      },
+      "Torre do Castelo": {
+        "tag": "Tema castelo",
+        "desc": "Torre temática de castelo com plataforma e escorregador para brincadeiras de faz de conta e escalada.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Castelo"
+          ],
+          [
+            "Configuração",
+            "Torre"
+          ]
+        ]
+      },
+      "Vila Medieval": {
+        "tag": "Tema medieval",
+        "desc": "Playground ambientado em uma vila medieval, com torres e passagens que estimulam o jogo simbólico.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Medieval"
+          ],
+          [
+            "Configuração",
+            "Multiatividades"
+          ]
+        ]
+      },
+      "Splendor": {
+        "tag": "Linha Splendor",
+        "desc": "Playground Splendor, de linhas marcantes e atividades combinadas para compor áreas de recreação especiais.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Splendor"
+          ],
+          [
+            "Configuração",
+            "Multiatividades"
+          ]
+        ]
+      },
+      "Global Play": {
+        "tag": "Linha Global",
+        "desc": "Playground Global Play, com estrutura ampla e múltiplas atividades para pátios de grande circulação.",
+        "app": "Áreas de recreação amplas em escolas e espaços infantis.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Global"
+          ],
+          [
+            "Configuração",
+            "Multiatividades"
+          ]
+        ]
+      },
+      "Casinha Dino": {
+        "tag": "Tema dinossauro",
+        "desc": "Casinha temática de dinossauro para brincadeiras de faz de conta e cantinhos de leitura.",
+        "app": "Cantinhos de faz de conta em salas, pátios e áreas cobertas.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Dinossauro"
+          ]
+        ]
+      },
+      "Chalé Infinity": {
+        "tag": "Chalé",
+        "desc": "Chalé da linha Infinity para criar um cantinho de brincadeira com cara de casinha de campo.",
+        "app": "Cantinhos de faz de conta em salas, pátios e áreas cobertas.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Chalé"
+          ]
+        ]
+      },
+      "Casinha sem Cerquinha": {
+        "tag": "Sem cerquinha",
+        "desc": "Casinha com abertura frontal sem cerquinha, de acesso livre para crianças menores.",
+        "app": "Cantinhos de faz de conta em salas, pátios e áreas cobertas.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Configuração",
+            "Sem cerquinha"
+          ]
+        ]
+      },
+      "Casinha com Cerquinha": {
+        "tag": "Com cerquinha",
+        "desc": "Casinha com cerquinha frontal, delimitando o cantinho da brincadeira e sugerindo uma varanda.",
+        "app": "Cantinhos de faz de conta em salas, pátios e áreas cobertas.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Configuração",
+            "Com cerquinha"
+          ]
+        ]
+      },
+      "Casinha Petit Standard": {
+        "tag": "Porte compacto",
+        "desc": "Casinha compacta da linha Petit, para salas e pátios com pouco espaço.",
+        "app": "Cantinhos de faz de conta em salas, pátios e áreas cobertas.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Configuração",
+            "Petit Standard"
+          ]
+        ]
+      },
+      "Casinha Petit com Banco e Mesinha": {
+        "tag": "Porte compacto",
+        "desc": "Casinha Petit com banco e mesinha, criando um espaço de faz de conta com ambiente de refeição e convivência.",
+        "app": "Cantinhos de faz de conta em salas, pátios e áreas cobertas.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Configuração",
+            "Petit com banco e mesinha"
+          ]
+        ]
+      },
+      "Casinha de Campo com Cerquinha": {
+        "tag": "Casinha de campo",
+        "desc": "Casinha de campo com cerquinha, para brincadeiras de vida no campo e faz de conta.",
+        "app": "Cantinhos de faz de conta em salas, pátios e áreas cobertas.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Campo"
+          ],
+          [
+            "Configuração",
+            "Com cerquinha"
+          ]
+        ]
+      },
+      "Casinha de Campo com Kit Fly": {
+        "tag": "Casinha de campo",
+        "desc": "Casinha de campo com Kit Fly, que amplia as possibilidades de brincadeira em torno da casinha.",
+        "app": "Cantinhos de faz de conta em salas, pátios e áreas cobertas.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Campo"
+          ],
+          [
+            "Configuração",
+            "Com Kit Fly"
+          ]
+        ]
+      },
+      "Casinha de Campo Standard": {
+        "tag": "Casinha de campo",
+        "desc": "Casinha de campo em configuração standard, simples e acolhedora para o cantinho de faz de conta.",
+        "app": "Cantinhos de faz de conta em salas, pátios e áreas cobertas.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Campo"
+          ],
+          [
+            "Configuração",
+            "Standard"
+          ]
+        ]
+      },
+      "Casinha Recanto": {
+        "tag": "Cantinho acolhedor",
+        "desc": "Casinha Recanto, pensada como um cantinho acolhedor de brincadeira e descanso.",
+        "app": "Cantinhos de faz de conta em salas, pátios e áreas cobertas.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Configuração",
+            "Recanto"
+          ]
+        ]
+      },
+      "Chalé Floresta": {
+        "tag": "Chalé",
+        "desc": "Chalé com ambientação de floresta para brincadeiras de exploração e natureza.",
+        "app": "Cantinhos de faz de conta em salas, pátios e áreas cobertas.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Floresta"
+          ]
+        ]
+      },
+      "Chalé Royale Gold sem Cerquinha": {
+        "tag": "Chalé",
+        "desc": "Chalé Royale Gold sem cerquinha, de acesso aberto e visual mais nobre.",
+        "app": "Cantinhos de faz de conta em salas, pátios e áreas cobertas.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Royale Gold"
+          ],
+          [
+            "Configuração",
+            "Sem cerquinha"
+          ]
+        ]
+      },
+      "Chalé Royale Silver": {
+        "tag": "Chalé",
+        "desc": "Chalé Royale Silver, com acabamento em tom prateado para compor o cantinho de faz de conta.",
+        "app": "Cantinhos de faz de conta em salas, pátios e áreas cobertas.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Royale Silver"
+          ]
+        ]
+      },
+      "Gran Chalé": {
+        "tag": "Chalé ampliado",
+        "desc": "Chalé de maior porte para brincadeiras em grupo e projetos de ambientação no pátio.",
+        "app": "Cantinhos de faz de conta em salas, pátios e áreas cobertas.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Configuração",
+            "Gran Chalé"
+          ]
+        ]
+      },
+      "Balanço Bebê": {
+        "tag": "Para bebês",
+        "desc": "Balanço com assento tipo cadeirinha e proteção frontal, indicado para os menores nos primeiros balanços.",
+        "app": "Parquinhos e áreas de recreação ao ar livre.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Configuração",
+            "Assento bebê"
+          ]
+        ]
+      },
+      "Balanço Jet Colorido": {
+        "tag": "Colorido",
+        "desc": "Balanço Jet em versão colorida, para parquinhos com visual alegre.",
+        "app": "Parquinhos e áreas de recreação ao ar livre.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Jet"
+          ],
+          [
+            "Configuração",
+            "Colorido"
+          ]
+        ]
+      },
+      "Balanço Criança com Suporte": {
+        "tag": "Com suporte",
+        "desc": "Balanço infantil acompanhado de suporte para instalação na área de recreação.",
+        "app": "Parquinhos e áreas de recreação ao ar livre.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Configuração",
+            "Com suporte"
+          ]
+        ]
+      },
+      "Balanço Lado a Lado": {
+        "tag": "Duas crianças",
+        "desc": "Balanço com dois assentos lado a lado, permitindo que duas crianças brinquem juntas.",
+        "app": "Parquinhos e áreas de recreação ao ar livre.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Configuração",
+            "Lado a lado"
+          ]
+        ]
+      },
+      "Balanço Bebê com Suporte": {
+        "tag": "Com suporte",
+        "desc": "Balanço para bebês com suporte próprio, para compor o parquinho da creche.",
+        "app": "Parquinhos e áreas de recreação ao ar livre.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Configuração",
+            "Assento bebê com suporte"
+          ]
+        ]
+      },
+      "Balanço Jet Duplo": {
+        "tag": "Duplo",
+        "desc": "Versão dupla do Balanço Jet, com dois lugares para mais crianças brincarem ao mesmo tempo.",
+        "app": "Parquinhos e áreas de recreação ao ar livre.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Jet"
+          ],
+          [
+            "Configuração",
+            "Duplo"
+          ]
+        ]
+      },
+      "Balanço Viking 4 Lugares": {
+        "tag": "4 lugares",
+        "desc": "Balanço Viking com quatro lugares, para movimentar grupos maiores na área de recreação.",
+        "app": "Parquinhos e áreas de recreação ao ar livre.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Configuração",
+            "4 lugares"
+          ]
+        ]
+      },
+      "Escorregador Reto Gummy": {
+        "tag": "Reto",
+        "desc": "Escorregador reto da linha Gummy, para áreas de recreação interna ou externa.",
+        "app": "Parquinhos e áreas de recreação de escolas e creches.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Gummy"
+          ],
+          [
+            "Formato",
+            "Reto"
+          ]
+        ]
+      },
+      "Escorregador Reto Lollypop": {
+        "tag": "Reto",
+        "desc": "Escorregador reto da linha Lollypop, com visual lúdico e colorido.",
+        "app": "Parquinhos e áreas de recreação de escolas e creches.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Lollypop"
+          ],
+          [
+            "Formato",
+            "Reto"
+          ]
+        ]
+      },
+      "Escorregador Reto": {
+        "tag": "Reto",
+        "desc": "Escorregador reto em formato clássico para compor parquinhos e cantinhos de recreação.",
+        "app": "Parquinhos e áreas de recreação de escolas e creches.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Formato",
+            "Reto"
+          ]
+        ]
+      },
+      "Escorregador Curvo": {
+        "tag": "Curvo",
+        "desc": "Escorregador com rampa curva, que acrescenta um percurso diferente à descida.",
+        "app": "Parquinhos e áreas de recreação de escolas e creches.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Formato",
+            "Curvo"
+          ]
+        ]
+      },
+      "Cavalo Marinho Baby Dream": {
+        "tag": "Cavalo marinho",
+        "desc": "Brinquedo de mola em formato de cavalo marinho para balanço e movimento nos primeiros anos.",
+        "app": "Parquinhos e áreas de recreação de escolas e creches.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Cavalo marinho"
+          ]
+        ]
+      },
+      "Cavalo Marinho Gangorra": {
+        "tag": "Cavalo marinho",
+        "desc": "Cavalo marinho em versão gangorra, para duas crianças brincarem juntas.",
+        "app": "Parquinhos e áreas de recreação de escolas e creches.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Cavalo marinho"
+          ],
+          [
+            "Formato",
+            "Gangorra"
+          ]
+        ]
+      },
+      "Gangorra Peixinho Individual": {
+        "tag": "Individual",
+        "desc": "Gangorra individual em formato de peixinho, para balanço e coordenação motora.",
+        "app": "Parquinhos e áreas de recreação de escolas e creches.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Peixinho"
+          ],
+          [
+            "Configuração",
+            "Individual"
+          ]
+        ]
+      },
+      "Gangorra Patinho Individual": {
+        "tag": "Individual",
+        "desc": "Gangorra individual em formato de patinho, para brincadeiras de balanço em dupla com o adulto.",
+        "app": "Parquinhos e áreas de recreação de escolas e creches.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Patinho"
+          ],
+          [
+            "Configuração",
+            "Individual"
+          ]
+        ]
+      },
+      "Gangorra Patinho Dupla": {
+        "tag": "Dupla",
+        "desc": "Gangorra de patinho para duas crianças, trabalhando equilíbrio e cooperação.",
+        "app": "Parquinhos e áreas de recreação de escolas e creches.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Patinho"
+          ],
+          [
+            "Configuração",
+            "Dupla"
+          ]
+        ]
+      },
+      "Gangorra 3 Lugares": {
+        "tag": "3 lugares",
+        "desc": "Gangorra com três lugares, para grupos de crianças brincarem juntas.",
+        "app": "Parquinhos e áreas de recreação de escolas e creches.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Configuração",
+            "3 lugares"
+          ]
+        ]
+      },
+      "Gangorra Camelinho": {
+        "tag": "Camelinho",
+        "desc": "Gangorra em formato de camelinho para o parquinho infantil.",
+        "app": "Parquinhos e áreas de recreação de escolas e creches.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Camelinho"
+          ]
+        ]
+      },
+      "Gangorra Viking": {
+        "tag": "Linha Viking",
+        "desc": "Gangorra da linha Viking para áreas de recreação escolar.",
+        "app": "Parquinhos e áreas de recreação de escolas e creches.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Tema",
+            "Viking"
+          ]
+        ]
+      },
+      "Gira 3 Lugares": {
+        "tag": "3 lugares",
+        "desc": "Gira-gira com três lugares para brincadeiras de roda e movimento.",
+        "app": "Parquinhos e áreas de recreação de escolas e creches.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Configuração",
+            "3 lugares"
+          ]
+        ]
+      },
+      "Gira Freso": {
+        "tag": "Gira-gira",
+        "desc": "Gira-gira da linha Freso para compor o parquinho com mais uma opção de movimento.",
+        "app": "Parquinhos e áreas de recreação de escolas e creches.",
+        "specs": [
+          [
+            "Linha",
+            "Freso"
+          ],
+          [
+            "Configuração",
+            "Gira-gira"
+          ]
+        ]
+      }
     }
   },
   "ecostore": {
@@ -555,6 +2255,804 @@
       "porta-pratos": "Porta-pratos e bags de mão para a rotina escolar.",
       "recursos": "Recursos pedagógicos personalizados para o trabalho em sala.",
       "alunos": "Materiais para alunos com personalização da instituição."
+    },
+    "items": {
+      "Fichário inteligente para planejamento pedagógico": {
+        "tag": "Planejamento",
+        "desc": "Fichário personalizado para organizar o planejamento pedagógico, com divisórias e recursos que facilitam o dia a dia da coordenação e dos professores.",
+        "app": "Coordenação, secretaria e professores na organização do planejamento pedagógico.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Fichário"
+          ]
+        ]
+      },
+      "Fichário inteligente · Miolo funcional": {
+        "tag": "Componente",
+        "desc": "Miolo funcional avulso do Fichário inteligente, para reposição ou ampliação das seções de planejamento.",
+        "app": "Coordenação, secretaria e professores na organização do planejamento pedagógico.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Componente",
+            "Miolo funcional"
+          ]
+        ]
+      },
+      "Fichário inteligente · Bloco de post-its (acompanha)": {
+        "tag": "Componente",
+        "desc": "Bloco de post-its que acompanha o Fichário inteligente, para anotações rápidas e lembretes no planejamento.",
+        "app": "Coordenação, secretaria e professores na organização do planejamento pedagógico.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Componente",
+            "Bloco de post-its"
+          ]
+        ]
+      },
+      "Pasta para armazenamento de atividades pedagógicas": {
+        "tag": "Organização",
+        "desc": "Pasta personalizada para guardar e transportar atividades pedagógicas, com identificação da instituição.",
+        "app": "Coordenação, secretaria e professores na organização do planejamento pedagógico.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Pasta de armazenamento"
+          ]
+        ]
+      },
+      "Agenda personalizada para coordenação e administrativo": {
+        "tag": "Agenda",
+        "desc": "Agenda com a identidade da instituição para a coordenação e o setor administrativo acompanharem compromissos e rotinas.",
+        "app": "Coordenação, secretaria e professores na organização do planejamento pedagógico.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Agenda"
+          ]
+        ]
+      },
+      "Planejamento de aulas / planner": {
+        "tag": "Planner",
+        "desc": "Planner de planejamento de aulas personalizado, com campos para organizar conteúdos, turmas e avaliações ao longo do período.",
+        "app": "Coordenação, secretaria e professores na organização do planejamento pedagógico.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Planner"
+          ]
+        ]
+      },
+      "Planejamento de aulas / planner · Opções de layout interno": {
+        "tag": "Planner",
+        "desc": "Opções de layout interno para personalizar as páginas do planner de aulas conforme a rotina pedagógica da instituição.",
+        "app": "Coordenação, secretaria e professores na organização do planejamento pedagógico.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Opção de layout"
+          ]
+        ]
+      },
+      "Necessaire personalizada · 15 x 21 cm": {
+        "tag": "Higiene",
+        "desc": "Necessaire personalizada de 15 x 21 cm para a rotina de higiene das crianças, com a identidade da instituição.",
+        "app": "Rotina de higiene e escovação das crianças na educação infantil.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Necessaire"
+          ],
+          [
+            "Medida",
+            "15 x 21 cm"
+          ]
+        ]
+      },
+      "Kit de higiene bucal": {
+        "tag": "Kit de higiene",
+        "desc": "Kit personalizado de higiene bucal para as crianças, com itens para a escovação na rotina escolar.",
+        "app": "Rotina de higiene e escovação das crianças na educação infantil.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Kit de higiene bucal"
+          ]
+        ]
+      },
+      "Necessaire personalizada + toalha lavabinho": {
+        "tag": "Necessaire",
+        "desc": "Conjunto de necessaire personalizada com toalha lavabinho, para a rotina de higiene e lanche das crianças.",
+        "app": "Uso diário de professores e equipe escolar.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Conjunto necessaire + toalha"
+          ]
+        ]
+      },
+      "Estojo de mão · couro ecológico": {
+        "tag": "Estojo de mão",
+        "desc": "Estojo de mão em couro ecológico, com espaço para itens pessoais e acabamento personalizado com a marca da instituição.",
+        "app": "Uso diário de professores e equipe escolar.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Couro ecológico"
+          ]
+        ]
+      },
+      "Estojo de mão · xadrez": {
+        "tag": "Estojo de mão",
+        "desc": "Estojo de mão com estampa xadrez, para organizar pequenos objetos do dia a dia.",
+        "app": "Uso diário de professores e equipe escolar.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Xadrez"
+          ]
+        ]
+      },
+      "Bolsa de ombro · couro ecológico": {
+        "tag": "Bolsa de ombro",
+        "desc": "Bolsa de ombro em couro ecológico, com alça para transportar itens pessoais com conforto.",
+        "app": "Uso diário de professores e equipe escolar.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Couro ecológico"
+          ],
+          [
+            "Tipo",
+            "Ombro"
+          ]
+        ]
+      },
+      "Estojo grande · couro ecológico": {
+        "tag": "Estojo grande",
+        "desc": "Estojo grande em couro ecológico, com amplo espaço para materiais escolares e personalização da instituição.",
+        "app": "Uso diário de alunos e professores.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Couro ecológico"
+          ],
+          [
+            "Tamanho",
+            "Grande"
+          ]
+        ]
+      },
+      "Estojo grande · xadrez": {
+        "tag": "Estojo grande",
+        "desc": "Estojo grande com estampa xadrez, para guardar lápis, canetas e outros materiais.",
+        "app": "Uso diário de alunos e professores.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Xadrez"
+          ],
+          [
+            "Tamanho",
+            "Grande"
+          ]
+        ]
+      },
+      "Estojo canoa · couro ecológico": {
+        "tag": "Estojo canoa",
+        "desc": "Estojo canoa em couro ecológico, de formato alongado e prático para carregar na mochila.",
+        "app": "Uso diário de alunos e professores.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Couro ecológico"
+          ],
+          [
+            "Formato",
+            "Canoa"
+          ]
+        ]
+      },
+      "Estojo canoa · matelassê": {
+        "tag": "Estojo canoa",
+        "desc": "Estojo canoa com acabamento matelassê, de formato alongado e visual marcante.",
+        "app": "Uso diário de alunos e professores.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Matelassê"
+          ],
+          [
+            "Formato",
+            "Canoa"
+          ]
+        ]
+      },
+      "Bolsa vertical · matelassê": {
+        "tag": "Bolsa",
+        "desc": "Bolsa vertical com acabamento matelassê, para carregar documentos, caderno e itens pessoais.",
+        "app": "Deslocamentos e uso diário de professores, equipe e alunos.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Matelassê"
+          ],
+          [
+            "Formato",
+            "Vertical"
+          ]
+        ]
+      },
+      "Bolsa vertical · couro ecológico": {
+        "tag": "Bolsa",
+        "desc": "Bolsa vertical em couro ecológico, de formato sóbrio para o dia a dia escolar.",
+        "app": "Deslocamentos e uso diário de professores, equipe e alunos.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Couro ecológico"
+          ],
+          [
+            "Formato",
+            "Vertical"
+          ]
+        ]
+      },
+      "Bolsa horizontal · couro ecológico": {
+        "tag": "Bolsa",
+        "desc": "Bolsa horizontal em couro ecológico, para transportar materiais e documentos com facilidade.",
+        "app": "Deslocamentos e uso diário de professores, equipe e alunos.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Couro ecológico"
+          ],
+          [
+            "Formato",
+            "Horizontal"
+          ]
+        ]
+      },
+      "Bolsa horizontal · matelassê": {
+        "tag": "Bolsa",
+        "desc": "Bolsa horizontal com acabamento matelassê, de visual estiloso e personalizável.",
+        "app": "Deslocamentos e uso diário de professores, equipe e alunos.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Matelassê"
+          ],
+          [
+            "Formato",
+            "Horizontal"
+          ]
+        ]
+      },
+      "Mochila executiva · couro ecológico": {
+        "tag": "Mochila",
+        "desc": "Mochila executiva em couro ecológico, para Professores e equipe carregarem notebook, documentos e materiais.",
+        "app": "Deslocamentos e uso diário de professores, equipe e alunos.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Couro ecológico"
+          ],
+          [
+            "Tipo",
+            "Executiva"
+          ]
+        ]
+      },
+      "Mochilinha em couro ecológico": {
+        "tag": "Mochila",
+        "desc": "Mochila compacta em couro ecológico, para quem precisa carregar apenas o essencial.",
+        "app": "Deslocamentos e uso diário de professores, equipe e alunos.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Couro ecológico"
+          ],
+          [
+            "Tamanho",
+            "Compacta"
+          ]
+        ]
+      },
+      "Ecobags personalizadas": {
+        "tag": "Ecobag",
+        "desc": "Ecobags personalizadas com a identidade da instituição, para eventos, feiras e entrega de materiais.",
+        "app": "Rotina escolar, passeios e eventos da instituição.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Ecobag"
+          ]
+        ]
+      },
+      "Frasqueira personalizada cristal": {
+        "tag": "Frasqueira",
+        "desc": "Frasqueira personalizada em acabamento cristal, para transporte de lanches e refeições.",
+        "app": "Rotina escolar, passeios e eventos da instituição.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Cristal"
+          ]
+        ]
+      },
+      "Frasqueira · couro ecológico": {
+        "tag": "Frasqueira",
+        "desc": "Frasqueira em couro ecológico, com espaço térmico para levar o lanche do dia a dia.",
+        "app": "Rotina escolar, passeios e eventos da instituição.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Couro ecológico"
+          ]
+        ]
+      },
+      "Frasqueira xadrez": {
+        "tag": "Frasqueira",
+        "desc": "Frasqueira com estampa xadrez, prática para levar lancheiras e pequenos itens.",
+        "app": "Rotina escolar, passeios e eventos da instituição.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Xadrez"
+          ]
+        ]
+      },
+      "Frasqueira matelassê": {
+        "tag": "Frasqueira",
+        "desc": "Frasqueira com acabamento matelassê, para transportar refeições com estilo.",
+        "app": "Rotina escolar, passeios e eventos da instituição.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Matelassê"
+          ]
+        ]
+      },
+      "Frasqueira grande arredondada · matelassê": {
+        "tag": "Frasqueira grande",
+        "desc": "Frasqueira grande de formato arredondado com acabamento matelassê, com mais espaço para lancheiras e garrafas.",
+        "app": "Rotina escolar, passeios e eventos da instituição.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Matelassê"
+          ],
+          [
+            "Tamanho",
+            "Grande arredondada"
+          ]
+        ]
+      },
+      "Frasqueira grande arredondada · couro ecológico": {
+        "tag": "Frasqueira grande",
+        "desc": "Frasqueira grande arredondada em couro ecológico, para refeições e passeios escolares.",
+        "app": "Rotina escolar, passeios e eventos da instituição.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Couro ecológico"
+          ],
+          [
+            "Tamanho",
+            "Grande arredondada"
+          ]
+        ]
+      },
+      "Frasqueira grande arredondada · xadrez": {
+        "tag": "Frasqueira grande",
+        "desc": "Frasqueira grande arredondada com estampa xadrez, ampla e prática para o dia a dia.",
+        "app": "Rotina escolar, passeios e eventos da instituição.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Xadrez"
+          ],
+          [
+            "Tamanho",
+            "Grande arredondada"
+          ]
+        ]
+      },
+      "Porta pratos · matelassê": {
+        "tag": "Porta-pratos",
+        "desc": "Porta-pratos com acabamento matelassê, para transportar pratos e recipientes com cuidado.",
+        "app": "Rotina de refeições e lancheiras na escola.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Matelassê"
+          ],
+          [
+            "Tipo",
+            "Porta-pratos"
+          ]
+        ]
+      },
+      "Porta pratos · couro ecológico": {
+        "tag": "Porta-pratos",
+        "desc": "Porta-pratos em couro ecológico, prático para levar a refeição à escola.",
+        "app": "Rotina de refeições e lancheiras na escola.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Couro ecológico"
+          ],
+          [
+            "Tipo",
+            "Porta-pratos"
+          ]
+        ]
+      },
+      "Porta pratos · xadrez": {
+        "tag": "Porta-pratos",
+        "desc": "Porta-pratos com estampa xadrez, para o transporte seguro de pratos e lancheiras.",
+        "app": "Rotina de refeições e lancheiras na escola.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Xadrez"
+          ],
+          [
+            "Tipo",
+            "Porta-pratos"
+          ]
+        ]
+      },
+      "Bag de mão · couro ecológico": {
+        "tag": "Bag de mão",
+        "desc": "Bag de mão em couro ecológico, para transportar lanches, potes e utilidades da rotina escolar.",
+        "app": "Rotina de refeições e lancheiras na escola.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Acabamento",
+            "Couro ecológico"
+          ],
+          [
+            "Tipo",
+            "Bag de mão"
+          ]
+        ]
+      },
+      "Jogo de fantoches grandes": {
+        "tag": "Fantoches",
+        "desc": "Conjunto de fantoches grandes para contação de histórias, dramatizações e projetos de leitura em sala.",
+        "app": "Contação de histórias, rodas e atividades pedagógicas em sala.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Fantoches"
+          ]
+        ]
+      },
+      "Mala lúdica para contação de histórias": {
+        "tag": "Contação de histórias",
+        "desc": "Mala lúdica personalizada para guardar e apresentar os recursos de contação de histórias.",
+        "app": "Contação de histórias, rodas e atividades pedagógicas em sala.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Mala lúdica"
+          ]
+        ]
+      },
+      "Luvas pedagógicas": {
+        "tag": "Material pedagógico",
+        "desc": "Luvas pedagógicas com personagens para dar vida às histórias e prender a atenção das crianças.",
+        "app": "Contação de histórias, rodas e atividades pedagógicas em sala.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Luvas pedagógicas"
+          ]
+        ]
+      },
+      "Dedoches · animais": {
+        "tag": "Dedoches",
+        "desc": "Dedoches com personagens de animais para brincadeiras de faz de conta, músicas e histórias.",
+        "app": "Contação de histórias, rodas e atividades pedagógicas em sala.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tema",
+            "Animais"
+          ]
+        ]
+      },
+      "Dedoches · famílias": {
+        "tag": "Dedoches",
+        "desc": "Dedoches com personagens de famílias para conversas sobre convivência, vínculos e diversidade.",
+        "app": "Contação de histórias, rodas e atividades pedagógicas em sala.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tema",
+            "Famílias"
+          ]
+        ]
+      },
+      "Avental pedagógico": {
+        "tag": "Material pedagógico",
+        "desc": "Avental pedagógico personalizado para contar histórias e apoiar atividades em roda.",
+        "app": "Contação de histórias, rodas e atividades pedagógicas em sala.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Avental"
+          ]
+        ]
+      },
+      "Saia literária gigante": {
+        "tag": "Contação de histórias",
+        "desc": "Saia literária gigante com cenários para contar histórias de forma envolvente, criando o ambiente da narrativa.",
+        "app": "Contação de histórias, rodas e atividades pedagógicas em sala.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Saia literária"
+          ]
+        ]
+      },
+      "Kit do aluno personalizado com o município": {
+        "tag": "Kit do aluno",
+        "desc": "Kit de materiais escolares personalizado com a identidade do município para entrega aos alunos.",
+        "app": "Materiais entregues aos alunos pela instituição.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Kit personalizado"
+          ]
+        ]
+      },
+      "Maleta em PP ecológico e cadernos em capa dura": {
+        "tag": "Kit do aluno",
+        "desc": "Conjunto com maleta em PP ecológico e cadernos de capa dura personalizados para os alunos.",
+        "app": "Materiais entregues aos alunos pela instituição.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Material",
+            "PP ecológico e capa dura"
+          ]
+        ]
+      },
+      "Cadernos em capa forte": {
+        "tag": "Caderno",
+        "desc": "Cadernos com capa forte personalizada para acompanhar o aluno ao longo do ano letivo.",
+        "app": "Materiais entregues aos alunos pela instituição.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Caderno"
+          ]
+        ]
+      },
+      "Pasta ecológica completa": {
+        "tag": "Pasta",
+        "desc": "Pasta ecológica completa, personalizada para organizar atividades e materiais dos alunos.",
+        "app": "Materiais entregues aos alunos pela instituição.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Tipo",
+            "Pasta ecológica"
+          ]
+        ]
+      },
+      "Pasta polionda em PP ecológico": {
+        "tag": "Pasta",
+        "desc": "Pasta em polionda de PP ecológico, resistente e personalizada com a identidade da instituição.",
+        "app": "Materiais entregues aos alunos pela instituição.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Material",
+            "Polionda em PP ecológico"
+          ]
+        ]
+      },
+      "Cadernos em capa PP ecológica": {
+        "tag": "Caderno",
+        "desc": "Cadernos com capa em PP ecológico, personalizados para uso escolar.",
+        "app": "Materiais entregues aos alunos pela instituição.",
+        "specs": [
+          [
+            "Personalização",
+            "Com a identidade da instituição"
+          ],
+          [
+            "Material",
+            "Capa em PP ecológico"
+          ]
+        ]
+      }
     }
   },
   "mozzer": {
@@ -571,6 +3069,2512 @@
       "playsets": "Playsets e carrinhos.",
       "primeira-infancia": "Itens para a primeira infância e instrumentos musicais.",
       "moveis": "Móveis infantis e materiais Montessori."
+    },
+    "items": {
+      "Painel Meu 1º Mapa do Mundo": {
+        "tag": "Geografia",
+        "desc": "Painel com o mapa do mundo para as primeiras noções de geografia, continentes e localização.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Mapa do mundo"
+          ]
+        ]
+      },
+      "Q.C. Mapa-Múndi Gigante": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça gigante do mapa-múndi para montar em grupo e aprender continentes, oceanos e países.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Mapa-múndi"
+          ],
+          [
+            "Formato",
+            "Gigante"
+          ]
+        ]
+      },
+      "Q.C. Biomas do Brasil": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça dos biomas brasileiros para trabalhar natureza, regiões e preservação ambiental.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Biomas do Brasil"
+          ]
+        ]
+      },
+      "Alfabeto Centopeia": {
+        "tag": "Alfabetização",
+        "desc": "Alfabeto em formato de centopeia para decorar a sala e apoiar o reconhecimento das letras.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Alfabeto"
+          ]
+        ]
+      },
+      "Tabuleiro Matemático · Tabuada de 1 a 10": {
+        "tag": "Matemática",
+        "desc": "Tabuleiro matemático para praticar a tabuada de 1 a 10 de forma lúdica e competitiva.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Tabuada de 1 a 10"
+          ]
+        ]
+      },
+      "Q.C. Alfabeto em Libras": {
+        "tag": "Libras",
+        "desc": "Quebra-cabeça do alfabeto em Libras para aprender os sinais e promover a inclusão em sala.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Alfabeto em Libras"
+          ]
+        ]
+      },
+      "Q.C. Números em Libras": {
+        "tag": "Libras",
+        "desc": "Quebra-cabeça dos números em Libras para trabalhar sinais, quantidade e inclusão.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Números em Libras"
+          ]
+        ]
+      },
+      "Q.C. Números Animados": {
+        "tag": "Matemática",
+        "desc": "Quebra-cabeça com números ilustrados para reconhecer algarismos e associar quantidades.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Números"
+          ]
+        ]
+      },
+      "Partes do Corpo Humano": {
+        "tag": "Corpo humano",
+        "desc": "Material para identificar e nomear as partes do corpo humano em atividades de ciências e saúde.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Corpo humano"
+          ]
+        ]
+      },
+      "Sistemas do Corpo Humano": {
+        "tag": "Corpo humano",
+        "desc": "Material didático sobre os sistemas do corpo humano para aulas de ciências.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Sistemas do corpo humano"
+          ]
+        ]
+      },
+      "Brincando de Vestir": {
+        "tag": "Autonomia",
+        "desc": "Material para vestir e combinar roupas, trabalhando autonomia, coordenação e vocabulário.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Vestuário"
+          ]
+        ]
+      },
+      "Relógio Didático": {
+        "tag": "Tempo",
+        "desc": "Relógio didático para aprender as horas, os ponteiros e a noção de tempo.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Horas"
+          ]
+        ]
+      },
+      "Painel do Sistema Solar": {
+        "tag": "Ciências",
+        "desc": "Painel do sistema solar para apresentar planetas, sol e a organização do nosso sistema.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Sistema solar"
+          ]
+        ]
+      },
+      "Q.C. Famílias & Filhotes": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça para relacionar animais adultos e seus filhotes.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Animais e filhotes"
+          ]
+        ]
+      },
+      "Alinhavos Natureza": {
+        "tag": "Coordenação motora",
+        "desc": "Alinhavos com motivos da natureza para exercitar a coordenação motora fina e o cuidado com o meio ambiente.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Natureza"
+          ]
+        ]
+      },
+      "Q.C. Mapa do Brasil": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça do mapa do Brasil para conhecer estados, regiões e suas bandeiras.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Mapa do Brasil"
+          ]
+        ]
+      },
+      "Stencil Aprendendo Escrever": {
+        "tag": "Escrita",
+        "desc": "Stencils para treinar o traçado das letras e iniciar a escrita com apoio.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Escrita"
+          ]
+        ]
+      },
+      "Stencil Aprendendo Desenhar": {
+        "tag": "Desenho",
+        "desc": "Stencils com formas para apoiar o desenho, a criatividade e a coordenação motora.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Desenho"
+          ]
+        ]
+      },
+      "Stencil Réguas Montessori": {
+        "tag": "Montessori",
+        "desc": "Réguas de stencil Montessori para traçar formas e padrões com autonomia.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Réguas de desenho"
+          ]
+        ]
+      },
+      "Q.C. Alfabeto Animado": {
+        "tag": "Alfabetização",
+        "desc": "Quebra-cabeça do alfabeto com ilustrações para associar letras, sons e palavras.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Alfabeto"
+          ]
+        ]
+      },
+      "Descobrindo Sílabas": {
+        "tag": "Alfabetização",
+        "desc": "Jogo para formar e reconhecer sílabas, apoiando o processo de alfabetização.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Sílabas"
+          ]
+        ]
+      },
+      "Descobrindo Números": {
+        "tag": "Matemática",
+        "desc": "Jogo para reconhecer números, contar e associar quantidades.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Números"
+          ]
+        ]
+      },
+      "Descobrindo Matemática": {
+        "tag": "Matemática",
+        "desc": "Jogo com operações e desafios para dar os primeiros passos na matemática.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Matemática"
+          ]
+        ]
+      },
+      "Descobrindo Profissões": {
+        "tag": "Mundo do trabalho",
+        "desc": "Material para conhecer profissões, seus instrumentos e a importância de cada uma.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Profissões"
+          ]
+        ]
+      },
+      "Conhecendo os Animais · Onde Vivem": {
+        "tag": "Ciências",
+        "desc": "Material para relacionar cada animal ao seu habitat.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ]
+        ]
+      },
+      "Conhecendo os Animais · O Que Comem": {
+        "tag": "Ciências",
+        "desc": "Material para descobrir a alimentação de diferentes animais.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ]
+        ]
+      },
+      "Conhecendo os Animais · Pais e Filhotes": {
+        "tag": "Ciências",
+        "desc": "Material para associar animais adultos aos seus filhotes.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ]
+        ]
+      },
+      "Q.C. Sombras dos Bichos": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça para relacionar cada bicho à sua sombra e ao seu contorno.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ]
+        ]
+      },
+      "Q.C. Jogo dos Opostos": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça de pares de opostos para trabalhar conceitos como dentro/fora, grande/pequeno.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Opostos"
+          ]
+        ]
+      },
+      "Q.C. Cores & Associações": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça para reconhecer cores e fazer associações do cotidiano.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Cores"
+          ]
+        ]
+      },
+      "Q.C. Conta & Monta Números": {
+        "tag": "Matemática",
+        "desc": "Quebra-cabeça para contar, montar números e associar quantidade.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Números"
+          ]
+        ]
+      },
+      "Q.C. Brinca & Monta Vogais": {
+        "tag": "Alfabetização",
+        "desc": "Quebra-cabeça com vogais para montar, reconhecer e completar palavras.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Vogais"
+          ]
+        ]
+      },
+      "Kit Colorir e Brincar · Animais": {
+        "tag": "Colorir",
+        "desc": "Kit de colorir com o tema animais, que une pintura e brincadeira.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ]
+        ]
+      },
+      "Kit Colorir e Brincar · Dinos": {
+        "tag": "Colorir",
+        "desc": "Kit de colorir com o tema dinossauros, que une pintura e brincadeira.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Dinossauros"
+          ]
+        ]
+      },
+      "Kit Colorir e Brincar · Meios de Transporte": {
+        "tag": "Colorir",
+        "desc": "Kit de colorir com meios de transporte, que une pintura e brincadeira.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Meios de transporte"
+          ]
+        ]
+      },
+      "Quebra-Cabeça Soletrar · Sítio": {
+        "tag": "Alfabetização",
+        "desc": "Quebra-cabeça para soletrar palavras do sítio, associando letras e figuras.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Sítio"
+          ]
+        ]
+      },
+      "Quebra-Cabeça Soletrar · Bichinhos": {
+        "tag": "Alfabetização",
+        "desc": "Quebra-cabeça para soletrar nomes de bichinhos, associando letras e figuras.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Bichinhos"
+          ]
+        ]
+      },
+      "Quebra-Cabeça Soletrar · Frutas": {
+        "tag": "Alfabetização",
+        "desc": "Quebra-cabeça para soletrar nomes de frutas, associando letras e figuras.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Frutas"
+          ]
+        ]
+      },
+      "Letras · 40 peças": {
+        "tag": "Alfabetização",
+        "desc": "Peças com letras para formar palavras, jogar e explorar o alfabeto.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Peças",
+            "40 peças"
+          ]
+        ]
+      },
+      "Letras · 80 peças": {
+        "tag": "Alfabetização",
+        "desc": "Conjunto com 80 peças de letras para ampliar as possibilidades de formar palavras.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Peças",
+            "80 peças"
+          ]
+        ]
+      },
+      "Letras · 160 peças": {
+        "tag": "Alfabetização",
+        "desc": "Conjunto ampliado com 160 peças de letras para turmas e jogos coletivos.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Peças",
+            "160 peças"
+          ]
+        ]
+      },
+      "Letras e Números · 80 peças": {
+        "tag": "Alfabetização",
+        "desc": "Conjunto com letras e números para atividades de leitura, escrita e matemática.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Peças",
+            "80 peças"
+          ]
+        ]
+      },
+      "Bingo Letras": {
+        "tag": "Alfabetização",
+        "desc": "Jogo de bingo com letras para reconhecer o alfabeto em grupo.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Tema",
+            "Letras"
+          ]
+        ]
+      },
+      "Números · 40 peças": {
+        "tag": "Matemática",
+        "desc": "Peças com números para contar, ordenar e fazer operações simples.",
+        "app": "Alfabetização, rodas de conversa e apoio pedagógico na educação infantil e nos anos iniciais.",
+        "specs": [
+          [
+            "Peças",
+            "40 peças"
+          ]
+        ]
+      },
+      "Lousa Risque e Rabisque · Branca de Neve": {
+        "tag": "Lousa",
+        "desc": "Lousa mágica de riscar e apagar com o tema Branca de Neve para desenhar e escrever infinitas vezes.",
+        "app": "Sala de aula, cantinho de desenho e atividades de escrita e pintura.",
+        "specs": [
+          [
+            "Tema",
+            "Branca de Neve"
+          ]
+        ]
+      },
+      "Lousa Risque e Rabisque · Os Três Porquinhos": {
+        "tag": "Lousa",
+        "desc": "Lousa mágica de riscar e apagar com o tema Os Três Porquinhos para desenhar e escrever.",
+        "app": "Sala de aula, cantinho de desenho e atividades de escrita e pintura.",
+        "specs": [
+          [
+            "Tema",
+            "Os Três Porquinhos"
+          ]
+        ]
+      },
+      "Lousa Risque e Rabisque · Dinossauros": {
+        "tag": "Lousa",
+        "desc": "Lousa mágica de riscar e apagar com o tema dinossauros para desenhar e escrever.",
+        "app": "Sala de aula, cantinho de desenho e atividades de escrita e pintura.",
+        "specs": [
+          [
+            "Tema",
+            "Dinossauros"
+          ]
+        ]
+      },
+      "Kit de Pintura · Branca de Neve": {
+        "tag": "Pintura",
+        "desc": "Kit de pintura com o tema Branca de Neve para atividades de artes e colorir.",
+        "app": "Sala de aula, cantinho de desenho e atividades de escrita e pintura.",
+        "specs": [
+          [
+            "Tema",
+            "Branca de Neve"
+          ]
+        ]
+      },
+      "Kit de Pintura · A Pequena Sereia": {
+        "tag": "Pintura",
+        "desc": "Kit de pintura com o tema A Pequena Sereia para atividades de artes e colorir.",
+        "app": "Sala de aula, cantinho de desenho e atividades de escrita e pintura.",
+        "specs": [
+          [
+            "Tema",
+            "A Pequena Sereia"
+          ]
+        ]
+      },
+      "Kit de Pintura · Dinos": {
+        "tag": "Pintura",
+        "desc": "Kit de pintura com o tema dinossauros para atividades de artes e colorir.",
+        "app": "Sala de aula, cantinho de desenho e atividades de escrita e pintura.",
+        "specs": [
+          [
+            "Tema",
+            "Dinossauros"
+          ]
+        ]
+      },
+      "Apagador Simples": {
+        "tag": "Apagador",
+        "desc": "Apagador simples para quadros e lousas, prático para a rotina de sala de aula.",
+        "app": "Sala de aula, cantinho de desenho e atividades de escrita e pintura.",
+        "specs": [
+          [
+            "Tipo",
+            "Simples"
+          ]
+        ]
+      },
+      "Apagador para Quadro": {
+        "tag": "Apagador",
+        "desc": "Apagador para quadro branco, para limpar e reutilizar a superfície durante as aulas.",
+        "app": "Sala de aula, cantinho de desenho e atividades de escrita e pintura.",
+        "specs": [
+          [
+            "Tipo",
+            "Para quadro"
+          ]
+        ]
+      },
+      "Apagador para Quadro com Porta Giz": {
+        "tag": "Apagador",
+        "desc": "Apagador para quadro com porta-giz integrado, mantendo o giz sempre à mão.",
+        "app": "Sala de aula, cantinho de desenho e atividades de escrita e pintura.",
+        "specs": [
+          [
+            "Tipo",
+            "Com porta-giz"
+          ]
+        ]
+      },
+      "Cavalete Tripé para Quadros": {
+        "tag": "Cavalete",
+        "desc": "Cavalete tripé para apoiar quadros e lousas em atividades de desenho, pintura e apresentações.",
+        "app": "Sala de aula, cantinho de desenho e atividades de escrita e pintura.",
+        "specs": [
+          [
+            "Tipo",
+            "Tripé"
+          ]
+        ]
+      },
+      "Quadro Verde": {
+        "tag": "Quadro",
+        "desc": "Quadro verde para sala de aula, para escrever com giz e apagar facilmente.",
+        "app": "Sala de aula, cantinho de desenho e atividades de escrita e pintura.",
+        "specs": [
+          [
+            "Tipo",
+            "Quadro verde"
+          ]
+        ]
+      },
+      "Quadro Branco": {
+        "tag": "Quadro",
+        "desc": "Quadro branco para sala de aula, para escrever com marcador e apagar.",
+        "app": "Sala de aula, cantinho de desenho e atividades de escrita e pintura.",
+        "specs": [
+          [
+            "Tipo",
+            "Quadro branco"
+          ]
+        ]
+      },
+      "Quadro Negro (fora de linha)": {
+        "tag": "Quadro",
+        "desc": "Quadro negro tradicional fora de linha; consulte disponibilidade e alternativas.",
+        "app": "Sala de aula, cantinho de desenho e atividades de escrita e pintura.",
+        "specs": [
+          [
+            "Situação",
+            "Fora de linha"
+          ]
+        ]
+      },
+      "Rummi Game": {
+        "tag": "Raciocínio",
+        "desc": "Jogo de combinação de peças com números e cores para exercitar raciocínio e estratégia.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Tipo",
+            "Jogo de tabuleiro"
+          ]
+        ]
+      },
+      "Cruza Palavras 2 em 1": {
+        "tag": "Palavras",
+        "desc": "Jogo de cruzada de palavras em duas possibilidades de jogo para ampliar vocabulário.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Tipo",
+            "2 em 1"
+          ]
+        ]
+      },
+      "Cruzadinha (fora de linha)": {
+        "tag": "Palavras",
+        "desc": "Jogo de cruzadinha fora de linha; consulte disponibilidade e alternativas.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Situação",
+            "Fora de linha"
+          ]
+        ]
+      },
+      "Crosswords": {
+        "tag": "Palavras",
+        "desc": "Jogo de palavras cruzadas em inglês para praticar vocabulário.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Idioma",
+            "Inglês"
+          ]
+        ]
+      },
+      "Jogo Xadrez e Damas Escolar": {
+        "tag": "Xadrez e damas",
+        "desc": "Jogo escolar com tabuleiro para xadrez e damas, ideal para a iniciação aos dois jogos.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Tipo",
+            "Xadrez e damas"
+          ]
+        ]
+      },
+      "Xadrez Oficial": {
+        "tag": "Xadrez",
+        "desc": "Jogo de xadrez em padrão oficial para torneios e prática do raciocínio avançado.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Tipo",
+            "Oficial"
+          ]
+        ]
+      },
+      "Jogo Xadrez Escolar": {
+        "tag": "Xadrez",
+        "desc": "Jogo de xadrez em tamanho escolar para aprender e praticar o esporte em sala.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Tipo",
+            "Escolar"
+          ]
+        ]
+      },
+      "Jogo da Trilha · Sacola": {
+        "tag": "Trilha",
+        "desc": "Jogo da trilha acompanhado de sacola para guardar e transportar as peças.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Apresentação",
+            "Sacola"
+          ]
+        ]
+      },
+      "Jogo de Ludo · Sacola": {
+        "tag": "Ludo",
+        "desc": "Jogo de ludo acompanhado de sacola para organizar e transportar.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Apresentação",
+            "Sacola"
+          ]
+        ]
+      },
+      "Jogo de Damas · Sacola": {
+        "tag": "Damas",
+        "desc": "Jogo de damas acompanhado de sacola para guardar e levar para qualquer lugar.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Apresentação",
+            "Sacola"
+          ]
+        ]
+      },
+      "Jogo de Xadrez · Sacola": {
+        "tag": "Xadrez",
+        "desc": "Jogo de xadrez acompanhado de sacola para organizar e transportar.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Apresentação",
+            "Sacola"
+          ]
+        ]
+      },
+      "Jogo 6 em 1": {
+        "tag": "Kit de jogos",
+        "desc": "Conjunto com seis jogos de tabuleiro em um só produto para variar a recreação.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Tipo",
+            "6 em 1"
+          ]
+        ]
+      },
+      "Jogo de Damas e Trilha": {
+        "tag": "Damas e trilha",
+        "desc": "Tabuleiro que combina damas e trilha para duas brincadeiras clássicas.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Tipo",
+            "2 em 1"
+          ]
+        ]
+      },
+      "Jogo de Damas e Ludo": {
+        "tag": "Damas e ludo",
+        "desc": "Tabuleiro que reúne damas e ludo para escolher o jogo do dia.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Tipo",
+            "2 em 1"
+          ]
+        ]
+      },
+      "Jogo 3 em 1 (fora de linha)": {
+        "tag": "Kit de jogos",
+        "desc": "Conjunto com três jogos fora de linha; consulte disponibilidade e alternativas.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Situação",
+            "Fora de linha"
+          ]
+        ]
+      },
+      "Jogo 4 em 1": {
+        "tag": "Kit de jogos",
+        "desc": "Conjunto com quatro jogos de tabuleiro em um só produto.",
+        "app": "Roda de jogos, recreação e projetos de raciocínio lógico.",
+        "specs": [
+          [
+            "Tipo",
+            "4 em 1"
+          ]
+        ]
+      },
+      "Pega Varetas": {
+        "tag": "Habilidade",
+        "desc": "Jogo clássico de pegar varetas sem mexer as demais, trabalhando concentração e pulso.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Tipo",
+            "Jogo de mesa"
+          ]
+        ]
+      },
+      "Tangram Colors": {
+        "tag": "Raciocínio",
+        "desc": "Tangram colorido para montar figuras e explorar formas geométricas.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Tipo",
+            "Tangram"
+          ]
+        ]
+      },
+      "Tangram Desafio": {
+        "tag": "Raciocínio",
+        "desc": "Tangram com desafios de montagem para exercitar lógica e percepção espacial.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Tipo",
+            "Tangram"
+          ]
+        ]
+      },
+      "Blocos Coloridos · 40 peças": {
+        "tag": "Construção",
+        "desc": "Blocos coloridos para empilhar, montar e criar formas livremente.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Peças",
+            "40 peças"
+          ]
+        ]
+      },
+      "Blocos Coloridos · 70 peças": {
+        "tag": "Construção",
+        "desc": "Conjunto com 70 blocos coloridos para construções maiores e brincadeiras em grupo.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Peças",
+            "70 peças"
+          ]
+        ]
+      },
+      "Blocos Coloridos · 100 peças": {
+        "tag": "Construção",
+        "desc": "Conjunto ampliado com 100 blocos coloridos para projetos e construções coletivas.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Peças",
+            "100 peças"
+          ]
+        ]
+      },
+      "Plaquetas Desafio": {
+        "tag": "Raciocínio",
+        "desc": "Plaquetas para montar figuras e resolver desafios de encaixe.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Tipo",
+            "Plaquetas de montar"
+          ]
+        ]
+      },
+      "Plaquetas Colors": {
+        "tag": "Construção",
+        "desc": "Plaquetas coloridas para encaixar, empilhar e criar formas.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Tipo",
+            "Plaquetas de montar"
+          ]
+        ]
+      },
+      "Plaquetas de Montar · 40 peças": {
+        "tag": "Construção",
+        "desc": "Conjunto com 40 plaquetas de montar para construções livres.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Peças",
+            "40 peças"
+          ]
+        ]
+      },
+      "Plaquetas de Montar · 80 peças": {
+        "tag": "Construção",
+        "desc": "Conjunto com 80 plaquetas de montar para ampliar as criações.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Peças",
+            "80 peças"
+          ]
+        ]
+      },
+      "Plaquetas de Montar · 120 peças": {
+        "tag": "Construção",
+        "desc": "Conjunto ampliado com 120 plaquetas para construções coletivas.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Peças",
+            "120 peças"
+          ]
+        ]
+      },
+      "Construtor · 40 peças": {
+        "tag": "Construção",
+        "desc": "Kit de construtor com 40 peças para montar e desmontar estruturas.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Peças",
+            "40 peças"
+          ]
+        ]
+      },
+      "Construtor · 80 peças": {
+        "tag": "Construção",
+        "desc": "Kit de construtor com 80 peças para projetos maiores.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Peças",
+            "80 peças"
+          ]
+        ]
+      },
+      "Construtor · 120 peças": {
+        "tag": "Construção",
+        "desc": "Kit ampliado de construtor com 120 peças para brincadeiras em grupo.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Peças",
+            "120 peças"
+          ]
+        ]
+      },
+      "Construtor Colorir e Brincar": {
+        "tag": "Construção",
+        "desc": "Kit de construtor que combina montagem e colorir, ampliando o tempo de brincadeira.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Tipo",
+            "Construção e colorir"
+          ]
+        ]
+      },
+      "Torre Lúdica · Animais": {
+        "tag": "Equilíbrio",
+        "desc": "Jogo de empilhar com peças de animais para trabalhar equilíbrio e concentração.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ]
+        ]
+      },
+      "Torre Lúdica · Clássica": {
+        "tag": "Equilíbrio",
+        "desc": "Jogo clássico de empilhar e retirar peças sem derrubar a torre.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Tema",
+            "Clássico"
+          ]
+        ]
+      },
+      "Castelo das Fadas": {
+        "tag": "Montagem",
+        "desc": "Kit de montagem em formato de castelo com tema de fadas.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Tema",
+            "Castelo das Fadas"
+          ]
+        ]
+      },
+      "Castelo do Príncipe": {
+        "tag": "Montagem",
+        "desc": "Kit de montagem em formato de castelo com tema do príncipe.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Tema",
+            "Castelo do Príncipe"
+          ]
+        ]
+      },
+      "Torre Equilíbrio Clássica · 54 peças": {
+        "tag": "Equilíbrio",
+        "desc": "Torre de equilíbrio com 54 peças para jogar retirando uma peça por vez.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Peças",
+            "54 peças"
+          ]
+        ]
+      },
+      "Torre Equilíbrio Cores · 69 peças": {
+        "tag": "Equilíbrio",
+        "desc": "Torre de equilíbrio com 69 peças coloridas, versão ampliada do jogo.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Peças",
+            "69 peças"
+          ]
+        ]
+      },
+      "Torre Equilíbrio Pro · 54 peças": {
+        "tag": "Equilíbrio",
+        "desc": "Versão Pro da torre de equilíbrio, com 54 peças e acabamento diferenciado.",
+        "app": "Cantinho de construção, recreação dirigida e desafios de raciocínio.",
+        "specs": [
+          [
+            "Peças",
+            "54 peças"
+          ]
+        ]
+      },
+      "Balanço Infantil (fora de linha)": {
+        "tag": "Balanço",
+        "desc": "Balanço infantil fora de linha; consulte disponibilidade e alternativas.",
+        "app": "Recreação livre em pátios, salas e brinquedotecas.",
+        "specs": [
+          [
+            "Situação",
+            "Fora de linha"
+          ]
+        ]
+      },
+      "Balanço Grande": {
+        "tag": "Balanço",
+        "desc": "Balanço de tamanho maior para recreação livre de crianças em pátios e brinquedotecas.",
+        "app": "Recreação livre em pátios, salas e brinquedotecas.",
+        "specs": [
+          [
+            "Tamanho",
+            "Grande"
+          ]
+        ]
+      },
+      "Balanço Cavalinho": {
+        "tag": "Balanço",
+        "desc": "Balanço em formato de cavalinho para brincadeiras de balanço e imaginação.",
+        "app": "Recreação livre em pátios, salas e brinquedotecas.",
+        "specs": [
+          [
+            "Tema",
+            "Cavalinho"
+          ]
+        ]
+      },
+      "Balanço Bebê · Rosa": {
+        "tag": "Balanço",
+        "desc": "Balanço para bebês na cor rosa, com assento adequado aos menores.",
+        "app": "Recreação livre em pátios, salas e brinquedotecas.",
+        "specs": [
+          [
+            "Cor",
+            "Rosa"
+          ],
+          [
+            "Público",
+            "Bebê"
+          ]
+        ]
+      },
+      "Balanço Bebê · Vermelho (fora de linha)": {
+        "tag": "Balanço",
+        "desc": "Balanço para bebês na cor vermelha, fora de linha; consulte disponibilidade e alternativas.",
+        "app": "Recreação livre em pátios, salas e brinquedotecas.",
+        "specs": [
+          [
+            "Situação",
+            "Fora de linha"
+          ]
+        ]
+      },
+      "Jogo Gol a Gol": {
+        "tag": "Futebol",
+        "desc": "Jogo de futebol de mesa para partidas entre amigos e recreação dirigida.",
+        "app": "Educação física, recreação e intervalos escolares.",
+        "specs": [
+          [
+            "Tema",
+            "Futebol"
+          ]
+        ]
+      },
+      "Jogo Dedobol / Peleteco": {
+        "tag": "Futebol de mesa",
+        "desc": "Jogo de peleteco/dedobol para partidas de futebol de mesa em dupla.",
+        "app": "Educação física, recreação e intervalos escolares.",
+        "specs": [
+          [
+            "Tema",
+            "Futebol de mesa"
+          ]
+        ]
+      },
+      "Jogo de Botão · Solapa com 1 Time": {
+        "tag": "Futebol de botão",
+        "desc": "Jogo de botão com solapa e um time para partidas de futebol de mesa.",
+        "app": "Educação física, recreação e intervalos escolares.",
+        "specs": [
+          [
+            "Tipo",
+            "Solapa com 1 time"
+          ]
+        ]
+      },
+      "Jogo de Botão · Caixa com 2 Times": {
+        "tag": "Futebol de botão",
+        "desc": "Jogo de botão em caixa com dois times para partidas completas.",
+        "app": "Educação física, recreação e intervalos escolares.",
+        "specs": [
+          [
+            "Tipo",
+            "Caixa com 2 times"
+          ]
+        ]
+      },
+      "Campo Futebol de Botão · 40 × 60 cm": {
+        "tag": "Futebol de botão",
+        "desc": "Campo de futebol de botão medindo 40 × 60 cm para partidas em sala ou brinquedoteca.",
+        "app": "Educação física, recreação e intervalos escolares.",
+        "specs": [
+          [
+            "Medida",
+            "40 × 60 cm"
+          ]
+        ]
+      },
+      "Campo Futebol de Botão · 60 × 90 cm": {
+        "tag": "Futebol de botão",
+        "desc": "Campo de futebol de botão ampliado, medindo 60 × 90 cm, para partidas maiores.",
+        "app": "Educação física, recreação e intervalos escolares.",
+        "specs": [
+          [
+            "Medida",
+            "60 × 90 cm"
+          ]
+        ]
+      },
+      "Tabela de Basquete": {
+        "tag": "Basquete",
+        "desc": "Tabela de basquete para atividades esportivas e recreativas na escola.",
+        "app": "Educação física, recreação e intervalos escolares.",
+        "specs": [
+          [
+            "Modalidade",
+            "Basquete"
+          ]
+        ]
+      },
+      "Tabela de Basquete · Free Style": {
+        "tag": "Basquete",
+        "desc": "Tabela de basquete em versão Free Style para brincadeiras e desafios de arremesso.",
+        "app": "Educação física, recreação e intervalos escolares.",
+        "specs": [
+          [
+            "Modalidade",
+            "Basquete"
+          ],
+          [
+            "Versão",
+            "Free Style"
+          ]
+        ]
+      },
+      "Kit Ping-Pong": {
+        "tag": "Tênis de mesa",
+        "desc": "Kit de ping-pong com raquetes, bolinhas e rede para montar a mesa de jogo.",
+        "app": "Educação física, recreação e intervalos escolares.",
+        "specs": [
+          [
+            "Modalidade",
+            "Tênis de mesa"
+          ],
+          [
+            "Tipo",
+            "Kit"
+          ]
+        ]
+      },
+      "Jogo Ping-Pong": {
+        "tag": "Tênis de mesa",
+        "desc": "Jogo de ping-pong para partidas de tênis de mesa na recreação.",
+        "app": "Educação física, recreação e intervalos escolares.",
+        "specs": [
+          [
+            "Modalidade",
+            "Tênis de mesa"
+          ]
+        ]
+      },
+      "Kit de Tacos / Bets · Sport Time": {
+        "tag": "Tacos",
+        "desc": "Kit de tacos (bets) da linha Sport Time para brincadeiras ao ar livre.",
+        "app": "Educação física, recreação e intervalos escolares.",
+        "specs": [
+          [
+            "Linha",
+            "Sport Time"
+          ]
+        ]
+      },
+      "Raquete de Beach Tennis (fora de linha)": {
+        "tag": "Beach tennis",
+        "desc": "Raquete de beach tennis fora de linha; consulte disponibilidade e alternativas.",
+        "app": "Educação física, recreação e intervalos escolares.",
+        "specs": [
+          [
+            "Situação",
+            "Fora de linha"
+          ]
+        ]
+      },
+      "Jogo de Frescobol · Sport Time": {
+        "tag": "Frescobol",
+        "desc": "Jogo de frescobol da linha Sport Time com raquetes e bolinha para brincar em dupla.",
+        "app": "Educação física, recreação e intervalos escolares.",
+        "specs": [
+          [
+            "Linha",
+            "Sport Time"
+          ]
+        ]
+      },
+      "Dominó Tradicional · Plástico (estojo)": {
+        "tag": "Dominó",
+        "desc": "Dominó tradicional em plástico, apresentado em estojo para guardar e transportar as peças.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Material",
+            "Plástico"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Dominó Tradicional · Madeira (estojo)": {
+        "tag": "Dominó",
+        "desc": "Dominó tradicional em madeira, apresentado em estojo para organizar e levar.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Material",
+            "Madeira"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Dominó Desenho e Escrita": {
+        "tag": "Dominó",
+        "desc": "Dominó infantojuvenil que associa desenho e palavra escrita para praticar leitura.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Desenho e escrita"
+          ]
+        ]
+      },
+      "Dominó Animais": {
+        "tag": "Dominó",
+        "desc": "Dominó com imagens de animais para jogar e ampliar vocabulário.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ]
+        ]
+      },
+      "Dominó Animais · Em Inglês": {
+        "tag": "Dominó",
+        "desc": "Dominó de animais em inglês para aprender nomes de bichos no idioma.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ],
+          [
+            "Idioma",
+            "Inglês"
+          ]
+        ]
+      },
+      "Dominó Dinos": {
+        "tag": "Dominó",
+        "desc": "Dominó temático de dinossauros para jogar e aprender sobre as espécies.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Dinossauros"
+          ]
+        ]
+      },
+      "Dominó Alfabeto A ao Z": {
+        "tag": "Dominó",
+        "desc": "Dominó com o alfabeto de A a Z para reconhecer letras e formar sequências.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Alfabeto"
+          ]
+        ]
+      },
+      "Dominó Frutas e Cores": {
+        "tag": "Dominó",
+        "desc": "Dominó que associa frutas e cores para brincar e aprender.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Frutas e cores"
+          ]
+        ]
+      },
+      "Dominó Desenho e Escrita (estojo)": {
+        "tag": "Dominó",
+        "desc": "Dominó de desenho e escrita apresentado em estojo.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Desenho e escrita"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Dominó Animais (estojo)": {
+        "tag": "Dominó",
+        "desc": "Dominó de animais apresentado em estojo para guardar e transportar.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Dominó Animais · Em Inglês (estojo)": {
+        "tag": "Dominó",
+        "desc": "Dominó de animais em inglês apresentado em estojo.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ],
+          [
+            "Idioma",
+            "Inglês"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Dominó Dinos (estojo)": {
+        "tag": "Dominó",
+        "desc": "Dominó de dinossauros apresentado em estojo.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Dinossauros"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Dominó Alfabeto A ao Z (estojo)": {
+        "tag": "Dominó",
+        "desc": "Dominó do alfabeto de A a Z apresentado em estojo.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Alfabeto"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Dominó Frutas e Cores (estojo)": {
+        "tag": "Dominó",
+        "desc": "Dominó de frutas e cores apresentado em estojo.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Frutas e cores"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Memória Baby · Cores e Emoções": {
+        "tag": "Memória",
+        "desc": "Jogo da memória para os pequenos com cores e expressões de emoções.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Cores e emoções"
+          ],
+          [
+            "Linha",
+            "Baby"
+          ]
+        ]
+      },
+      "Memória Baby · Carinhas de Animais": {
+        "tag": "Memória",
+        "desc": "Jogo da memória com carinhas de animais para os pequenos exercitarem concentração.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ],
+          [
+            "Linha",
+            "Baby"
+          ]
+        ]
+      },
+      "Memória Baby · Natureza Encantada": {
+        "tag": "Memória",
+        "desc": "Jogo da memória com elementos da natureza para os primeiros pareamentos.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Natureza"
+          ],
+          [
+            "Linha",
+            "Baby"
+          ]
+        ]
+      },
+      "Memória em Blocos · Baby Farm": {
+        "tag": "Memória",
+        "desc": "Jogo da memória em blocos com a temática da fazenda para os pequenos.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Fazenda"
+          ],
+          [
+            "Formato",
+            "Blocos"
+          ]
+        ]
+      },
+      "Memória em Blocos · Baby Pets": {
+        "tag": "Memória",
+        "desc": "Jogo da memória em blocos com animais de estimação.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Pets"
+          ],
+          [
+            "Formato",
+            "Blocos"
+          ]
+        ]
+      },
+      "Memória em Blocos · Baby Zoo": {
+        "tag": "Memória",
+        "desc": "Jogo da memória em blocos com animais do zoológico.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Zoo"
+          ],
+          [
+            "Formato",
+            "Blocos"
+          ]
+        ]
+      },
+      "Memória Dinos": {
+        "tag": "Memória",
+        "desc": "Jogo da memória temático de dinossauros para brincar e exercitar a memória.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Dinossauros"
+          ]
+        ]
+      },
+      "Memória Cores · Trilíngue": {
+        "tag": "Memória",
+        "desc": "Jogo da memória de cores em três idiomas para ampliar o vocabulário.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Cores"
+          ],
+          [
+            "Idioma",
+            "Trilíngue"
+          ]
+        ]
+      },
+      "Memória Animais · Trilíngue": {
+        "tag": "Memória",
+        "desc": "Jogo da memória de animais em três idiomas.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ],
+          [
+            "Idioma",
+            "Trilíngue"
+          ]
+        ]
+      },
+      "Memória Animais": {
+        "tag": "Memória",
+        "desc": "Jogo da memória com animais para trabalhar atenção e concentração.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ]
+        ]
+      },
+      "Memória Fazendinha": {
+        "tag": "Memória",
+        "desc": "Jogo da memória com a temática da fazenda.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Fazenda"
+          ]
+        ]
+      },
+      "Memória Frutas": {
+        "tag": "Memória",
+        "desc": "Jogo da memória de frutas para ampliar vocabulário e reconhecer alimentos.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Frutas"
+          ]
+        ]
+      },
+      "Memória Dinos (estojo)": {
+        "tag": "Memória",
+        "desc": "Jogo da memória de dinossauros apresentado em estojo.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Dinossauros"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Memória Cores · Trilíngue (estojo)": {
+        "tag": "Memória",
+        "desc": "Jogo da memória de cores trilíngue apresentado em estojo.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Cores"
+          ],
+          [
+            "Idioma",
+            "Trilíngue"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Memória Animais · Em Inglês (estojo)": {
+        "tag": "Memória",
+        "desc": "Jogo da memória de animais em inglês apresentado em estojo.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ],
+          [
+            "Idioma",
+            "Inglês"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Memória Animais (estojo)": {
+        "tag": "Memória",
+        "desc": "Jogo da memória de animais apresentado em estojo.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Memória Fazendinha (estojo)": {
+        "tag": "Memória",
+        "desc": "Jogo da memória da fazendinha apresentado em estojo.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Fazenda"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Memória Frutas (estojo)": {
+        "tag": "Memória",
+        "desc": "Jogo da memória de frutas apresentado em estojo.",
+        "app": "Jogos em dupla ou pequenos grupos na sala e na brinquedoteca.",
+        "specs": [
+          [
+            "Tema",
+            "Frutas"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Meu 1º Quebra-Cabeça": {
+        "tag": "Primeiro quebra-cabeça",
+        "desc": "Quebra-cabeça pensado para os primeiros encaixes, com peças adequadas aos pequenos.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Faixa",
+            "Primeira infância"
+          ]
+        ]
+      },
+      "Q.C. Animais & Sons da Fazenda": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça dos animais da fazenda com sons para uma experiência multissensorial.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Fazenda"
+          ],
+          [
+            "Recurso",
+            "Sons"
+          ]
+        ]
+      },
+      "Q.C. Monta Bichos": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça para montar bichinhos ao associar suas partes.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Animais"
+          ]
+        ]
+      },
+      "Q.C. Dinos": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça com dinossauros para brincar e conhecer as espécies.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Dinossauros"
+          ]
+        ]
+      },
+      "Q.C. Cuidando da Natureza": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça sobre atitudes de cuidado com a natureza e o meio ambiente.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Natureza"
+          ]
+        ]
+      },
+      "Q.C. Estações do Ano": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça para conhecer as quatro estações do ano e suas características.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Estações do ano"
+          ]
+        ]
+      },
+      "Q.C. Cinderela": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça com o conto da Cinderela para brincar e incentivar a contação de histórias.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Cinderela"
+          ]
+        ]
+      },
+      "Q.C. Branca de Neve": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça com o conto Branca de Neve.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Branca de Neve"
+          ]
+        ]
+      },
+      "Q.C. Os Três Porquinhos": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça com o conto Os Três Porquinhos.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Os Três Porquinhos"
+          ]
+        ]
+      },
+      "Q.C. Dinos (estojo)": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça de dinossauros apresentado em estojo.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Dinossauros"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Q.C. Cuidando da Natureza (estojo)": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça sobre o cuidado com a natureza apresentado em estojo.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Natureza"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Q.C. Estações do Ano (estojo)": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça das estações do ano apresentado em estojo.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Estações do ano"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Q.C. Cinderela (estojo)": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça da Cinderela apresentado em estojo.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Cinderela"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Q.C. Branca de Neve (estojo)": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça da Branca de Neve apresentado em estojo.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Branca de Neve"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Q.C. Os Três Porquinhos (estojo)": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça dos Três Porquinhos apresentado em estojo.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Os Três Porquinhos"
+          ],
+          [
+            "Apresentação",
+            "Estojo"
+          ]
+        ]
+      },
+      "Q.C. em Blocos · Fazenda": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça em blocos com o tema da fazenda, para montar e empilhar.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Fazenda"
+          ],
+          [
+            "Formato",
+            "Blocos"
+          ]
+        ]
+      },
+      "Quebra-Cabeça em Blocos · Fundo do Mar": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça em blocos com o tema do fundo do mar.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Fundo do mar"
+          ],
+          [
+            "Formato",
+            "Blocos"
+          ]
+        ]
+      },
+      "Quebra-Cabeça em Blocos · Dinos": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça em blocos com o tema dos dinossauros.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Dinossauros"
+          ],
+          [
+            "Formato",
+            "Blocos"
+          ]
+        ]
+      },
+      "Quebra-Cabeça em Blocos · Pets": {
+        "tag": "Quebra-cabeça",
+        "desc": "Quebra-cabeça em blocos com o tema dos animais de estimação.",
+        "app": "Atividades individuais e em grupo na sala, na brinquedoteca e em casa.",
+        "specs": [
+          [
+            "Tema",
+            "Pets"
+          ],
+          [
+            "Formato",
+            "Blocos"
+          ]
+        ]
+      },
+      "Casinha de Bonecas · Sweet Home": {
+        "tag": "Casinha",
+        "desc": "Casinha de bonecas com ambientação de lar para brincadeiras de faz de conta.",
+        "app": "Cantinho de faz de conta e brincadeiras simbólicas.",
+        "specs": [
+          [
+            "Tema",
+            "Sweet Home"
+          ]
+        ]
+      },
+      "Casinha · Yellow House": {
+        "tag": "Casinha",
+        "desc": "Casinha amarela para bonecas e personagens, com espaço para mobiliar e brincar.",
+        "app": "Cantinho de faz de conta e brincadeiras simbólicas.",
+        "specs": [
+          [
+            "Tema",
+            "Yellow House"
+          ]
+        ]
+      },
+      "Fogão Super Chef · Rosa": {
+        "tag": "Fogão",
+        "desc": "Fogão de brinquedo na cor rosa para compor a cozinha do faz de conta.",
+        "app": "Cantinho de faz de conta e brincadeiras simbólicas.",
+        "specs": [
+          [
+            "Tipo",
+            "Fogão"
+          ],
+          [
+            "Cor",
+            "Rosa"
+          ]
+        ]
+      },
+      "Geladeira Super Lux · Rosa": {
+        "tag": "Geladeira",
+        "desc": "Geladeira de brinquedo na cor rosa para completar a cozinha lúdica.",
+        "app": "Cantinho de faz de conta e brincadeiras simbólicas.",
+        "specs": [
+          [
+            "Tipo",
+            "Geladeira"
+          ],
+          [
+            "Cor",
+            "Rosa"
+          ]
+        ]
+      },
+      "Geladeira Super Lux · Vermelha (fora de linha)": {
+        "tag": "Geladeira",
+        "desc": "Geladeira de brinquedo vermelha fora de linha; consulte disponibilidade e alternativas.",
+        "app": "Cantinho de faz de conta e brincadeiras simbólicas.",
+        "specs": [
+          [
+            "Situação",
+            "Fora de linha"
+          ]
+        ]
+      },
+      "Pia Super Clean · Vermelha (fora de linha)": {
+        "tag": "Pia",
+        "desc": "Pia de brinquedo vermelha fora de linha; consulte disponibilidade e alternativas.",
+        "app": "Cantinho de faz de conta e brincadeiras simbólicas.",
+        "specs": [
+          [
+            "Situação",
+            "Fora de linha"
+          ]
+        ]
+      },
+      "Fogão Super Chef · Vermelho (fora de linha)": {
+        "tag": "Fogão",
+        "desc": "Fogão de brinquedo vermelho fora de linha; consulte disponibilidade e alternativas.",
+        "app": "Cantinho de faz de conta e brincadeiras simbólicas.",
+        "specs": [
+          [
+            "Situação",
+            "Fora de linha"
+          ]
+        ]
+      },
+      "Car Service · Postinho e Garagem": {
+        "tag": "Playset",
+        "desc": "Cenário com postinho e garagem para brincar de carros, abastecimento e manutenção.",
+        "app": "Brincadeiras de faz de conta, montagem de cenários e colecionismo infantil.",
+        "specs": [
+          [
+            "Tema",
+            "Postinho e garagem"
+          ]
+        ]
+      },
+      "Painel Expositor · 20 Carrinhos": {
+        "tag": "Painel",
+        "desc": "Painel expositor com 20 carrinhos para organizar, expor e brincar.",
+        "app": "Brincadeiras de faz de conta, montagem de cenários e colecionismo infantil.",
+        "specs": [
+          [
+            "Capacidade",
+            "20 carrinhos"
+          ]
+        ]
+      },
+      "Painel Expositor · 35 Carrinhos": {
+        "tag": "Painel",
+        "desc": "Painel expositor com 35 carrinhos para ampliar a coleção e a brincadeira.",
+        "app": "Brincadeiras de faz de conta, montagem de cenários e colecionismo infantil.",
+        "specs": [
+          [
+            "Capacidade",
+            "35 carrinhos"
+          ]
+        ]
+      },
+      "Fazendinha · Mix (Caixa Mista)": {
+        "tag": "Fazendinha",
+        "desc": "Caixa mista de fazendinha com animais e cenário para brincadeiras variadas.",
+        "app": "Brincadeiras de faz de conta, montagem de cenários e colecionismo infantil.",
+        "specs": [
+          [
+            "Tema",
+            "Fazenda"
+          ],
+          [
+            "Apresentação",
+            "Caixa mista"
+          ]
+        ]
+      },
+      "Fazendinha · Celeiro": {
+        "tag": "Fazendinha",
+        "desc": "Cenário de celeiro com animais para recriar a vida na fazenda.",
+        "app": "Brincadeiras de faz de conta, montagem de cenários e colecionismo infantil.",
+        "specs": [
+          [
+            "Tema",
+            "Fazenda"
+          ],
+          [
+            "Cenário",
+            "Celeiro"
+          ]
+        ]
+      },
+      "Fazendinha · Casa e Moinho": {
+        "tag": "Fazendinha",
+        "desc": "Playset com casa e moinho para montar a fazenda e brincar de faz de conta.",
+        "app": "Brincadeiras de faz de conta, montagem de cenários e colecionismo infantil.",
+        "specs": [
+          [
+            "Tema",
+            "Fazenda"
+          ],
+          [
+            "Cenário",
+            "Casa e moinho"
+          ]
+        ]
+      },
+      "Fazendinha · Estábulo": {
+        "tag": "Fazendinha",
+        "desc": "Cenário de estábulo com animais para brincar de cuidado com os bichos.",
+        "app": "Brincadeiras de faz de conta, montagem de cenários e colecionismo infantil.",
+        "specs": [
+          [
+            "Tema",
+            "Fazenda"
+          ],
+          [
+            "Cenário",
+            "Estábulo"
+          ]
+        ]
+      },
+      "Playset · Sítio Feliz": {
+        "tag": "Playset",
+        "desc": "Playset com o tema do sítio para montar cenários e brincar com animais e personagens.",
+        "app": "Brincadeiras de faz de conta, montagem de cenários e colecionismo infantil.",
+        "specs": [
+          [
+            "Tema",
+            "Sítio"
+          ]
+        ]
+      },
+      "Playset · Zoo": {
+        "tag": "Playset",
+        "desc": "Playset com cenário de zoológico e animais para brincadeiras de faz de conta.",
+        "app": "Brincadeiras de faz de conta, montagem de cenários e colecionismo infantil.",
+        "specs": [
+          [
+            "Tema",
+            "Zoo"
+          ]
+        ]
+      },
+      "Playset · Dinos Park": {
+        "tag": "Playset",
+        "desc": "Playset com parque de dinossauros para montar cenários e criar histórias.",
+        "app": "Brincadeiras de faz de conta, montagem de cenários e colecionismo infantil.",
+        "specs": [
+          [
+            "Tema",
+            "Dinossauros"
+          ]
+        ]
+      },
+      "Playset · Reino Animal": {
+        "tag": "Playset",
+        "desc": "Playset com animais em cenário de reino para montar e brincar.",
+        "app": "Brincadeiras de faz de conta, montagem de cenários e colecionismo infantil.",
+        "specs": [
+          [
+            "Tema",
+            "Reino animal"
+          ]
+        ]
+      },
+      "Casinha Didática": {
+        "tag": "Casinha",
+        "desc": "Casinha didática para brincadeiras de faz de conta, encaixes e exploração.",
+        "app": "Brincadeiras de faz de conta, montagem de cenários e colecionismo infantil.",
+        "specs": [
+          [
+            "Tipo",
+            "Casinha didática"
+          ]
+        ]
+      },
+      "Super Cubo Didático": {
+        "tag": "Cubo didático",
+        "desc": "Cubo de atividades com diferentes lados para descobrir, encaixar e brincar.",
+        "app": "Brincadeiras de faz de conta, montagem de cenários e colecionismo infantil.",
+        "specs": [
+          [
+            "Tipo",
+            "Cubo didático"
+          ]
+        ]
+      },
+      "Cubo Didático · Mix (Caixa Mista)": {
+        "tag": "Cubo didático",
+        "desc": "Caixa mista com cubos didáticos variados para apresentar diferentes atividades aos pequenos.",
+        "app": "Berçário, maternal e cantinhos de estimulação para os menores.",
+        "specs": [
+          [
+            "Apresentação",
+            "Caixa mista"
+          ]
+        ]
+      },
+      "Cubo Didático · Formas Geométricas": {
+        "tag": "Cubo didático",
+        "desc": "Cubo didático com formas geométricas para encaixar e reconhecer formas.",
+        "app": "Berçário, maternal e cantinhos de estimulação para os menores.",
+        "specs": [
+          [
+            "Tema",
+            "Formas geométricas"
+          ]
+        ]
+      },
+      "Cubo Didático · Letras": {
+        "tag": "Cubo didático",
+        "desc": "Cubo didático com letras para familiarizar os pequenos com o alfabeto.",
+        "app": "Berçário, maternal e cantinhos de estimulação para os menores.",
+        "specs": [
+          [
+            "Tema",
+            "Letras"
+          ]
+        ]
+      },
+      "Cubo Didático · Números": {
+        "tag": "Cubo didático",
+        "desc": "Cubo didático com números para contar e reconhecer algarismos.",
+        "app": "Berçário, maternal e cantinhos de estimulação para os menores.",
+        "specs": [
+          [
+            "Tema",
+            "Números"
+          ]
+        ]
+      },
+      "Animais Didáticos · Mix (Caixa Mista) (fora de linha)": {
+        "tag": "Animais didáticos",
+        "desc": "Caixa mista de animais didáticos fora de linha; consulte disponibilidade e alternativas.",
+        "app": "Berçário, maternal e cantinhos de estimulação para os menores.",
+        "specs": [
+          [
+            "Situação",
+            "Fora de linha"
+          ]
+        ]
+      },
+      "Animais Didáticos · Elefante": {
+        "tag": "Animais didáticos",
+        "desc": "Brinquedo didático em formato de elefante para exploração e faz de conta.",
+        "app": "Berçário, maternal e cantinhos de estimulação para os menores.",
+        "specs": [
+          [
+            "Tema",
+            "Elefante"
+          ]
+        ]
+      },
+      "Animais Didáticos · Cão (fora de linha)": {
+        "tag": "Animais didáticos",
+        "desc": "Brinquedo didático em formato de cão fora de linha; consulte disponibilidade e alternativas.",
+        "app": "Berçário, maternal e cantinhos de estimulação para os menores.",
+        "specs": [
+          [
+            "Situação",
+            "Fora de linha"
+          ]
+        ]
+      },
+      "Animais Didáticos · Tartaruga": {
+        "tag": "Animais didáticos",
+        "desc": "Brinquedo didático em formato de tartaruga para exploração e brincadeira.",
+        "app": "Berçário, maternal e cantinhos de estimulação para os menores.",
+        "specs": [
+          [
+            "Tema",
+            "Tartaruga"
+          ]
+        ]
+      },
+      "Animais Didáticos · Girafa": {
+        "tag": "Animais didáticos",
+        "desc": "Brinquedo didático em formato de girafa para exploração e faz de conta.",
+        "app": "Berçário, maternal e cantinhos de estimulação para os menores.",
+        "specs": [
+          [
+            "Tema",
+            "Girafa"
+          ]
+        ]
+      },
+      "Animais Didáticos · Dino (fora de linha)": {
+        "tag": "Animais didáticos",
+        "desc": "Brinquedo didático em formato de dinossauro fora de linha; consulte disponibilidade e alternativas.",
+        "app": "Berçário, maternal e cantinhos de estimulação para os menores.",
+        "specs": [
+          [
+            "Situação",
+            "Fora de linha"
+          ]
+        ]
+      },
+      "Animais Didáticos · Porquinho": {
+        "tag": "Animais didáticos",
+        "desc": "Brinquedo didático em formato de porquinho para exploração e brincadeira.",
+        "app": "Berçário, maternal e cantinhos de estimulação para os menores.",
+        "specs": [
+          [
+            "Tema",
+            "Porquinho"
+          ]
+        ]
+      },
+      "Xilofone Infantil": {
+        "tag": "Instrumento musical",
+        "desc": "Xilofone infantil para os primeiros contatos com a música, ritmo e percepção sonora.",
+        "app": "Berçário, maternal e cantinhos de estimulação para os menores.",
+        "specs": [
+          [
+            "Tipo",
+            "Xilofone"
+          ]
+        ]
+      },
+      "Xilofone Little Cat": {
+        "tag": "Instrumento musical",
+        "desc": "Xilofone infantil com tema gatinho para brincar com sons e cores.",
+        "app": "Berçário, maternal e cantinhos de estimulação para os menores.",
+        "specs": [
+          [
+            "Tema",
+            "Gatinho"
+          ]
+        ]
+      },
+      "Xilofone Little Lion": {
+        "tag": "Instrumento musical",
+        "desc": "Xilofone infantil com tema leãozinho para brincar com sons e cores.",
+        "app": "Berçário, maternal e cantinhos de estimulação para os menores.",
+        "specs": [
+          [
+            "Tema",
+            "Leão"
+          ]
+        ]
+      },
+      "Mesinha Didática 2 em 1": {
+        "tag": "Mesa didática",
+        "desc": "Mesinha didática com duas funções para atividades de exploração e brincadeira.",
+        "app": "Berçário, maternal e cantinhos de estimulação para os menores.",
+        "specs": [
+          [
+            "Tipo",
+            "2 em 1"
+          ]
+        ]
+      },
+      "Cavalinho Gangorra Montessori": {
+        "tag": "Montessori",
+        "desc": "Cavalinho de balanço em estilo Montessori para o desenvolvimento do equilíbrio e da autonomia.",
+        "app": "Cantinhos Montessori, salas de educação infantil e espaços de autonomia.",
+        "specs": [
+          [
+            "Linha",
+            "Montessori"
+          ],
+          [
+            "Tipo",
+            "Cavalinho"
+          ]
+        ]
+      },
+      "Escorregador Montessori": {
+        "tag": "Montessori",
+        "desc": "Escorregador de baixa altura em estilo Montessori para os primeiros deslizes com segurança.",
+        "app": "Cantinhos Montessori, salas de educação infantil e espaços de autonomia.",
+        "specs": [
+          [
+            "Linha",
+            "Montessori"
+          ],
+          [
+            "Tipo",
+            "Escorregador"
+          ]
+        ]
+      },
+      "Conjunto Mesa e Cadeira Cubo Montessori": {
+        "tag": "Montessori",
+        "desc": "Conjunto de mesa e cadeira cubo para atividades, lanches e trabalhos manuais na altura da criança.",
+        "app": "Cantinhos Montessori, salas de educação infantil e espaços de autonomia.",
+        "specs": [
+          [
+            "Linha",
+            "Montessori"
+          ],
+          [
+            "Tipo",
+            "Conjunto mesa e cadeira"
+          ]
+        ]
+      },
+      "Gangorra Pikler": {
+        "tag": "Montessori",
+        "desc": "Gangorra Pikler para escalar, balançar e explorar o movimento com autonomia.",
+        "app": "Cantinhos Montessori, salas de educação infantil e espaços de autonomia.",
+        "specs": [
+          [
+            "Linha",
+            "Montessori"
+          ],
+          [
+            "Tipo",
+            "Gangorra"
+          ]
+        ]
+      },
+      "Torre de Aprendizagem Montessori": {
+        "tag": "Montessori",
+        "desc": "Torre de aprendizagem que leva a criança à altura da bancada para participar das atividades com segurança.",
+        "app": "Cantinhos Montessori, salas de educação infantil e espaços de autonomia.",
+        "specs": [
+          [
+            "Linha",
+            "Montessori"
+          ],
+          [
+            "Tipo",
+            "Torre de aprendizagem"
+          ]
+        ]
+      },
+      "Régua de Crescimento · Girafa": {
+        "tag": "Crescimento",
+        "desc": "Régua de crescimento com tema girafa para acompanhar o desenvolvimento das crianças.",
+        "app": "Cantinhos Montessori, salas de educação infantil e espaços de autonomia.",
+        "specs": [
+          [
+            "Tema",
+            "Girafa"
+          ]
+        ]
+      },
+      "Régua de Crescimento · Dino": {
+        "tag": "Crescimento",
+        "desc": "Régua de crescimento com tema dinossauro para acompanhar o desenvolvimento das crianças.",
+        "app": "Cantinhos Montessori, salas de educação infantil e espaços de autonomia.",
+        "specs": [
+          [
+            "Tema",
+            "Dinossauro"
+          ]
+        ]
+      },
+      "Cadeira Cubo Montessori": {
+        "tag": "Montessori",
+        "desc": "Cadeira cubo na altura da criança para compor cantinhos de autonomia e atividades.",
+        "app": "Cantinhos Montessori, salas de educação infantil e espaços de autonomia.",
+        "specs": [
+          [
+            "Linha",
+            "Montessori"
+          ],
+          [
+            "Tipo",
+            "Cadeira"
+          ]
+        ]
+      },
+      "Escadinha Montessori": {
+        "tag": "Montessori",
+        "desc": "Escadinha de baixa altura em estilo Montessori para treinar subida, descida e coordenação.",
+        "app": "Cantinhos Montessori, salas de educação infantil e espaços de autonomia.",
+        "specs": [
+          [
+            "Linha",
+            "Montessori"
+          ],
+          [
+            "Tipo",
+            "Escadinha"
+          ]
+        ]
+      }
     }
   }
 }

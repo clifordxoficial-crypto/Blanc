@@ -591,11 +591,16 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
         foot_html = ('<div class="detail-foot"><p><strong>Quer o catálogo na mão?</strong> Receba a publicação completa e uma especificação alinhada ao seu espaço.</p>'
                      '<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento</a>'
                      '</div></div>')
-    detail_parts.append(
-        '<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"><div class="wrap">'
+    detail_inner = (
+        '<div class="wrap">'
         '<div class="crumbs"><a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div>'
         + hero_html + body_sections + foot_html +
-        '</div></section>')
+        '</div>')
+    Path('fragment-catalogo-' + key + '.html').write_text(
+        '<script type="application/json" data-pg-info>' + product_info_json([key]) + '</script>' + detail_inner)
+    detail_parts.append(
+        '<section class="section catalog-detail" id="catalogo-' + key + '" data-detail="' + key + '"'
+        ' data-src="fragment-catalogo-' + key + '.html"></section>')
     catalog_pages.append({
         'key': key, 'title': title, 'desc': desc, 'tags': tags, 'cover': cover,
         'headline': data.get('headline') or desc, 'family': catalog_families[index],
@@ -851,8 +856,37 @@ lib_script = """
     showcaseEmpty.classList.toggle('show', visible === 0);
   }
   showcaseSearch.addEventListener('input', applyFilters);
+  function loadDetail(view) {
+    if (!view) return Promise.resolve();
+    if (view.dataset.loaded === '1') return Promise.resolve();
+    if (view._loadPromise) return view._loadPromise;
+    if (!view.dataset.src) { view.dataset.loaded = '1'; return Promise.resolve(); }
+    view._loadPromise = fetch(view.dataset.src).then(function(res) {
+      if (!res.ok) throw new Error('detail');
+      return res.text();
+    }).then(function(html) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const infoScript = doc.querySelector('script[data-pg-info]');
+      if (infoScript) {
+        try {
+          window.BLANC_PRODUCT_INFO = window.BLANC_PRODUCT_INFO || {};
+          Object.assign(window.BLANC_PRODUCT_INFO, JSON.parse(infoScript.textContent));
+        } catch (err) {}
+        infoScript.remove();
+      }
+      view.innerHTML = doc.body.innerHTML;
+      view.dataset.loaded = '1';
+      if (window.blancSetupGalleries) window.blancSetupGalleries();
+    }).catch(function() {
+      window.location.href = 'catalogo-' + view.dataset.detail + '.html' + (view.dataset.item ? '?item=' + encodeURIComponent(view.dataset.item) : '');
+    });
+    return view._loadPromise;
+  }
   function showDetail(key) {
     detailViews.forEach(function(view) { view.classList.toggle('open', view.dataset.detail === key); });
+    if (!key) return;
+    const view = detailViews.find(function(v) { return v.dataset.detail === key; });
+    if (view) loadDetail(view);
   }
   function openCatalog(key) {
     window.location.hash = 'catalogo-' + key;
@@ -900,31 +934,43 @@ lib_script = """
       key = null;
       if (itemParam) {
         const target = normalizeText(itemParam);
-        const card = Array.from(document.querySelectorAll('[data-pg-open]')).find(function(c) {
-          const name = normalizeText(c.dataset.name);
-          return name === target || name.indexOf(target) !== -1;
-        });
-        const view = card ? card.closest('[data-detail]') : null;
-        key = view ? view.dataset.detail : null;
+        const map = window.BLANC_ITEM_KEY || {};
+        let matched = map[target] ? target : null;
+        if (!matched) {
+          matched = Object.keys(map).find(function(name) {
+            return name.indexOf(target) !== -1 || (name.length > 3 && target.indexOf(name) !== -1);
+          }) || null;
+        }
+        key = matched ? map[matched] : null;
       }
     }
     if (!key) return;
+    const section = document.querySelector('[data-detail="' + key + '"]');
+    if (section && itemParam) section.dataset.item = itemParam;
     showDetail(key);
     history.replaceState(null, '', '#catalogo-' + key);
-    window.setTimeout(function() {
+    loadDetail(section).then(function() {
       if (itemParam && window.blancOpenProduct) window.blancOpenProduct(key, itemParam);
-      const section = document.querySelector('[data-detail="' + key + '"]');
       if (!section) return;
       if (itemParam) {
         const gallery = section.querySelector('.pg-gallery');
         if (gallery) { gallery.scrollIntoView({ block: 'start', behavior: 'auto' }); return; }
       }
       section.scrollIntoView({ block: 'start', behavior: 'auto' });
-    }, 60);
+    });
   })();
 </script>
 """
-lib_script = ("\n<script>window.BLANC_PRODUCT_INFO = " + product_info_json() + ";</script>\n"
+item_key_map = {}
+for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
+    key = catalog_keys[index]
+    manifest = gallery_manifests.get(key)
+    if not manifest:
+        continue
+    for group in manifest['groups']:
+        for entry in group['items']:
+            item_key_map[info_key(entry['name'])] = key
+lib_script = ("\n<script>window.BLANC_PRODUCT_INFO = {};window.BLANC_ITEM_KEY = " + json.dumps(item_key_map, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ";</script>\n"
               "<script src=\"product-gallery.js\"></script>\n" + lib_script)
 lib_html = lib_html.replace('<script>\n  const menuBtn', lib_script + '<script>\n  const menuBtn', 1)
 Path('catalogos.html').write_text(lib_html)

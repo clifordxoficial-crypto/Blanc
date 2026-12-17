@@ -2,8 +2,6 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8" />
-<script>window.ENV_SUPABASE_URL = 'https://yxylsiihvdcujdlsoufc.supabase.co'; window.ENV_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl4eWxzaWlodmRjdWpkbHNvdWZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTU5OTEsImV4cCI6MjExMTI5MTk5MX0.GjsIX0aVq1Qmfv7uTe_RXchBxcQfoEkPgXaEjuflAmc';</script>
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>ClifordX | Catálogo Blanc'IE</title>
 <meta name="description" content="Mobiliário escolar e inclusivo, salas sensoriais, tecnologia assistiva, playgrounds, materiais pedagógicos, pisos, robótica e Real Touch. Do projeto à entrega." />
@@ -291,6 +289,38 @@
   .product-search__empty a { color: var(--laranja-texto); font-weight: 650; text-decoration: underline; }
   @media (max-width: 960px) { .product-search__results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .product-search__results { grid-template-columns: 1fr; } .ps-card__media { width: 56px; height: 56px; } .product-search { padding: 1rem; } .product-search__chips button { min-height: 40px; } }
+  .wa-float { position: fixed; right: clamp(.9rem, 2.5vw, 1.6rem); bottom: clamp(.9rem, 2.5vw, 1.6rem); z-index: 90; display: inline-flex; align-items: center; gap: .6rem; min-height: 56px; padding: 0 1.15rem 0 1rem; border-radius: 999px; background: var(--laranja); color: #fff; font-weight: 700; font-size: .88rem; box-shadow: 0 14px 34px rgba(232,96,12,.38), 0 4px 12px rgba(0,0,0,.18); text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s; }
+  .wa-float svg { width: 24px; height: 24px; flex: none; }
+  .wa-float:hover, .wa-float:focus-visible { background: #D5560A; transform: translateY(-2px); box-shadow: 0 18px 40px rgba(232,96,12,.45), 0 6px 14px rgba(0,0,0,.2); color: #fff; text-decoration: none; }
+  .wa-float:focus-visible { outline: 3px solid rgba(232,96,12,.45); outline-offset: 3px; }
+  @media (max-width: 640px) { .wa-float { padding: 0; width: 54px; justify-content: center; } .wa-float span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+  @media print { .wa-float { display: none; } }
+  .quick-quote { background: var(--soft); }
+  .quick-quote__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.6rem, 4vw, 3.4rem); align-items: start; }
+  .quick-quote__copy h2 { margin-bottom: .8rem; }
+  .quick-quote__copy .lead { color: var(--muted-strong); }
+  .quick-quote__list { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: .75rem; }
+  .quick-quote__list li { display: flex; gap: .65rem; align-items: flex-start; font-size: .92rem; color: var(--muted-strong); }
+  .quick-quote__list svg { width: 18px; height: 18px; flex: none; margin-top: .15rem; color: var(--laranja-texto); }
+  .quick-quote__card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.2rem, 3vw, 2rem); box-shadow: 0 20px 55px rgba(0,0,0,.07); }
+  .quick-quote__card h3 { font-size: 1.25rem; margin-bottom: .35rem; }
+  .quick-quote__card > p { font-size: .85rem; color: var(--muted); margin: 0 0 1.2rem; }
+  .qq-row { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+  .qq-field { margin-bottom: .9rem; }
+  .qq-field label { display: block; font-size: .78rem; font-weight: 700; margin-bottom: .35rem; color: var(--ink); }
+  .qq-field input, .qq-field select, .qq-field textarea { width: 100%; border: 1px solid var(--border-soft); border-radius: 10px; padding: .72rem .85rem; font: inherit; font-size: .88rem; color: var(--ink); background: #fff; transition: border-color .2s, box-shadow .2s; }
+  .qq-field input:focus, .qq-field select:focus, .qq-field textarea:focus { outline: none; border-color: var(--laranja); box-shadow: 0 0 0 3px rgba(232,96,12,.14); }
+  .qq-field input[aria-invalid="true"], .qq-field select[aria-invalid="true"], .qq-field textarea[aria-invalid="true"] { border-color: #C0392B; }
+  .qq-field textarea { min-height: 84px; resize: vertical; }
+  .qq-card .btn { width: 100%; margin-top: .35rem; min-height: 48px; }
+  .qq-note { font-size: .74rem; color: var(--muted); margin: .7rem 0 0; text-align: center; }
+  .qq-status { font-size: .82rem; margin: .7rem 0 0; color: #C0392B; min-height: 1.1em; }
+  .qq-success { display: none; background: #F1F8F2; border: 1px solid #CDE6D1; border-radius: 14px; padding: 1.1rem 1.2rem; font-size: .9rem; color: #256b32; }
+  .qq-success.show { display: block; }
+  .qq-success p { margin: 0 0 .8rem; }
+  .qq-success .btn { margin-top: .2rem; }
+  @media (max-width: 900px) { .quick-quote__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .qq-row { grid-template-columns: 1fr; gap: 0; } .quick-quote__card .btn { min-height: 50px; } }
 
 
   .catalog-hero { background: var(--black); color: #fff; border-bottom: 1px solid rgba(255,255,255,.12); overflow: hidden; }
@@ -631,6 +661,7 @@
   @media (max-width: 480px) { .faq-item summary { padding: .95rem 2.4rem .95rem 0; font-size: .93rem; } .faq-cta { padding: 1.05rem 1.1rem; } .faq-cta .btn { width: 100%; justify-content: center; } }
 
 </style>
+<script>window.ENV_SUPABASE_URL = 'https://yxylsiihvdcujdlsoufc.supabase.co'; window.ENV_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl4eWxzaWlodmRjdWpkbHNvdWZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTU5OTEsImV4cCI6MjExMTI5MTk5MX0.GjsIX0aVq1Qmfv7uTe_RXchBxcQfoEkPgXaEjuflAmc';</script>
 <meta property="og:url" content="https://www.oficialblanc.com.br/catalogo-clifordx.html" />
 <meta property="og:image" content="https://www.oficialblanc.com.br/images/vitrine-clifordx.webp" />
 <meta property="og:image:width" content="1600" />
@@ -688,6 +719,8 @@
   <div class="wrap footer-bottom"><span>© Blanc Inovações Educacionais. Todos os direitos reservados.</span> <span>Feito para transformar a aprendizagem.</span></div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/5541999347879?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20a%20Blanc%27IE%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Falar com a Blanc'IE pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.9 6.99c0 5.45-4.44 9.88-9.91 9.88zm8.42-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.47-8.42z"/></svg><span>Fale no WhatsApp</span></a>
+
 <script>window.BLANC_PRODUCT_INFO = {"clifordx":{"groups":{"tecnologia":"Sistemas e soluções digitais sob medida para organizar processos, reduzir retrabalho e dar à gestão uma visão clara de tudo o que acontece na instituição.","atendimento":"Automação e inteligência artificial no WhatsApp para que nenhuma conversa com as famílias se perca e a equipe ganhe tempo.","marketing":"Estratégia digital para que a escola seja encontrada pelas famílias certas e transforme interesse em visita e matrícula.","seguranca":"Videomonitoramento planejado para o ambiente escolar e inteligência de dados para decisões mais seguras, com respeito à LGPD.","imagem":"Produção profissional para mostrar a escola como ela é, registrar momentos importantes e levar conteúdo e formação ao ambiente digital."},"items":{"sistemas de gestao (erp e crm)":{"tag":"Tecnologia para a gestão","desc":"Sistemas e soluções digitais feitos sob medida para organizar processos, reduzir retrabalho e dar à gestão uma visão clara de tudo o que acontece na instituição: financeiro, comercial e operacional centralizados em painéis com indicadores e permissões por perfil, com crescimento modular e integração com pagamentos.","app":"Acompanhar matrículas, mensalidades e inadimplência em um só painel, com acesso diferente para direção, secretaria e financeiro."},"sites e aplicativos":{"tag":"Tecnologia para a gestão","desc":"Soluções digitais modernas e responsivas, personalizadas para a identidade da instituição.","app":"Site institucional que apresenta a proposta pedagógica, a estrutura e facilita o contato de novas famílias."},"e-commerce e paginas de conversao":{"tag":"Tecnologia para a gestão","desc":"Lojas virtuais e páginas voltadas a campanhas e captação de contatos.","app":"Página exclusiva de campanha de matrículas ou loja on-line de uniformes e materiais."},"suporte e infraestrutura de ti":{"tag":"Tecnologia para a gestão","desc":"Manutenção, configuração e otimização de computadores e ambientes tecnológicos.","app":"Laboratórios, secretaria e salas com equipamentos funcionando e configurados corretamente."},"automacao do whatsapp business":{"tag":"Atendimento inteligente","desc":"Chatbots, atendimento multiusuário, triagem automática, fila por prioridade, agendamento e integração com CRM. Assuntos sensíveis passam para uma pessoa com o histórico da conversa.","app":"Secretaria atendendo várias famílias ao mesmo tempo, com agendamento de visitas e histórico de cada responsável."},"agentes de inteligencia artificial":{"tag":"Atendimento inteligente","desc":"Assistentes treinados com o material e as regras que a instituição aprova, disponíveis 24 horas, integrados ao WhatsApp, e-mail e sistemas internos. Começa com um piloto que compara resultados antes e depois.","app":"Responder dúvidas frequentes sobre horários, documentos e matrícula, inclusive à noite e nos fins de semana."},"campanhas automatizadas no whatsapp":{"tag":"Atendimento inteligente","desc":"Comunicação segmentada para contatos que autorizaram o recebimento, com fluxos de reativação e lançamento e painéis de entrega, leitura e resposta.","app":"Campanha de matrícula, convite para eventos e lembretes de reuniões de pais."},"automacao de rotinas internas":{"tag":"Atendimento inteligente","desc":"Relatórios, resumos e consolidação de dados gerados automaticamente, sempre com supervisão humana nas decisões importantes.","app":"Relatórios semanais de atendimento e de captação prontos para a reunião da gestão."},"trafego pago e publicidade digital":{"tag":"Marketing para matrículas","desc":"Planejamento e gestão de anúncios no Meta Ads, Google Ads e YouTube.","app":"Campanha de matrículas direcionada para famílias da região da escola, no período de maior procura."},"gestao estrategica de redes sociais":{"tag":"Marketing para matrículas","desc":"Auditoria, planejamento e análise de desempenho dos perfis da instituição.","app":"Instagram da escola com planejamento de conteúdo e acompanhamento do que gera mais contato."},"consultoria em estrategias comerciais":{"tag":"Marketing para matrículas","desc":"Orientação para aprimorar o processo comercial e ampliar oportunidades.","app":"Organizar o funil de captação: do primeiro contato à visita, da visita à matrícula."},"videomonitoramento inteligente":{"tag":"Segurança escolar","desc":"Projeto de cobertura sob medida, câmeras IP e CFTV, gravação, plataforma centralizada, acesso remoto com permissões por área e IA opcional para alertas em pontos sensíveis. Avalia e aproveita os equipamentos já instalados, quando viável.","app":"Entradas, pátios, corredores e estacionamento monitorados, com a direção acessando as imagens de forma remota e segura."},"inteligencia digital (osint)":{"tag":"Segurança escolar","desc":"Pesquisa, análise e cruzamento de informações de fontes abertas e legalmente acessíveis para apoiar decisões.","app":"Verificar a consistência de informações antes de fechar parcerias e contratos."},"florence: investigacao estrategica":{"tag":"Segurança escolar","desc":"Solução própria da ClifordX que analisa informações, mapeia vínculos e gera relatórios com fontes, níveis de certeza e resumo executivo. Atendimento individual e sigiloso.","app":"Análise de fornecedores e parceiros em decisões de expansão ou de maior investimento."},"videos profissionais e com ia":{"tag":"Imagem e conteúdo","desc":"Vídeos institucionais, comerciais e promocionais, incluindo produções com inteligência artificial.","app":"Vídeo institucional para o site, as redes sociais e a campanha de matrícula."},"fotografia profissional":{"tag":"Imagem e conteúdo","desc":"Fotos institucionais, de ambientes e retratos, com tratamento de imagem.","app":"Banco de fotos atualizado da estrutura, das salas e da equipe pedagógica."},"cobertura de eventos":{"tag":"Imagem e conteúdo","desc":"Registro fotográfico e audiovisual de eventos institucionais e sociais.","app":"Formaturas, festas juninas, mostras culturais e feiras de ciências."},"filmagens aereas com drone":{"tag":"Imagem e conteúdo","desc":"Imagens aéreas para empreendimentos, eventos e publicidade.","app":"Mostrar a dimensão do espaço, das quadras e das áreas externas."},"podcasts e canais no youtube":{"tag":"Imagem e conteúdo","desc":"Criação, produção e gestão de podcasts, entrevistas e canais digitais.","app":"Canal da escola com conteúdos para as famílias e projetos dos alunos."},"educacao digital e cursos on-line":{"tag":"Imagem e conteúdo","desc":"Cursos on-line, e-books, plataformas de ensino e produtos digitais com licenciamento responsável.","app":"Formação continuada de professores e materiais digitais para as famílias."}}}};</script>
 <script src="product-gallery.js"></script>
 <script>
@@ -703,5 +736,6 @@
   }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
+<script src="quick-quote.js"></script>
 </body>
 </html>

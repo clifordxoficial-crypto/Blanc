@@ -1,7 +1,7 @@
 (function () {
   const lightbox = document.querySelector('[data-pg-lightbox]');
-  const galleries = Array.from(document.querySelectorAll('[data-pg-gallery]'));
-  if (!galleries.length || !lightbox) return;
+  if (!lightbox) return;
+  const galleries = [];
 
   const lbImg = lightbox.querySelector('[data-pg-lb-img]');
   const lbName = lightbox.querySelector('[data-pg-lb-name]');
@@ -26,7 +26,10 @@
       .replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
   }
 
-  galleries.forEach(function (gallery) {
+  function setupGallery(gallery) {
+    if (gallery._pgSetup) return;
+    gallery._pgSetup = true;
+    galleries.push(gallery);
     const tabs = Array.from(gallery.querySelectorAll('[data-pg-tab]'));
     const panels = Array.from(gallery.querySelectorAll('[data-pg-panel]'));
 
@@ -62,7 +65,12 @@
         panels.forEach(function (p) { p.classList.toggle('is-active', p === panel); });
       }
     };
-  });
+  }
+
+  window.blancSetupGalleries = function () {
+    document.querySelectorAll('[data-pg-gallery]').forEach(setupGallery);
+  };
+  window.blancSetupGalleries();
 
   function refreshCards(card) {
     const panel = card.closest('[data-pg-gallery]').querySelector('.pg-panel.is-active');
@@ -172,6 +180,7 @@
   window.blancOpenProduct = function (cat, itemName) {
     const target = normalizeText(itemName);
     if (!target) return false;
+    window.blancSetupGalleries();
     const gallery = galleries.find(function (g) { return g.dataset.pgCat === cat; }) || galleries[0];
     if (!gallery) return false;
     const cards = Array.from(gallery.querySelectorAll('[data-pg-open]'));
