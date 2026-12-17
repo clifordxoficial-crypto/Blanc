@@ -13,9 +13,7 @@
   const lbApp = lightbox.querySelector('[data-pg-lb-app]');
   const lbSpecs = lightbox.querySelector('[data-pg-lb-specs]');
   const lbQuote = lightbox.querySelector('[data-pg-lb-quote]');
-  const lbWa = lightbox.querySelector('[data-pg-lb-wa]');
   const lbInfo = lightbox.querySelector('.pg-lightbox__info');
-  const WHATSAPP_NUMBER = '5541999347879';
 
   let currentCards = [];
   let currentIndex = 0;
@@ -116,10 +114,6 @@
     const name = card.dataset.name || '';
     if (lbQuote) {
       lbQuote.href = 'contato.html?catalogo=' + encodeURIComponent(title) + '&item=' + encodeURIComponent(name);
-    }
-    if (lbWa) {
-      const message = 'Olá! Tenho interesse no produto: ' + name + (title ? ' (' + title + ')' : '') + '. Podem me enviar mais informações?';
-      lbWa.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
     }
   }
 

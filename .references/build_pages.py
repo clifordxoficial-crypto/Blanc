@@ -234,8 +234,8 @@ faq_html = (
     '<div class="faq-grid">'
     + ''.join('<details class="faq-item reveal"><summary>' + esc(q) + '</summary><div class="faq-answer"><p>' + esc(a) + '</p></div></details>' for q, a in FAQS) +
     '</div>'
-    '<div class="faq-cta reveal"><p><strong>Prefere conversar direto?</strong> Fale com a nossa equipe pelo WhatsApp e conte o que a instituição precisa.</p>'
-    '<a class="btn btn-outline" href="https://wa.me/5541999347879?text=Ol%C3%A1%21%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20um%20projeto%20para%20minha%20institui%C3%A7%C3%A3o." target="_blank" rel="noopener">Chamar no WhatsApp</a></div>'
+    '<div class="faq-cta reveal"><p><strong>Ainda com dúvidas?</strong> Preencha o formulário acima e nossa equipe retorna com as respostas, pelo canal que você preferir.</p>'
+    '<a class="btn btn-outline" href="#quoteForm">Solicitar orçamento</a></div>'
     '</div></section>'
 )
 faq_schema = {
@@ -407,7 +407,6 @@ PG_LIGHTBOX = (
     '<dl class="pg-lightbox__specs" data-pg-lb-specs hidden></dl>'
     '<div class="pg-lightbox__actions">'
     '<a class="btn btn-primary" data-pg-lb-quote href="contato.html">Solicitar orçamento</a>'
-    '<a class="btn btn-outline" data-pg-lb-wa href="https://wa.me/5541999347879" target="_blank" rel="noopener">Falar no WhatsApp</a>'
     '</div>'
     '<p class="pg-lightbox__fine">Valores, prazos e especificações são confirmados no orçamento.</p>'
     '</div>'

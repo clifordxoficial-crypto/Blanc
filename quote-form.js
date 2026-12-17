@@ -243,7 +243,6 @@ if (quoteForm) {
     submitButton.disabled = true;
     submitButton.innerHTML = "Preparando pedido...";
     if (!downloadPdf(data)) fallbackPrint(data);
-    window.open(waUrl, "_blank", "noopener");
 
     const saved = await Promise.race([
       savePromise,
@@ -253,14 +252,16 @@ if (quoteForm) {
     quoteForm.style.display = "none";
     const success = document.getElementById("formSuccess");
     const message = saved
-      ? "<strong>Solicitação enviada com sucesso!</strong><br />O PDF do seu pedido foi gerado para download. Se a janela do WhatsApp não abrir automaticamente, use o botão abaixo. Nossa equipe retornará em breve."
-      : "<strong>Seu pedido está pronto!</strong><br />O PDF do seu pedido foi gerado. Se o download não iniciou, use o botão abaixo. Para concluir o envio, use o botão do WhatsApp. Nossa equipe retornará em breve.";
+      ? "<strong>Solicitação registrada com sucesso!</strong><br />Baixe o PDF do seu pedido e envie pelo WhatsApp com a mensagem pronta para agilizar o atendimento. Nossa equipe retornará em breve."
+      : "<strong>Seu pedido está pronto!</strong><br />Baixe o PDF do seu pedido e envie pelo WhatsApp para concluir o envio. Nossa equipe retornará em breve.";
     success.innerHTML = message +
       '<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem">' +
-      '<a class="btn btn-primary" href="' + escAttr(waUrl) + '" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>' +
+      '<a class="btn btn-primary" id="waSend" href="' + escAttr(waUrl) + '" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>' +
       '<button class="btn btn-outline" type="button" id="pdfAgain">Baixar PDF novamente</button>' +
       '</div>';
     success.classList.add("show");
+    const sendLink = document.getElementById("waSend");
+    if (sendLink) sendLink.focus({ preventScroll: true });
     document.getElementById("pdfAgain").addEventListener("click", function () {
       if (!downloadPdf(data)) fallbackPrint(data);
     });

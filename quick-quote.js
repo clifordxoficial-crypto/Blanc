@@ -93,12 +93,15 @@
     form.style.display = 'none';
     if (success) {
       success.innerHTML =
-        '<p><strong>' + (saved ? 'Solicitação enviada com sucesso!' : 'Seu pedido está pronto!') + '</strong><br />' +
-        (saved ? 'Recebemos seus dados. Continue pelo WhatsApp para falar com a nossa equipe.' : 'Continue pelo WhatsApp para enviar sua mensagem à nossa equipe.') + '</p>' +
-        '<a class="btn btn-primary" href="' + waUrl.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" target="_blank" rel="noopener">Abrir WhatsApp com a mensagem pronta</a>';
+        '<p><strong>' + (saved ? 'Solicitação registrada!' : 'Seu pedido está pronto!') + '</strong><br />' +
+        (saved
+          ? 'Obrigado pelo contato. Envie seu pedido pelo WhatsApp com a mensagem já pronta — nossa equipe responde em seguida.'
+          : 'Envie seu pedido pelo WhatsApp com a mensagem já pronta — nossa equipe responde em seguida.') + '</p>' +
+        '<a class="btn btn-primary" id="qqSendWa" href="' + waUrl.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>';
       success.classList.add('show');
       success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const sendLink = document.getElementById('qqSendWa');
+      if (sendLink) sendLink.focus({ preventScroll: true });
     }
-    window.open(waUrl, '_blank', 'noopener');
   });
 })();
