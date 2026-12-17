@@ -264,6 +264,7 @@ Path('contato.html').write_text(contato_html)
 catalog_keys = ['mobiliario', 'ecoclean', 'colibri', 'playgrounds', 'sala-sensorial', 'real-touch', 'clifordx', 'ecostore', 'mozzer', 'pisos', 'robotica']
 catalog_families = ['Mobiliário', 'Conservação', 'Inclusão', 'Recreação', 'Inclusão', 'Tecnologia', 'Tecnologia', 'Papelaria', 'Pedagogia', 'Esporte', 'Robótica']
 EDITORIAL_COVERS = {
+    'ecoclean': 'images/vitrine-ecoclean.webp',
     'mobiliario': 'images/mobiliario-escolar.webp',
     'colibri': 'images/tecnologia-assistiva.webp',
     'playgrounds': 'images/playground-modular.webp',
@@ -277,7 +278,7 @@ EDITORIAL_COVERS = {
 }
 catalog_photos = {
     'mobiliario': EDITORIAL_COVERS['mobiliario'],
-    'ecoclean': 'images/vitrine-ecoclean.webp',
+    'ecoclean': EDITORIAL_COVERS['ecoclean'],
     'colibri': EDITORIAL_COVERS['colibri'],
     'playgrounds': EDITORIAL_COVERS['playgrounds'],
     'sala-sensorial': EDITORIAL_COVERS['sala-sensorial'],
@@ -291,6 +292,7 @@ catalog_photos = {
 catalog_photo_sizes = {key: ('1600', '1200') for key in EDITORIAL_COVERS}
 detail_photos = {}
 detail_alts = {
+    'ecoclean': 'Capa Eco Mobili: frasco spray 500 ml em sala de aula, refil 500 ml, profissional de limpeza higienizando carteiras e carrinho de limpeza escolar',
     'mobiliario': 'Capa Mobiliário: sala de aula com conjuntos escolares azuis e móveis em destaque',
     'colibri': 'Capa Tecnologia Assistiva: estudante usando óculos de rastreamento ocular',
     'playgrounds': 'Capa Playgrounds: playground modular instalado em área externa',
@@ -311,6 +313,7 @@ for part in ('a', 'b', 'c'):
 
 gallery_manifests = {}
 for gallery_key, gallery_file in (
+        ('ecoclean', '.references/ecoclean-gallery.json'),
         ('playgrounds', '.references/playgrounds-gallery.json'),
         ('mobiliario', '.references/mobiliario-gallery.json'),
         ('sala-sensorial', '.references/sensorial-gallery.json'),
@@ -465,7 +468,8 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     if gallery_manifest:
         gallery_html, gallery_total = build_gallery_html(
             gallery_manifest, key,
-            {'mobiliario': 'Categorias de mobiliário',
+            {'ecoclean': 'Produtos e aplicações Eco Mobili',
+             'mobiliario': 'Categorias de mobiliário',
              'playgrounds': 'Categorias de brinquedos',
              'sala-sensorial': 'Categorias de soluções sensoriais',
              'real-touch': 'Categorias de Tecnologia Interativa',

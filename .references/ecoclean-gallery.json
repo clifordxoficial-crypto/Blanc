@@ -1,0 +1,76 @@
+{
+ "groups": [
+  {
+   "key": "linha",
+   "name": "Linha de produtos",
+   "items": [
+    {
+     "name": "Eco Mobili Spray 500 ml",
+     "img": "images/ecoclean/eco-mobili-spray-500-ml.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Eco Mobili Smart 500 ml (refil)",
+     "img": "images/ecoclean/eco-mobili-smart-500-ml-refil.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Eco Mobili Pro Galão 5 L",
+     "img": "images/ecoclean/eco-mobili-pro-galao-5-l.webp",
+     "w": 800,
+     "h": 800
+    }
+   ]
+  },
+  {
+   "key": "kits",
+   "name": "Kits e reposição",
+   "items": [
+    {
+     "name": "Kit com 3 Smart",
+     "img": "images/ecoclean/kit-com-3-smart.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Kit com 6 Smart",
+     "img": "images/ecoclean/kit-com-6-smart.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Kit com 6 Spray",
+     "img": "images/ecoclean/kit-com-6-spray.webp",
+     "w": 800,
+     "h": 800
+    }
+   ]
+  },
+  {
+   "key": "aplicacao",
+   "name": "Aplicação na escola",
+   "items": [
+    {
+     "name": "Carteiras, mesas e cadeiras",
+     "img": "images/ecoclean/aplicacao-em-carteiras-mesas-e-cadeiras.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Bancadas e armários",
+     "img": "images/ecoclean/limpeza-de-bancadas-e-armarios.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "name": "Rotina da equipe de limpeza",
+     "img": "images/ecoclean/rotina-da-equipe-de-limpeza.webp",
+     "w": 800,
+     "h": 800
+    }
+   ]
+  }
+ ]
+}
