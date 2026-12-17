@@ -5,8 +5,70 @@
   const success = document.getElementById('quickQuoteSuccess');
   const submitButton = form.querySelector('button[type="submit"]');
   const WHATSAPP_NUMBER = '5541999347879';
+  const QUOTE_LIST_KEY = 'blancQuoteList';
 
   const fields = ['qq-nome', 'qq-instituicao', 'qq-email', 'qq-interesse', 'qq-mensagem'];
+
+  function readList() {
+    try {
+      if (window.blancQuoteList && typeof window.blancQuoteList.all === 'function') return window.blancQuoteList.all();
+      const raw = JSON.parse(window.localStorage.getItem(QUOTE_LIST_KEY) || '[]');
+      return Array.isArray(raw) ? raw.filter(function (it) { return it && it.n; }) : [];
+    } catch (err) { return []; }
+  }
+
+  function clearList() {
+    try {
+      if (window.blancQuoteList && typeof window.blancQuoteList.clear === 'function') { window.blancQuoteList.clear(); return; }
+      window.localStorage.removeItem(QUOTE_LIST_KEY);
+    } catch (err) {}
+  }
+
+  function listHintEl() {
+    let el = document.getElementById('qqListHint');
+    if (el) return el;
+    const sub = document.querySelector('.quick-quote__card > p');
+    if (!sub) return null;
+    el = document.createElement('div');
+    el.id = 'qqListHint';
+    el.className = 'ql-inline-hint';
+    el.hidden = true;
+    const text = document.createElement('span');
+    text.id = 'qqListHintText';
+    el.appendChild(text);
+    const view = document.createElement('button');
+    view.type = 'button';
+    view.className = 'ql-linkbtn';
+    view.textContent = 'Ver lista';
+    view.addEventListener('click', function () {
+      if (window.blancQuoteList) window.blancQuoteList.open();
+    });
+    el.appendChild(view);
+    sub.after(el);
+    return el;
+  }
+
+  function updateListHint() {
+    const list = readList();
+    const el = listHintEl();
+    if (!el) return;
+    if (!list.length) { el.hidden = true; return; }
+    el.hidden = false;
+    const text = el.querySelector('#qqListHintText');
+    if (text) {
+      text.textContent = 'Sua lista de orçamento tem ' + list.length +
+        (list.length === 1 ? ' item selecionado' : ' itens selecionados') +
+        '. Todos serão incluídos neste pedido.';
+    }
+    const interest = document.getElementById('qq-interesse');
+    if (interest && !interest.value) {
+      const opt = Array.from(interest.options).find(function (o) { return o.text.indexOf('Projeto completo') === 0; });
+      if (opt) interest.value = opt.value || opt.text;
+    }
+  }
+
+  updateListHint();
+  document.addEventListener('blanc-quote-change', updateListHint);
 
   function validate() {
     let firstInvalid = null;
@@ -69,8 +131,15 @@
       email: document.getElementById('qq-email').value.trim(),
       telefone: document.getElementById('qq-telefone') ? document.getElementById('qq-telefone').value.trim() : '',
       interesse: document.getElementById('qq-interesse').value,
-      mensagem: document.getElementById('qq-mensagem').value.trim()
+      mensagem: document.getElementById('qq-mensagem').value.trim(),
+      itens: readList()
     };
+    const itemLines = data.itens.map(function (it, i) {
+      return (i + 1) + '. ' + it.n + (it.t ? ' (' + it.t + ')' : '');
+    });
+    const mensagemCompleta = data.itens.length
+      ? data.mensagem + '\n\nItens selecionados:\n' + itemLines.join('\n')
+      : data.mensagem;
     const lines = [
       "*PEDIDO DE ORÇAMENTO - BLANC'IE*",
       '',
@@ -79,10 +148,15 @@
       '*E-mail:* ' + data.email
     ];
     if (data.telefone) lines.push('*Telefone:* ' + data.telefone);
-    lines.push('*O que precisa:* ' + data.interesse, '', '*Sobre o projeto:*', data.mensagem, '', "Enviado pelo site Blanc'IE");
+    lines.push('*O que precisa:* ' + data.interesse);
+    if (data.itens.length) {
+      lines.push('', '*Itens selecionados (' + data.itens.length + '):*');
+      itemLines.forEach(function (line) { lines.push(line); });
+    }
+    lines.push('', '*Sobre o projeto:*', data.mensagem, '', "Enviado pelo site Blanc'IE");
     const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
 
-    const savePromise = saveLead(data);
+    const savePromise = saveLead(Object.assign({}, data, { mensagem: mensagemCompleta }));
     if (submitButton) { submitButton.disabled = true; submitButton.textContent = 'Preparando...'; }
 
     const saved = await Promise.race([
@@ -91,6 +165,7 @@
     ]);
 
     form.style.display = 'none';
+    clearList();
     if (success) {
       success.innerHTML =
         '<p><strong>' + (saved ? 'Solicitação registrada!' : 'Seu pedido está pronto!') + '</strong><br />' +

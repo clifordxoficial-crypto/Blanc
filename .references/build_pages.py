@@ -320,6 +320,7 @@ privacidade_body = '''
 <li>linha de interesse, descrição do projeto e, quando aplicável, o catálogo ou produto de interesse.</li>
 </ul>
 <p>Quando você escolhe enviar o pedido pelo WhatsApp, a mensagem pronta é aberta no seu próprio aplicativo e o envio só acontece com a sua confirmação.</p>
+<p>A lista de orçamento do site fica salva apenas no seu próprio navegador (armazenamento local) e só é enviada quando você conclui um pedido ou decide enviá-la pelo WhatsApp.</p>
 <h2>3. Para que usamos os dados</h2>
 <p>Os dados são utilizados para responder à sua solicitação, esclarecer dúvidas, elaborar propostas e dar continuidade ao atendimento. O tratamento se apoia no seu consentimento e em procedimentos preliminares à contratação (art. 7º, incisos I e V, da LGPD). Não usamos os dados para publicidade sem a sua autorização.</p>
 <h2>4. Com quem compartilhamos</h2>
@@ -455,6 +456,7 @@ PG_LIGHTBOX = (
     '<dl class="pg-lightbox__specs" data-pg-lb-specs hidden></dl>'
     '<div class="pg-lightbox__actions">'
     '<a class="btn btn-primary" data-pg-lb-quote href="contato.html">Solicitar orçamento</a>'
+    '<button class="btn btn-outline" type="button" data-pg-add-list aria-pressed="false">Adicionar à lista</button>'
     '</div>'
     '<p class="pg-lightbox__fine">Valores, prazos e especificações são confirmados no orçamento.</p>'
     '</div>'
@@ -854,7 +856,7 @@ lib_body = """
 <input class="showcase-search" id="showcaseSearch" type="search" placeholder="Ex.: Braille, Colibri, Modelix, playground..." autocomplete="off" />
 <div class="showcase-grid" id="showcaseGrid">""" + ''.join(lib_cards) + """</div>
 <div class="showcase-empty" id="showcaseEmpty"><p>Nenhum catálogo corresponde a essa busca. Tente outro termo ou selecione “Todas”.</p></div>
-<div class="showcase-guidance"><h2>Como funciona na prática</h2><p>Você não precisa baixar todos os PDFs para entender o que fazemos. Cada ficha resume a publicação, mostra os grupos de produtos e oferece dois caminhos diretos para receber o material completo e a especificação certa para a sua instituição.</p><div class="guidance-grid"><div class="guidance-card reveal"><h3>Filtre e compare</h3><p>Escolha uma família ou busque pelo nome do produto. As capas e fotos mostram onde cada linha se aplica.</p></div><div class="guidance-card reveal"><h3>Abra a ficha</h3><p>Veja os grupos de solução, os itens catalogados e a linguagem original de cada publicação.</p></div><div class="guidance-card reveal"><h3>Peça o catálogo</h3><p>Preencha o formulário para gerar seu pedido em PDF. Nossa equipe envia o catálogo e ajuda na especificação.</p></div></div></div>
+<div class="showcase-guidance"><h2>Como funciona na prática</h2><p>Você não precisa baixar todos os PDFs para entender o que fazemos. Cada ficha resume a publicação, mostra os grupos de produtos e oferece dois caminhos diretos para receber o material completo e a especificação certa para a sua instituição.</p><div class="guidance-grid"><div class="guidance-card reveal"><h3>Filtre e compare</h3><p>Escolha uma família ou busque pelo nome do produto. As capas e fotos mostram onde cada linha se aplica.</p></div><div class="guidance-card reveal"><h3>Abra a ficha</h3><p>Veja os grupos de solução, os itens catalogados e monte sua lista de orçamento com produtos de qualquer catálogo.</p></div><div class="guidance-card reveal"><h3>Peça tudo junto</h3><p>Envie sua lista pelo formulário e deixe a Blanc'IE preparar a proposta com o catálogo e a especificação certa.</p></div></div></div>
 </div></div></section>
 """ + ''.join(detail_parts) + PG_LIGHTBOX + """
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Não encontrou o que procurava?</h2><p>Descreva o ambiente e o objetivo. A Blanc'IE cruza as linhas certas e monta uma proposta consultiva para o seu projeto.</p></div><a class="btn btn-light" href="contato.html">Falar com a Blanc'IE """ + arrow + """</a></div></section>

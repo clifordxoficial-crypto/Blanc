@@ -13,6 +13,7 @@
   const lbApp = lightbox.querySelector('[data-pg-lb-app]');
   const lbSpecs = lightbox.querySelector('[data-pg-lb-specs]');
   const lbQuote = lightbox.querySelector('[data-pg-lb-quote]');
+  const lbAdd = lightbox.querySelector('[data-pg-add-list]');
   const lbInfo = lightbox.querySelector('.pg-lightbox__info');
 
   let currentCards = [];
@@ -117,6 +118,15 @@
     }
   }
 
+  function updateAddButton(card, gallery) {
+    if (!lbAdd || !card || !gallery) return;
+    const api = window.blancQuoteList;
+    const inList = !!(api && api.has(card.dataset.name, gallery.dataset.pgCat || ''));
+    lbAdd.textContent = inList ? 'Na lista ✓' : 'Adicionar à lista';
+    lbAdd.setAttribute('aria-pressed', inList ? 'true' : 'false');
+    lbAdd.classList.toggle('is-added', inList);
+  }
+
   function render() {
     const card = currentCards[currentIndex];
     if (!card) return;
@@ -127,6 +137,7 @@
     lbGroup.textContent = card.dataset.group || '';
     lbCount.textContent = (currentIndex + 1) + ' / ' + currentCards.length;
     fillInfo(card, gallery);
+    updateAddButton(card, gallery);
     if (lbInfo) lbInfo.scrollTop = 0;
   }
 
@@ -155,6 +166,25 @@
   }
 
   document.addEventListener('click', function (event) {
+    const addBtn = event.target.closest('[data-pg-add-list]');
+    if (addBtn) {
+      event.preventDefault();
+      const active = currentCards[currentIndex];
+      const gallery = active && active.closest('[data-pg-gallery]');
+      const api = window.blancQuoteList;
+      if (!active || !gallery || !api) return;
+      const wasIn = api.has(active.dataset.name, gallery.dataset.pgCat || '');
+      api.toggle({
+        n: active.dataset.name || '',
+        c: gallery.dataset.pgCat || '',
+        t: gallery.dataset.pgTitle || '',
+        i: active.dataset.img || ''
+      });
+      updateAddButton(active, gallery);
+      if (wasIn) api.toast('Produto removido da lista.');
+      else if (api.has(active.dataset.name, gallery.dataset.pgCat || '')) api.toast('Produto adicionado à lista.');
+      return;
+    }
     const card = event.target.closest('[data-pg-open]');
     if (card) { event.preventDefault(); openLightbox(card); return; }
     const action = event.target.closest('[data-pg-close], [data-pg-prev], [data-pg-next]');
@@ -162,6 +192,12 @@
     event.preventDefault();
     if (action.hasAttribute('data-pg-close')) { closeLightbox(); return; }
     step(action.hasAttribute('data-pg-next') ? 1 : -1);
+  });
+
+  document.addEventListener('blanc-quote-change', function () {
+    if (lightbox.hidden) return;
+    const active = currentCards[currentIndex];
+    if (active) updateAddButton(active, active.closest('[data-pg-gallery]'));
   });
 
   document.addEventListener('keydown', function (event) {

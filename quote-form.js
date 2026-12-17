@@ -2,6 +2,22 @@ const quoteForm = document.getElementById("quoteForm");
 if (quoteForm) {
   const requiredFields = ["nome", "instituicao", "cnpj", "email", "telefone", "interesse", "mensagem"];
   const WHATSAPP_NUMBER = "5541999347879";
+  const QUOTE_LIST_KEY = "blancQuoteList";
+
+  function readQuoteList() {
+    try {
+      if (window.blancQuoteList && typeof window.blancQuoteList.all === "function") return window.blancQuoteList.all();
+      const raw = JSON.parse(window.localStorage.getItem(QUOTE_LIST_KEY) || "[]");
+      return Array.isArray(raw) ? raw.filter(function (it) { return it && it.n; }) : [];
+    } catch (err) { return []; }
+  }
+
+  function clearQuoteList() {
+    try {
+      if (window.blancQuoteList && typeof window.blancQuoteList.clear === "function") { window.blancQuoteList.clear(); return; }
+      window.localStorage.removeItem(QUOTE_LIST_KEY);
+    } catch (err) {}
+  }
 
   function validarCNPJ(value) {
     const digits = String(value).replace(/\D/g, "");
@@ -89,6 +105,61 @@ if (quoteForm) {
     }
   }
 
+  function listHintEl() {
+    let el = document.getElementById("listHint");
+    if (el) return el;
+    const card = document.querySelector(".form-card > p");
+    if (!card) return null;
+    el = document.createElement("div");
+    el.id = "listHint";
+    el.className = "ql-inline-hint";
+    el.hidden = true;
+    const text = document.createElement("span");
+    text.id = "listHintText";
+    el.appendChild(text);
+    const view = document.createElement("button");
+    view.type = "button";
+    view.className = "ql-linkbtn";
+    view.textContent = "Ver lista";
+    view.addEventListener("click", function () {
+      if (window.blancQuoteList) window.blancQuoteList.open();
+    });
+    el.appendChild(view);
+    const anchor = document.getElementById("catalogoHint");
+    if (anchor) anchor.after(el); else card.after(el);
+    return el;
+  }
+
+  function prefillListInterest() {
+    if (catalogoParam || itemParam) return;
+    if (!readQuoteList().length) return;
+    const field = document.getElementById("interesse");
+    if (!field || field.value) return;
+    const opt = Array.from(field.options).find(function (o) { return o.text.indexOf("Projeto completo") === 0; });
+    if (opt) field.value = opt.value || opt.text;
+  }
+
+  function updateListHint() {
+    const list = readQuoteList();
+    const el = listHintEl();
+    if (!el) return;
+    if (!list.length) { el.hidden = true; return; }
+    el.hidden = false;
+    const text = el.querySelector("#listHintText");
+    if (text) {
+      text.textContent = "Sua lista de orçamento tem " + list.length +
+        (list.length === 1 ? " item selecionado" : " itens selecionados") +
+        ". Todos serão incluídos neste pedido.";
+    }
+  }
+
+  prefillListInterest();
+  updateListHint();
+  document.addEventListener("blanc-quote-change", function () {
+    prefillListInterest();
+    updateListHint();
+  });
+
   const submitButton = quoteForm.querySelector('button[type="submit"]');
 
   function escHtml(value) {
@@ -143,6 +214,11 @@ if (quoteForm) {
       ];
       if (data.catalogo) rows.push(["Catálogo", data.catalogo]);
       if (data.item) rows.push(["Item de interesse", data.item]);
+      if (data.itens && data.itens.length) {
+        rows.push(["Itens selecionados (" + data.itens.length + ")", data.itens.map(function (it, i) {
+          return (i + 1) + ". " + it.n + (it.t ? " - " + it.t : "");
+        }).join("\n")]);
+      }
       rows.push(["Sobre o projeto", data.mensagem]);
       rows.forEach(function (row) {
         doc.setFont("helvetica", "bold");
@@ -173,6 +249,11 @@ if (quoteForm) {
     ];
     if (data.catalogo) rows.push(["Catálogo", data.catalogo]);
     if (data.item) rows.push(["Item de interesse", data.item]);
+    if (data.itens && data.itens.length) {
+      rows.push(["Itens selecionados (" + data.itens.length + ")", data.itens.map(function (it, i) {
+        return (i + 1) + ". " + it.n + (it.t ? " - " + it.t : "");
+      }).join("\n")]);
+    }
     rows.push(["Sobre o projeto", data.mensagem]);
     w.document.write("<html><head><title>Pedido de Orçamento - Blanc'IE</title></head><body style=\"font-family:Arial,sans-serif;padding:32px\"><h1>Pedido de Orçamento — Blanc'IE</h1><p>Gerado em " + escHtml(new Date().toLocaleString("pt-BR")) + "</p><hr />" + rows.map(function (r) { return "<p><strong>" + escHtml(r[0]) + ":</strong><br />" + escHtml(r[1]) + "</p>"; }).join("") + "</body></html>");
     w.document.close();
@@ -220,8 +301,16 @@ if (quoteForm) {
       interesse: document.getElementById("interesse").value,
       mensagem: document.getElementById("mensagem").value.trim(),
       catalogo: catalogoParam || "",
-      item: itemParam || ""
+      item: itemParam || "",
+      itens: readQuoteList()
     };
+
+    const itemLines = data.itens.map(function (it, i) {
+      return (i + 1) + ". " + it.n + (it.t ? " (" + it.t + ")" : "");
+    });
+    const mensagemCompleta = data.itens.length
+      ? data.mensagem + "\n\nItens selecionados:\n" + itemLines.join("\n")
+      : data.mensagem;
 
     const lines = [
       "*PEDIDO DE ORÇAMENTO - BLANC'IE*",
@@ -235,10 +324,14 @@ if (quoteForm) {
     ];
     if (data.catalogo) lines.push("*Catálogo:* " + data.catalogo);
     if (data.item) lines.push("*Item de interesse:* " + data.item);
+    if (data.itens.length) {
+      lines.push("", "*Itens selecionados (" + data.itens.length + "):*");
+      itemLines.forEach(function (line) { lines.push(line); });
+    }
     lines.push("", "*Sobre o projeto:*", data.mensagem, "", "Enviado pelo site Blanc'IE");
     const waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
 
-    const savePromise = saveLead(data);
+    const savePromise = saveLead(Object.assign({}, data, { mensagem: mensagemCompleta }));
 
     submitButton.disabled = true;
     submitButton.innerHTML = "Preparando pedido...";
@@ -250,6 +343,7 @@ if (quoteForm) {
     ]);
 
     quoteForm.style.display = "none";
+    clearQuoteList();
     const success = document.getElementById("formSuccess");
     const message = saved
       ? "<strong>Solicitação registrada com sucesso!</strong><br />Baixe o PDF do seu pedido e envie pelo WhatsApp com a mensagem pronta para agilizar o atendimento. Nossa equipe retornará em breve."
