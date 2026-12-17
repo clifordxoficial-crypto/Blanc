@@ -11,6 +11,9 @@
 <meta property="og:description" content="Solicite um orçamento à Blanc Inovações Educacionais para mobiliário escolar, salas sensoriais, tecnologia assistiva e projetos completos em todo o Brasil." />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="pt_BR" />
+<script src="product-index.js" defer></script>
+<script src="product-search.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Blanc'IE — Inovações Educacionais","alternateName":"Blanc Inovações Educacionais","url":"https://www.oficialblanc.com.br/","logo":"https://www.oficialblanc.com.br/images/logo-blanc-hd.webp","email":"aline.blancie@gmail.com","areaServed":"BR","contactPoint":{"@type":"ContactPoint","telephone":"+55-41-99934-7879","contactType":"sales","availableLanguage":"Portuguese"}}</script>
 <link href="assets/css2_0c6ec1a12c79.css" rel="stylesheet" />
 <link href="assets/css2_86e10c4bcbd4.css" rel="stylesheet" />
 <link href="assets/css2_0b2072b66163.css" rel="stylesheet" />
@@ -260,6 +263,34 @@
   }
   .skip-link { position: absolute; left: -9999px; top: 10px; z-index: 200; background: var(--ink); color: #fff; padding: .6rem 1rem; border-radius: 8px; font-weight: 700; }
   .skip-link:focus { left: 12px; }
+  .product-search { margin-top: 1.8rem; border: 1px solid var(--line); border-radius: 22px; background: var(--soft); padding: clamp(1.1rem, 2.4vw, 1.7rem); }
+  .product-search [hidden] { display: none !important; }
+  .product-search__bar { position: relative; display: flex; align-items: center; }
+  .product-search__bar .svg-i { position: absolute; left: 1rem; color: var(--laranja-texto); width: 1.2rem; height: 1.2rem; pointer-events: none; }
+  .product-search__bar input { width: 100%; border: 1px solid var(--border-soft); border-radius: 14px; background: #fff; padding: 1rem 1.1rem 1rem 2.9rem; font: inherit; font-size: 1rem; color: var(--ink); box-shadow: 0 10px 28px rgba(0,0,0,.05); }
+  .product-search__bar input::placeholder { color: var(--muted); }
+  .product-search__bar input:focus { outline: none; border-color: var(--laranja-texto); box-shadow: 0 0 0 3px rgba(232,96,12,.14); }
+  .product-search__meta { font-size: .84rem; color: var(--muted-strong); margin: .85rem .15rem .25rem; min-height: 1.2em; }
+  .product-search__chips { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-top: .65rem; }
+  .product-search__chips span { font-size: .76rem; font-weight: 700; color: var(--muted-strong); margin-right: .15rem; }
+  .product-search__chips button { border: 1px solid var(--border-soft); background: #fff; color: var(--ink); border-radius: 999px; padding: .42rem .8rem; font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+  .product-search__chips button:hover, .product-search__chips button:focus-visible { border-color: var(--laranja-texto); color: var(--laranja-texto); background: #FFF7EC; }
+  .product-search__results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin-top: 1rem; }
+  .ps-card { display: flex; align-items: center; gap: .8rem; border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: .65rem; min-width: 0; transition: transform .2s, border-color .2s, box-shadow .2s; }
+  .ps-card:hover { transform: translateY(-2px); border-color: rgba(232,96,12,.4); box-shadow: 0 14px 28px rgba(0,0,0,.08); text-decoration: none; }
+  .ps-card:focus-visible { outline: 3px solid rgba(232,96,12,.4); outline-offset: 2px; }
+  .ps-card__media { flex: none; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; background: var(--soft); border: 1px solid var(--border-soft); display: grid; place-items: center; }
+  .ps-card__media img { width: 100%; height: 100%; object-fit: cover; }
+  .ps-card__body { min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+  .ps-card__cat { font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ps-card__name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: .88rem; font-weight: 700; line-height: 1.3; color: var(--ink); }
+  .ps-card__cta { font-size: .74rem; font-weight: 650; color: var(--muted-strong); margin-top: .1rem; }
+  .ps-card:hover .ps-card__cta { color: var(--laranja-texto); }
+  .product-search__empty { margin-top: 1rem; background: #fff; border: 1px dashed var(--border-soft); border-radius: 14px; padding: 1.1rem 1.2rem; font-size: .88rem; color: var(--muted-strong); }
+  .product-search__empty p { margin: 0; }
+  .product-search__empty a { color: var(--laranja-texto); font-weight: 650; text-decoration: underline; }
+  @media (max-width: 960px) { .product-search__results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .product-search__results { grid-template-columns: 1fr; } .ps-card__media { width: 56px; height: 56px; } .product-search { padding: 1rem; } .product-search__chips button { min-height: 40px; } }
   .field input::placeholder, .field textarea::placeholder { color: var(--muted); }
   .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .solution-card:focus-visible, .catalog-aside a:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(255,200,69,.55); outline-offset: 3px; }
 
@@ -396,6 +427,21 @@
     .pg-lightbox__nav--prev { left: .45rem; }
     .pg-lightbox__nav--next { right: .45rem; }
   }
+  .faq-section { padding-top: 0; }
+  .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; align-items: start; }
+  .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 0 1.2rem; transition: border-color .2s, box-shadow .2s; }
+  .faq-item[open] { border-color: rgba(232,96,12,.35); box-shadow: 0 14px 34px rgba(0,0,0,.06); }
+  .faq-item summary { list-style: none; cursor: pointer; position: relative; padding: 1.05rem 2.4rem 1.05rem 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: .98rem; line-height: 1.35; color: var(--ink); }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; background: var(--surface-tint, #FFF3E8); color: var(--laranja-texto); font-size: 1.15rem; font-weight: 700; line-height: 1; display: grid; place-items: center; transition: background .2s, color .2s; }
+  .faq-item[open] summary::after { content: '–'; background: var(--laranja-texto); color: #fff; }
+  .faq-item summary:focus-visible { outline: 3px solid rgba(232,96,12,.35); outline-offset: 4px; border-radius: 6px; }
+  .faq-answer { padding: 0 0 1.15rem; }
+  .faq-answer p { font-size: .88rem; line-height: 1.65; color: var(--muted-strong); margin: 0; }
+  .faq-cta { margin-top: 1.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; background: var(--soft); border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem 1.4rem; }
+  .faq-cta p { margin: 0; font-size: .9rem; color: var(--muted-strong); max-width: 620px; line-height: 1.55; }
+  @media (max-width: 760px) { .faq-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .faq-item summary { padding: .95rem 2.4rem .95rem 0; font-size: .93rem; } .faq-cta { padding: 1.05rem 1.1rem; } .faq-cta .btn { width: 100%; justify-content: center; } }
 
 </style>
 <meta property="og:url" content="https://www.oficialblanc.com.br/contato.html" />
@@ -407,7 +453,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png" />
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-</head><header class="site-header"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como funciona o orçamento?", "acceptedAnswer": {"@type": "Answer", "text": "Cada projeto é orçado sob medida. Depois de entender o espaço, o público e o prazo, preparamos uma proposta com escopo, etapas, prazos e condições descritas com clareza. Em tecnologia e projetos maiores, o primeiro passo pode ser um diagnóstico ou um piloto."}}, {"@type": "Question", "name": "Qual é o prazo de entrega e instalação?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da linha, do volume e da região da instituição. O prazo é definido na proposta, e projetos maiores podem ser implantados por etapas — começando por uma configuração inicial e ampliando depois."}}, {"@type": "Question", "name": "O frete e a montagem estão incluídos?", "acceptedAnswer": {"@type": "Answer", "text": "O frete é calculado conforme o CEP de destino e informado na proposta. Montagem, instalação e capacitação variam conforme a linha e o local, e a proposta detalha exatamente o que está incluso."}}, {"@type": "Question", "name": "Vocês atendem instituições públicas e processos de compra?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Atendemos prefeituras, secretarias de educação, escolas públicas e privadas, APAEs e outras instituições em todo o Brasil, com especificação técnica para instruir o processo de compra."}}, {"@type": "Question", "name": "A proposta e a nota fiscal saem no CNPJ da instituição?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O pedido é registrado com os dados da instituição, incluindo o CNPJ, para emissão da proposta e da documentação fiscal."}}, {"@type": "Question", "name": "Os produtos têm garantia?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, conforme o fabricante de cada linha. O Real Touch tem 1 ano de garantia de fábrica e o Colibri oferece 3 anos na aquisição. O prazo de cada item é indicado na proposta."}}, {"@type": "Question", "name": "Como funciona o treinamento da equipe?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da linha. As salas multissensoriais incluem capacitação da equipe em todos os projetos; os kits de robótica Modelix trazem o AVA com videoaulas e certificado, além do treinamento do professor. A proposta descreve o que está incluso."}}, {"@type": "Question", "name": "Posso começar com uma solução menor e ampliar depois?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Playgrounds modulares podem começar por um módulo e crescer com o tempo, e salas sensoriais e projetos de tecnologia podem ser implantados por etapas. A Blanc planeja a expansão junto com a instituição."}}, {"@type": "Question", "name": "Meus dados estão seguros?", "acceptedAnswer": {"@type": "Answer", "text": "Os dados informados são usados apenas para responder à solicitação e preparar a proposta. Tratamos as informações com confidencialidade e em conformidade com a LGPD."}}]}</script>
+</head>
+<body>
+<header class="site-header"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="Blanc Inovações Educacionais — página inicial">
       <img class="brand-logo" src="images/logo-blanc-hd.webp" alt="Blanc Inovações Educacionais" />
@@ -471,7 +520,7 @@
 <div class="path-card reveal"><span class="product-index">PÚBLICO</span><h3>Quem vai utilizar</h3><p>Descreva a faixa etária, a quantidade de estudantes e eventuais necessidades de acessibilidade.</p></div>
 <div class="path-card reveal"><span class="product-index">PRAZO</span><h3>Quando precisa estar pronto</h3><p>Compartilhe a data desejada e se a entrega será feita por etapas. Você também pode consultar o catálogo antes.</p></div>
 </div></div></section>
-
+<section class="section process faq-section" id="duvidas"><div class="wrap"><div class="head-row reveal"><div><h2>Dúvidas frequentes antes de pedir</h2></div><p class="lead">Respostas diretas sobre orçamento, prazos, entrega, garantia e suporte.</p></div><div class="faq-grid"><details class="faq-item reveal"><summary>Como funciona o orçamento?</summary><div class="faq-answer"><p>Cada projeto é orçado sob medida. Depois de entender o espaço, o público e o prazo, preparamos uma proposta com escopo, etapas, prazos e condições descritas com clareza. Em tecnologia e projetos maiores, o primeiro passo pode ser um diagnóstico ou um piloto.</p></div></details><details class="faq-item reveal"><summary>Qual é o prazo de entrega e instalação?</summary><div class="faq-answer"><p>Depende da linha, do volume e da região da instituição. O prazo é definido na proposta, e projetos maiores podem ser implantados por etapas — começando por uma configuração inicial e ampliando depois.</p></div></details><details class="faq-item reveal"><summary>O frete e a montagem estão incluídos?</summary><div class="faq-answer"><p>O frete é calculado conforme o CEP de destino e informado na proposta. Montagem, instalação e capacitação variam conforme a linha e o local, e a proposta detalha exatamente o que está incluso.</p></div></details><details class="faq-item reveal"><summary>Vocês atendem instituições públicas e processos de compra?</summary><div class="faq-answer"><p>Sim. Atendemos prefeituras, secretarias de educação, escolas públicas e privadas, APAEs e outras instituições em todo o Brasil, com especificação técnica para instruir o processo de compra.</p></div></details><details class="faq-item reveal"><summary>A proposta e a nota fiscal saem no CNPJ da instituição?</summary><div class="faq-answer"><p>Sim. O pedido é registrado com os dados da instituição, incluindo o CNPJ, para emissão da proposta e da documentação fiscal.</p></div></details><details class="faq-item reveal"><summary>Os produtos têm garantia?</summary><div class="faq-answer"><p>Sim, conforme o fabricante de cada linha. O Real Touch tem 1 ano de garantia de fábrica e o Colibri oferece 3 anos na aquisição. O prazo de cada item é indicado na proposta.</p></div></details><details class="faq-item reveal"><summary>Como funciona o treinamento da equipe?</summary><div class="faq-answer"><p>Depende da linha. As salas multissensoriais incluem capacitação da equipe em todos os projetos; os kits de robótica Modelix trazem o AVA com videoaulas e certificado, além do treinamento do professor. A proposta descreve o que está incluso.</p></div></details><details class="faq-item reveal"><summary>Posso começar com uma solução menor e ampliar depois?</summary><div class="faq-answer"><p>Sim. Playgrounds modulares podem começar por um módulo e crescer com o tempo, e salas sensoriais e projetos de tecnologia podem ser implantados por etapas. A Blanc planeja a expansão junto com a instituição.</p></div></details><details class="faq-item reveal"><summary>Meus dados estão seguros?</summary><div class="faq-answer"><p>Os dados informados são usados apenas para responder à solicitação e preparar a proposta. Tratamos as informações com confidencialidade e em conformidade com a LGPD.</p></div></details></div><div class="faq-cta reveal"><p><strong>Prefere conversar direto?</strong> Fale com a nossa equipe pelo WhatsApp e conte o que a instituição precisa.</p><a class="btn btn-outline" href="https://wa.me/5541999347879?text=Ol%C3%A1%21%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20um%20projeto%20para%20minha%20institui%C3%A7%C3%A3o." target="_blank" rel="noopener">Chamar no WhatsApp</a></div></div></section>
 </main>
 
 <footer class="site-footer">

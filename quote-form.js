@@ -61,19 +61,30 @@ if (quoteForm) {
     });
   }
 
-  const catalogoParam = new URLSearchParams(window.location.search).get("catalogo");
-  if (catalogoParam) {
+  const searchParams = new URLSearchParams(window.location.search);
+  const catalogoParam = searchParams.get("catalogo");
+  const itemParam = searchParams.get("item");
+  if (catalogoParam || itemParam) {
     const interesseField = document.getElementById("interesse");
-    const opt = Array.from(interesseField.options).find(function (o) { return o.text.indexOf("Catálogo específico") === 0; });
-    if (opt) interesseField.value = opt.value || opt.text;
+    if (interesseField) {
+      const opt = Array.from(interesseField.options).find(function (o) { return o.text.indexOf("Catálogo específico") === 0; });
+      if (opt) interesseField.value = opt.value || opt.text;
+    }
     const msgField = document.getElementById("mensagem");
-    if (msgField && !msgField.value) msgField.value = "Tenho interesse no catálogo: " + catalogoParam + "\n\n";
+    if (msgField && !msgField.value) {
+      let intro = "";
+      if (itemParam) intro += "Tenho interesse no produto: " + itemParam + "\n";
+      if (catalogoParam) intro += "Catálogo: " + catalogoParam + "\n";
+      msgField.value = intro + "\n";
+    }
     const card = document.querySelector(".form-card > p");
     if (card && !document.getElementById("catalogoHint")) {
       const hint = document.createElement("p");
       hint.id = "catalogoHint";
       hint.style.cssText = "background:#FFF7EC;border:1px solid #F5D9A8;border-radius:10px;padding:.7rem .9rem;font-size:.84rem;color:#7A4A12;margin:0 0 1.1rem";
-      hint.textContent = "Você está solicitando o catálogo: " + catalogoParam;
+      hint.textContent = itemParam
+        ? "Você está solicitando informações sobre o produto: " + itemParam + (catalogoParam ? " — catálogo " + catalogoParam : "")
+        : "Você está solicitando o catálogo: " + catalogoParam;
       card.after(hint);
     }
   }
@@ -131,6 +142,7 @@ if (quoteForm) {
         ["O que você precisa", data.interesse]
       ];
       if (data.catalogo) rows.push(["Catálogo", data.catalogo]);
+      if (data.item) rows.push(["Item de interesse", data.item]);
       rows.push(["Sobre o projeto", data.mensagem]);
       rows.forEach(function (row) {
         doc.setFont("helvetica", "bold");
@@ -160,6 +172,7 @@ if (quoteForm) {
       ["O que você precisa", data.interesse]
     ];
     if (data.catalogo) rows.push(["Catálogo", data.catalogo]);
+    if (data.item) rows.push(["Item de interesse", data.item]);
     rows.push(["Sobre o projeto", data.mensagem]);
     w.document.write("<html><head><title>Pedido de Orçamento - Blanc'IE</title></head><body style=\"font-family:Arial,sans-serif;padding:32px\"><h1>Pedido de Orçamento — Blanc'IE</h1><p>Gerado em " + escHtml(new Date().toLocaleString("pt-BR")) + "</p><hr />" + rows.map(function (r) { return "<p><strong>" + escHtml(r[0]) + ":</strong><br />" + escHtml(r[1]) + "</p>"; }).join("") + "</body></html>");
     w.document.close();
@@ -206,7 +219,8 @@ if (quoteForm) {
       telefone: document.getElementById("telefone").value.trim(),
       interesse: document.getElementById("interesse").value,
       mensagem: document.getElementById("mensagem").value.trim(),
-      catalogo: catalogoParam || ""
+      catalogo: catalogoParam || "",
+      item: itemParam || ""
     };
 
     const lines = [
@@ -220,6 +234,7 @@ if (quoteForm) {
       "*O que você precisa:* " + data.interesse
     ];
     if (data.catalogo) lines.push("*Catálogo:* " + data.catalogo);
+    if (data.item) lines.push("*Item de interesse:* " + data.item);
     lines.push("", "*Sobre o projeto:*", data.mensagem, "", "Enviado pelo site Blanc'IE");
     const waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
 

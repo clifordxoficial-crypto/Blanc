@@ -1,0 +1,576 @@
+{
+  "sala-sensorial": {
+    "_groups": {
+      "visuais": "Equipamentos que criam estímulos visuais coloridos e em movimento para acolher, atrair a atenção e favorecer a contemplação.",
+      "tatil": "Recursos para tocar, explorar texturas e perceber o próprio corpo com conforto e segurança.",
+      "interacao": "Equipamentos que respondem às ações de quem usa a sala, conectando causa e efeito.",
+      "luz-som": "Luz e som para compor atmosferas suaves ou estimulantes, ajustadas a cada atividade."
+    },
+    "items": {
+      "Coluna de Bolhas": {
+        "tag": "Estimulação visual",
+        "desc": "Coluna transparente preenchida com água que combina iluminação colorida e movimento contínuo de bolhas. As mudanças de cor e o movimento interno oferecem estímulos visuais e possibilidades de exploração tátil e auditiva. Conforme o modelo, os efeitos luminosos podem ser controlados por botões ou por sistemas compatíveis de automação.",
+        "app": "Salas de acolhimento, relaxamento e exploração visual em projetos Snoezelen."
+      },
+      "Painel de Bolhas": {
+        "tag": "Estimulação visual",
+        "desc": "Estrutura vertical com movimentos de bolhas e variações de iluminação. Permite atividades de observação, identificação de cores e acompanhamento visual, com possibilidades de interação pelos comandos disponíveis no equipamento.",
+        "app": "Atividades de atenção visual e reconhecimento de cores na sala multissensorial."
+      },
+      "Fibras Ópticas": {
+        "tag": "Visual e tátil",
+        "desc": "Conjunto de fibras luminosas flexíveis para explorar cores e efeitos visuais pelo contato com os fios. O sistema de iluminação permite mudanças de cor e intensidade, criando recursos para percepção visual e exploração sensorial.",
+        "app": "Exploração tátil e visual segura, com mediação do profissional."
+      },
+      "Céu Estrelado": {
+        "tag": "Estimulação visual",
+        "desc": "Sistema de iluminação que reproduz pontos luminosos semelhantes a um céu estrelado, com diferentes cores e efeitos. Contribui para atmosferas de contemplação e experiências sensoriais com iluminação controlada.",
+        "app": "Momentos de contemplação e relaxamento na sala branca."
+      },
+      "Tapete Sensorial": {
+        "tag": "Estimulação tátil",
+        "desc": "Composto por diferentes texturas e superfícies, permite explorar sensações por meio do contato dos pés ou das mãos com materiais macios, rugosos, lisos e ásperos.",
+        "app": "Reconhecimento tátil, percepção das diferenças entre superfícies e exploração corporal."
+      },
+      "Piscina Terapêutica com LED": {
+        "tag": "Tátil e visual",
+        "desc": "Estrutura acolchoada preenchida com bolinhas transparentes e equipada com iluminação colorida. O contato com as bolinhas, combinado às mudanças de cores, proporciona experiências táteis e visuais em um mesmo recurso.",
+        "app": "Exploração corporal, interação e percepção sensorial."
+      },
+      "Pufe Cubo Iluminado": {
+        "tag": "Apoio e visual",
+        "desc": "Recurso que combina uma estrutura de apoio com iluminação colorida. O controle luminoso permite trabalhar a identificação e a observação de diferentes cores, integrando o equipamento à composição do ambiente.",
+        "app": "Apoio para sentar e deitar e estímulos visuais na sala multissensorial."
+      },
+      "Espelho Infinito": {
+        "tag": "Estimulação visual",
+        "desc": "Equipamento luminoso com superfícies reflexivas que criam a ilusão visual de profundidade. A repetição das luzes e as mudanças de cor oferecem experiências de observação, percepção espacial e exploração de efeitos luminosos.",
+        "app": "Exploração de efeitos de luz e percepção espacial."
+      },
+      "Cubo Falante": {
+        "tag": "Interativo",
+        "desc": "Dispositivo interativo que permite controlar as cores de equipamentos luminosos compatíveis por meio da posição de suas faces. Ao movimentar o cubo, o usuário provoca mudanças na iluminação ou em respostas sonoras do sistema, conforme a configuração.",
+        "app": "Relação de causa e efeito e participação ativa nas atividades."
+      },
+      "Painel de Cores": {
+        "tag": "Interativo",
+        "desc": "Equipamento de controle com botões coloridos que acionam diferentes efeitos de iluminação em dispositivos compatíveis. Permite selecionar cores e modificar estímulos visuais de maneira prática durante as atividades.",
+        "app": "Interação e controle do ambiente multissensorial pelo próprio usuário."
+      },
+      "Piso Interativo": {
+        "tag": "Movimento",
+        "desc": "Sistema que combina projeção de imagens, sensores e atividades digitais que respondem aos movimentos dos usuários. Desenvolve experiências com jogos, efeitos audiovisuais e propostas pedagógicas e sensoriais.",
+        "app": "Exploração, movimentação e participação em atividades coletivas."
+      },
+      "Display Terapêutico Interativo": {
+        "tag": "Interativo",
+        "desc": "Equipamento com tela sensível ao toque e atividades digitais para contextos educacionais e terapêuticos, com recursos para percepção, interação e habilidades cognitivas e motoras. Conforme o modelo, pode contar com tecnologias de acessibilidade que permitem controlar funções por movimentos da cabeça.",
+        "app": "Atividades pedagógicas e terapêuticas com mediação profissional."
+      },
+      "Nuvem de LED": {
+        "tag": "Visual",
+        "desc": "Estrutura luminosa instalada no teto que utiliza iluminação colorida para compor o ambiente. As mudanças de cor criam diferentes efeitos visuais e podem ser integradas a propostas de exploração sensorial.",
+        "app": "Composição de atmosferas e estímulos visuais no teto da sala."
+      },
+      "Globo Espelhado": {
+        "tag": "Visual",
+        "desc": "Equipamento suspenso com superfície reflexiva que distribui pontos de luz pelo ambiente. Pode ser usado com iluminação direcionada, criando efeitos que variam conforme o posicionamento, o movimento e a configuração do sistema.",
+        "app": "Efeitos de luz e movimento em atividades de contemplação."
+      },
+      "Ocean Drum": {
+        "tag": "Auditivo",
+        "desc": "Instrumento sonoro que reproduz efeitos semelhantes ao movimento das ondas do mar. A movimentação do equipamento altera os sons produzidos, permitindo exploração auditiva, percepção de intensidade e reconhecimento de ritmos.",
+        "app": "Exploração sonora e regulação em atividades individuais ou em grupo."
+      },
+      "Pau de Chuva": {
+        "tag": "Auditivo",
+        "desc": "Instrumento sensorial que produz sons semelhantes à chuva quando movimentado. Permite explorar variações de intensidade e duração dos sons em atividades de percepção auditiva.",
+        "app": "Exploração auditiva e percepção sonora."
+      }
+    }
+  },
+  "real-touch": {
+    "_groups": {
+      "produtos": "Real Touch RT-10 e kits prontos para transformar projeção ou TV em uma superfície interativa, sem trocar a infraestrutura da sala."
+    },
+    "items": {
+      "RT-10: projeção vira touch": {
+        "tag": "Tecnologia interativa",
+        "desc": "O Real Touch RT-10 transforma qualquer projeção em uma superfície interativa: conectado ao projetor por cabo, permite que professores e apresentadores escrevam, desenhem e interajam com o conteúdo projetado usando uma caneta eletrônica. Câmera com tecnologia infravermelha, resolução igual à do projetor ou TV utilizado e instalação via HDMI e USB, com alimentação pela porta USB.",
+        "app": "Salas de aula, treinamentos e apresentações — aproveitando o projetor ou a TV que a instituição já possui.",
+        "specs": [
+          ["Compatibilidade", "Windows 7, 8, 10 e 11"],
+          ["Conexão", "HDMI e USB · alimentação pela porta USB"],
+          ["Resolução", "Igual à do projetor ou TV utilizado"],
+          ["Garantia", "1 ano de fábrica"]
+        ]
+      },
+      "Kit Real Touch + projetor": {
+        "tag": "Solução completa",
+        "desc": "Real Touch RT-10 acompanhado de projetor inteligente Full HD 1080p, com suporte a conteúdo 4K, brilho anunciado de 22.000 lúmens, projeção de até 300 polegadas, foco e correção de imagem automáticos, Android 12, Wi-Fi 6, Bluetooth, alto-falantes Hi-Fi e controle remoto. Inclui caneta touch, varinha mágica e suporte de parede.",
+        "app": "Escolas que já têm computador disponível para a sala e querem uma solução completa de projeção interativa.",
+        "specs": [
+          ["Inclui", "Real Touch RT-10, projetor, caneta touch, varinha mágica e suporte de parede"],
+          ["Projeção", "Full HD 1080p · até 300 polegadas"],
+          ["Sistema do projetor", "Android 12 · Wi-Fi 6 · Bluetooth"],
+          ["Garantia do RT-10", "1 ano de fábrica"]
+        ]
+      },
+      "Kit Real Touch + projetor + notebook": {
+        "tag": "Solução completa",
+        "desc": "Mesmo conjunto da Opção 1 acrescido de notebook Dell com Intel Core i7 (8ª geração), 8 GB ou 16 GB de RAM, SSD de 256 GB, tela de 14 polegadas, Windows 11 e pacote Office instalados, webcam, Wi-Fi dual band, saída HDMI — entregue formatado e pronto para uso.",
+        "app": "Salas que precisam de tudo o que a aula interativa exige, sem compras extras.",
+        "specs": [
+          ["Inclui", "Real Touch RT-10, projetor, notebook Dell, caneta touch, varinha mágica e suporte de parede"],
+          ["Notebook", "Intel Core i7 (8ª geração) · SSD 256 GB · tela 14\""],
+          ["Sistema", "Windows 11 · pacote Office instalados"],
+          ["Projeção", "Full HD 1080p · até 300 polegadas"]
+        ]
+      },
+      "Canetas e acessórios": {
+        "tag": "Acessórios",
+        "desc": "Caneta touch, varinha mágica e suporte de parede que acompanham o Real Touch RT-10. Consulte a Blanc para reposição e acessórios compatíveis com a sua instalação.",
+        "app": "Manter a interação das aulas e o suporte do equipamento em dia."
+      }
+    }
+  },
+  "colibri": {
+    "_groups": {
+      "produtos": "Tecnologia assistiva Colibri para acesso digital, comunicação alternativa e aprendizagem de alunos com mobilidade ou fala limitadas."
+    },
+    "items": {
+      "Colibri": {
+        "tag": "Acesso digital",
+        "desc": "Mouse de cabeça sem fios que permite usar celular, tablet e computador sem as mãos: o cursor é guiado pela cabeça, com clique por piscada, sorriso ou automático quando o ponteiro para. Encaixa na armação inclusa ou nos próprios óculos de grau, com ajuste individual pelo app MyColibri, conforme o movimento de cada pessoa.",
+        "app": "Alunos com tetraplegia, lesão medular, atrofia muscular espinhal, ELA, paralisia cerebral, sequelas de AVC, malformações ou amputações, com bom controle voluntário dos movimentos da cabeça — para acessar computador e tablet na sala de aula e na sala de recursos.",
+        "specs": [
+          ["Bateria", "30 h de bateria recarregável"],
+          ["Garantia", "3 anos na aquisição"],
+          ["Cores", "8 cores para escolher"],
+          ["Sistemas", "Windows, iOS, Android, Linux e ChromeOS"]
+        ]
+      },
+      "Conversia": {
+        "tag": "Comunicação alternativa",
+        "desc": "Comunicador que transforma olhar, piscadas e gestos faciais em voz para quem não consegue falar nem se movimentar. Oferece 7 formas de acesso combináveis entre si, IA que recria a voz original do usuário, símbolos de comunicação alternativa (CAA), voz própria para discursos e apresentações, apps Android e controle de luzes e aparelhos conectados.",
+        "app": "Paralisia cerebral, ELA, AME, sequelas de AVC, tetraplegia e lesão medular, traqueostomia e síndrome do encarceramento. Pensado para salas de recursos e AEE, com atividades adaptadas e supervisão remota da equipe Colibri durante os atendimentos.",
+        "specs": [
+          ["Formas de acesso", "Olhar, piscadas, sobrancelhas, cabeça, lábios e boca, toque na tela e acionadores externos"],
+          ["Inteligência artificial", "Recria a voz original do usuário e adapta o aparelho a cada pessoa"],
+          ["Avaliação", "Gratuita, para indicar a melhor configuração"],
+          ["Suporte", "Remoto, com atualizações nos planos mensais"]
+        ]
+      },
+      "Conversia Link": {
+        "tag": "Aplicativo · escrita com os olhos",
+        "desc": "Transforma o movimento dos olhos em texto e voz usando apenas a webcam do computador — sem instalar nada e sem equipamento especial. Em três passos: abra no navegador e autorize a câmera, calibre seguindo uma bolinha colorida com o olhar e escreva olhando as letras, completando com sugestões e tocando em falar.",
+        "app": "Alunos com deficiência motora grave que já têm um computador na sala de recursos ou na escola e precisam escrever e falar pelo olhar. Foco em comunicação: não controla o computador pelos olhos e não funciona em celular.",
+        "specs": [
+          ["Requisitos", "Notebook ou PC com tela de 14\" ou maior e webcam embutida ou USB"],
+          ["Sistemas", "Windows 10+, macOS 10.14+, Linux"],
+          ["Navegadores", "Chrome, Firefox, Safari ou Edge"],
+          ["Versão", "Básica gratuita, sem limite de tempo · imagem processada no próprio computador"]
+        ]
+      },
+      "Expressia": {
+        "tag": "Aplicativo · comunicação e aprendizagem",
+        "desc": "Aplicativo que reúne comunicação alternativa e atividades adaptadas no mesmo lugar, para quem tem dificuldade de fala ou de aprendizagem. Traz mais de 50 mil pictogramas, cartões com fotos e sons que viram frases faladas, pranchas organizadas por tema e personalizáveis, prancha teca com dezenas de pranchas prontas e uma central de atividades para criar e adaptar atividades com fotos e a própria voz.",
+        "app": "Professores e educação inclusiva, fonoaudiólogos, terapeutas ocupacionais e psicopedagogos. O professor cria a atividade, envia por link para os alunos, acompanha os resultados e compartilha materiais com a equipe.",
+        "specs": [
+          ["Pictogramas", "Mais de 50 mil disponíveis"],
+          ["Plataformas", "Android, iOS e web"],
+          ["Kit Tablet Expressia", "Samsung Galaxy Tab + capa emborrachada + licença completa do app + suporte humano por WhatsApp"],
+          ["Versão", "Há versão gratuita para começar"]
+        ]
+      }
+    }
+  },
+  "ecoclean": {
+    "_groups": {
+      "linha": "Produtos Eco Mobili para limpeza e conservação do mobiliário escolar: removem sujeiras e riscos de caneta sem enxágue, com fórmula biodegradável e perfume suave.",
+      "kits": "Kits que mantêm a escola abastecida e facilitam a reposição ao longo do ano.",
+      "na-escola": "O Eco Mobili na rotina da escola: aplicação em salas de aula e detalhes do frasco spray."
+    },
+    "items": {
+      "Eco Mobili Spray 500 ml": {
+        "tag": "Pronto para uso",
+        "desc": "Frasco de 500 ml com válvula spray. É só borrifar e limpar com pano úmido: remove sujeiras e riscos de caneta de carteiras, mesas e bancadas sem enxágue, com fórmula biodegradável e perfume suave.",
+        "app": "Uso imediato em sala de aula — carteiras, mesas, cadeiras, armários, bancadas e demais superfícies laváveis.",
+        "specs": [
+          ["Conteúdo", "500 ml com válvula spray"],
+          ["Modo de uso", "Pronto para uso · não precisa enxaguar"],
+          ["Fórmula", "Tensoativos biodegradáveis · perfume suave"],
+          ["Embalagem", "Reciclável"]
+        ]
+      },
+      "Eco Mobili Smart 500 ml (refil)": {
+        "tag": "Refil",
+        "desc": "Refil de 500 ml com tampa rosqueável, para reabastecer o frasco spray. Reaproveita a válvula spray e gera menos plástico e mais economia na rotina de limpeza.",
+        "app": "Reposição do frasco spray na rotina de conservação do mobiliário.",
+        "specs": [
+          ["Conteúdo", "500 ml com tampa rosqueável"],
+          ["Rendimento", "1 refil"],
+          ["Uso", "Reabastece o frasco spray"]
+        ]
+      },
+      "Eco Mobili Pro Galão 5 L": {
+        "tag": "Profissional",
+        "desc": "Galão de 5 litros para equipes de limpeza e grandes volumes de mobiliário. Rende 10 frascos de 500 ml e reabastece os frascos spray, trazendo mais economia para grandes volumes.",
+        "app": "Equipes de limpeza e escolas com grande volume de mobiliário.",
+        "specs": [
+          ["Conteúdo", "5 litros"],
+          ["Rendimento", "10 frascos de 500 ml"],
+          ["Uso", "Reabastece os frascos spray"]
+        ]
+      },
+      "Kit com 3 Smart": {
+        "tag": "Kit · reposição",
+        "desc": "Kit de reposição para o mês com 3 refis de 500 ml com tampa, totalizando 1,5 litro de Eco Mobili Smart.",
+        "app": "Reposição para o mês.",
+        "specs": [
+          ["Conteúdo", "3 refis de 500 ml com tampa"],
+          ["Total", "1,5 litro"],
+          ["Indicado para", "Reposição para o mês"]
+        ]
+      },
+      "Kit com 6 Smart": {
+        "tag": "Kit · estoque",
+        "desc": "Estoque da escola: 6 refis de 500 ml com tampa, totalizando 3 litros, para facilitar a reposição ao longo do ano.",
+        "app": "Estoque da escola.",
+        "specs": [
+          ["Conteúdo", "6 refis de 500 ml com tampa"],
+          ["Total", "3 litros"],
+          ["Indicado para", "Estoque da escola"]
+        ]
+      },
+      "Kit com 6 Spray": {
+        "tag": "Kit · estoque",
+        "desc": "Um frasco para cada sala: 6 frascos de 500 ml com válvula spray, totalizando 3 litros de Eco Mobili Spray.",
+        "app": "Um frasco para cada sala.",
+        "specs": [
+          ["Conteúdo", "6 frascos de 500 ml com válvula"],
+          ["Total", "3 litros"],
+          ["Indicado para", "Um frasco para cada sala"]
+        ]
+      },
+      "Spray 500 ml em sala de aula": {
+        "tag": "Na escola",
+        "desc": "Aplicação do Eco Mobili Spray 500 ml na rotina da sala de aula: borrife sobre a superfície, passe um pano úmido ou esponja macia e pronto — não precisa enxaguar.",
+        "app": "Limpeza rápida de carteiras, mesas e bancadas entre as aulas."
+      },
+      "Frasco spray 500 ml · detalhe do rótulo": {
+        "tag": "Na escola",
+        "desc": "Detalhe do frasco de 500 ml com válvula spray. A fórmula com tensoativos biodegradáveis remove sujeiras e riscos de caneta com facilidade, seca rápido e preserva o brilho e a superfície do mobiliário.",
+        "app": "Carteiras, mesas, cadeiras, armários, bancadas e demais superfícies laváveis."
+      }
+    }
+  },
+  "robotica": {
+    "_groups": {
+      "kits": "Kits Modelix para cada etapa escolar, com peças, material didático, software e formação de professores — do Infantil ao Ensino Médio.",
+      "projetos": "Exemplos de projetos montados pelos alunos com as peças de cada kit Modelix, por etapa escolar.",
+      "software": "Modelix System: programação por fluxograma e cenários interativos para aprender lógica sem precisar de conhecimento técnico."
+    },
+    "items": {
+      "Kit de Robótica Infantil · +200 peças": {
+        "tag": "Infantil · Pré 1 e Pré 2",
+        "desc": "O primeiro contato da criança com a robótica, pelas mãos, pelas cores e pela imaginação. Com peças plásticas de encaixe grandes e coloridas, os pequenos montam projetos mecânicos simples — um boneco, uma gangorra, um trator — seguindo manuais passo a passo e criando as próprias invenções. Inclui maleta organizadora com bandeja, material didático, atividades lúdicas e gamificadas e suporte com especialistas Modelix.",
+        "app": "Pré 1 e Pré 2 · 4 e 5 anos. Atende 1 grupo de 3 a 5 alunos; aplicação curricular e/ou extracurricular.",
+        "specs": [
+          ["Faixa etária", "Pré 1 e Pré 2 · 4 e 5 anos"],
+          ["Peças", "Mais de 200 peças plásticas de encaixe"],
+          ["Atende", "1 grupo de 3 a 5 alunos"],
+          ["Foco", "Montagem de projetos mecânicos"]
+        ]
+      },
+      "Kit de Robótica Fundamental 1A · +380 peças": {
+        "tag": "Fundamental 1A · 1º ao 3º ano",
+        "desc": "Os primeiros passos em robótica: a criança monta projetos mecânicos e os coloca em movimento com motores. Os componentes elétricos e eletrônicos chegam no sistema plug and play e ela começa a programar por fluxograma, vendo o resultado em cenários interativos na tela. Inclui 32 aulas com manuais e videoaulas passo a passo e treinamento do professor com certificado.",
+        "app": "1º, 2º e 3º ano. Atende 1 grupo de 3 a 5 alunos; 32 aulas (1 ano letivo), 1x por semana, de 50 min a 1h30. Aplicação curricular e/ou extracurricular.",
+        "specs": [
+          ["Faixa etária", "1º, 2º e 3º ano"],
+          ["Peças", "Mais de 380 peças plásticas de encaixe + componentes plug and play"],
+          ["Aulas", "32 aulas · 1 ano letivo"],
+          ["Software", "Modelix System — cenários interativos"]
+        ]
+      },
+      "Kit de Robótica Fundamental 1B · +530 peças": {
+        "tag": "Fundamental 1B · 4º e 5º ano",
+        "desc": "Do projeto montado ao robô que obedece: chega o microcontrolador kids, o cérebro do robô, que permite criar projetos que funcionam sozinhos. A programação continua por fluxograma, de forma didática — o aluno testa nos cenários da tela e depois vê o código agir no robô de verdade. Inclui 32 aulas com manuais e videoaulas e treinamento do professor.",
+        "app": "4º e 5º ano. Atende 1 grupo de 3 a 5 alunos; 32 aulas (1 ano letivo), 1x por semana, de 50 min a 1h30. Aplicação curricular e/ou extracurricular.",
+        "specs": [
+          ["Faixa etária", "4º e 5º ano"],
+          ["Peças", "Mais de 530 peças plásticas de encaixe + microcontrolador kids"],
+          ["Aulas", "32 aulas · 1 ano letivo"],
+          ["Software", "Modelix System — microcontrolador e cenários"]
+        ]
+      },
+      "Kit de Robótica Fundamental 2 · +540 peças": {
+        "tag": "Fundamental 2 · 6º ao 9º ano",
+        "desc": "Metal, parafusos e eletrônica de verdade: as estruturas passam a ser de metal e plástico fixadas com parafusos, permitindo projetos maiores e mais firmes. O microcontrolador 3.6 trabalha por pinagem, aproximando o aluno das conexões elétricas reais, com soluções aplicadas ao cotidiano.",
+        "app": "6º, 7º, 8º e 9º ano. Atende 1 grupo de 3 a 5 alunos; 32 aulas (1 ano letivo), 1x por semana, de 50 min a 1h30. Aplicação curricular e/ou extracurricular.",
+        "specs": [
+          ["Faixa etária", "6º ao 9º ano"],
+          ["Peças", "Mais de 540 peças de metal e plástico + ferramentas"],
+          ["Eletrônica", "Microcontrolador 3.6 e componentes avançados"],
+          ["Aulas", "32 aulas · 1 ano letivo"]
+        ]
+      },
+      "Kit de Robótica Ensino Médio · +750 peças": {
+        "tag": "Ensino Médio",
+        "desc": "Uma experiência próxima de um curso técnico de mecatrônica, com a didática do passo a passo. Começa com projetos programáveis montados com componentes encapsulados Modelix e evolui para componentes puros conectados em protoboard, como em um laboratório de eletrônica. Inclui recursos avançados como Bluetooth, display LCD e controle remoto.",
+        "app": "1º, 2º e 3º ano do Ensino Médio ou Ensino Superior. Atende 1 grupo de 3 a 5 alunos; 32 aulas (1 ano letivo), 1x por semana, de 50 min a 1h30.",
+        "specs": [
+          ["Faixa etária", "Ensino Médio (ou Ensino Superior)"],
+          ["Peças", "Mais de 750 peças de metal e plástico, com parafusos"],
+          ["Eletrônica", "Microcontrolador 3.6, protoboard, Bluetooth, LCD e controle remoto"],
+          ["Aulas", "32 aulas · 1 ano letivo"]
+        ]
+      },
+      "Modelix System · cenários interativos": {
+        "tag": "Software",
+        "desc": "Simulações na tela em cenários animados, como uma casa ou um trem: o aluno programa e vê o resultado sem precisar de componentes físicos. A programação é feita do mesmo jeito que com o microcontrolador, permitindo testar a lógica na tela e depois aplicá-la no robô de verdade.",
+        "app": "Aulas de robótica curricular ou extracurricular, do Fundamental 1 ao Ensino Médio.",
+        "specs": [
+          ["Formato", "Programação por blocos com fluxograma visual"],
+          ["Recursos", "Cenários interativos, variáveis, sub-rotinas, gráficos de sensores em tempo real, som e fala"]
+        ]
+      },
+      "Modelix System · programação por fluxograma": {
+        "tag": "Software",
+        "desc": "Software desenvolvido para ensinar programação de robótica sem linhas de código: o aluno monta a lógica arrastando blocos — início, se o botão estiver ligado, ligar lâmpada, aguardar 5 segundos. Com o microcontrolador, vê o programa agir sobre o projeto físico: motores girando, luzes acendendo, sensores respondendo.",
+        "app": "Do 4º ano ao Ensino Médio, inclusive para quem nunca programou.",
+        "specs": [
+          ["Público", "Desenvolvido para alunos a partir de 7 anos, até a universidade"],
+          ["Formação", "AVA Modelix on-line com certificado, incluída na compra dos kits (exceto Infantil)"]
+        ]
+      }
+    }
+  },
+  "clifordx": {
+    "_groups": {
+      "tecnologia": "Sistemas e soluções digitais sob medida para organizar processos, reduzir retrabalho e dar à gestão uma visão clara de tudo o que acontece na instituição.",
+      "atendimento": "Automação e inteligência artificial no WhatsApp para que nenhuma conversa com as famílias se perca e a equipe ganhe tempo.",
+      "marketing": "Estratégia digital para que a escola seja encontrada pelas famílias certas e transforme interesse em visita e matrícula.",
+      "seguranca": "Videomonitoramento planejado para o ambiente escolar e inteligência de dados para decisões mais seguras, com respeito à LGPD.",
+      "imagem": "Produção profissional para mostrar a escola como ela é, registrar momentos importantes e levar conteúdo e formação ao ambiente digital."
+    },
+    "items": {
+      "Sistemas de gestão (ERP e CRM)": {
+        "tag": "Tecnologia para a gestão",
+        "desc": "Sistemas e soluções digitais feitos sob medida para organizar processos, reduzir retrabalho e dar à gestão uma visão clara de tudo o que acontece na instituição: financeiro, comercial e operacional centralizados em painéis com indicadores e permissões por perfil, com crescimento modular e integração com pagamentos.",
+        "app": "Acompanhar matrículas, mensalidades e inadimplência em um só painel, com acesso diferente para direção, secretaria e financeiro."
+      },
+      "Sites e aplicativos": {
+        "tag": "Tecnologia para a gestão",
+        "desc": "Soluções digitais modernas e responsivas, personalizadas para a identidade da instituição.",
+        "app": "Site institucional que apresenta a proposta pedagógica, a estrutura e facilita o contato de novas famílias."
+      },
+      "E-commerce e páginas de conversão": {
+        "tag": "Tecnologia para a gestão",
+        "desc": "Lojas virtuais e páginas voltadas a campanhas e captação de contatos.",
+        "app": "Página exclusiva de campanha de matrículas ou loja on-line de uniformes e materiais."
+      },
+      "Suporte e infraestrutura de TI": {
+        "tag": "Tecnologia para a gestão",
+        "desc": "Manutenção, configuração e otimização de computadores e ambientes tecnológicos.",
+        "app": "Laboratórios, secretaria e salas com equipamentos funcionando e configurados corretamente."
+      },
+      "Automação do WhatsApp Business": {
+        "tag": "Atendimento inteligente",
+        "desc": "Chatbots, atendimento multiusuário, triagem automática, fila por prioridade, agendamento e integração com CRM. Assuntos sensíveis passam para uma pessoa com o histórico da conversa.",
+        "app": "Secretaria atendendo várias famílias ao mesmo tempo, com agendamento de visitas e histórico de cada responsável."
+      },
+      "Agentes de inteligência artificial": {
+        "tag": "Atendimento inteligente",
+        "desc": "Assistentes treinados com o material e as regras que a instituição aprova, disponíveis 24 horas, integrados ao WhatsApp, e-mail e sistemas internos. Começa com um piloto que compara resultados antes e depois.",
+        "app": "Responder dúvidas frequentes sobre horários, documentos e matrícula, inclusive à noite e nos fins de semana."
+      },
+      "Campanhas automatizadas no WhatsApp": {
+        "tag": "Atendimento inteligente",
+        "desc": "Comunicação segmentada para contatos que autorizaram o recebimento, com fluxos de reativação e lançamento e painéis de entrega, leitura e resposta.",
+        "app": "Campanha de matrícula, convite para eventos e lembretes de reuniões de pais."
+      },
+      "Automação de rotinas internas": {
+        "tag": "Atendimento inteligente",
+        "desc": "Relatórios, resumos e consolidação de dados gerados automaticamente, sempre com supervisão humana nas decisões importantes.",
+        "app": "Relatórios semanais de atendimento e de captação prontos para a reunião da gestão."
+      },
+      "Tráfego pago e publicidade digital": {
+        "tag": "Marketing para matrículas",
+        "desc": "Planejamento e gestão de anúncios no Meta Ads, Google Ads e YouTube.",
+        "app": "Campanha de matrículas direcionada para famílias da região da escola, no período de maior procura."
+      },
+      "Gestão estratégica de redes sociais": {
+        "tag": "Marketing para matrículas",
+        "desc": "Auditoria, planejamento e análise de desempenho dos perfis da instituição.",
+        "app": "Instagram da escola com planejamento de conteúdo e acompanhamento do que gera mais contato."
+      },
+      "Consultoria em estratégias comerciais": {
+        "tag": "Marketing para matrículas",
+        "desc": "Orientação para aprimorar o processo comercial e ampliar oportunidades.",
+        "app": "Organizar o funil de captação: do primeiro contato à visita, da visita à matrícula."
+      },
+      "Videomonitoramento inteligente": {
+        "tag": "Segurança escolar",
+        "desc": "Projeto de cobertura sob medida, câmeras IP e CFTV, gravação, plataforma centralizada, acesso remoto com permissões por área e IA opcional para alertas em pontos sensíveis. Avalia e aproveita os equipamentos já instalados, quando viável.",
+        "app": "Entradas, pátios, corredores e estacionamento monitorados, com a direção acessando as imagens de forma remota e segura."
+      },
+      "Inteligência digital (OSINT)": {
+        "tag": "Segurança escolar",
+        "desc": "Pesquisa, análise e cruzamento de informações de fontes abertas e legalmente acessíveis para apoiar decisões.",
+        "app": "Verificar a consistência de informações antes de fechar parcerias e contratos."
+      },
+      "Florence: investigação estratégica": {
+        "tag": "Segurança escolar",
+        "desc": "Solução própria da ClifordX que analisa informações, mapeia vínculos e gera relatórios com fontes, níveis de certeza e resumo executivo. Atendimento individual e sigiloso.",
+        "app": "Análise de fornecedores e parceiros em decisões de expansão ou de maior investimento."
+      },
+      "Vídeos profissionais e com IA": {
+        "tag": "Imagem e conteúdo",
+        "desc": "Vídeos institucionais, comerciais e promocionais, incluindo produções com inteligência artificial.",
+        "app": "Vídeo institucional para o site, as redes sociais e a campanha de matrícula."
+      },
+      "Fotografia profissional": {
+        "tag": "Imagem e conteúdo",
+        "desc": "Fotos institucionais, de ambientes e retratos, com tratamento de imagem.",
+        "app": "Banco de fotos atualizado da estrutura, das salas e da equipe pedagógica."
+      },
+      "Cobertura de eventos": {
+        "tag": "Imagem e conteúdo",
+        "desc": "Registro fotográfico e audiovisual de eventos institucionais e sociais.",
+        "app": "Formaturas, festas juninas, mostras culturais e feiras de ciências."
+      },
+      "Filmagens aéreas com drone": {
+        "tag": "Imagem e conteúdo",
+        "desc": "Imagens aéreas para empreendimentos, eventos e publicidade.",
+        "app": "Mostrar a dimensão do espaço, das quadras e das áreas externas."
+      },
+      "Podcasts e canais no YouTube": {
+        "tag": "Imagem e conteúdo",
+        "desc": "Criação, produção e gestão de podcasts, entrevistas e canais digitais.",
+        "app": "Canal da escola com conteúdos para as famílias e projetos dos alunos."
+      },
+      "Educação digital e cursos on-line": {
+        "tag": "Imagem e conteúdo",
+        "desc": "Cursos on-line, e-books, plataformas de ensino e produtos digitais com licenciamento responsável.",
+        "app": "Formação continuada de professores e materiais digitais para as famílias."
+      }
+    }
+  },
+  "pisos": {
+    "_groups": {
+      "principais": "Pisos modulares para quadras e áreas de recreação, com opções para ambientes internos e externos.",
+      "cobertas": "Aplicações de piso modular em quadras cobertas, com cores que delimitam as áreas de jogo.",
+      "externas": "Aplicações de piso modular em quadras descobertas, para uso ao ar livre.",
+      "placas": "Placas e soluções de piso modular para áreas externas e playgrounds."
+    },
+    "items": {
+      "Placas Indoor e Outdoor": {
+        "tag": "Pisos modulares",
+        "desc": "Placas modulares para compor pisos de quadras e áreas de recreação em ambientes internos e externos, com combinações de cores que delimitam as áreas de jogo. A Blanc orienta o dimensionamento conforme o espaço da instituição.",
+        "app": "Quadras, áreas de convivência e espaços de recreação."
+      },
+      "Quadras cobertas": {
+        "tag": "Pisos modulares",
+        "desc": "Solução de piso modular para quadras em áreas cobertas, pensada para a rotina de educação física e esportes na escola.",
+        "app": "Quadras poliesportivas cobertas."
+      },
+      "Quadras externas": {
+        "tag": "Pisos modulares",
+        "desc": "Piso modular para quadras descobertas, para uso ao ar livre em escolas e espaços esportivos.",
+        "app": "Quadras poliesportivas externas e áreas de jogo."
+      },
+      "Quadra coberta · piso azul e laranja": {
+        "tag": "Aplicação",
+        "desc": "Aplicação de piso modular em azul e laranja para quadra coberta, com faixas de marcação que organizam as áreas de jogo.",
+        "app": "Referência visual para projetos de quadra coberta."
+      },
+      "Quadra coberta · piso verde": {
+        "tag": "Aplicação",
+        "desc": "Aplicação de piso modular verde para quadra coberta, com marcação de quadra e delimitação das áreas de jogo.",
+        "app": "Referência visual para projetos de quadra coberta."
+      },
+      "Quadra externa · piso azul": {
+        "tag": "Aplicação",
+        "desc": "Aplicação de piso modular azul em quadra externa, com faixas de marcação para as atividades esportivas.",
+        "app": "Referência visual para projetos de quadra descoberta."
+      },
+      "Quadra externa · piso verde e vermelho": {
+        "tag": "Aplicação",
+        "desc": "Aplicação de piso modular em verde e vermelho para quadra externa, combinando cores para delimitar as áreas de jogo.",
+        "app": "Referência visual para projetos de quadra descoberta."
+      },
+      "Placas Outdoor Premium": {
+        "tag": "Placas",
+        "desc": "Placas modulares da linha Outdoor Premium para aplicação em áreas externas. Consulte a Blanc para a especificação de cores, espessura e dimensionamento do espaço.",
+        "app": "Áreas externas de escolas, quadras e espaços de convivência."
+      },
+      "Placas para playground": {
+        "tag": "Placas",
+        "desc": "Placas modulares indicadas para áreas de playground, compondo uma base para o brincar em escolas, creches e espaços infantis.",
+        "app": "Playgrounds e áreas de recreação infantil."
+      },
+      "Playground com piso modular": {
+        "tag": "Aplicação",
+        "desc": "Aplicação de piso modular em área de playground, integrando o piso à estrutura de brincar em um conjunto visual único.",
+        "app": "Referência visual para projetos de playground com piso modular."
+      }
+    }
+  },
+  "mobiliario": {
+    "_groups": {
+      "conjuntos": "Conjuntos escolares para alunos em diferentes linhas e configurações — do conjunto sensorial com tampo tátil em Braille aos modelos DMX, Estudantil e Pentágono.",
+      "acessorios": "Acessórios que completam o conjunto do aluno: identificação, porta-livros e porta-objetos em resina ou metal.",
+      "refeitorio": "Conjuntos para refeitório e mesa de alimentação infantil, incluindo versões empilháveis para otimizar o espaço.",
+      "estantes": "Estantes, baús e armários para organizar salas, secretaria e ambientes de apoio.",
+      "professores": "Conjuntos para professores, mesas duplas, estante de biblioteca e cadeiras para a equipe.",
+      "corporativo": "Linha corporativa para secretarias, salas de reunião e setores administrativos."
+    },
+    "items": {
+      "Conjunto Sensorial": {
+        "tag": "Mobiliário inclusivo",
+        "desc": "Conjunto escolar com tampo tátil que traz o alfabeto completo e os números de 0 a 9 em alto relevo e em Braille, permitindo o aprendizado pelo toque.",
+        "app": "Salas de aula inclusivas e atendimentos de educação especial."
+      }
+    }
+  },
+  "playgrounds": {
+    "_groups": {
+      "playgrounds": "Playgrounds e brinquedos da linha Freso para escolas, creches e espaços infantis, com estruturas reforçadas, cantos arredondados e proteção UV.",
+      "premium": "Playgrounds premium e conjuntos maiores da linha Freso, para áreas de recreação com mais possibilidades de brincar.",
+      "casinhas": "Casinhas e chalés para brincadeiras simbólicas em áreas internas e externas.",
+      "balancos": "Balanços infantis para diferentes idades e configurações.",
+      "escorregadores": "Escorregadores, gangorras e gira-giras para compor a área de recreação."
+    }
+  },
+  "ecostore": {
+    "_groups": {
+      "planejamento": "Itens de planejamento pedagógico personalizados com a identidade da instituição.",
+      "higiene": "Produtos de higiene bucal personalizados para as crianças.",
+      "necessaires": "Necessaires e estojos de mão para o dia a dia escolar.",
+      "estojos": "Estojos personalizados para alunos e turmas.",
+      "bolsas": "Bolsas e mochilas com a identidade da escola.",
+      "frasqueiras": "Frasqueiras e ecobags personalizadas.",
+      "porta-pratos": "Porta-pratos e bags de mão para a rotina escolar.",
+      "recursos": "Recursos pedagógicos personalizados para o trabalho em sala.",
+      "alunos": "Materiais para alunos com personalização da instituição."
+    }
+  },
+  "mozzer": {
+    "_groups": {
+      "educativos": "Brinquedos educativos em madeira e MDF para alfabetização e apoio pedagógico.",
+      "escolares": "Itens escolares, louças e quadros do Grupo Mozzer.",
+      "tabuleiros": "Jogos de tabuleiro e cartas para aprender brincando.",
+      "construcao": "Jogos de construção e estratégia para raciocínio e criatividade.",
+      "lazer": "Brinquedos de lazer e desenvolvimento.",
+      "esportes": "Itens esportivos e recreativos.",
+      "dominos": "Dominós e jogos de memória.",
+      "quebra-cabecas": "Quebra-cabeças para diferentes idades.",
+      "faz-de-conta": "Brinquedos de faz de conta e casinhas.",
+      "playsets": "Playsets e carrinhos.",
+      "primeira-infancia": "Itens para a primeira infância e instrumentos musicais.",
+      "moveis": "Móveis infantis e materiais Montessori."
+    }
+  }
+}

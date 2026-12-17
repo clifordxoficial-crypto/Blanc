@@ -1,4 +1,5 @@
 import json
+import unicodedata
 from pathlib import Path
 from urllib.parse import quote
 import html as html_lib
@@ -35,12 +36,13 @@ ORIG_OG_DESC = ORIG_DESC.replace('name="description"', 'property="og:description
 
 CONFIG = "<script>window.ENV_SUPABASE_URL = 'https://yxylsiihvdcujdlsoufc.supabase.co'; window.ENV_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl4eWxzaWlodmRjdWpkbHNvdWZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTU5OTEsImV4cCI6MjExMTI5MTk5MX0.GjsIX0aVq1Qmfv7uTe_RXchBxcQfoEkPgXaEjuflAmc';</script>"
 
-def page(title, desc, active, body):
+def page(title, desc, active, body, og_image=None, og_size=None, extra_head='', canonical=None):
     hh = h.replace(ORIG_TITLE, '<title>' + title + '</title>').replace(ORIG_DESC, '<meta name="description" content="' + desc + '" />')
     hh = hh.replace(ORIG_OG_TITLE, '<meta property="og:title" content="' + title + '" />').replace(ORIG_OG_DESC, '<meta property="og:description" content="' + desc + '" />')
-    url = 'https://www.oficialblanc.com.br/' + active
-    og_img = 'https://www.oficialblanc.com.br/images/og-blanc.webp'
-    hh = hh.replace('</head>', '<meta property="og:url" content="' + url + '" />\n<meta property="og:image" content="' + og_img + '" />\n<meta property="og:image:width" content="1200" />\n<meta property="og:image:height" content="630" />\n<meta name="twitter:card" content="summary_large_image" />\n<link rel="canonical" href="' + url + '" />\n<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />\n<link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png" />\n<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />\n</head>', 1)
+    url = 'https://www.oficialblanc.com.br/' + (canonical or active)
+    og_img = 'https://www.oficialblanc.com.br/' + (og_image or 'images/og-blanc.webp')
+    og_w, og_h = og_size or ('1200', '630')
+    hh = hh.replace('</head>', '<meta property="og:url" content="' + url + '" />\n<meta property="og:image" content="' + og_img + '" />\n<meta property="og:image:width" content="' + og_w + '" />\n<meta property="og:image:height" content="' + og_h + '" />\n<meta name="twitter:card" content="summary_large_image" />\n<link rel="canonical" href="' + url + '" />\n<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />\n<link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png" />\n<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />' + extra_head + '\n</head>', 1)
     if 'ENV_SUPABASE_ANON_KEY' not in hh:
         hh = hh.replace('<meta charset="UTF-8" />', '<meta charset="UTF-8" />\n' + CONFIG, 1)
     hh_header = header
@@ -49,7 +51,7 @@ def page(title, desc, active, body):
         hh_header = hh_header.replace('<a href="' + href + '" class="active">', '<a href="' + href + '">')
         hh_header = hh_header.replace('<a href="' + href + '" aria-current="page">', '<a href="' + href + '">')
     hh_header = hh_header.replace('<a href="' + active + '">', '<a href="' + active + '" class="active" aria-current="page">', 1)
-    return hh + hh_header + body.replace('<main>', '<main id="conteudo">', 1) + '\n</main>\n\n' + footer + script + '</body>\n</html>\n'
+    return hh + '\n<body>\n' + hh_header + body.replace('<main>', '<main id="conteudo">', 1) + '\n</main>\n\n' + footer + script + '</body>\n</html>\n'
 
 arrow = '<svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 check = '<svg class="svg-i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>'
@@ -206,6 +208,46 @@ solucoes_body = '''
 '''
 Path('solucoes.html').write_text(page("Soluções por Ambiente | Blanc'IE", "Soluções Blanc'IE para salas de aula inclusivas, salas sensoriais, áreas externas, quadras, robótica e rotina pedagógica, do projeto à entrega.", 'solucoes.html', solucoes_body))
 
+FAQS = [
+    ("Como funciona o orçamento?",
+     "Cada projeto é orçado sob medida. Depois de entender o espaço, o público e o prazo, preparamos uma proposta com escopo, etapas, prazos e condições descritas com clareza. Em tecnologia e projetos maiores, o primeiro passo pode ser um diagnóstico ou um piloto."),
+    ("Qual é o prazo de entrega e instalação?",
+     "Depende da linha, do volume e da região da instituição. O prazo é definido na proposta, e projetos maiores podem ser implantados por etapas — começando por uma configuração inicial e ampliando depois."),
+    ("O frete e a montagem estão incluídos?",
+     "O frete é calculado conforme o CEP de destino e informado na proposta. Montagem, instalação e capacitação variam conforme a linha e o local, e a proposta detalha exatamente o que está incluso."),
+    ("Vocês atendem instituições públicas e processos de compra?",
+     "Sim. Atendemos prefeituras, secretarias de educação, escolas públicas e privadas, APAEs e outras instituições em todo o Brasil, com especificação técnica para instruir o processo de compra."),
+    ("A proposta e a nota fiscal saem no CNPJ da instituição?",
+     "Sim. O pedido é registrado com os dados da instituição, incluindo o CNPJ, para emissão da proposta e da documentação fiscal."),
+    ("Os produtos têm garantia?",
+     "Sim, conforme o fabricante de cada linha. O Real Touch tem 1 ano de garantia de fábrica e o Colibri oferece 3 anos na aquisição. O prazo de cada item é indicado na proposta."),
+    ("Como funciona o treinamento da equipe?",
+     "Depende da linha. As salas multissensoriais incluem capacitação da equipe em todos os projetos; os kits de robótica Modelix trazem o AVA com videoaulas e certificado, além do treinamento do professor. A proposta descreve o que está incluso."),
+    ("Posso começar com uma solução menor e ampliar depois?",
+     "Sim. Playgrounds modulares podem começar por um módulo e crescer com o tempo, e salas sensoriais e projetos de tecnologia podem ser implantados por etapas. A Blanc planeja a expansão junto com a instituição."),
+    ("Meus dados estão seguros?",
+     "Os dados informados são usados apenas para responder à solicitação e preparar a proposta. Tratamos as informações com confidencialidade e em conformidade com a LGPD."),
+]
+faq_html = (
+    '<section class="section process faq-section" id="duvidas"><div class="wrap">'
+    '<div class="head-row reveal"><div><h2>Dúvidas frequentes antes de pedir</h2></div><p class="lead">Respostas diretas sobre orçamento, prazos, entrega, garantia e suporte.</p></div>'
+    '<div class="faq-grid">'
+    + ''.join('<details class="faq-item reveal"><summary>' + esc(q) + '</summary><div class="faq-answer"><p>' + esc(a) + '</p></div></details>' for q, a in FAQS) +
+    '</div>'
+    '<div class="faq-cta reveal"><p><strong>Prefere conversar direto?</strong> Fale com a nossa equipe pelo WhatsApp e conte o que a instituição precisa.</p>'
+    '<a class="btn btn-outline" href="https://wa.me/5541999347879?text=Ol%C3%A1%21%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20um%20projeto%20para%20minha%20institui%C3%A7%C3%A3o." target="_blank" rel="noopener">Chamar no WhatsApp</a></div>'
+    '</div></section>'
+)
+faq_schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': [
+        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}
+        for q, a in FAQS
+    ],
+}
+faq_schema_tag = '\n<script type="application/ld+json">' + json.dumps(faq_schema, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+
 contato_body = '''
 <main>
 <section class="page-hero"><div class="wrap page-hero-inner"><h1>Vamos conversar sobre o seu projeto?</h1><p class="lead">Preencha o formulário com os detalhes da sua necessidade. Nossa equipe entra em contato para entender o espaço, indicar soluções e preparar uma proposta.</p><div class="crumbs"><a href="index.html">Início</a> / Contato</div></div></section>
@@ -238,7 +280,7 @@ contato_body = '''
 <div class="path-card reveal"><span class="product-index">PÚBLICO</span><h3>Quem vai utilizar</h3><p>Descreva a faixa etária, a quantidade de estudantes e eventuais necessidades de acessibilidade.</p></div>
 <div class="path-card reveal"><span class="product-index">PRAZO</span><h3>Quando precisa estar pronto</h3><p>Compartilhe a data desejada e se a entrega será feita por etapas. Você também pode consultar o catálogo antes.</p></div>
 </div></div></section>
-'''
+''' + faq_html
 # --- Biblioteca de catálogos (PDFs canônicos) ---
 lib_catalogs = [
 
@@ -248,7 +290,7 @@ lib_catalogs = [
 ('Playgrounds e Brinquedos — Freso', 'Playgrounds modulares, casinhas, túneis, balanços e brinquedos recreativos para áreas externas.', 'Catalogo_Blanc_02_Playgrounds_e_Brinquedos.pdf', ['Freso', 'Mini Mundo', 'Dinoplay', 'Gira-Gira'], 'images/catalogos/playgrounds.webp'),
 ('Sala Multissensorial','Sala branca, sala negra, coluna de bolhas, fibras ópticas, piso interativo e formação da equipe.', 'Catalogo_Blanc_-_Sala_Multissensorial_2026..pdf', ['Mundo dos Sentidos', 'Snoezelen', 'Formação com certificado'], 'images/catalogos/sala-sensorial.webp'),
 ('Tecnologia Interativa — Real Touch', 'RT-10 e kits com projetor e notebook: a projeção vira touch sem trocar a infraestrutura.', 'Catalogo_Blanc_06_Tecnologia_Interativa.pdf', ['RT-10', 'Projeção touch', 'Canetas e acessórios'], 'images/catalogos/real-touch.webp'),
-('ClifordX', 'Recursos interativos e de tecnologia educacional para complementar ambientes de aprendizagem.', 'Catalogo_Blanc_ClifordX.pdf', ['ClifordX', 'Tecnologia educacional'], 'images/catalogos/clifordx.webp'),
+('ClifordX', 'Sistemas de gestão, automação do WhatsApp, inteligência artificial, marketing, segurança e produção audiovisual para escolas.', 'Catalogo_Blanc_ClifordX.pdf', ['ClifordX', 'Sistemas e IA', 'WhatsApp e atendimento', 'Marketing e segurança'], 'images/catalogos/clifordx.webp'),
 ('Eco Store','Materiais personalizados: diários, agendas, bolsas, mochilas, necessaires e fantoches.', 'Catalogo_2027_-_EcoStore.pdf', ['Diário do professor', 'Agendas', 'Bolsas e mochilas', 'Fantoches'], 'images/catalogos/ecostore.webp'),
 ('Apoio Pedagógico — Grupo Mozzer', 'Brinquedos educativos em madeira e MDF para brinquedoteca, com linha inclusiva, jogos de tabuleiro, construção, quebra-cabeças e esportes recreativos.', 'Catalogo_Apoio_Pedagogico_Grupo_Mozzer__2_.pdf', ['Grupo Mozzer', 'Linha inclusiva', 'MDF 15 mm', 'Produto certificado INMETRO'], 'images/catalogos/mozzer.webp'),
 ('Pisos Modulares — Sport Bras', 'Indoor, Outdoor e piso para playground com absorção de impacto, travas antifurto e montagem ágil em 48 horas.', 'Catalogo_Blanc_Pisos_Modulares_2026.pdf', ['Sport Bras', 'Indoor Premium', 'Outdoor Premium', 'Antiderrapante'], 'images/catalogos/pisos.webp'),
@@ -256,7 +298,7 @@ lib_catalogs = [
 ]
 
 extra_script = ''
-contato_html = page("Contato e Orçamento | Blanc'IE", "Solicite um orçamento à Blanc Inovações Educacionais para mobiliário escolar, salas sensoriais, tecnologia assistiva e projetos completos em todo o Brasil.", 'contato.html', contato_body)
+contato_html = page("Contato e Orçamento | Blanc'IE", "Solicite um orçamento à Blanc Inovações Educacionais para mobiliário escolar, salas sensoriais, tecnologia assistiva e projetos completos em todo o Brasil.", 'contato.html', contato_body, extra_head=faq_schema_tag)
 FORM_TAGS = '<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="quote-form.js"></script>'
 contato_html = contato_html.replace('<script>\n  const menuBtn', FORM_TAGS + '<script>\n  const menuBtn')
 Path('contato.html').write_text(contato_html)
@@ -328,22 +370,52 @@ for gallery_key, gallery_file in (
     if gallery_path.exists():
         gallery_manifests[gallery_key] = json.loads(gallery_path.read_text())
 
+def info_key(value):
+    text = unicodedata.normalize('NFD', str(value))
+    text = ''.join(ch for ch in text if unicodedata.category(ch) != 'Mn')
+    return ' '.join(text.split()).casefold()
+
+product_info_raw = json.loads(Path('.references/product-info.json').read_text())
+product_info = {}
+for _cat, _entry in product_info_raw.items():
+    product_info[_cat] = {
+        'groups': dict(_entry.get('_groups') or {}),
+        'items': {info_key(_k): _v for _k, _v in (_entry.get('items') or {}).items()},
+    }
+
+def product_info_json(keys=None):
+    subset = {k: product_info[k] for k in (keys or product_info.keys()) if k in product_info}
+    return json.dumps(subset, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
 PG_LIGHTBOX = (
     '<div class="pg-lightbox" data-pg-lightbox hidden>'
     '<div class="pg-lightbox__backdrop" data-pg-close></div>'
-    '<figure class="pg-lightbox__figure" role="dialog" aria-modal="true" aria-label="Foto ampliada do produto">'
+    '<figure class="pg-lightbox__figure" role="dialog" aria-modal="true" aria-label="Ficha do produto">'
     '<button class="pg-lightbox__close" type="button" data-pg-close aria-label="Fechar">&#215;</button>'
+    '<div class="pg-lightbox__layout">'
+    '<div class="pg-lightbox__visual">'
     '<div class="pg-lightbox__media"><img data-pg-lb-img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" /></div>'
     '<button class="pg-lightbox__nav pg-lightbox__nav--prev" type="button" data-pg-prev aria-label="Modelo anterior">&#8249;</button>'
     '<button class="pg-lightbox__nav pg-lightbox__nav--next" type="button" data-pg-next aria-label="Próximo modelo">&#8250;</button>'
-    '<figcaption><span class="pg-lightbox__group" data-pg-lb-group></span>'
+    '</div>'
+    '<div class="pg-lightbox__info">'
+    '<div class="pg-lightbox__top"><span class="pg-lightbox__group" data-pg-lb-group></span><span class="pg-lightbox__count" data-pg-lb-count></span></div>'
     '<strong class="pg-lightbox__name" data-pg-lb-name></strong>'
-    '<span class="pg-lightbox__count" data-pg-lb-count></span></figcaption>'
+    '<span class="pg-lightbox__tag" data-pg-lb-tag hidden></span>'
+    '<p class="pg-lightbox__desc" data-pg-lb-desc></p>'
+    '<div class="pg-lightbox__app" data-pg-lb-appwrap hidden><span class="pg-lightbox__label">Ideal para</span><p data-pg-lb-app></p></div>'
+    '<dl class="pg-lightbox__specs" data-pg-lb-specs hidden></dl>'
+    '<div class="pg-lightbox__actions">'
+    '<a class="btn btn-primary" data-pg-lb-quote href="contato.html">Solicitar orçamento</a>'
+    '<a class="btn btn-outline" data-pg-lb-wa href="https://wa.me/5541999347879" target="_blank" rel="noopener">Falar no WhatsApp</a>'
+    '</div>'
+    '<p class="pg-lightbox__fine">Valores, prazos e especificações são confirmados no orçamento.</p>'
+    '</div>'
+    '</div>'
     '</figure></div>'
 )
 
-
-def build_gallery_html(manifest, prefix, aria_label, wide=False, photo=False, show_tabs=True):
+def build_gallery_html(manifest, prefix, aria_label, wide=False, photo=False, show_tabs=True, catalog_title='', headline=''):
     tabs = []
     panels = []
     total = 0
@@ -354,6 +426,7 @@ def build_gallery_html(manifest, prefix, aria_label, wide=False, photo=False, sh
             for item in group['items']:
                 merged_item = dict(item)
                 merged_item['_group'] = group['name']
+                merged_item['_group_key'] = group['key']
                 merged.append(merged_item)
         groups = [{'key': 'todos', 'name': 'Todos', 'items': merged}]
     for index, group in enumerate(groups):
@@ -372,7 +445,8 @@ def build_gallery_html(manifest, prefix, aria_label, wide=False, photo=False, sh
             cards.append(
                 '<button class="pg-card" type="button" data-pg-open'
                 ' data-name="' + esc(item['name']) + '" data-img="' + item['img'] + '"'
-                ' data-group="' + esc(item.get('_group') or name) + '">'
+                ' data-group="' + esc(item.get('_group') or name) + '"'
+                ' data-gkey="' + esc(item.get('_group_key') or key) + '">'
                 '<span class="pg-card__media"' + (' style="--pg-bg:url(\'' + item['img'] + '\')"' if photo and not item.get('plain') else '') + '><img src="' + item['img'] + '" alt="' + esc(item['name'])
                 + '" loading="lazy" width="' + str(item.get('w', 640)) + '" height="' + str(item.get('h', 600)) + '" /></span>'
                 '<span class="pg-card__name">' + esc(item['name']) + '</span></button>')
@@ -385,9 +459,10 @@ def build_gallery_html(manifest, prefix, aria_label, wide=False, photo=False, sh
     multiple_groups = len(groups) > 1
     compact = ' pg-gallery--compact' if (not multiple_groups and total <= 3) else ''
     tabs_html = ('<div class="pg-tabs" role="tablist" aria-label="' + esc(aria_label) + '">' + ''.join(tabs) + '</div>') if multiple_groups else ''
-    hint = ('Escolha uma categoria e toque em um modelo para ver a foto ampliada.'
-            if multiple_groups else 'Toque em uma foto para ver a imagem ampliada.')
-    html = ('<div class="pg-gallery' + (' pg-gallery--wide' if wide else '') + compact + (' pg-gallery--photo' if photo else '') + '" data-pg-gallery>'
+    hint = ('Escolha uma categoria e toque em um modelo para ver a ficha completa.'
+            if multiple_groups else 'Toque em uma foto para ver a ficha completa.')
+    html = ('<div class="pg-gallery' + (' pg-gallery--wide' if wide else '') + compact + (' pg-gallery--photo' if photo else '') + '" data-pg-gallery'
+            ' data-pg-cat="' + esc(prefix) + '" data-pg-title="' + esc(catalog_title) + '" data-pg-headline="' + esc(headline) + '">'
             + tabs_html
             + '<p class="pg-hint">' + hint + '</p>'
             '<div class="pg-panels">' + ''.join(panels) + '</div></div>')
@@ -421,6 +496,15 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     for section in sections:
         terms.append(section.get('name', ''))
         terms.extend(str(i) for i in section.get('items', []) if '@' not in str(i))
+    gallery_manifest = gallery_manifests.get(key)
+    if gallery_manifest:
+        for group in gallery_manifest['groups']:
+            terms.append(group['name'])
+            terms.extend(item['name'] for item in group['items'])
+        info_items = (product_info.get(key) or {}).get('items') or {}
+        for entry in info_items.values():
+            if entry.get('tag'):
+                terms.append(entry['tag'])
     preview_keys = {norm(p) for p in previews[:3]}
     card_tags = [t for t in tags if norm(t) not in preview_keys]
     card_chips = ('<div class="chip-row">' + ' '.join('<span class="chip">' + esc(t) + '</span>' for t in card_tags[:3]) + '</div>') if card_tags else ''
@@ -431,7 +515,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
         '<span class="showcase-photo"><img src="' + catalog_photos[key] + '" alt="Aplicação da linha ' + esc(title) + '" loading="lazy" width="' + photo_w + '" height="' + photo_h + '" /></span>'
         '<span class="showcase-family">' + esc(family) + '</span></button>'
         '<div class="showcase-body"><span class="product-index">CATÁLOGO COMERCIAL</span>'
-        '<h2 class="showcase-title">' + esc(title) + '</h2>'
+        '<h2 class="showcase-title"><a href="catalogo-' + key + '.html">' + esc(title) + '</a></h2>'
         '<p class="showcase-desc">' + esc(data.get('headline') or desc) + '</p>'
         '<ul class="showcase-highlights">' + ''.join('<li>' + esc(item) + '</li>' for item in previews[:3]) + '</ul>'
         + card_chips +
@@ -440,6 +524,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
         '</div></article>')
 
 detail_parts = []
+catalog_pages = []
 for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     key = catalog_keys[index]
     data = catalog_data.get(key, {})
@@ -479,13 +564,15 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
              'pisos': 'Categorias de pisos modulares',
              'robotica': 'Categorias de robótica educacional',
              'clifordx': 'Soluções de tecnologia para escolas'}[key],
-            wide=(key in ('mobiliario', 'pisos')), photo=(key in ('real-touch', 'pisos')), show_tabs=(key != 'real-touch'))
+            wide=(key in ('mobiliario', 'pisos')), photo=(key in ('real-touch', 'pisos')), show_tabs=(key != 'real-touch'),
+            catalog_title=title, headline=data.get('headline') or desc)
     metrics_groups = len(gallery_manifest['groups']) if gallery_html else len(section_parts)
     metrics_items = gallery_total if gallery_html else total_items
     note_text = "A relação abaixo é um recorte do conteúdo original. A equipe Blanc'IE envia o catálogo completo e especifica os itens conforme o seu projeto."
     body_sections = gallery_html if gallery_html else '<div class="detail-sections">' + ''.join(section_parts) + '</div>'
     actions_html = ('<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento ' + arrow + '</a>'
-                    '<button class="product-link" type="button" data-close>Voltar aos catálogos</button></div>')
+                    '<button class="product-link" type="button" data-close>Voltar aos catálogos</button>'
+                    '<a class="product-link" href="catalogo-' + key + '.html">Abrir página do catálogo</a></div>')
     if gallery_html:
         hero_html = ('<div class="detail-hero detail-hero--solo"><div class="detail-body">'
                      '<h2>' + esc(title) + '</h2>'
@@ -509,6 +596,14 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
         '<div class="crumbs"><a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div>'
         + hero_html + body_sections + foot_html +
         '</div></section>')
+    catalog_pages.append({
+        'key': key, 'title': title, 'desc': desc, 'tags': tags, 'cover': cover,
+        'headline': data.get('headline') or desc, 'family': catalog_families[index],
+        'data': data, 'body_sections': body_sections, 'foot_html': foot_html, 'has_gallery': bool(gallery_html),
+        'metrics_groups': metrics_groups, 'metrics_items': metrics_items, 'note_text': note_text,
+        'photo': detail_photos.get(key, catalog_photos[key]), 'photo_alt': detail_alts.get(key) or ('Aplicação da linha ' + title),
+        'photo_size': detail_sizes.get(key, ('1600', '1200')),
+    })
 
 showcase_css = """
   .catalog-hero { background: var(--black); color: #fff; border-bottom: 1px solid rgba(255,255,255,.12); overflow: hidden; }
@@ -628,30 +723,51 @@ showcase_css = """
   .pg-card__name { display: block; padding: .72rem .8rem .82rem; font-size: .8rem; font-weight: 700; line-height: 1.35; color: var(--ink); }
   .pg-lightbox { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: clamp(.75rem, 3vw, 2rem); }
   .pg-lightbox[hidden] { display: none; }
+  .pg-lightbox [hidden] { display: none !important; }
   .pg-lightbox__backdrop { position: absolute; inset: 0; background: rgba(10,10,12,.86); }
-  .pg-lightbox__figure { position: relative; z-index: 1; width: min(660px, 100%); max-height: calc(100vh - 1.5rem); display: flex; flex-direction: column; margin: 0; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.5); }
-  .pg-lightbox__media { flex: 1; min-height: 0; display: grid; place-items: center; background: #fff; padding: clamp(.8rem, 2.4vw, 1.5rem); }
-  .pg-lightbox__media img { max-width: 100%; max-height: min(60vh, 480px); object-fit: contain; }
-  .pg-lightbox figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .7rem; padding: 1rem 1.35rem 1.2rem; border-top: 1px solid var(--border-soft); }
-  .pg-lightbox__group { width: 100%; font-size: .68rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; color: var(--laranja-texto); }
-  .pg-lightbox__name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.22rem; letter-spacing: -.02em; }
-  .pg-lightbox__count { margin-left: auto; font-size: .78rem; color: var(--muted); }
+  .pg-lightbox__figure { position: relative; z-index: 1; width: min(1040px, 100%); max-height: calc(100vh - 1.5rem); margin: 0; background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.5); display: flex; }
+  .pg-lightbox__layout { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); width: 100%; max-height: calc(100vh - 1.5rem); min-height: 0; }
+  .pg-lightbox__visual { position: relative; display: grid; place-items: center; background: var(--soft); border-right: 1px solid var(--border-soft); padding: clamp(1rem, 2.6vw, 2rem); min-height: 0; min-width: 0; }
+  .pg-lightbox__media { display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; }
+  .pg-lightbox__media img { max-width: 100%; max-height: min(70vh, 560px); width: auto; height: auto; object-fit: contain; border-radius: 10px; }
+  .pg-lightbox__info { padding: clamp(1.3rem, 2.6vw, 2.1rem); overflow-y: auto; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; }
+  .pg-lightbox__top { display: flex; align-items: center; gap: .8rem; width: 100%; padding-right: 2.4rem; }
+  .pg-lightbox__group { font-size: .68rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; color: var(--laranja-texto); }
+  .pg-lightbox__count { margin-left: auto; font-size: .78rem; color: var(--muted); white-space: nowrap; }
+  .pg-lightbox__name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.18; letter-spacing: -.025em; }
+  .pg-lightbox__tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .02em; color: var(--laranja-texto); background: var(--surface-tint, #FFF3E8); border: 1px solid rgba(232,96,12,.22); border-radius: 999px; padding: .28rem .7rem; }
+  .pg-lightbox__desc { font-size: .9rem; line-height: 1.65; color: var(--muted-strong); margin: .15rem 0 0; }
+  .pg-lightbox__app { width: 100%; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: .8rem .95rem; }
+  .pg-lightbox__label { display: block; font-size: .66rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; color: var(--laranja-texto); margin-bottom: .3rem; }
+  .pg-lightbox__app p { font-size: .84rem; line-height: 1.55; color: var(--ink); margin: 0; }
+  .pg-lightbox__specs { display: grid; grid-template-columns: auto 1fr; gap: .45rem .9rem; width: 100%; margin: .1rem 0 0; padding: .85rem 0 0; border-top: 1px solid var(--border-soft); }
+  .pg-lightbox__specs dt { font-size: .74rem; font-weight: 750; color: var(--muted-strong); }
+  .pg-lightbox__specs dd { font-size: .8rem; line-height: 1.45; color: var(--ink); margin: 0; }
+  .pg-lightbox__actions { display: flex; flex-wrap: wrap; gap: .55rem; width: 100%; margin-top: .35rem; }
+  .pg-lightbox__actions .btn { font-size: .8rem; padding: .7rem 1.05rem; }
+  .pg-lightbox__fine { font-size: .72rem; line-height: 1.5; color: var(--muted); margin: 0; }
   .pg-lightbox__close { position: absolute; top: .7rem; right: .7rem; z-index: 4; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(10,10,10,.1); background: #fff; color: var(--ink); font-size: 1.5rem; font-weight: 700; line-height: 1; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.28); transition: background .2s, color .2s; }
   .pg-lightbox__close:hover, .pg-lightbox__close:focus-visible { background: var(--laranja-texto); color: #fff; border-color: transparent; }
-  .pg-lightbox__nav { position: absolute; top: 42%; z-index: 3; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.94); color: var(--ink); font-size: 1.7rem; line-height: 1; display: grid; place-items: center; cursor: pointer; box-shadow: 0 10px 22px rgba(0,0,0,.18); transition: background .2s, color .2s; }
+  .pg-lightbox__nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.94); color: var(--ink); font-size: 1.7rem; line-height: 1; display: grid; place-items: center; cursor: pointer; box-shadow: 0 10px 22px rgba(0,0,0,.18); transition: background .2s, color .2s; }
   .pg-lightbox__nav:hover { background: var(--laranja-texto); color: #fff; }
   .pg-lightbox__nav--prev { left: .7rem; }
   .pg-lightbox__nav--next { right: .7rem; }
+  @media (max-width: 860px) {
+    .pg-lightbox { padding: .5rem; }
+    .pg-lightbox__figure { border-radius: 16px; max-height: calc(100dvh - 1rem); overflow-y: auto; display: block; }
+    .pg-lightbox__layout { grid-template-columns: 1fr; max-height: none; }
+    .pg-lightbox__visual { border-right: 0; border-bottom: 1px solid var(--border-soft); padding: .9rem; min-height: 220px; }
+    .pg-lightbox__media img { max-height: 40vh; }
+    .pg-lightbox__info { overflow: visible; padding: 1.05rem 1.1rem 1.3rem; }
+    .pg-lightbox__top { padding-right: 0; }
+    .pg-lightbox__nav { width: 36px; height: 36px; font-size: 1.4rem; }
+  }
   @media (max-width: 1100px) { .pg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
     .pg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
     .pg-tab { font-size: .82rem; padding: .62rem .85rem; }
     .pg-card__name { font-size: .76rem; padding: .62rem .65rem .7rem; }
-    .pg-lightbox__figure { border-radius: 16px; }
-    .pg-lightbox__media img { max-height: 50vh; }
-    .pg-lightbox figcaption { padding: .85rem 1.1rem 1rem; }
-    .pg-lightbox__name { font-size: 1.05rem; }
-    .pg-lightbox__nav { width: 36px; height: 36px; font-size: 1.4rem; top: 38%; }
+    .pg-lightbox__name { font-size: 1.2rem; }
   }
   .site-header a:focus-visible, .site-header button:focus-visible, .btn:focus-visible, .product-card:focus-visible, .showcase-visual:focus-visible, .showcase-aside button:focus-visible, .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid rgba(255,200,69,.55); outline-offset: 3px; }
   @media (max-width: 960px) {
@@ -775,101 +891,119 @@ lib_script = """
     if (closer) { event.preventDefault(); closeCatalog(); }
   });
   (function() {
-    const lightbox = document.querySelector('[data-pg-lightbox]');
-    const galleries = Array.from(document.querySelectorAll('[data-pg-gallery]'));
-    if (!galleries.length || !lightbox) return;
-    const lbImg = lightbox.querySelector('[data-pg-lb-img]');
-    const lbName = lightbox.querySelector('[data-pg-lb-name]');
-    const lbGroup = lightbox.querySelector('[data-pg-lb-group]');
-    const lbCount = lightbox.querySelector('[data-pg-lb-count]');
-    let currentCards = [];
-    let currentIndex = 0;
-    let lastFocus = null;
-
-    galleries.forEach(function(gallery) {
-      const tabs = Array.from(gallery.querySelectorAll('[data-pg-tab]'));
-      const panels = Array.from(gallery.querySelectorAll('[data-pg-panel]'));
-
-      function activateTab(key, focusTab) {
-        tabs.forEach(function(tab) {
-          const on = tab.dataset.pgTab === key;
-          tab.classList.toggle('is-active', on);
-          tab.setAttribute('aria-selected', String(on));
-          tab.tabIndex = on ? 0 : -1;
-          if (on && focusTab) tab.focus();
+    const params = new URLSearchParams(window.location.search);
+    const catalogParam = params.get('catalogo');
+    const itemParam = params.get('item');
+    if (!catalogParam && !itemParam) return;
+    let key = catalogParam;
+    if (!key || !document.querySelector('[data-detail="' + key + '"]')) {
+      key = null;
+      if (itemParam) {
+        const target = normalizeText(itemParam);
+        const card = Array.from(document.querySelectorAll('[data-pg-open]')).find(function(c) {
+          const name = normalizeText(c.dataset.name);
+          return name === target || name.indexOf(target) !== -1;
         });
-        panels.forEach(function(panel) { panel.classList.toggle('is-active', panel.dataset.pgPanel === key); });
+        const view = card ? card.closest('[data-detail]') : null;
+        key = view ? view.dataset.detail : null;
       }
-
-      tabs.forEach(function(tab, index) {
-        tab.addEventListener('click', function() { activateTab(tab.dataset.pgTab, false); });
-        tab.addEventListener('keydown', function(event) {
-          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-          event.preventDefault();
-          const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-          activateTab(tabs[next].dataset.pgTab, true);
-        });
-        tab.tabIndex = tab.classList.contains('is-active') ? 0 : -1;
-      });
-    });
-
-    function refreshCards(card) {
-      const panel = card.closest('[data-pg-gallery]').querySelector('.pg-panel.is-active');
-      currentCards = Array.from(panel.querySelectorAll('[data-pg-open]'));
     }
-
-    function render() {
-      const card = currentCards[currentIndex];
-      if (!card) return;
-      lbImg.src = card.dataset.img;
-      lbImg.alt = card.dataset.name;
-      lbName.textContent = card.dataset.name;
-      lbGroup.textContent = card.dataset.group;
-      lbCount.textContent = (currentIndex + 1) + ' / ' + currentCards.length;
-    }
-
-    function openLightbox(card) {
-      refreshCards(card);
-      currentIndex = currentCards.indexOf(card);
-      lastFocus = card;
-      render();
-      lightbox.hidden = false;
-      document.documentElement.style.overflow = 'hidden';
-      lightbox.querySelector('.pg-lightbox__close').focus();
-    }
-
-    function closeLightbox() {
-      lightbox.hidden = true;
-      document.documentElement.style.overflow = '';
-      if (lastFocus) lastFocus.focus();
-    }
-
-    function step(dir) {
-      if (!currentCards.length) return;
-      currentIndex = (currentIndex + dir + currentCards.length) % currentCards.length;
-      render();
-    }
-
-    document.addEventListener('click', function(event) {
-      const card = event.target.closest('[data-pg-open]');
-      if (card) { event.preventDefault(); openLightbox(card); return; }
-      const action = event.target.closest('[data-pg-close], [data-pg-prev], [data-pg-next]');
-      if (!action) return;
-      event.preventDefault();
-      if (action.hasAttribute('data-pg-close')) { closeLightbox(); return; }
-      step(action.hasAttribute('data-pg-next') ? 1 : -1);
-    });
-
-    document.addEventListener('keydown', function(event) {
-      if (lightbox.hidden) return;
-      if (event.key === 'Escape') { event.preventDefault(); closeLightbox(); }
-      else if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
-      else if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
-    });
+    if (!key) return;
+    showDetail(key);
+    history.replaceState(null, '', '#catalogo-' + key);
+    window.setTimeout(function() {
+      if (itemParam && window.blancOpenProduct) window.blancOpenProduct(key, itemParam);
+      const section = document.querySelector('[data-detail="' + key + '"]');
+      if (!section) return;
+      if (itemParam) {
+        const gallery = section.querySelector('.pg-gallery');
+        if (gallery) { gallery.scrollIntoView({ block: 'start', behavior: 'auto' }); return; }
+      }
+      section.scrollIntoView({ block: 'start', behavior: 'auto' });
+    }, 60);
   })();
 </script>
 """
+lib_script = ("\n<script>window.BLANC_PRODUCT_INFO = " + product_info_json() + ";</script>\n"
+              "<script src=\"product-gallery.js\"></script>\n" + lib_script)
 lib_html = lib_html.replace('<script>\n  const menuBtn', lib_script + '<script>\n  const menuBtn', 1)
 Path('catalogos.html').write_text(lib_html)
+
+# --- Páginas próprias de cada catálogo (URLs indexáveis + OG por catálogo) ---
+for item in catalog_pages:
+    key = item['key']
+    title = item['title']
+    headline = item['headline']
+    section_html = (
+        '<div class="head-row reveal"><div><h2>' + esc(title) + '</h2><p class="lead">' + esc(headline) + '</p></div>'
+        '<a class="btn btn-primary" href="contato.html?catalogo=' + quote(title, safe='') + '">Solicitar orçamento ' + arrow + '</a></div>'
+        '<div class="chip-row" style="margin-top:1rem">' + ' '.join('<span class="chip">' + esc(t) + '</span>' for t in item['tags']) + '</div>'
+        + item['body_sections'] + item['foot_html'])
+    if not item['has_gallery']:
+        section_html = (
+            '<div class="detail-hero" style="margin-top:1.8rem"><div class="detail-cover"><img src="' + item['photo'] + '" alt="' + esc(item['photo_alt']) + '" width="' + item['photo_size'][0] + '" height="' + item['photo_size'][1] + '" /></div>'
+            '<div class="detail-body"><h2>' + esc(title) + '</h2><p>' + esc(headline) + '</p>'
+            '<div class="detail-metrics"><div><strong>' + str(item['metrics_groups']) + '</strong><span>grupos de solução</span></div><div><strong>' + str(item['metrics_items']) + '</strong><span>itens catalogados</span></div><div><strong>' + esc(item['family']) + '</strong><span>família principal</span></div></div>'
+            '<div class="chip-row">' + ' '.join('<span class="chip">' + esc(t) + '</span>' for t in item['tags']) + '</div>'
+            '<div class="detail-actions"><a class="btn btn-primary" href="contato.html?catalogo=' + quote(title, safe='') + '">Solicitar orçamento ' + arrow + '</a></div></div></div>'
+            + item['body_sections'] + item['foot_html'])
+    schema = {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        'name': title,
+        'description': item['desc'],
+        'url': 'https://www.oficialblanc.com.br/catalogo-' + key + '.html',
+        'isPartOf': {'@type': 'WebSite', 'name': "Blanc'IE", 'url': 'https://www.oficialblanc.com.br/'},
+        'about': {'@type': 'Thing', 'name': title},
+    }
+    if item['data'].get('sections'):
+        names = []
+        for section in item['data']['sections']:
+            label = str(section.get('name', '')).strip()
+            if label and 'orçamento' not in label.casefold() and label not in names:
+                names.append(label)
+        if names:
+            schema['hasPart'] = [{'@type': 'WebPageElement', 'name': n} for n in names[:12]]
+    page_body = (
+        '<main>'
+        '<section class="page-hero"><div class="wrap page-hero-inner">'
+        '<div class="crumbs" style="margin-top:0"><a href="index.html">Início</a> / <a href="catalogos.html">Catálogos</a> / ' + esc(title) + '</div>'
+        '<h1>' + esc(title) + '</h1><p class="lead">' + esc(headline) + '</p>'
+        '<div class="detail-actions" style="margin-top:1.5rem"><a class="btn btn-primary" href="contato.html?catalogo=' + quote(title, safe='') + '">Solicitar orçamento ' + arrow + '</a>'
+        '<a class="btn btn-outline" href="catalogos.html">Ver todos os catálogos</a></div>'
+        '</div></section>'
+        '<section class="section"><div class="wrap">' + section_html +
+        '<div class="detail-foot"><p><strong>Quer o catálogo completo?</strong> A equipe Blanc\'IE envia a publicação e especifica os itens conforme o seu projeto.</p>'
+        '<div class="detail-actions"><a class="btn btn-primary" href="contato.html?catalogo=' + quote(title, safe='') + '">Solicitar orçamento</a>'
+        '<a class="btn btn-outline" href="catalogos.html">Voltar aos catálogos</a></div></div>'
+        '</div></section>'
+        + PG_LIGHTBOX +
+        '<section class="cta-band"><div class="wrap cta-inner"><div><h2>Vamos especificar o seu projeto?</h2><p>Conte o que a instituição precisa. A Blanc\'IE cruza as linhas certas e prepara uma proposta consultiva.</p></div>'
+        '<a class="btn btn-light" href="contato.html">Falar com a Blanc\'IE ' + arrow + '</a></div></section>'
+    )
+    extra_head = ('\n<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False).replace('</', '<\\/') + '</script>')
+    page_title = title + " | Catálogo Blanc'IE"
+    desc_meta = (headline if len(headline) < 150 else item['desc'])
+    desc_meta = desc_meta.replace('"', "'")
+    cat_html = page(page_title, desc_meta, 'catalogos.html', page_body,
+                    og_image=item['photo'], og_size=item['photo_size'], extra_head=extra_head,
+                    canonical='catalogo-' + key + '.html')
+    cat_html = cat_html.replace(extra, '\n' + showcase_css + '\n' + extra, 1)
+    data_script = ('<script>window.BLANC_PRODUCT_INFO = ' + product_info_json([key]) + ';</script>\n'
+                   '<script src="product-gallery.js"></script>\n')
+    cat_html = cat_html.replace('<script>\n  const menuBtn', data_script + '<script>\n  const menuBtn', 1)
+    Path('catalogo-' + key + '.html').write_text(cat_html)
+
+# --- Índice de produtos para a busca global ---
+search_entries = []
+for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
+    key = catalog_keys[index]
+    manifest = gallery_manifests.get(key)
+    if not manifest:
+        continue
+    for group in manifest['groups']:
+        for entry in group['items']:
+            search_entries.append({'n': entry['name'], 'c': key, 't': title, 'g': group['name'], 'i': entry['img']})
+Path('product-index.js').write_text('window.BLANC_PRODUCTS = ' + json.dumps(search_entries, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n')
 
 print('pages written')
