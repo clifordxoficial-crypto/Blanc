@@ -269,6 +269,7 @@ contato_body = '''
 <div class="field"><label for="interesse">O que você precisa? *</label><select id="interesse" name="interesse" required><option value="">Selecione uma opção</option><option>Mobiliário escolar, corporativo e inclusivo</option><option>Sala sensorial Snoezelen</option><option>Tecnologia assistiva e comunicação alternativa</option><option>Playgrounds e áreas externas</option><option>Materiais e recursos pedagógicos</option><option>Pisos esportivos e emborrachados</option><option>Brinquedos pedagógicos e robótica</option><option>Real Touch</option><option>Projeto completo / múltiplas linhas</option><option>Catálogo específico / produto identificado</option></select><span class="field-error" id="erro-interesse" role="alert">Selecione uma opção.</span></div>
 <div class="field"><label for="mensagem">Conte mais sobre o projeto *</label><textarea id="mensagem" name="mensagem" placeholder="Quantidade de alunos, tamanho do espaço, prazo e demais informações..." required></textarea><span class="field-error" id="erro-mensagem" role="alert">Descreva um pouco sobre o projeto.</span></div>
 <button class="btn btn-primary" type="submit">Enviar solicitação ''' + arrow + '''</button>
+<p class="qq-note" style="margin-top:.9rem">Ao enviar, você concorda com o uso dos seus dados para atendimento, conforme a <a href="privacidade.html">Política de Privacidade</a>.</p>
 
 </form>
 <div class="form-success" id="formSuccess" role="status" aria-live="polite"><strong>Solicitação registrada!</strong><br />Obrigado pelo contato. Nossa equipe retornará em breve para conversar sobre o seu projeto.</div>
@@ -302,6 +303,53 @@ contato_html = page("Contato e Orçamento | Blanc'IE", "Solicite um orçamento �
 FORM_TAGS = '<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="quote-form.js"></script>'
 contato_html = contato_html.replace('<script>\n  const menuBtn', FORM_TAGS + '<script>\n  const menuBtn')
 Path('contato.html').write_text(contato_html)
+
+privacidade_body = '''
+<main>
+<section class="page-hero"><div class="wrap page-hero-inner"><h1>Política de Privacidade</h1><p class="lead">Como a Blanc Inovações Educacionais trata os dados pessoais informados nos formulários e canais de atendimento do site, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p><div class="crumbs"><a href="index.html">Início</a> / Política de Privacidade</div></div></section>
+<section class="section"><div class="wrap"><div class="legal-doc reveal">
+<p class="legal-meta">Última atualização: dezembro de 2026.</p>
+<h2>1. Quem é o responsável pelos dados</h2>
+<p>A Blanc Inovações Educacionais (Blanc'IE) é a controladora dos dados pessoais tratados neste site. Para dúvidas ou solicitações relacionadas à privacidade, fale com a nossa equipe pelo <a href="contato.html">formulário de contato</a> ou pelo WhatsApp (41) 99934-7879.</p>
+<h2>2. Quais dados coletamos</h2>
+<p>O site não exige cadastro nem possui área logada. Coletamos apenas os dados que você informa voluntariamente nos formulários de orçamento e contato:</p>
+<ul>
+<li>nome completo;</li>
+<li>instituição e, no formulário completo, CNPJ;</li>
+<li>e-mail e telefone;</li>
+<li>linha de interesse, descrição do projeto e, quando aplicável, o catálogo ou produto de interesse.</li>
+</ul>
+<p>Quando você escolhe enviar o pedido pelo WhatsApp, a mensagem pronta é aberta no seu próprio aplicativo e o envio só acontece com a sua confirmação.</p>
+<h2>3. Para que usamos os dados</h2>
+<p>Os dados são utilizados para responder à sua solicitação, esclarecer dúvidas, elaborar propostas e dar continuidade ao atendimento. O tratamento se apoia no seu consentimento e em procedimentos preliminares à contratação (art. 7º, incisos I e V, da LGPD). Não usamos os dados para publicidade sem a sua autorização.</p>
+<h2>4. Com quem compartilhamos</h2>
+<p>Os dados são acessados apenas pela equipe da Blanc'IE envolvida no atendimento e por prestadores de infraestrutura que hospedam o site e mantêm os pedidos armazenados com segurança. Não vendemos nem cedemos dados pessoais a terceiros. Ao optar pelo WhatsApp, o tráfego da mensagem ocorre no aplicativo WhatsApp, sujeito às políticas do próprio serviço.</p>
+<h2>5. Por quanto tempo guardamos</h2>
+<p>Os pedidos são mantidos pelo tempo necessário ao atendimento e ao cumprimento de obrigações legais ou regulatórias. Encerrado esse período, os dados são eliminados ou anonimizados.</p>
+<h2>6. Seus direitos</h2>
+<p>Nos termos do art. 18 da LGPD, você pode solicitar a qualquer momento:</p>
+<ul>
+<li>confirmação da existência de tratamento dos seus dados;</li>
+<li>acesso aos dados que mantemos sobre você;</li>
+<li>correção de dados incompletos, inexatos ou desatualizados;</li>
+<li>anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade com a lei;</li>
+<li>portabilidade dos dados, observados os segredos comercial e industrial;</li>
+<li>eliminação dos dados tratados com base no consentimento;</li>
+<li>informação sobre as entidades com as quais os dados foram compartilhados;</li>
+<li>revogação do consentimento.</li>
+</ul>
+<p>Para exercer seus direitos, use o <a href="contato.html">formulário de contato</a> ou o WhatsApp (41) 99934-7879. Responderemos no menor prazo possível.</p>
+<h2>7. Segurança</h2>
+<p>Adotamos medidas técnicas e administrativas razoáveis para proteger os dados contra acessos não autorizados, perda, alteração ou destruição. O acesso às informações é restrito às pessoas que precisam delas para atender a sua solicitação.</p>
+<h2>8. Crianças e adolescentes</h2>
+<p>Os formulários do site são direcionados a responsáveis e instituições de ensino. Caso dados de crianças ou adolescentes sejam enviados por seus responsáveis, serão tratados apenas para o atendimento solicitado.</p>
+<h2>9. Alterações desta política</h2>
+<p>Esta política pode ser atualizada para refletir mudanças no site ou na legislação. A versão vigente estará sempre nesta página, com a data da última atualização.</p>
+<p style="margin-top:2rem"><a class="btn btn-primary" href="contato.html">Falar com a Blanc'IE ''' + arrow + '''</a></p>
+</div></div></section>
+</main>
+'''
+Path('privacidade.html').write_text(page("Política de Privacidade | Blanc'IE", "Saiba como a Blanc Inovações Educacionais coleta, usa e protege os dados pessoais informados nos formulários do site, conforme a LGPD.", 'privacidade.html', privacidade_body))
 
 catalog_keys = ['mobiliario', 'ecoclean', 'colibri', 'playgrounds', 'sala-sensorial', 'real-touch', 'clifordx', 'ecostore', 'mozzer', 'pisos', 'robotica']
 catalog_families = ['Mobiliário', 'Conservação', 'Inclusão', 'Recreação', 'Inclusão', 'Tecnologia', 'Tecnologia', 'Papelaria', 'Pedagogia', 'Esporte', 'Robótica']
@@ -1059,6 +1107,7 @@ sitemap_pages = [
     ('solucoes.html', '0.8', 'monthly'),
     ('sobre.html', '0.7', 'monthly'),
     ('contato.html', '0.8', 'monthly'),
+    ('privacidade.html', '0.3', 'yearly'),
 ]
 for key in catalog_keys:
     sitemap_pages.append(('catalogo-' + key + '.html', '0.8', 'monthly'))

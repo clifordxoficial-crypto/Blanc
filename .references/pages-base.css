@@ -149,3 +149,13 @@
   .faq-cta p { margin: 0; font-size: .9rem; color: var(--muted-strong); max-width: 620px; line-height: 1.55; }
   @media (max-width: 760px) { .faq-grid { grid-template-columns: 1fr; } }
   @media (max-width: 480px) { .faq-item summary { padding: .95rem 2.4rem .95rem 0; font-size: .93rem; } .faq-cta { padding: 1.05rem 1.1rem; } .faq-cta .btn { width: 100%; justify-content: center; } }
+
+/* Política de Privacidade */
+.legal-doc { max-width: 820px; margin: 0 auto; }
+.legal-doc h2 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin: 2.4rem 0 .7rem; }
+.legal-doc p, .legal-doc li { color: var(--muted-strong); line-height: 1.7; }
+.legal-doc p { margin: 0 0 1rem; }
+.legal-doc ul { margin: 0 0 1rem; padding-left: 1.2rem; display: grid; gap: .45rem; }
+.legal-doc a { color: var(--laranja-texto); text-decoration: underline; text-underline-offset: 2px; }
+.legal-doc .legal-meta { font-size: .85rem; color: var(--muted); margin-bottom: 1.6rem; }
+.legal-doc .btn { text-decoration: none; }

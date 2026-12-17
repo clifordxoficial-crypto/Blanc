@@ -473,6 +473,16 @@
   @media (max-width: 760px) { .faq-grid { grid-template-columns: 1fr; } }
   @media (max-width: 480px) { .faq-item summary { padding: .95rem 2.4rem .95rem 0; font-size: .93rem; } .faq-cta { padding: 1.05rem 1.1rem; } .faq-cta .btn { width: 100%; justify-content: center; } }
 
+/* Política de Privacidade */
+.legal-doc { max-width: 820px; margin: 0 auto; }
+.legal-doc h2 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin: 2.4rem 0 .7rem; }
+.legal-doc p, .legal-doc li { color: var(--muted-strong); line-height: 1.7; }
+.legal-doc p { margin: 0 0 1rem; }
+.legal-doc ul { margin: 0 0 1rem; padding-left: 1.2rem; display: grid; gap: .45rem; }
+.legal-doc a { color: var(--laranja-texto); text-decoration: underline; text-underline-offset: 2px; }
+.legal-doc .legal-meta { font-size: .85rem; color: var(--muted); margin-bottom: 1.6rem; }
+.legal-doc .btn { text-decoration: none; }
+
 </style>
 <script>window.ENV_SUPABASE_URL = 'https://yxylsiihvdcujdlsoufc.supabase.co'; window.ENV_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl4eWxzaWlodmRjdWpkbHNvdWZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MTU5OTEsImV4cCI6MjExMTI5MTk5MX0.GjsIX0aVq1Qmfv7uTe_RXchBxcQfoEkPgXaEjuflAmc';</script>
 <meta property="og:url" content="https://www.oficialblanc.com.br/contato.html" />
@@ -540,6 +550,7 @@
 <div class="field"><label for="interesse">O que você precisa? *</label><select id="interesse" name="interesse" required><option value="">Selecione uma opção</option><option>Mobiliário escolar, corporativo e inclusivo</option><option>Sala sensorial Snoezelen</option><option>Tecnologia assistiva e comunicação alternativa</option><option>Playgrounds e áreas externas</option><option>Materiais e recursos pedagógicos</option><option>Pisos esportivos e emborrachados</option><option>Brinquedos pedagógicos e robótica</option><option>Real Touch</option><option>Projeto completo / múltiplas linhas</option><option>Catálogo específico / produto identificado</option></select><span class="field-error" id="erro-interesse" role="alert">Selecione uma opção.</span></div>
 <div class="field"><label for="mensagem">Conte mais sobre o projeto *</label><textarea id="mensagem" name="mensagem" placeholder="Quantidade de alunos, tamanho do espaço, prazo e demais informações..." required></textarea><span class="field-error" id="erro-mensagem" role="alert">Descreva um pouco sobre o projeto.</span></div>
 <button class="btn btn-primary" type="submit">Enviar solicitação <svg class="svg-i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="qq-note" style="margin-top:.9rem">Ao enviar, você concorda com o uso dos seus dados para atendimento, conforme a <a href="privacidade.html">Política de Privacidade</a>.</p>
 
 </form>
 <div class="form-success" id="formSuccess" role="status" aria-live="polite"><strong>Solicitação registrada!</strong><br />Obrigado pelo contato. Nossa equipe retornará em breve para conversar sobre o seu projeto.</div>
@@ -561,7 +572,7 @@
     <div class="footer-col"><h4>Linhas</h4><a href="produtos.html#mobiliario">Mobiliário</a> <a href="produtos.html#sensorial">Salas sensoriais</a> <a href="produtos.html#assistiva">Tecnologia assistiva</a> <a href="produtos.html#playgrounds">Playgrounds</a> <a href="produtos.html#pedagogicos">Materiais pedagógicos</a> <a href="produtos.html#pisos">Pisos esportivos</a> <a href="produtos.html#robotica">Brinquedos e robótica</a> <a href="produtos.html#real-touch">Real Touch</a></div>
     <div class="footer-col"><h4>Fale com a gente</h4><p>Atendimento consultivo para escolas, prefeituras e instituições em todo o Brasil.</p><a href="https://wa.me/5541999347879?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20a%20Blanc%27IE%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp: (41) 99934-7879</a><a class="btn btn-primary" href="contato.html">Solicitar orçamento</a></div>
   </div>
-  <div class="wrap footer-bottom"><span>© Blanc Inovações Educacionais. Todos os direitos reservados.</span> <span>Feito para transformar a aprendizagem.</span></div>
+  <div class="wrap footer-bottom"><span>© Blanc Inovações Educacionais. Todos os direitos reservados.</span> <span><a href="privacidade.html">Política de Privacidade</a> · Feito para transformar a aprendizagem.</span></div>
 </footer>
 
 <a class="wa-float" href="index.html#orcamento" aria-label="Solicitar orçamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg><span>Solicitar orçamento</span></a>
