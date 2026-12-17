@@ -49,24 +49,18 @@
    ]
   },
   {
-   "key": "aplicacao",
-   "name": "Aplicação na escola",
+   "key": "na-escola",
+   "name": "Eco Mobili na escola",
    "items": [
     {
-     "name": "Carteiras, mesas e cadeiras",
-     "img": "images/ecoclean/aplicacao-em-carteiras-mesas-e-cadeiras.webp",
+     "name": "Spray 500 ml em sala de aula",
+     "img": "images/ecoclean/eco-mobili-na-sala-de-aula.webp",
      "w": 800,
      "h": 800
     },
     {
-     "name": "Bancadas e armários",
-     "img": "images/ecoclean/limpeza-de-bancadas-e-armarios.webp",
-     "w": 800,
-     "h": 800
-    },
-    {
-     "name": "Rotina da equipe de limpeza",
-     "img": "images/ecoclean/rotina-da-equipe-de-limpeza.webp",
+     "name": "Frasco spray 500 ml · detalhe do rótulo",
+     "img": "images/ecoclean/eco-mobili-frasco-spray-500-ml.webp",
      "w": 800,
      "h": 800
     }
