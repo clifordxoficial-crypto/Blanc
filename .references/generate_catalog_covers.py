@@ -38,10 +38,10 @@ CURATION = {
     },
     'ecoclean': {
         'photo': 'images/vitrine-ecoclean.webp',
-        'lead': 'LIMPEZA INTELIGENTE',
+        'lead': 'MARCA PRÓPRIA BLANC',
         'line': 'ECO MOBILI / ECOCLEAN',
         'edition': 'MARCA PRÓPRIA BLANC',
-        'highlights': ['Linha de produtos', 'Kits e reposição', 'Modo de uso'],
+        'highlights': ['Linha de produtos', 'Kits e reposição', 'Qual formato escolher', 'Modo de uso e pedidos'],
         'palette': ('#2563C4', '#EF3B42', '#FFC845'),
     },
     'colibri': {
@@ -136,7 +136,7 @@ COVER_TITLES = {
     'interativo': ('GUIA', 'INTERATIVO'),
     'resumido': ('VISÃO', 'ESSENCIAL'),
     'mobiliario': ('MOBILIÁRIO', 'ESCOLAR'),
-    'ecoclean': ('ECOCLEAN', 'LIMPEZA'),
+    'ecoclean': ('ECO MOBILI', 'LIMPEZA ESCOLAR'),
     'colibri': ('COLIBRI', 'ASSISTIVA'),
     'playgrounds': ('PLAYGROUNDS', ''),
     'sala-sensorial': ('SALA', 'SENSORIAL'),

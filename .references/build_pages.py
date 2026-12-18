@@ -286,7 +286,7 @@ contato_body = '''
 lib_catalogs = [
 
 ('Mobiliário Escolar — DMX', 'Conjuntos reguláveis, híbridos, pentágono, refeitórios, estantes, armários e poltronas para diferentes faixas etárias.', 'Catalogo_Blanc_01_Mobiliario_Escolar.pdf', ['DMX Móveis Escolares', 'Conjuntos escolares', 'Armários e estantes'], 'images/catalogos/mobiliario.webp'),
-('Eco Mobili / EcoClean', 'Linha de limpeza e conservação de mobiliário: spray, refil e galão, com embalagens recicláveis.', 'Catalogo_Eco_Mobili_Blanc_sem_valores.pdf', ['Biodegradável', 'Sem enxágue', 'Marca própria Blanc'], 'images/catalogos/ecoclean.webp'),
+('Eco Mobili / EcoClean', 'Linha de limpeza e conservação de mobiliário escolar: spray 500 ml, refil 500 ml e galão 5 L, com fórmula biodegradável e sem enxágue.', 'Catalogo_Eco_Mobili_Blanc_sem_valores.pdf', ['Biodegradável', 'Sem enxágue', 'Marca própria Blanc'], 'images/catalogos/ecoclean.webp'),
 ('Colibri Interfaces', 'Mouse de cabeça, comunicador por olhar, aplicativo de CAA e escrita por webcam para inclusão e comunicação alternativa.', 'Catalogo-Colibri-Blanc.pdf', ['Colibri', 'Conversia', 'Expressia', 'Conversia Link'], 'images/catalogos/colibri.webp'),
 ('Playgrounds e Brinquedos — Freso', 'Playgrounds modulares, casinhas, túneis, balanços e brinquedos recreativos para áreas externas.', 'Catalogo_Blanc_02_Playgrounds_e_Brinquedos.pdf', ['Freso', 'Mini Mundo', 'Dinoplay', 'Gira-Gira'], 'images/catalogos/playgrounds.webp'),
 ('Sala Multissensorial','Sala branca, sala negra, coluna de bolhas, fibras ópticas, piso interativo e formação da equipe.', 'Catalogo_Blanc_-_Sala_Multissensorial_2026..pdf', ['Mundo dos Sentidos', 'Snoezelen', 'Formação com certificado'], 'images/catalogos/sala-sensorial.webp'),
@@ -383,7 +383,7 @@ catalog_photos = {
 catalog_photo_sizes = {key: ('1600', '1200') for key in EDITORIAL_COVERS}
 detail_photos = {}
 detail_alts = {
-    'ecoclean': 'Capa Eco Mobili: frasco spray 500 ml em sala de aula, refil 500 ml, profissional de limpeza higienizando carteiras e carrinho de limpeza escolar',
+    'ecoclean': 'Capa Eco Mobili: frascos spray 500 ml em sala de aula, refil 500 ml e galão de 5 litros',
     'mobiliario': 'Capa Mobiliário: sala de aula com conjuntos escolares azuis e móveis em destaque',
     'colibri': 'Capa Tecnologia Assistiva: estudante usando óculos de rastreamento ocular',
     'playgrounds': 'Capa Playgrounds: playground modular instalado em área externa',
@@ -618,7 +618,21 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     metrics_groups = len(gallery_manifest['groups']) if gallery_html else len(section_parts)
     metrics_items = gallery_total if gallery_html else total_items
     note_text = "A relação abaixo é um recorte do conteúdo original. A equipe Blanc'IE envia o catálogo completo e especifica os itens conforme o seu projeto."
-    body_sections = gallery_html if gallery_html else '<div class="detail-sections">' + ''.join(section_parts) + '</div>'
+    extra_html = ''
+    if key == 'ecoclean':
+        extra_html = (
+            '<div class="detail-sections">'
+            '<div class="detail-section"><h3>Modo de uso</h3><div class="item-tags">'
+            '<span>1. Agite o frasco suavemente antes de usar</span>'
+            '<span>2. Borrife sobre a superfície a ser limpa</span>'
+            '<span>3. Passe pano úmido ou esponja macia — não precisa enxaguar</span>'
+            '<span>Refil e galão: transfira o conteúdo para o frasco com válvula spray</span>'
+            '</div></div>'
+            '<div class="detail-section"><h3>Precauções</h3><div class="item-tags">'
+            '<span>Manter fora do alcance de crianças e animais</span>'
+            '<span>Guardar em local fresco, seco e protegido da luz solar</span>'
+            '</div></div></div>')
+    body_sections = (gallery_html + extra_html) if gallery_html else '<div class="detail-sections">' + ''.join(section_parts) + '</div>'
     actions_html = ('<div class="detail-actions"><a class="btn btn-primary" href="' + contact_url(key, title) + '">Solicitar orçamento ' + arrow + '</a>'
                     '<button class="product-link" type="button" data-close>Voltar aos catálogos</button>'
                     '<a class="product-link" href="catalogo-' + key + '.html">Abrir página do catálogo</a></div>')
