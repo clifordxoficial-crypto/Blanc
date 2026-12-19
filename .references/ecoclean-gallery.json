@@ -49,18 +49,18 @@
    ]
   },
   {
-   "key": "na-escola",
-   "name": "Eco Mobili na escola",
+   "key": "destaques",
+   "name": "Por que escolher",
    "items": [
     {
-     "name": "Spray 500 ml em sala de aula",
-     "img": "images/ecoclean/eco-mobili-na-sala-de-aula.webp",
+     "name": "Por que escolher a linha Eco Mobili",
+     "img": "images/ecoclean/por-que-escolher-eco-mobili.webp",
      "w": 800,
      "h": 800
     },
     {
-     "name": "Frasco spray 500 ml · detalhe do rótulo",
-     "img": "images/ecoclean/eco-mobili-frasco-spray-500-ml.webp",
+     "name": "Eco Mobili Spray 500 ml — trio de frascos",
+     "img": "images/ecoclean/eco-mobili-spray-trio-500-ml.webp",
      "w": 800,
      "h": 800
     }

@@ -41,7 +41,7 @@ CURATION = {
         'lead': 'MARCA PRÓPRIA BLANC',
         'line': 'ECO MOBILI / ECOCLEAN',
         'edition': 'MARCA PRÓPRIA BLANC',
-        'highlights': ['Linha de produtos', 'Kits e reposição', 'Qual formato escolher', 'Modo de uso e pedidos'],
+        'highlights': ['Spray 500 ml', 'Smart refil 500 ml', 'Pro galão 5 L', 'Kits com 3 e 6 unidades'],
         'palette': ('#2563C4', '#EF3B42', '#FFC845'),
     },
     'colibri': {

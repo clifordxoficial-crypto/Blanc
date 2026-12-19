@@ -272,13 +272,13 @@
  "ecoclean": {
   "_groups": {
    "linha": "Produtos Eco Mobili para limpeza e conservação do mobiliário escolar: removem sujeiras e riscos de caneta sem enxágue, com fórmula biodegradável e perfume suave.",
-   "kits": "Kits que mantêm a escola abastecida e facilitam a reposição ao longo do ano.",
-   "na-escola": "O Eco Mobili na rotina da escola: aplicação em salas de aula e detalhes do frasco spray."
+   "kits": "Kits que mantêm a escola abastecida e economizam na compra em quantidade, com opções de 3 ou 6 unidades.",
+   "destaques": "Por que escolher a linha Eco Mobili e o Eco Mobili Spray 500 ml em destaque."
   },
   "items": {
    "Eco Mobili Spray 500 ml": {
     "tag": "Pronto para uso",
-    "desc": "Frasco de 500 ml com válvula spray. É só borrifar e limpar com pano úmido: remove sujeiras e riscos de caneta de carteiras, mesas e bancadas sem enxágue, com fórmula biodegradável e perfume suave.",
+    "desc": "Frasco de 500 ml pronto para uso, com válvula spray. É só borrifar e limpar com pano úmido: remove sujeiras e riscos de caneta de carteiras, mesas e bancadas sem enxágue, com fórmula biodegradável e perfume suave. Disponível em frasco avulso ou kit com 6 unidades — economize comprando em quantidade.",
     "app": "Uso imediato em sala de aula — carteiras, mesas, cadeiras, armários, bancadas e demais superfícies laváveis.",
     "specs": [
      [
@@ -294,14 +294,14 @@
       "Tensoativos biodegradáveis · perfume suave"
      ],
      [
-      "Embalagem",
-      "Reciclável"
+      "Disponível em",
+      "Frasco avulso ou kit com 6 unidades"
      ]
     ]
    },
    "Eco Mobili Smart 500 ml": {
     "tag": "Refil",
-    "desc": "Refil de 500 ml com tampa rosqueável, para reabastecer o frasco spray. Reaproveita a válvula spray e gera menos plástico e mais economia na rotina de limpeza.",
+    "desc": "Refil de 500 ml com tampa rosqueável: o mesmo produto do Eco Mobili Spray, mais econômico e com menos plástico, para reabastecer o frasco spray. Disponível em kits com 3 ou 6 unidades.",
     "app": "Reposição do frasco spray na rotina de conservação do mobiliário.",
     "specs": [
      [
@@ -309,18 +309,22 @@
       "500 ml com tampa rosqueável"
      ],
      [
-      "Rendimento",
-      "1 refil"
+      "Vantagem",
+      "Mesmo produto, mais econômico e com menos plástico"
      ],
      [
       "Uso",
       "Reabastece o frasco spray"
+     ],
+     [
+      "Disponível em",
+      "Kits com 3 ou 6 unidades"
      ]
     ]
    },
    "Eco Mobili Pro Galão 5 L": {
     "tag": "Profissional",
-    "desc": "Galão de 5 litros para equipes de limpeza e grandes volumes de mobiliário. Rende 10 frascos de 500 ml e reabastece os frascos spray, trazendo mais economia para grandes volumes.",
+    "desc": "Galão de 5 litros ideal para uso contínuo e maior economia. Rende até 10 frascos de 500 ml, reduz drasticamente o uso de plástico e é o melhor custo-benefício da linha, reabastecendo os frascos spray.",
     "app": "Equipes de limpeza e escolas com grande volume de mobiliário.",
     "specs": [
      [
@@ -329,17 +333,21 @@
      ],
      [
       "Rendimento",
-      "10 frascos de 500 ml"
+      "Rende até 10 frascos de 500 ml"
      ],
      [
-      "Uso",
-      "Reabastece os frascos spray"
+      "Diferencial",
+      "Reduz drasticamente o uso de plástico"
+     ],
+     [
+      "Custo-benefício",
+      "Melhor custo-benefício da linha"
      ]
     ]
    },
    "Kit com 3 Smart": {
-    "tag": "Kit · reposição",
-    "desc": "Kit de reposição para o mês com 3 refis de 500 ml com tampa, totalizando 1,5 litro de Eco Mobili Smart.",
+    "tag": "Kit com 3 unidades",
+    "desc": "Kit com 3 unidades de Eco Mobili Smart (refil 500 ml com tampa), totalizando 1,5 litro. Mesmo produto, mais econômico e com menos plástico.",
     "app": "Reposição para o mês.",
     "specs": [
      [
@@ -357,8 +365,8 @@
     ]
    },
    "Kit com 6 Smart": {
-    "tag": "Kit · estoque",
-    "desc": "Estoque da escola: 6 refis de 500 ml com tampa, totalizando 3 litros, para facilitar a reposição ao longo do ano.",
+    "tag": "Kit com 6 unidades",
+    "desc": "Kit com 6 unidades de Eco Mobili Smart (refil 500 ml com tampa), totalizando 3 litros. Estoque da escola com mais economia e menos plástico.",
     "app": "Estoque da escola.",
     "specs": [
      [
@@ -376,8 +384,8 @@
     ]
    },
    "Kit com 6 Spray": {
-    "tag": "Kit · estoque",
-    "desc": "Um frasco para cada sala: 6 frascos de 500 ml com válvula spray, totalizando 3 litros de Eco Mobili Spray.",
+    "tag": "Kit com 6 unidades",
+    "desc": "Kit com 6 unidades de Eco Mobili Spray 500 ml com válvula spray, totalizando 3 litros. Economize comprando em quantidade — um frasco para cada sala.",
     "app": "Um frasco para cada sala.",
     "specs": [
      [
@@ -394,14 +402,14 @@
      ]
     ]
    },
-   "Spray 500 ml em sala de aula": {
-    "tag": "Na escola",
-    "desc": "Aplicação do Eco Mobili Spray 500 ml na rotina da sala de aula: borrife sobre a superfície, passe um pano úmido ou esponja macia e pronto — não precisa enxaguar.",
-    "app": "Limpeza rápida de carteiras, mesas e bancadas entre as aulas."
+   "Por que escolher a linha Eco Mobili": {
+    "tag": "Destaques",
+    "desc": "Mais cuidado com o mobiliário da sua escola: fórmula biodegradável, alta eficiência na remoção de sujeiras e riscos de caneta, uso diário prático e seguro e fórmula que não agride — preserva o brilho e as superfícies.",
+    "app": "Rotina de limpeza e conservação do mobiliário escolar."
    },
-   "Frasco spray 500 ml · detalhe do rótulo": {
-    "tag": "Na escola",
-    "desc": "Detalhe do frasco de 500 ml com válvula spray. A fórmula com tensoativos biodegradáveis remove sujeiras e riscos de caneta com facilidade, seca rápido e preserva o brilho e a superfície do mobiliário.",
+   "Eco Mobili Spray 500 ml — trio de frascos": {
+    "tag": "Destaques",
+    "desc": "Eco Mobili Spray 500 ml pronto para uso, com válvula spray: limpa, desengordura e protege, seca rápido e deixa perfume suave. Não agride o meio ambiente e vem em embalagem 100% reciclável.",
     "app": "Carteiras, mesas, cadeiras, armários, bancadas e demais superfícies laváveis."
    }
   }

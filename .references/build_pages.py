@@ -286,7 +286,7 @@ contato_body = '''
 lib_catalogs = [
 
 ('Mobiliário Escolar — DMX', 'Conjuntos reguláveis, híbridos, pentágono, refeitórios, estantes, armários e poltronas para diferentes faixas etárias.', 'Catalogo_Blanc_01_Mobiliario_Escolar.pdf', ['DMX Móveis Escolares', 'Conjuntos escolares', 'Armários e estantes'], 'images/catalogos/mobiliario.webp'),
-('Eco Mobili / EcoClean', 'Linha de limpeza e conservação de mobiliário escolar: spray 500 ml, refil 500 ml e galão 5 L, com fórmula biodegradável e sem enxágue.', 'Catalogo_Eco_Mobili_Blanc_sem_valores.pdf', ['Biodegradável', 'Sem enxágue', 'Marca própria Blanc'], 'images/catalogos/ecoclean.webp'),
+('Eco Mobili / EcoClean', 'Linha de limpeza e conservação de mobiliário escolar: spray 500 ml, refil 500 ml, galão 5 L e kits com 3 ou 6 unidades, com fórmula biodegradável e sem enxágue.', 'Catalogo_Eco_Mobili_Blanc_sem_valores.pdf', ['Biodegradável', 'Sem enxágue', 'Marca própria Blanc'], 'images/catalogos/ecoclean.webp'),
 ('Colibri Interfaces', 'Mouse de cabeça, comunicador por olhar, aplicativo de CAA e escrita por webcam para inclusão e comunicação alternativa.', 'Catalogo-Colibri-Blanc.pdf', ['Colibri', 'Conversia', 'Expressia', 'Conversia Link'], 'images/catalogos/colibri.webp'),
 ('Playgrounds e Brinquedos — Freso', 'Playgrounds modulares, casinhas, túneis, balanços e brinquedos recreativos para áreas externas.', 'Catalogo_Blanc_02_Playgrounds_e_Brinquedos.pdf', ['Freso', 'Mini Mundo', 'Dinoplay', 'Gira-Gira'], 'images/catalogos/playgrounds.webp'),
 ('Sala Multissensorial','Sala branca, sala negra, coluna de bolhas, fibras ópticas, piso interativo e formação da equipe.', 'Catalogo_Blanc_-_Sala_Multissensorial_2026..pdf', ['Mundo dos Sentidos', 'Snoezelen', 'Formação com certificado'], 'images/catalogos/sala-sensorial.webp'),
@@ -383,7 +383,7 @@ catalog_photos = {
 catalog_photo_sizes = {key: ('1600', '1200') for key in EDITORIAL_COVERS}
 detail_photos = {}
 detail_alts = {
-    'ecoclean': 'Capa Eco Mobili: frascos spray 500 ml em sala de aula, refil 500 ml e galão de 5 litros',
+    'ecoclean': 'Capa Eco Mobili: frasco spray 500 ml, refil 500 ml, galão de 5 litros e kits com 3 ou 6 unidades',
     'mobiliario': 'Capa Mobiliário: sala de aula com conjuntos escolares azuis e móveis em destaque',
     'colibri': 'Capa Tecnologia Assistiva: estudante usando óculos de rastreamento ocular',
     'playgrounds': 'Capa Playgrounds: playground modular instalado em área externa',
@@ -622,6 +622,13 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
     if key == 'ecoclean':
         extra_html = (
             '<div class="detail-sections">'
+            '<div class="detail-section"><h3>Destaques da linha</h3><div class="item-tags">'
+            '<span>Spray 500 ml: pronto para uso, com válvula spray — disponível em kit com 6 unidades</span>'
+            '<span>Smart refil 500 ml: mesmo produto, mais econômico e com menos plástico — kits com 3 ou 6 unidades</span>'
+            '<span>Pro galão 5 L: ideal para uso contínuo — rende até 10 frascos de 500 ml</span>'
+            '<span>Pro: reduz drasticamente o uso de plástico e tem o melhor custo-benefício da linha</span>'
+            '<span>Kits com 6 unidades: economize comprando em quantidade</span>'
+            '</div></div>'
             '<div class="detail-section"><h3>Modo de uso</h3><div class="item-tags">'
             '<span>1. Agite o frasco suavemente antes de usar</span>'
             '<span>2. Borrife sobre a superfície a ser limpa</span>'
