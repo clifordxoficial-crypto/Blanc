@@ -39,7 +39,7 @@ CURATION = {
     'ecoclean': {
         'photo': 'images/vitrine-ecoclean.webp',
         'lead': 'MARCA PRÓPRIA BLANC',
-        'line': 'ECO MOBILI / ECOCLEAN',
+        'line': 'ECO MOBILI',
         'edition': 'MARCA PRÓPRIA BLANC',
         'highlights': ['Spray 500 ml', 'Smart refil 500 ml', 'Pro galão 5 L', 'Kits com 3 e 6 unidades'],
         'palette': ('#2563C4', '#EF3B42', '#FFC845'),
