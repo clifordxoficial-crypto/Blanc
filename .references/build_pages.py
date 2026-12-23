@@ -90,7 +90,7 @@ Path('sobre.html').write_text(page("Sobre a Blanc'IE | Inovações Educacionais 
 items = [
  ('mobiliario', 'MOBILIÁRIO', 'Mobiliário Escolar, Corporativo e Inclusivo', 'images/mobiliario-escolar.webp', 'Mesas e cadeiras para salas de aula, refeitórios e bibliotecas, conjuntos do professor, armários, estantes e soluções completas de organização. Também desenvolvemos o conjunto sensorial com tampo tátil que traz o alfabeto completo e os números de 0 a 9 em alto relevo e em Braille, permitindo o aprendizado pelo toque.', ['Conjuntos escolares', 'Refeitórios e bibliotecas', 'Armários e estantes', 'Tampo tátil e Braille']),
  ('sensorial', 'INCLUSÃO', 'Salas Sensoriais — Método Snoezelen', 'images/sala-sensorial-snoezelen-wide.webp', 'Projetos completos voltados para inclusão, neurodivergência e regulação sensorial. Planejamos cada elemento do ambiente para acolher, estimular e acalmar, respeitando o ritmo e as necessidades de cada estudante.', ['Projeto completo', 'Estimulação multisensorial', 'Regulação sensorial', 'Acessibilidade e segurança']),
- ('jogos', 'PEDAGÓGICO', 'Jogos de tabuleiro — Grupo Mozzer', 'images/mozzer/jogo-6-em-1.webp', 'Jogos educativos para trabalhar raciocínio, estratégia e convivência em atividades lúdicas na escola.', ['Jogos de tabuleiro', 'Raciocínio e estratégia', 'Grupo Mozzer', 'Atividades em grupo']),
+ ('jogos', 'PEDAGÓGICO', 'Jogos de tabuleiro — Grupo Mozzer', 'images/mozzer/jogos-cover.webp', 'Jogos educativos para trabalhar raciocínio, estratégia e convivência em atividades lúdicas na escola.', ['Jogos de tabuleiro', 'Raciocínio e estratégia', 'Grupo Mozzer', 'Atividades em grupo']),
  ('playgrounds', 'RECREAÇÃO', 'Playgrounds, Recreação e Áreas Externas', 'images/playground-modular.webp', 'Linha completa para crianças a partir de 2 anos, com playgrounds modulares que permitem ao cliente comprar um modelo inicial e expandir a estrutura ao longo do tempo. Também oferecemos casinhas, bancos de jardim e diversos itens recreativos.', ['Playgrounds modulares', 'Expansão por etapas', 'Casinhas e bancos', 'Áreas externas']),
  ('pedagogicos', 'PEDAGÓGICO', 'Materiais Escolares e Apoio Pedagógico', 'images/materiais-escolares.webp', 'Agendas, diários, fichários, cadernos ecológicos, brinquedoteca e recursos para contação de histórias. Personalização para a identidade de cada instituição.', ['Agendas e diários', 'Fichários docentes', 'Brinquedoteca', 'Recursos de contação de histórias']),
  ('pisos', 'ESPORTE', 'Pisos Esportivos e Emborrachados', 'images/pisos-esportivos.webp', 'Pisos modulares para quadras e pisos de absorção de impacto para playgrounds. Uma base segura para o esporte, a recreação e o brincar com tranquilidade.', ['Pisos modulares para quadras', 'Absorção de impacto', 'Áreas de playground', 'Instalação acompanhada']),
@@ -147,8 +147,8 @@ for i in items:
         thumb_img_w, thumb_img_h = '1600', '1200'
     img_style = ''
     if i[0] == 'jogos':
-        thumb_img_w, thumb_img_h = '1200', '1200'
-        thumb_alt = 'Jogo de tabuleiro 6 em 1 do Grupo Mozzer'
+        thumb_img_w, thumb_img_h = '1600', '1200'
+        thumb_alt = 'Capa Jogos de tabuleiro Grupo Mozzer: aprendizagem lúdica, raciocínio e estratégia'
     cat_parts.append(
         '<article class="catalog-item reveal" id="' + i[0] + '">'
         '<div class="catalog-thumb' + full_cls + natural_cls + '"><img src="' + i[3] + '" alt="' + thumb_alt + '" loading="lazy" width="' + thumb_img_w + '" height="' + thumb_img_h + '"' + img_style + ' /></div>'
