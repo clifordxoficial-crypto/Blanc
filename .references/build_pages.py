@@ -30,7 +30,7 @@ extra = Path('.references/pages-base.css').read_text()
 h = h.replace('</style>', extra + '\n</style>')
 
 ORIG_TITLE = "<title>Blanc'IE | Mobiliário, Inclusão e Soluções Educacionais em todo o Brasil</title>"
-ORIG_DESC = '<meta name="description" content="Blanc Inovações Educacionais: mobiliário escolar e inclusivo, salas sensoriais, tecnologia assistiva, playgrounds, materiais pedagógicos, pisos esportivos, robótica e Real Touch. Do projeto à entrega, em todo o Brasil." />'
+ORIG_DESC = '<meta name="description" content="Blanc Inovações Educacionais: mobiliário escolar e inclusivo, salas sensoriais, jogos educativos, playgrounds, materiais pedagógicos, pisos esportivos, robótica e Real Touch. Do projeto à entrega, em todo o Brasil." />'
 ORIG_OG_TITLE = ORIG_TITLE.replace('<title>', '<meta property="og:title" content="').replace('</title>', '" />')
 ORIG_OG_DESC = ORIG_DESC.replace('name="description"', 'property="og:description"')
 
@@ -90,7 +90,7 @@ Path('sobre.html').write_text(page("Sobre a Blanc'IE | Inovações Educacionais 
 items = [
  ('mobiliario', 'MOBILIÁRIO', 'Mobiliário Escolar, Corporativo e Inclusivo', 'images/mobiliario-escolar.webp', 'Mesas e cadeiras para salas de aula, refeitórios e bibliotecas, conjuntos do professor, armários, estantes e soluções completas de organização. Também desenvolvemos o conjunto sensorial com tampo tátil que traz o alfabeto completo e os números de 0 a 9 em alto relevo e em Braille, permitindo o aprendizado pelo toque.', ['Conjuntos escolares', 'Refeitórios e bibliotecas', 'Armários e estantes', 'Tampo tátil e Braille']),
  ('sensorial', 'INCLUSÃO', 'Salas Sensoriais — Método Snoezelen', 'images/sala-sensorial-snoezelen-wide.webp', 'Projetos completos voltados para inclusão, neurodivergência e regulação sensorial. Planejamos cada elemento do ambiente para acolher, estimular e acalmar, respeitando o ritmo e as necessidades de cada estudante.', ['Projeto completo', 'Estimulação multisensorial', 'Regulação sensorial', 'Acessibilidade e segurança']),
- ('assistiva', 'ACESSIBILIDADE', 'Tecnologia Assistiva e Comunicação Alternativa', 'images/tecnologia-assistiva.webp', 'Soluções de acessibilidade e comunicação por movimentos da cabeça, gestos faciais e olhar. Contamos ainda com aplicativos de comunicação alternativa e atividades adaptadas para inclusão e aprendizagem.', ['Comunicação por olhar', 'Gestos faciais e cabeça', 'Apps de comunicação alternativa', 'Atividades adaptadas']),
+ ('jogos', 'PEDAGÓGICO', 'Jogos de tabuleiro — Grupo Mozzer', 'images/mozzer/jogo-6-em-1.webp', 'Jogos educativos para trabalhar raciocínio, estratégia e convivência em atividades lúdicas na escola.', ['Jogos de tabuleiro', 'Raciocínio e estratégia', 'Grupo Mozzer', 'Atividades em grupo']),
  ('playgrounds', 'RECREAÇÃO', 'Playgrounds, Recreação e Áreas Externas', 'images/playground-modular.webp', 'Linha completa para crianças a partir de 2 anos, com playgrounds modulares que permitem ao cliente comprar um modelo inicial e expandir a estrutura ao longo do tempo. Também oferecemos casinhas, bancos de jardim e diversos itens recreativos.', ['Playgrounds modulares', 'Expansão por etapas', 'Casinhas e bancos', 'Áreas externas']),
  ('pedagogicos', 'PEDAGÓGICO', 'Materiais Escolares e Apoio Pedagógico', 'images/materiais-escolares.webp', 'Agendas, diários, fichários, cadernos ecológicos, brinquedoteca e recursos para contação de histórias. Personalização para a identidade de cada instituição.', ['Agendas e diários', 'Fichários docentes', 'Brinquedoteca', 'Recursos de contação de histórias']),
  ('pisos', 'ESPORTE', 'Pisos Esportivos e Emborrachados', 'images/pisos-esportivos.webp', 'Pisos modulares para quadras e pisos de absorção de impacto para playgrounds. Uma base segura para o esporte, a recreação e o brincar com tranquilidade.', ['Pisos modulares para quadras', 'Absorção de impacto', 'Áreas de playground', 'Instalação acompanhada']),
@@ -102,7 +102,7 @@ nav = ''.join('<a href="#' + i[0] + '">' + i[2].split(' — ')[0] + '</a>' for i
 CAT_BY_KEY = {
     'mobiliario': 'mobiliario',
     'sensorial': 'sala-sensorial',
-    'assistiva': 'colibri',
+    'jogos': 'mozzer',
     'playgrounds': 'playgrounds',
     'pedagogicos': 'ecostore',
     'pisos': 'pisos',
@@ -146,9 +146,9 @@ for i in items:
     if i[0] == 'pedagogicos':
         thumb_img_w, thumb_img_h = '1600', '1200'
     img_style = ''
-    if i[0] == 'assistiva':
-        thumb_img_w, thumb_img_h = '1600', '1200'
-        thumb_alt = 'Capa Tecnologia Assistiva: jovem usando óculos de rastreamento ocular com celular acoplado'
+    if i[0] == 'jogos':
+        thumb_img_w, thumb_img_h = '1200', '1200'
+        thumb_alt = 'Jogo de tabuleiro 6 em 1 do Grupo Mozzer'
     cat_parts.append(
         '<article class="catalog-item reveal" id="' + i[0] + '">'
         '<div class="catalog-thumb' + full_cls + natural_cls + '"><img src="' + i[3] + '" alt="' + thumb_alt + '" loading="lazy" width="' + thumb_img_w + '" height="' + thumb_img_h + '"' + img_style + ' /></div>'
@@ -174,11 +174,11 @@ produtos_body = '''
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Precisa de uma especificação personalizada?</h2><p>Nossa equipe técnica ajuda a combinar linhas e definir a configuração ideal para o seu espaço.</p></div><a class="btn btn-light" href="contato.html">Falar com um especialista ''' + arrow + '''</a></div></section>
 '''
 
-produtos_html = page("Catálogo de Produtos | Blanc'IE", "Catálogo completo Blanc'IE: mobiliário escolar e inclusivo, salas sensoriais, tecnologia assistiva, playgrounds, materiais pedagógicos, pisos, robótica e Real Touch.", 'produtos.html', produtos_body)
+produtos_html = page("Catálogo de Produtos | Blanc'IE", "Catálogo completo Blanc'IE: mobiliário escolar e inclusivo, salas sensoriais, jogos educativos, playgrounds, materiais pedagógicos, pisos, robótica e Real Touch.", 'produtos.html', produtos_body)
 Path('produtos.html').write_text(produtos_html)
 
 sols = [
- ('Sala de aula inclusiva', 'images/mobiliario-escolar.webp', 'Mobiliário ergonômico, conjuntos sensoriais com Braille e recursos de comunicação alternativa para garantir participação de todos.', ['Mesas e cadeiras adaptáveis', 'Tampo tátil em alto relevo e Braille', 'Tecnologia assistiva', 'Organização e estantes']),
+ ('Sala de aula inclusiva', 'images/mobiliario-escolar.webp', 'Mobiliário ergonômico, conjuntos sensoriais com Braille e jogos educativos que incentivam a participação de todos.', ['Mesas e cadeiras adaptáveis', 'Tampo tátil em alto relevo e Braille', 'Jogos educativos', 'Organização e estantes']),
  ('Sala sensorial e acolhimento', 'images/sala-sensorial-snoezelen-wide.webp', 'Ambientes Snoezelen completos para regulação sensorial, com projeto, elementos e instalação acompanhada.', ['Método Snoezelen', 'Estimulação visual, tátil e auditiva', 'Segurança e acolhimento', 'Projeto sob medida']),
  ('Áreas externas e recreação', 'images/playground-modular.webp', 'Playgrounds modulares que crescem com o tempo, pisos de absorção de impacto e mobiliário de jardim.', ['Playgrounds a partir de 2 anos', 'Expansão modular', 'Bancos e casinhas', 'Pisos emborrachados']),
  ('Quadras e esporte', 'images/pisos-esportivos.webp', 'Pisos modulares e emborrachados para quadras seguras, com durabilidade para uso escolar intensivo.', ['Pisos modulares', 'Alta absorção de impacto', 'Demarcações esportivas', 'Suporte na especificação']),
@@ -220,7 +220,7 @@ FAQS = [
     ("A proposta e a nota fiscal saem no CNPJ da instituição?",
      "Sim. O pedido é registrado com os dados da instituição, incluindo o CNPJ, para emissão da proposta e da documentação fiscal."),
     ("Os produtos têm garantia?",
-     "Sim, conforme o fabricante de cada linha. O Real Touch tem 1 ano de garantia de fábrica e o Colibri oferece 3 anos na aquisição. O prazo de cada item é indicado na proposta."),
+     "Sim, conforme o fabricante de cada linha. O prazo de cada item é indicado na proposta."),
     ("Como funciona o treinamento da equipe?",
      "Depende da linha. As salas multissensoriais incluem capacitação da equipe em todos os projetos; os kits de robótica Modelix trazem o AVA com videoaulas e certificado, além do treinamento do professor. A proposta descreve o que está incluso."),
     ("Posso começar com uma solução menor e ampliar depois?",
@@ -266,7 +266,7 @@ contato_body = '''
 <div class="field-row"><div class="field"><label for="nome">Nome completo *</label><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required /><span class="field-error" id="erro-nome" role="alert">Informe seu nome.</span></div><div class="field"><label for="instituicao">Instituição *</label><input id="instituicao" name="instituicao" type="text" autocomplete="organization" placeholder="Escola, prefeitura, APAE..." required /><span class="field-error" id="erro-instituicao" role="alert">Informe a instituição.</span></div></div>
 <div class="field-row"><div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@instituicao.com.br" required /><span class="field-error" id="erro-email" role="alert">Informe um e-mail válido.</span></div><div class="field"><label for="telefone">Telefone *</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required /><span class="field-error" id="erro-telefone" role="alert">Informe um telefone para contato.</span></div></div>
 <div class="field"><label for="cnpj">CNPJ *</label><input id="cnpj" name="cnpj" type="text" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18" required /><span class="field-error" id="erro-cnpj" role="alert">Informe um CNPJ válido.</span></div>
-<div class="field"><label for="interesse">O que você precisa? *</label><select id="interesse" name="interesse" required><option value="">Selecione uma opção</option><option>Mobiliário escolar, corporativo e inclusivo</option><option>Sala sensorial Snoezelen</option><option>Tecnologia assistiva e comunicação alternativa</option><option>Playgrounds e áreas externas</option><option>Materiais e recursos pedagógicos</option><option>Pisos esportivos e emborrachados</option><option>Brinquedos pedagógicos e robótica</option><option>Real Touch</option><option>Projeto completo / múltiplas linhas</option><option>Catálogo específico / produto identificado</option></select><span class="field-error" id="erro-interesse" role="alert">Selecione uma opção.</span></div>
+<div class="field"><label for="interesse">O que você precisa? *</label><select id="interesse" name="interesse" required><option value="">Selecione uma opção</option><option>Mobiliário escolar, corporativo e inclusivo</option><option>Sala sensorial Snoezelen</option><option>Jogos de tabuleiro e estratégia</option><option>Playgrounds e áreas externas</option><option>Materiais e recursos pedagógicos</option><option>Pisos esportivos e emborrachados</option><option>Brinquedos pedagógicos e robótica</option><option>Real Touch</option><option>Projeto completo / múltiplas linhas</option><option>Catálogo específico / produto identificado</option></select><span class="field-error" id="erro-interesse" role="alert">Selecione uma opção.</span></div>
 <div class="field"><label for="mensagem">Conte mais sobre o projeto *</label><textarea id="mensagem" name="mensagem" placeholder="Quantidade de alunos, tamanho do espaço, prazo e demais informações..." required></textarea><span class="field-error" id="erro-mensagem" role="alert">Descreva um pouco sobre o projeto.</span></div>
 <button class="btn btn-primary" type="submit">Enviar solicitação ''' + arrow + '''</button>
 <p class="qq-note" style="margin-top:.9rem">Ao enviar, você concorda com o uso dos seus dados para atendimento, conforme a <a href="privacidade.html">Política de Privacidade</a>.</p>
@@ -287,7 +287,6 @@ lib_catalogs = [
 
 ('Mobiliário Escolar — DMX', 'Conjuntos reguláveis, híbridos, pentágono, refeitórios, estantes, armários e poltronas para diferentes faixas etárias.', 'Catalogo_Blanc_01_Mobiliario_Escolar.pdf', ['DMX Móveis Escolares', 'Conjuntos escolares', 'Armários e estantes'], 'images/catalogos/mobiliario.webp'),
 ('Eco Mobili', 'Linha de limpeza e conservação de mobiliário escolar: spray 500 ml, refil 500 ml, galão 5 L e kits com 3 ou 6 unidades, com fórmula biodegradável e sem enxágue.', 'Catalogo_Eco_Mobili_Blanc_sem_valores.pdf', ['Biodegradável', 'Sem enxágue', 'Marca própria Blanc'], 'images/catalogos/ecoclean.webp'),
-('Colibri Interfaces', 'Mouse de cabeça, comunicador por olhar, aplicativo de CAA e escrita por webcam para inclusão e comunicação alternativa.', 'Catalogo-Colibri-Blanc.pdf', ['Colibri', 'Conversia', 'Expressia', 'Conversia Link'], 'images/catalogos/colibri.webp'),
 ('Playgrounds e Brinquedos — Freso', 'Playgrounds modulares, casinhas, túneis, balanços e brinquedos recreativos para áreas externas.', 'Catalogo_Blanc_02_Playgrounds_e_Brinquedos.pdf', ['Freso', 'Mini Mundo', 'Dinoplay', 'Gira-Gira'], 'images/catalogos/playgrounds.webp'),
 ('Sala Multissensorial','Sala branca, sala negra, coluna de bolhas, fibras ópticas, piso interativo e formação da equipe.', 'Catalogo_Blanc_-_Sala_Multissensorial_2026..pdf', ['Mundo dos Sentidos', 'Snoezelen', 'Formação com certificado'], 'images/catalogos/sala-sensorial.webp'),
 ('Tecnologia Interativa — Real Touch', 'RT-10 e kits com projetor e notebook: a projeção vira touch sem trocar a infraestrutura.', 'Catalogo_Blanc_06_Tecnologia_Interativa.pdf', ['RT-10', 'Projeção touch', 'Canetas e acessórios'], 'images/catalogos/real-touch.webp'),
@@ -299,7 +298,7 @@ lib_catalogs = [
 ]
 
 extra_script = ''
-contato_html = page("Contato e Orçamento | Blanc'IE", "Solicite um orçamento à Blanc Inovações Educacionais para mobiliário escolar, salas sensoriais, tecnologia assistiva e projetos completos em todo o Brasil.", 'contato.html', contato_body, extra_head=faq_schema_tag)
+contato_html = page("Contato e Orçamento | Blanc'IE", "Solicite um orçamento à Blanc Inovações Educacionais para mobiliário escolar, salas sensoriais, jogos educativos e projetos completos em todo o Brasil.", 'contato.html', contato_body, extra_head=faq_schema_tag)
 FORM_TAGS = '<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="quote-form.js"></script>'
 contato_html = contato_html.replace('<script>\n  const menuBtn', FORM_TAGS + '<script>\n  const menuBtn')
 Path('contato.html').write_text(contato_html)
@@ -352,13 +351,12 @@ privacidade_body = '''
 '''
 Path('privacidade.html').write_text(page("Política de Privacidade | Blanc'IE", "Saiba como a Blanc Inovações Educacionais coleta, usa e protege os dados pessoais informados nos formulários do site, conforme a LGPD.", 'privacidade.html', privacidade_body))
 
-catalog_keys = ['mobiliario', 'ecoclean', 'colibri', 'playgrounds', 'sala-sensorial', 'real-touch', 'clifordx', 'ecostore', 'mozzer', 'pisos', 'robotica']
-catalog_families = ['Mobiliário', 'Conservação', 'Inclusão', 'Recreação', 'Inclusão', 'Tecnologia', 'Tecnologia', 'Papelaria', 'Pedagogia', 'Esporte', 'Robótica']
+catalog_keys = ['mobiliario', 'ecoclean', 'playgrounds', 'sala-sensorial', 'real-touch', 'clifordx', 'ecostore', 'mozzer', 'pisos', 'robotica']
+catalog_families = ['Mobiliário', 'Conservação', 'Recreação', 'Inclusão', 'Tecnologia', 'Tecnologia', 'Papelaria', 'Pedagogia', 'Esporte', 'Robótica']
 EDITORIAL_COVERS = {
     'ecoclean': 'images/vitrine-ecoclean.webp',
     'mobiliario': 'images/mobiliario-escolar.webp',
-    'colibri': 'images/tecnologia-assistiva.webp',
-    'playgrounds': 'images/playground-modular.webp',
+        'playgrounds': 'images/playground-modular.webp',
     'sala-sensorial': 'images/sala-sensorial-snoezelen-wide.webp',
     'real-touch': 'images/real-touch-interativo.webp',
     'pisos': 'images/pisos-esportivos.webp',
@@ -370,7 +368,6 @@ EDITORIAL_COVERS = {
 catalog_photos = {
     'mobiliario': EDITORIAL_COVERS['mobiliario'],
     'ecoclean': EDITORIAL_COVERS['ecoclean'],
-    'colibri': EDITORIAL_COVERS['colibri'],
     'playgrounds': EDITORIAL_COVERS['playgrounds'],
     'sala-sensorial': EDITORIAL_COVERS['sala-sensorial'],
     'real-touch': EDITORIAL_COVERS['real-touch'],
@@ -385,7 +382,6 @@ detail_photos = {}
 detail_alts = {
     'ecoclean': 'Capa Eco Mobili: frasco spray 500 ml, refil 500 ml, galão de 5 litros e kits com 3 ou 6 unidades',
     'mobiliario': 'Capa Mobiliário: sala de aula com conjuntos escolares azuis e móveis em destaque',
-    'colibri': 'Capa Tecnologia Assistiva: estudante usando óculos de rastreamento ocular',
     'playgrounds': 'Capa Playgrounds: playground modular instalado em área externa',
     'sala-sensorial': 'Capa Salas Sensoriais Snoezelen: colunas de bolhas, fibras ópticas e cama de luz',
     'real-touch': 'Capa Real Touch: atividade projetada na parede com participação dos alunos',
@@ -409,7 +405,6 @@ for gallery_key, gallery_file in (
         ('mobiliario', '.references/mobiliario-gallery.json'),
         ('sala-sensorial', '.references/sensorial-gallery.json'),
         ('real-touch', '.references/real-touch-gallery.json'),
-        ('colibri', '.references/colibri-gallery.json'),
         ('ecostore', '.references/ecostore-gallery.json'),
         ('mozzer', '.references/mozzer-gallery.json'),
         ('pisos', '.references/pisos-gallery.json'),
@@ -607,8 +602,7 @@ for index, (title, desc, pdf, tags, cover) in enumerate(lib_catalogs):
              'playgrounds': 'Categorias de brinquedos',
              'sala-sensorial': 'Categorias de soluções sensoriais',
              'real-touch': 'Categorias de Tecnologia Interativa',
-             'colibri': 'Produtos de Tecnologia Assistiva',
-             'ecostore': 'Produtos personalizados para a escola',
+                          'ecostore': 'Produtos personalizados para a escola',
              'mozzer': 'Categorias de apoio pedagógico',
              'pisos': 'Categorias de pisos modulares',
              'robotica': 'Categorias de robótica educacional',
@@ -869,12 +863,12 @@ showcase_css = """
 
 lib_body = """
 <main>
-<section class="catalog-hero" id="catalogLibrary"><div class="wrap catalog-hero-inner"><div><h1>Escolha o catálogo. <span class="title-blue">Nós revelamos o caminho.</span></h1><p class="lead">Onze publicações técnicas organizadas para você entender cada linha antes de pedir o PDF. Explore por família, descubra os produtos e preencha o formulário para gerar seu pedido em PDF.</p><div class="crumbs"><a href="index.html">Início</a> / Catálogos</div></div><div class="hero-stack"><div class="hero-sheet"><img src="images/catalogos/catalogo-interativo.webp" alt="Capa do Catálogo Interativo Blanc'IE 2026" /></div><div class="hero-badge"><strong>11</strong><span>publicações para explorar</span></div></div></div></section>
+<section class="catalog-hero" id="catalogLibrary"><div class="wrap catalog-hero-inner"><div><h1>Escolha o catálogo. <span class="title-blue">Nós revelamos o caminho.</span></h1><p class="lead">Dez publicações técnicas organizadas para você entender cada linha antes de pedir o PDF. Explore por família, descubra os produtos e preencha o formulário para gerar seu pedido em PDF.</p><div class="crumbs"><a href="index.html">Início</a> / Catálogos</div></div><div class="hero-stack"><div class="hero-sheet"><img src="images/catalogos/catalogo-interativo.webp" alt="Capa do Catálogo Interativo Blanc'IE 2026" /></div><div class="hero-badge"><strong>10</strong><span>publicações para explorar</span></div></div></div></section>
 <section class="section"><div class="wrap"><div class="showcase-layout">
 <aside class="showcase-aside" aria-label="Filtros dos catálogos"><h2>Famílias</h2><nav id="showcaseNav"></nav></aside>
 <div class="showcase-main">
-<div class="showcase-toolbar"><label class="showcase-search-label" for="showcaseSearch">Busque por linha, produto ou marca</label><span class="showcase-count" id="showcaseCount" aria-live="polite">11 catálogos</span></div>
-<input class="showcase-search" id="showcaseSearch" type="search" placeholder="Ex.: Braille, Colibri, Modelix, playground..." autocomplete="off" />
+<div class="showcase-toolbar"><label class="showcase-search-label" for="showcaseSearch">Busque por linha, produto ou marca</label><span class="showcase-count" id="showcaseCount" aria-live="polite">10 catálogos</span></div>
+<input class="showcase-search" id="showcaseSearch" type="search" placeholder="Ex.: Braille, Modelix, playground..." autocomplete="off" />
 <div class="showcase-grid" id="showcaseGrid">""" + ''.join(lib_cards) + """</div>
 <div class="showcase-empty" id="showcaseEmpty"><p>Nenhum catálogo corresponde a essa busca. Tente outro termo ou selecione “Todas”.</p></div>
 <div class="showcase-guidance"><h2>Como funciona na prática</h2><p>Você não precisa baixar todos os PDFs para entender o que fazemos. Cada ficha resume a publicação, mostra os grupos de produtos e oferece dois caminhos diretos para receber o material completo e a especificação certa para a sua instituição.</p><div class="guidance-grid"><div class="guidance-card reveal"><h3>Filtre e compare</h3><p>Escolha uma família ou busque pelo nome do produto. As capas e fotos mostram onde cada linha se aplica.</p></div><div class="guidance-card reveal"><h3>Abra a ficha</h3><p>Veja os grupos de solução, os itens catalogados e monte sua lista de orçamento com produtos de qualquer catálogo.</p></div><div class="guidance-card reveal"><h3>Peça tudo junto</h3><p>Envie sua lista pelo formulário e deixe a Blanc'IE preparar a proposta com o catálogo e a especificação certa.</p></div></div></div>
@@ -882,7 +876,7 @@ lib_body = """
 """ + ''.join(detail_parts) + PG_LIGHTBOX + """
 <section class="cta-band"><div class="wrap cta-inner"><div><h2>Não encontrou o que procurava?</h2><p>Descreva o ambiente e o objetivo. A Blanc'IE cruza as linhas certas e monta uma proposta consultiva para o seu projeto.</p></div><a class="btn btn-light" href="contato.html">Falar com a Blanc'IE """ + arrow + """</a></div></section>
 """
-lib_html = page("Catálogos | Blanc'IE — Explore por linha e solicite o PDF", "Explore os 11 catálogos Blanc'IE por linha e produto. Veja fichas completas e solicite o PDF pelo formulário.", 'catalogos.html', lib_body)
+lib_html = page("Catálogos | Blanc'IE — Explore por linha e solicite o PDF", "Explore os 10 catálogos Blanc'IE por linha e produto. Veja fichas completas e solicite o PDF pelo formulário.", 'catalogos.html', lib_body)
 lib_html = lib_html.replace(extra, '\n' + showcase_css + '\n' + extra, 1)
 lib_script = """
 <script>

@@ -12,7 +12,6 @@
   const CATALOG_META = {
     mobiliario: { family: 'Mobiliário', keywords: 'mobiliário escolar mesas cadeiras conjuntos refeitório estantes armários braille tampo tátil professores corporativo' },
     ecoclean: { family: 'Conservação', keywords: 'eco mobili limpeza conservação higienização carteiras mesas spray refil galão biodegradável' },
-    colibri: { family: 'Inclusão', keywords: 'tecnologia assistiva colibri conversia expressia acesso digital comunicação alternativa olhar piscada mouse de cabeça' },
     playgrounds: { family: 'Recreação', keywords: 'playground parquinho brinquedos casinha balanço escorregador gira-gira gangorra freso área externa' },
     'sala-sensorial': { family: 'Inclusão', keywords: 'sala sensorial multissensorial snoezelen relaxamento regulação coluna de bolhas fibras ópticas piscina de bolinhas' },
     'real-touch': { family: 'Tecnologia', keywords: 'real touch projeção interativa lousa digital caneta projetor notebook' },
@@ -136,7 +135,7 @@
     timer = setTimeout(run, 80);
   });
 
-  const suggestions = ['Braille', 'Coluna de bolhas', 'Playground', 'Modelix', 'Real Touch', 'Piso modular', 'Eco Mobili', 'Colibri', 'Mesa', 'Jogos de tabuleiro'];
+  const suggestions = ['Braille', 'Coluna de bolhas', 'Playground', 'Modelix', 'Real Touch', 'Piso modular', 'Eco Mobili', 'Mesa', 'Jogos de tabuleiro'];
   if (chipsBox) {
     suggestions.forEach(function (label) {
       const button = document.createElement('button');
